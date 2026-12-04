@@ -1,0 +1,176 @@
+import { describe, expect, it } from "vitest";
+import type { z } from "zod";
+import { IndicatorSeriesSchema } from "./indicator-series";
+import { InstitutionRuleTableSchema } from "./institution-rule";
+import { SaveDataSchema } from "./save-data";
+import { SpilloverRuleSchema } from "./spillover-rule";
+import {
+  allIn,
+  testIndicatorSeries,
+  testInstitutionRule,
+  testSaveData,
+  testSpilloverRule,
+} from "./test-fixtures";
+
+function issuePaths(schema: z.ZodType, value: unknown): string[] {
+  const result = schema.safeParse(value);
+  return result.success ? [] : result.error.issues.map((issue) => issue.path.join("."));
+}
+
+describe("IndicatorSeriesSchema", () => {
+  it("正しい系列は通る", () => {
+    expect(IndicatorSeriesSchema.safeParse(testIndicatorSeries()).success).toBe(true);
+  });
+
+  it("fact の点を含むのに出典がない系列は弾かれる（ルール1）", () => {
+    expect(issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ sources: [] }))).toContain(
+      "sources",
+    );
+  });
+
+  it("年が昇順でない・重複している系列は弾かれる", () => {
+    const points = [
+      { year: 2020, value: 1, kind: "fact" as const },
+      { year: 2020, value: 2, kind: "fact" as const },
+    ];
+    expect(issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ points }))).toContain(
+      "points.1.year",
+    );
+  });
+
+  it("fact → projection → extrapolation の順でない系列は弾かれる", () => {
+    const points = [
+      { year: 2020, value: 1, kind: "projection" as const },
+      { year: 2025, value: 2, kind: "fact" as const },
+    ];
+    expect(issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ points }))).toContain(
+      "points.1.kind",
+    );
+  });
+
+  it("指標IDと場所が食い違うと弾かれる", () => {
+    expect(issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ place: "US" }))).toContain("id");
+  });
+});
+
+describe("SpilloverRuleSchema", () => {
+  it("正しいルールは通る。遅れが負（日本が先行）でもよい", () => {
+    expect(SpilloverRuleSchema.safeParse(testSpilloverRule()).success).toBe(true);
+    const japanLeads = testSpilloverRule({ lagYears: { estimate: -10, min: -15, max: -5 } });
+    expect(SpilloverRuleSchema.safeParse(japanLeads).success).toBe(true);
+  });
+
+  it("min ≤ estimate ≤ max でない遅れは弾かれる", () => {
+    const rule = testSpilloverRule({ lagYears: { estimate: 2, min: 3, max: 8 } });
+    expect(issuePaths(SpilloverRuleSchema, rule)).toContain("lagYears");
+  });
+
+  it("strength が 0〜1 の範囲外なら弾かれる", () => {
+    expect(issuePaths(SpilloverRuleSchema, testSpilloverRule({ strength: 1.2 }))).toContain(
+      "strength",
+    );
+  });
+
+  it("verified なのに根拠がないルールは弾かれる", () => {
+    expect(issuePaths(SpilloverRuleSchema, testSpilloverRule({ evidence: [] }))).toContain(
+      "evidence",
+    );
+    const unverified = testSpilloverRule({ evidence: [], verified: false });
+    expect(SpilloverRuleSchema.safeParse(unverified).success).toBe(true);
+  });
+});
+
+describe("InstitutionRuleTableSchema", () => {
+  it("正しい制度テーブルは通る", () => {
+    expect(InstitutionRuleTableSchema.safeParse(testInstitutionRule()).success).toBe(true);
+  });
+
+  it("出典のない版は弾かれる（ルール1）", () => {
+    const base = testInstitutionRule();
+    const [first, second] = base.versions;
+    if (first === undefined || second === undefined) throw new Error("fixture");
+    const rule = { ...base, versions: [first, { ...second, sources: [] }] };
+    expect(issuePaths(InstitutionRuleTableSchema, rule)).toContain("versions.1.sources");
+  });
+
+  it("施行日が昇順でない版は弾かれる", () => {
+    const base = testInstitutionRule();
+    const rule = { ...base, versions: [...base.versions].reverse() };
+    expect(issuePaths(InstitutionRuleTableSchema, rule)).toContain("versions.1.effectiveFrom");
+  });
+
+  it("前の版の失効日が次の版の施行日より後（期間が重なる）なら弾かれる", () => {
+    const base = testInstitutionRule();
+    const [first, second] = base.versions;
+    if (first === undefined || second === undefined) throw new Error("fixture");
+    const rule = { ...base, versions: [{ ...first, effectiveUntil: "1996-01-01" }, second] };
+    expect(issuePaths(InstitutionRuleTableSchema, rule)).toContain("versions.0.effectiveUntil");
+  });
+
+  it("単位が定義されていないパラメータは弾かれる", () => {
+    const rule = testInstitutionRule({ paramUnits: { basic_deduction: "円/年" } });
+    expect(issuePaths(InstitutionRuleTableSchema, rule)).toContain("versions.0.params.rates");
+  });
+
+  it("累進表は upTo の昇順で、最後の段だけ上限なしにする", () => {
+    const base = testInstitutionRule();
+    const [first] = base.versions;
+    if (first === undefined) throw new Error("fixture");
+    const brokenRates = [
+      { upTo: 5_000_000, rate: 0.1 },
+      { upTo: 3_000_000, rate: 0.2 },
+    ];
+    const rule = { ...base, versions: [{ ...first, params: { rates: brokenRates } }] };
+    const paths = issuePaths(InstitutionRuleTableSchema, rule);
+    expect(paths).toContain("versions.0.params.rates.1.upTo");
+  });
+});
+
+describe("SaveDataSchema", () => {
+  it("正しいセーブデータは通り、JSON に書き出して読み直しても同じになる", () => {
+    const save = testSaveData();
+    const restored = SaveDataSchema.parse(JSON.parse(JSON.stringify(save)));
+    expect(restored).toStrictEqual(save);
+  });
+
+  it("配分の合計が100でない年は弾かれる", () => {
+    const time = { ...allIn("work"), learning: 10 };
+    const save = testSaveData({
+      choices: [
+        { year: 1990, allocation: { time, money: allIn("finance"), stamina: allIn("health") } },
+      ],
+    });
+    expect(issuePaths(SaveDataSchema, save)).toContain("choices.0.allocation.time");
+  });
+
+  it("選択の年が昇順でない・期間外なら弾かれる", () => {
+    const allocation = { time: allIn("work"), money: allIn("finance"), stamina: allIn("health") };
+    const unsorted = testSaveData({
+      choices: [
+        { year: 1991, allocation },
+        { year: 1990, allocation },
+      ],
+    });
+    expect(issuePaths(SaveDataSchema, unsorted)).toContain("choices.1.year");
+    const outOfRange = testSaveData({ choices: [{ year: 2070, allocation }] });
+    expect(issuePaths(SaveDataSchema, outOfRange)).toContain("choices.0.year");
+  });
+
+  it("何も選んでいない年の記録は弾かれる", () => {
+    expect(issuePaths(SaveDataSchema, testSaveData({ choices: [{ year: 1990 }] }))).toContain(
+      "choices.0",
+    );
+  });
+
+  it("シードは32ビット符号なし整数だけを受け付ける", () => {
+    for (const seed of [-1, 2 ** 32, 1.5]) {
+      expect(issuePaths(SaveDataSchema, testSaveData({ seed }))).toContain("seed");
+    }
+  });
+
+  it("startYear が endYear より後なら弾かれる", () => {
+    const base = testSaveData();
+    const save = testSaveData({ initial: { ...base.initial, startYear: 2061 }, choices: [] });
+    expect(issuePaths(SaveDataSchema, save)).toContain("initial.startYear");
+  });
+});

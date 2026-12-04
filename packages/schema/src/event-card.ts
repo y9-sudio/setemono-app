@@ -1,0 +1,86 @@
+import { z } from "zod";
+import {
+  DataKindSchema,
+  DataStatusSchema,
+  IndicatorIdSchema,
+  isPlaceConsistentWithLayer,
+  LayerSchema,
+  NonEmptyStringSchema,
+  PartialDateSchema,
+  PlaceCodeSchema,
+  SlugSchema,
+} from "./common";
+import { SourceSchema } from "./source";
+import { addDuplicateIssues } from "./refinements";
+
+/**
+ * 指標への影響（暫定。適用の仕方は P2 のマクロモデルと合わせて確定する）。
+ * - add: 値に足す / multiply: 値に掛ける / set: 値を置き換える
+ */
+export const EffectSchema = z.strictObject({
+  indicator: IndicatorIdSchema,
+  op: z.enum(["add", "multiply", "set"]),
+  value: z.number(),
+  /** 影響が続く年数（省略時は1年） */
+  durationYears: z.int().min(1).optional(),
+});
+export type Effect = z.infer<typeof EffectSchema>;
+
+export const ChoiceOptionSchema = z.strictObject({
+  id: SlugSchema,
+  label: NonEmptyStringSchema,
+  description: NonEmptyStringSchema.optional(),
+  effects: z.array(EffectSchema).optional(),
+});
+export type ChoiceOption = z.infer<typeof ChoiceOptionSchema>;
+
+/** 割り込みイベントのとき、その場で選べる選択肢（暫定。P4 で主人公への影響を足す）。 */
+export const ChoiceSetSchema = z
+  .strictObject({
+    prompt: NonEmptyStringSchema,
+    options: z.array(ChoiceOptionSchema).min(2),
+  })
+  .superRefine((set, ctx) => {
+    addDuplicateIssues(
+      set.options.map((option) => option.id),
+      ["options"],
+      "選択肢のIDが重複しています",
+      ctx,
+    );
+  });
+export type ChoiceSet = z.infer<typeof ChoiceSetSchema>;
+
+/** 事実カード（CLAUDE.md 5.1）。 */
+export const EventCardSchema = z
+  .strictObject({
+    id: SlugSchema,
+    date: PartialDateSchema,
+    layer: LayerSchema,
+    place: PlaceCodeSchema,
+    kind: DataKindSchema,
+    title: NonEmptyStringSchema,
+    /** 短い解説（自分の言葉で書く。引用は最小限） */
+    summary: NonEmptyStringSchema,
+    effects: z.array(EffectSchema),
+    choices: ChoiceSetSchema.optional(),
+    sources: z.array(SourceSchema),
+    status: DataStatusSchema,
+  })
+  .superRefine((card, ctx) => {
+    // ルール1：出典のない事実は入れない
+    if (card.kind === "fact" && card.sources.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["sources"],
+        message: "kind が fact の事実カードには出典が1件以上必要です（ルール1）",
+      });
+    }
+    if (!isPlaceConsistentWithLayer(card.layer, card.place)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["place"],
+        message: `場所コード ${card.place} は層 ${card.layer} と合いません`,
+      });
+    }
+  });
+export type EventCard = z.infer<typeof EventCardSchema>;
