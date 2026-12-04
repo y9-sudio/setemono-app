@@ -27,6 +27,12 @@
 5. **長期金利** = 政策金利 + 期待物価上昇率の上乗せ + 期間のプレミアム
 6. 変化の速さの上限（ルール5）：各式の1年あたりの変化に、過去の最大変化率にもとづく上限を設ける。
 
+## 次の作業（引き継ぎ用）
+
+- 原油価格：世界銀行の商品価格データ（Pink Sheet）の年次ファイル `CMO-Historical-Data-Annual.xlsx`。ファイルのURLは更新のたびに変わるので、https://www.worldbank.org/en/research/commodity-markets のリンクからたどる。
+- 日米の生産性の水準：Penn World Table 11.0（DataverseNL、doi:10.34894/FABVLR）。GGDC の PWT 11.0 のページに CC BY 4.0 と書かれている（2026-12-04 確認）。引用するのは Feenstra, Inklaar & Timmer (2015), American Economic Review 105(10)。
+- どちらも `data/sources.json` に登録して利用条件を確かめてから、`scripts/` に取得スクリプトを書く（ルール7・9章）。
+
 ## 未決・データ待ち
 
 - アメリカの物価（CPI-U）と失業率は BLS からまだ取得できていない（`data/TODO.md`）。取れるまで、アメリカのこの2つは史実再現テストの対象にできない。
