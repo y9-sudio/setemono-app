@@ -1,6 +1,7 @@
-"""BLS の Public Data API から、アメリカの失業率の年平均を作る。
+"""BLS の Public Data API から、アメリカの失業率と消費者物価指数（CPI-U）の年平均を作る。
 
-失業率：LNU04000000（Current Population Survey、16歳以上、季節調整なし）の年平均（period M13）
+- 失業率：LNU04000000（Current Population Survey、16歳以上、季節調整なし）の年平均（period M13）
+- CPI：CUUR0000SA0（CPI-U、全米都市平均、総合、季節調整なし、1982〜84年＝100）の年平均（period M13）
 
 API キーは不要（v1）。キーを使う v2 にしたいときは、環境変数 BLS_API_KEY を自分の端末だけで設定する。
 キーは HTTP のヘッダーではなくリクエストの本文で送る仕様のため、リポジトリや共有の環境設定には置かない。
@@ -15,7 +16,7 @@ import os
 from .common import YEAR_FROM, YEAR_TO, Downloaded, Series, download, make_points, source_ref
 
 SOURCE_ID = "us-bls"
-SERIES = {"LNU04000000": "unemployment_rate"}
+SERIES = {"LNU04000000": "unemployment_rate", "CUUR0000SA0": "cpi"}
 
 
 def _check_response(body: bytes) -> None:
@@ -86,4 +87,27 @@ def build() -> list[Series]:
         )
     )
 
+    points, missing = make_points(values["CUUR0000SA0"])
+    out.append(
+        Series(
+            id="us.cpi",
+            place="US",
+            title="消費者物価指数（CPI-U、総合）",
+            unit="指数",
+            period="calendar_year",
+            aggregation="annual_average",
+            price_basis={"kind": "not_applicable"},
+            index_base={"period": "1982/1984", "value": 100},
+            points=points,
+            sources=[
+                source_ref(
+                    SOURCE_ID,
+                    latest,
+                    "CUUR0000SA0（CPI-U, U.S. city average, all items, not seasonally adjusted）の年平均",
+                )
+            ],
+            note="全米都市平均・総合・季節調整なし。",
+            missing_years=missing,
+        )
+    )
     return out

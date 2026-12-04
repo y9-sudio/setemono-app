@@ -134,20 +134,20 @@ def build() -> list[Series]:
                 note="自国通貨建ての固定価格（連鎖方式の値を参照年の価格に換算したもの。世界銀行の国別メタデータによる）。",
             )
         )
-        series.append(
-            _series(
-                place,
-                "FP.CPI.TOTL",
-                "cpi",
-                "消費者物価指数（総合）",
-                "指数",
-                "annual_average",
-                na,
-                index_base={"period": _cpi_base_year(), "value": 100},
-                note="元データは IMF の国際金融統計（世界銀行の指標の説明による）。",
-            )
+    # 日本だけで使う指標（アメリカの CPI は BLS、為替は円ドル相場として日本側で持つ）
+    series.append(
+        _series(
+            "JP",
+            "FP.CPI.TOTL",
+            "cpi",
+            "消費者物価指数（総合）",
+            "指数",
+            "annual_average",
+            na,
+            index_base={"period": _cpi_base_year(), "value": 100},
+            note="元データは IMF の国際金融統計（世界銀行の指標の説明による）。",
         )
-    # 日本だけで使う指標（為替は円ドル相場として日本側で持つ）
+    )
     series.append(
         _series(
             "JP",

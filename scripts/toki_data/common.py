@@ -76,6 +76,7 @@ def download(
     meta_path.write_text(
         json.dumps({"url": url, "retrievedOn": retrieved_on}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     return Downloaded(body, url, retrieved_on)
 
@@ -156,7 +157,9 @@ def write_series(series: Series) -> pathlib.Path:
     path = ROOT / "data" / "countries" / country / "indicators" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        json.dumps(series.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(series.to_json(), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return path
 

@@ -57,6 +57,9 @@ def _ranges(years: list[int]) -> str:
 
 
 def main() -> int:
+    # Windows のコンソールやリダイレクト先でも日本語を出せるようにする
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="保存済みの生データを使わずに取り直す")
     parser.add_argument("--only", nargs="*", choices=sorted(MODULES), help="この取得元だけを実行する")

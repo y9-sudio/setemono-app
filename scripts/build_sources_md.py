@@ -134,7 +134,7 @@ def render() -> str:
 
 
 def main() -> None:
-    OUTPUT.write_text(render(), encoding="utf-8")
+    OUTPUT.write_text(render(), encoding="utf-8", newline="\n")
     print(f"書き出し: {OUTPUT.relative_to(ROOT)}")
 
 
