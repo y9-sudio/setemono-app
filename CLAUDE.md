@@ -99,7 +99,7 @@
   summary: string;            // 短い解説（自分の言葉で書く。引用は最小限）
   effects: Effect[];          // 指標への影響（下記）
   choices?: ChoiceSet;        // 割り込みイベントのとき、その場で選べる選択肢
-  sources: Source[];          // 1件以上必須（kindが"fact"の場合）
+  sources: SourceRef[];       // 1件以上必須（kindが"fact"・"projection"の場合。5.6）
   status: "ok" | "todo";
 }
 ```
@@ -109,9 +109,17 @@
 {
   id: string;                 // "jp.cpi", "us.policy_rate", "jp-28214.population"
   place: string;
-  unit: string;
+  title: string;              // 画面に出す名前（例："完全失業率"）
+  unit: string;               // 例："%"、"円/m²"、"戸"
+  period: "calendar_year" | "fiscal_year";            // 暦年／年度
+  aggregation: "annual_average" | "annual_flow" | "end_of_period" | "point_in_time";
+                              // 年平均／年間の合計・率／期末値／基準日時点
+  referenceDate?: string;     // point_in_time のときの基準日（"01-01" など）
+  priceBasis: { kind: "nominal" } | { kind: "real"; baseYear: number } | { kind: "not_applicable" };
+  indexBase?: { period: string; value: number };       // 指数の基準（例：2020年=100）
   points: { year: number; value: number; kind: "fact" | "projection" | "extrapolation" }[];
-  sources: Source[];
+  sources: SourceRef[];       // fact・projection の点を含むなら1件以上必須（5.6）
+  note?: string;              // 定義・注意点
 }
 ```
 
@@ -125,7 +133,7 @@
   lagYears: { estimate: number; min: number; max: number }; // 負の値なら日本が先行
   strength: number;           // 0〜1。どれだけ同じ形で届くか
   affects: { layer: string; indicator: string }[];
-  evidence: Source[];         // 遅れを検証した根拠
+  evidence: SourceRef[];      // 遅れを検証した根拠（5.6）
   verified: boolean;          // 過去データで遅れを確認できたか
 }
 ```
@@ -135,6 +143,32 @@
 
 ### 5.5 セーブデータ
 状態のスナップショットではなく、**初期条件＋シード＋選択の履歴**として保存する（分岐比較・再現のため）。保存先はIndexedDB。
+
+### 5.6 出典台帳（P1 開始時に承認された変更）
+出典の中身は `data/sources.json`（出典台帳）に1回だけ書き、各データは台帳のIDで出典を指す。`data/SOURCES.md` は台帳から `scripts/` のスクリプトで自動生成する（手で編集しない）。
+```ts
+// data/sources.json の1件
+SourceRecord {
+  id: string;                 // "jp-mic-labour-force-survey"
+  publisher: string;          // 機関名
+  title: string;              // 資料名
+  url: string;
+  license: {
+    name: string; url: string; checkedOn: string;      // 規約の正式名・URL・確認日
+    status: "confirmed" | "needs_review";               // 規約本文を読めたか
+    attributionRequired: boolean; attribution?: string; // 表示義務とクレジットの文面
+    modificationNotice?: string;                        // 加工表示の文例
+    redistribution: "allowed" | "not_allowed" | "unknown"; // 生データを置けるか
+    note?: string;
+  };
+  retrieval: { method: "api" | "file_download"; script: string; keyRequired: boolean };
+  note?: string;
+}
+// データの側
+SourceRef { sourceId: string; accessedOn: string; locator?: string }  // locator：表番号・系列コードなど
+```
+- 出典が必須なのは `fact` と `projection`。`fact` は `status: "todo"` でも出典が必要。出典のないものはデータに入れず、`data/TODO.md` にだけ書く。
+- 生データ（`data/raw/`）は再配布が `allowed` の出典に限ってリポジトリに置く。
 
 ---
 
