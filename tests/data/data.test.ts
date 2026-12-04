@@ -1,0 +1,145 @@
+/**
+ * データ検証テスト（P1）。data/ 以下のデータファイルがスキーマを通り、出典IDが台帳にあることを確かめる。
+ * データそのものは scripts/ のスクリプトで作る（手で編集しない）。
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  IndicatorSeriesSchema,
+  SourceRegistrySchema,
+  findUnknownSourceIds,
+  type IndicatorSeries,
+  type SourceRef,
+} from "@toki/schema";
+import { describe, expect, it } from "vitest";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const DATA = path.join(ROOT, "data");
+
+/** P1 で承認された主要指標（日本12本・アメリカ8本）。取得できていないものは data/TODO.md に書く。 */
+const P1_INDICATORS = [
+  "jp.population",
+  "jp.total_fertility_rate",
+  "jp.aging_rate",
+  "jp.real_gdp",
+  "jp.cpi",
+  "jp.unemployment_rate",
+  "jp.basic_discount_rate",
+  "jp.jgb_10y_yield",
+  "jp.usd_jpy",
+  "jp.nominal_wage_index",
+  "jp.residential_land_price",
+  "jp.housing_starts",
+  "us.population",
+  "us.total_fertility_rate",
+  "us.real_gdp",
+  "us.cpi",
+  "us.unemployment_rate",
+  "us.federal_funds_rate",
+  "us.treasury_10y_yield",
+  "us.house_price_index",
+] as const;
+
+function readJson(file: string): unknown {
+  return JSON.parse(readFileSync(file, "utf-8")) as unknown;
+}
+
+function indicatorFiles(): string[] {
+  const countriesDir = path.join(DATA, "countries");
+  return readdirSync(countriesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((country) => {
+      const dir = path.join(countriesDir, country.name, "indicators");
+      return readdirSync(dir)
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => path.join(dir, name));
+    })
+    .sort();
+}
+
+const registry = SourceRegistrySchema.parse(readJson(path.join(DATA, "sources.json")));
+const files = indicatorFiles();
+const series: { file: string; data: IndicatorSeries }[] = files.map((file) => ({
+  file,
+  data: IndicatorSeriesSchema.parse(readJson(file)),
+}));
+
+describe("出典台帳（data/sources.json）", () => {
+  it("スキーマを通る", () => {
+    expect(registry.sources.length).toBeGreaterThan(0);
+  });
+
+  it("data/SOURCES.md に台帳のすべての出典が載っている（生成し忘れの検出）", () => {
+    const markdown = readFileSync(path.join(DATA, "SOURCES.md"), "utf-8");
+    for (const record of registry.sources) {
+      expect(markdown, record.id).toContain(`### \`${record.id}\``);
+    }
+  });
+});
+
+describe("指標の時系列（data/countries/*/indicators/*.json）", () => {
+  it("ファイルが1つ以上ある", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files.map((file) => [path.relative(ROOT, file), file]))(
+    "%s はスキーマを通り、置き場所と ID が合っている",
+    (_label, file) => {
+      const data = IndicatorSeriesSchema.parse(readJson(file));
+      const [country, name] = data.id.split(".", 2);
+      expect(path.basename(file, ".json")).toBe(name);
+      expect(path.basename(path.dirname(path.dirname(file)))).toBe(country);
+    },
+  );
+
+  it("すべての出典IDが台帳にある（ルール1）", () => {
+    const refs: SourceRef[] = series.flatMap(({ data }) => data.sources);
+    expect(findUnknownSourceIds(registry, refs)).toStrictEqual([]);
+  });
+
+  it("規約で再配布が不可の出典も、出典として表示できる文面を持っている（ルール7）", () => {
+    for (const { data } of series) {
+      for (const ref of data.sources) {
+        const record = registry.sources.find((source) => source.id === ref.sourceId);
+        expect(
+          record?.license.attributionRequired === false || record?.license.attribution,
+        ).toBeTruthy();
+      }
+    }
+  });
+
+  it("P1 で承認された20本以外の指標が混ざっていない", () => {
+    const allowed = new Set<string>(P1_INDICATORS);
+    for (const { data } of series) {
+      expect(allowed.has(data.id), data.id).toBe(true);
+    }
+  });
+
+  it("史実の点は 1960〜2025年の範囲にある", () => {
+    for (const { data } of series) {
+      for (const point of data.points) {
+        expect(point.kind).toBe("fact");
+        expect(point.year).toBeGreaterThanOrEqual(1960);
+        expect(point.year).toBeLessThanOrEqual(2025);
+      }
+    }
+  });
+
+  it("1960〜2025年に欠けがある指標は data/TODO.md に載っている", () => {
+    const todo = readFileSync(path.join(DATA, "TODO.md"), "utf-8");
+    for (const { data } of series) {
+      const years = data.points.map((point) => point.year);
+      const complete = years.length === 2025 - 1960 + 1;
+      if (!complete) expect(todo, data.id).toContain(`\`${data.id}\``);
+    }
+  });
+
+  it("取得できていない指標は data/TODO.md に載っている", () => {
+    const present = new Set(series.map(({ data }) => data.id));
+    const todo = readFileSync(path.join(DATA, "TODO.md"), "utf-8");
+    for (const id of P1_INDICATORS.filter((indicator) => !present.has(indicator))) {
+      expect(todo, id).toContain(`\`${id}\``);
+    }
+  });
+});

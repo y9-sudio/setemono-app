@@ -4,3 +4,5 @@ dist
 coverage
 # ユーザーが管理する指示書。整形ツールで書き換えない
 CLAUDE.md
+# scripts/build_sources_md.py が生成する
+data/SOURCES.md
