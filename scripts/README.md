@@ -11,7 +11,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r scripts/requirements.txt
 ```
 
-## Windows（PC の `D:\claude\11_LIFEGAME`）での準備と実行
+## Windows（PC の `D:\claude\12_tokinomachi`）での準備と実行
 
 リポジトリ（GitHub）を正本にして、PC にはその複製を置く。クラウドでの作業も同じリポジトリに入るので、PC では `git pull` すればいつでも最新になる。
 
@@ -20,8 +20,8 @@ python3 -m venv .venv
 1回目（フォルダが空でなくても使える。既存のファイルは上書きしない）：
 
 ```powershell
-New-Item -ItemType Directory -Force -Path D:\claude\11_LIFEGAME | Out-Null
-Set-Location D:\claude\11_LIFEGAME
+New-Item -ItemType Directory -Force -Path D:\claude\12_tokinomachi | Out-Null
+Set-Location D:\claude\12_tokinomachi
 git init -b main
 git remote add origin https://github.com/y9-sudio/setemono-app.git
 git fetch origin main
