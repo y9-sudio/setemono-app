@@ -1,0 +1,26 @@
+{
+  "id": "us-jp.working_age_share",
+  "from": "US",
+  "to": "JP",
+  "trend": "生産年齢人口の割合",
+  "lagYears": {
+    "estimate": -15,
+    "min": -40,
+    "max": -11
+  },
+  "strength": 0.0,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.working_age_share"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+    }
+  ],
+  "verified": false
+}

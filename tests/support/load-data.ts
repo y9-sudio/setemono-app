@@ -27,3 +27,12 @@ export function loadCountryIndicators(): IndicatorSeries[] {
     IndicatorSeriesSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
   );
 }
+
+/** data/spillover/*.json（波及ルール）のパスを、決まった順で返す。 */
+export function spilloverFiles(): string[] {
+  const dir = path.join(DATA, "spillover");
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => path.join(dir, name))
+    .sort();
+}

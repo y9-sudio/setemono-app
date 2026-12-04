@@ -1,0 +1,26 @@
+{
+  "id": "us-jp.total_fertility_rate",
+  "from": "US",
+  "to": "JP",
+  "trend": "合計特殊出生率の低下",
+  "lagYears": {
+    "estimate": -35,
+    "min": -37,
+    "max": -32
+  },
+  "strength": 0.66,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.total_fertility_rate"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+    }
+  ],
+  "verified": false
+}

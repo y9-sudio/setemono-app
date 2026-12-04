@@ -1,0 +1,26 @@
+{
+  "id": "us-jp.mobile_subscriptions",
+  "from": "US",
+  "to": "JP",
+  "trend": "携帯電話の契約数",
+  "lagYears": {
+    "estimate": -4,
+    "min": -6,
+    "max": -2
+  },
+  "strength": 0.91,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.mobile_subscriptions"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+    }
+  ],
+  "verified": true
+}

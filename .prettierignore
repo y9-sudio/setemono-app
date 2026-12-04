@@ -6,3 +6,5 @@ coverage
 CLAUDE.md
 # scripts/build_sources_md.py が生成する
 data/SOURCES.md
+# scripts/build_spillover.py が生成する
+data/spillover/VERIFICATION.md

@@ -1,0 +1,31 @@
+{
+  "id": "us-jp.industry_employment_share",
+  "from": "US",
+  "to": "JP",
+  "trend": "工業で働く人の割合の低下",
+  "lagYears": {
+    "estimate": 26,
+    "min": 24,
+    "max": 28
+  },
+  "strength": 0.87,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.industry_employment_share"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP,1.1 の JPN.EMP.PS.N._T.Y_GE15._T.BTF.A ÷ JPN.EMP.PS.N._T.Y_GE15._T._T.A（就業者数のない年は JPN.EMP.IX.IX._T.Y_GE15._T.BTF.A の指数でつなぐ）"
+    },
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP,1.1 の USA.EMP.PS.N._T.Y_GE15._T.BTF.A ÷ USA.EMP.PS.N._T.Y_GE15._T._T.A"
+    }
+  ],
+  "verified": true
+}

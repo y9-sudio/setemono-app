@@ -1,0 +1,36 @@
+{
+  "id": "us-jp.one_person_household_share",
+  "from": "US",
+  "to": "JP",
+  "trend": "一人暮らし世帯の割合",
+  "lagYears": {
+    "estimate": -8,
+    "min": -16,
+    "max": -6
+  },
+  "strength": 0.69,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.one_person_household_share"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-04",
+      "locator": "平成17年国勢調査 最終報告書「日本の人口」第55表 世帯の家族類型別割合の「C 単独世帯」（1960〜1990年）"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-04",
+      "locator": "国勢調査 時系列データ 世帯の家族類型3 その3 世帯数割合 全国の「単独世帯」（1995〜2020年）"
+    },
+    {
+      "sourceId": "us-census-cps-households",
+      "accessedOn": "2026-12-04",
+      "locator": "Table HH-4 の One ÷ All households"
+    }
+  ],
+  "verified": false
+}

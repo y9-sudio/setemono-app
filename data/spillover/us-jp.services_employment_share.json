@@ -1,0 +1,31 @@
+{
+  "id": "us-jp.services_employment_share",
+  "from": "US",
+  "to": "JP",
+  "trend": "サービス業で働く人の割合",
+  "lagYears": {
+    "estimate": 27,
+    "min": 26,
+    "max": 29
+  },
+  "strength": 0.87,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.services_employment_share"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP,1.1 の JPN.EMP.PS.N._T.Y_GE15._T.GTU.A ÷ JPN.EMP.PS.N._T.Y_GE15._T._T.A（就業者数のない年は JPN.EMP.IX.IX._T.Y_GE15._T.GTU.A の指数でつなぐ）"
+    },
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP,1.1 の USA.EMP.PS.N._T.Y_GE15._T.GTU.A ÷ USA.EMP.PS.N._T.Y_GE15._T._T.A"
+    }
+  ],
+  "verified": true
+}

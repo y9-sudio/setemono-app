@@ -1,0 +1,31 @@
+{
+  "id": "us-jp.university_enrollment",
+  "from": "US",
+  "to": "JP",
+  "trend": "大学進学率",
+  "lagYears": {
+    "estimate": 33,
+    "min": 30,
+    "max": 37
+  },
+  "strength": 0.45,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.university_enrollment_rate"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "jp-mext-school-basic-survey",
+      "accessedOn": "2026-12-04",
+      "locator": "年次統計 総括表4「進学率（昭和23年～）」の「大学(学部)・短期大学(本科)への進学率(過年度高卒者等を含む) 計」"
+    },
+    {
+      "sourceId": "us-nces-digest",
+      "accessedOn": "2026-12-04",
+      "locator": "Digest of Education Statistics 2025 Table 302.10 の列5（Percent … enrolled in college, Total）"
+    }
+  ],
+  "verified": false
+}

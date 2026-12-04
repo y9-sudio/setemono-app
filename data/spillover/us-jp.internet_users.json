@@ -1,0 +1,26 @@
+{
+  "id": "us-jp.internet_users",
+  "from": "US",
+  "to": "JP",
+  "trend": "インターネット利用率",
+  "lagYears": {
+    "estimate": 1,
+    "min": 0,
+    "max": 2
+  },
+  "strength": 0.95,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.internet_users"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "us-jp.female_lfpr",
+  "from": "US",
+  "to": "JP",
+  "trend": "女性の労働力率",
+  "lagYears": {
+    "estimate": 15,
+    "min": 4,
+    "max": 24
+  },
+  "strength": 0.38,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.female_lfpr"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.ELS.SAE,DSD_LFS@DF_LFS_INDIC,1.1 の JPN.LF_RATE.PT_POP_SUB.F.Y15T64.LF"
+    },
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.ELS.SAE,DSD_LFS@DF_LFS_INDIC,1.1 の USA.LF_RATE.PT_POP_SUB.F.Y15T64.LF"
+    }
+  ],
+  "verified": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "us-jp.aging_rate",
+  "from": "US",
+  "to": "JP",
+  "trend": "高齢化率",
+  "lagYears": {
+    "estimate": -19,
+    "min": -27,
+    "max": -11
+  },
+  "strength": 0.41,
+  "affects": [
+    {
+      "layer": "country",
+      "indicator": "jp.aging_rate"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+    }
+  ],
+  "verified": false
+}
