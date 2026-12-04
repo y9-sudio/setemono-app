@@ -1,27 +1,196 @@
 # 出典とライセンスの一覧（SOURCES.md）
 
+<!-- このファイルは scripts/build_sources_md.py が data/sources.json から作る。手で編集しない。 -->
+
 CLAUDE.md のルール1（出典のない事実は入れない）とルール7（データの利用条件を守る）にもとづく台帳。
-データに使うすべての情報源を、使う前にここへ登録する。
+出典の中身は `data/sources.json` に書き、各データは出典IDで指す（CLAUDE.md 5.6）。
+見つからなかったデータは `data/TODO.md` に書く。
 
-## 記入のきまり
+## 一覧
 
-- 1つの資料（統計表・データセット）につき1行。
-- 「取得日」は ISO 形式（YYYY-MM-DD）。
-- 「ライセンス」は正式名と版まで書く（例：CC BY 4.0、公共データ利用規約（第1.0版）、ODbL 1.0）。
-- 「クレジット表示」が「要」のものは、下の「ゲーム内クレジット」にも載せ、ゲーム内のクレジット画面に表示する。
-- 「取得方法」には `scripts/` のスクリプト名を書く。API・一括ダウンロードを使い、利用規約で禁止されたスクレイピングはしない。
-- 「利用条件メモ」には、再配布・加工・商用利用の可否と、規約の該当箇所（URL）を書く。
-- 見つからなかったデータは `data/TODO.md` に書く。
+| ID | 機関名 | ライセンス | 規約の確認 | 再配布 | 使うデータ |
+| --- | --- | --- | --- | --- | --- |
+| `jp-stat-labour-force-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.unemployment_rate` |
+| `jp-mhlw-monthly-labour-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.nominal_wage_index` |
+| `jp-boj-time-series-api` | 日本銀行 | 日本銀行 時系列統計データ検索サイト API 利用規約、サイトのご利用上の留意点 | 確認済み | 不可 | `jp.basic_discount_rate` |
+| `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
+| `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
+| `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり） | 要確認 | 不明（置かない） | `jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.cpi`、`us.population`、`us.real_gdp`、`us.total_fertility_rate` |
+| `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
+| `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | （まだない） |
+| `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 
-## 情報源
+## 情報源の詳細
 
-| ID  | 機関名 | 資料名 | URL | 取得日 | ライセンス | クレジット表示 | 取得方法 | 利用条件メモ | 使うデータ |
-| --- | ------ | ------ | --- | ------ | ---------- | -------------- | -------- | ------------ | ---------- |
+### `jp-stat-labour-force-survey`
 
-（未登録）
+- 機関名：総務省統計局
+- 資料名：労働力調査 長期時系列データ（表2 就業状態別15歳以上人口）
+- URL：https://www.stat.go.jp/data/roudou/longtime/03roudou.html
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「労働力調査 長期時系列データ」（総務省統計局）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat.py`）、APIキー：不要
+- 使うデータ：`jp.unemployment_rate`
+- 利用条件メモ：ファイルは e-Stat から取得する。統計局のサイトの利用規約は公共データ利用規約（第1.0版）で、数値データや簡単な表は著作権の対象ではないと明記されている（https://www.stat.go.jp/info/riyou.html）。
+
+### `jp-mhlw-monthly-labour-survey`
+
+- 機関名：厚生労働省
+- 資料名：毎月勤労統計調査 長期時系列表（賃金指数 現金給与総額、事業所規模30人以上）
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00450071
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「毎月勤労統計調査」（厚生労働省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat.py`）、APIキー：不要
+- 使うデータ：`jp.nominal_wage_index`
+- 利用条件メモ：厚生労働省のサイトの利用規約は公共データ利用規約（第1.0版）（https://www.mhlw.go.jp/chosakuken/index.html）。
+
+### `jp-boj-time-series-api`
+
+- 機関名：日本銀行
+- 資料名：時系列統計データ検索サイト API（基準割引率および基準貸付利率 IR01）
+- URL：https://www.stat-search.boj.or.jp/
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：日本銀行 時系列統計データ検索サイト API 利用規約、サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/api_notice.pdf）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：API（`scripts/toki_data/fetch_jp_boj.py`）、APIキー：不要
+- 使うデータ：`jp.basic_discount_rate`
+- 利用条件メモ：API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。
+
+### `jp-mof-jgb-interest-rates`
+
+- 機関名：財務省
+- 資料名：国債金利情報（ヒストリカルデータ jgbcm_all.csv）
+- URL：https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mof.go.jp/about_mof/notice/index.html）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mof_jgb.py`）、APIキー：不要
+- 使うデータ：`jp.jgb_10y_yield`
+
+### `jp-mlit-land-price-public-notice`
+
+- 機関名：国土交通省
+- 資料名：地価公示 全国の平均価格・変動率推移（001989457.xls）
+- URL：https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mlit.py`）、APIキー：不要
+- 使うデータ：`jp.residential_land_price`
+- 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
+
+### `jp-mlit-housing-starts`
+
+- 機関名：国土交通省
+- 資料名：建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数、床面積の合計 001979030.xls）
+- URL：https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mlit.py`）、APIキー：不要
+- 使うデータ：`jp.housing_starts`
+- 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
+
+### `worldbank-wdi`
+
+- 機関名：World Bank（世界銀行）
+- 資料名：World Development Indicators（API v2）
+- URL：https://datatopics.worldbank.org/world-development-indicators/
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり）（https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
+- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.cpi`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`
+- 利用条件メモ：規約の本文は、この開発環境のネットワーク制限で読めていない。検索結果で確認できた範囲：世界銀行が作成して公開するデータセットの既定のライセンスは CC BY 4.0、WDI のデータカタログの表示も CC BY 4.0。追加条件として、世界銀行が利用を推奨していると示唆しないこと、世界銀行の名称・ロゴを利用と結びつけて使わないこと。指標ごとの元データは API の sourceOrganization のとおり（人口・出生率は国連の世界人口推計、CPI・為替は IMF の国際金融統計など）。
+
+### `us-frb-h15`
+
+- 機関名：Board of Governors of the Federal Reserve System（連邦準備制度理事会）
+- 資料名：H.15 Selected Interest Rates（FRB_h15_xml.zip）
+- URL：https://www.federalreserve.gov/releases/h15/
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内）（https://www.federalreserve.gov/disclaimer.htm）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_frb_h15.py`）、APIキー：不要
+- 使うデータ：`us.federal_funds_rate`、`us.treasury_10y_yield`
+- 利用条件メモ：FRB のサイトの情報はパブリックドメインで、出所として FRB を示すよう求めている。Data Download Program の preformatted data package は 2027年3月31日に終了予定と案内されているため、H.15 のページにある XML 一式を使う。
+
+### `us-bls`
+
+- 機関名：U.S. Bureau of Labor Statistics（米国労働統計局）
+- 資料名：Public Data API（Current Population Survey LNU04000000）
+- URL：https://www.bls.gov/cps/
+- 取得日：（未取得）（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（BLS の API 利用規約と著作権の案内）（https://www.bls.gov/developers/termsOfService.htm）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：API（`scripts/toki_data/fetch_us_bls.py`）、APIキー：不要
+- 使うデータ：（まだない）
+- 利用条件メモ：www.bls.gov はこの開発環境のネットワークで許可されておらず、規約の本文を読めていない（API の api.bls.gov は使える）。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。
+
+### `us-fhfa-hpi`
+
+- 機関名：U.S. Federal Housing Finance Agency（米国連邦住宅金融庁）
+- 資料名：FHFA House Price Index®（All-Transactions Indexes, U.S. and Census Divisions, quarterly）
+- URL：https://www.fhfa.gov/data/hpi
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（FHFA のデータ利用条件）（https://www.fhfa.gov/about/fhfa-policies）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_fhfa.py`）、APIキー：不要
+- 使うデータ：`us.house_price_index`
+- 利用条件メモ：HPI のデータ利用条件の本文は見つけられていない。検索結果で確認できた範囲：FHFA House Price Index は FHFA の登録商標。FHFA の API 利用規約（https://fhfa.gov/about/fhfa-policies/api-terms-of-service）では出所を示すために FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。
 
 ## ゲーム内クレジット
 
-表示義務のあるものを、画面に出す文面どおりに書く。
+表示義務のあるものを、画面に出す文面どおりに並べる。
 
-（未登録）
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「労働力調査」（総務省統計局）
+  - 「労働力調査 長期時系列データ」（総務省統計局）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「毎月勤労統計調査」（厚生労働省）
+  - 「毎月勤労統計調査」（厚生労働省）を加工して作成
+- このサービスは、日本銀行時系列統計データ検索サイトの API 機能を使用しています。サービスの内容は日本銀行によって保証されたものではありません。
+- 出典：「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）
+  - 「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）を加工して作成
+- 出典：「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）
+  - 「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成
+- 出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）
+  - 「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成
+- 出典：World Bank, World Development Indicators（CC BY 4.0）
+- Source: Board of Governors of the Federal Reserve System (US), H.15 Selected Interest Rates
+- Source: U.S. Bureau of Labor Statistics
+- Source: U.S. Federal Housing Finance Agency, FHFA House Price Index®
+
+## 規約の確認待ち
+
+規約の本文を読めていない出典。確認が済むまで生データはリポジトリに置かない。
+
+- `worldbank-wdi`：https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
+- `us-bls`：https://www.bls.gov/developers/termsOfService.htm
+- `us-fhfa-hpi`：https://www.fhfa.gov/about/fhfa-policies

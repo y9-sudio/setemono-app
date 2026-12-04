@@ -1,0 +1,351 @@
+{
+  "id": "jp.housing_starts",
+  "place": "JP",
+  "title": "新設住宅着工戸数",
+  "unit": "戸",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 424170.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 535963.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 586122.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 688743.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 751429.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 842596.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 856579.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 991158.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 1201675.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 1346612.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 1484556.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 1463760.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 1807581.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 1905112.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 1316100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 1356286.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 1523844.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 1508260.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 1549362.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 1493023.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 1268626.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 1151699.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 1146149.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 1136797.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 1187282.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 1236072.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 1364609.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 1674300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 1684644.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 1662612.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 1707109.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 1370126.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 1402590.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 1485684.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 1570252.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 1470330.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 1643266.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 1387014.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 1198295.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 1214601.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 1229843.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 1173858.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 1151016.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 1160083.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 1189049.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 1236175.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 1290391.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 1060741.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 1093519.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 788410.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 813126.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 834117.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 882797.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 980025.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 892261.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 909299.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 967237.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 964641.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 942370.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 905123.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 815340.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 856484.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 859529.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 819623.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 792195.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 740667.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-housing-starts",
+      "accessedOn": "2026-12-04",
+      "locator": "「年計」シート、利用関係別の総計・戸数"
+    }
+  ],
+  "note": "新設住宅の戸数（総計）。1973年から沖縄県を含む（資料の注記による）。"
+}

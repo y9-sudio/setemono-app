@@ -1,0 +1,355 @@
+{
+  "id": "jp.cpi",
+  "place": "JP",
+  "title": "消費者物価指数（総合）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "indexBase": {
+    "period": "2010",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 18.9725686020745,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 19.9911036970719,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 21.3575836652316,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 22.7900166324066,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 23.6561260208547,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 25.2306756261743,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 26.5025116118097,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 27.5599215648415,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 29.0314650999064,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 30.5555650254969,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 32.6712854640853,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 34.760728139114,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 36.4443699640338,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 40.6750596779349,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 50.1207220187672,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 56.0005173150257,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 61.2500261845193,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 66.2491472954351,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 69.0379488823536,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 71.5936308319755,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 77.1625999451718,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 80.9529525664016,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 83.1719061510395,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 84.751939248272,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 86.6687007104884,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 88.4300490811738,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 88.9567267802513,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 89.0689695685793,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 89.6733538134223,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 91.7109921246073,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 94.5343299540882,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 97.608055542147,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 99.3262336096293,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 100.560904281237,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 101.260263193127,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 101.130752283517,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 101.268897253767,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 103.038879685093,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 103.720970475702,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 103.366973989437,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 102.667615077547,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 101.907817741173,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 100.966705131346,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 100.707683312127,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 100.699049251487,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 100.414125250346,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 100.664513008924,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 100.724951433408,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 102.115035196547,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 100.733585494049,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 99.9999999999999,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 99.7275443838987,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 99.6835999296888,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 100.017577781683,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 102.777289506064,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 103.594656354368,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 103.462822991738,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 103.963789769731,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 104.992089998242,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 105.484267885392,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 105.457901212866,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 105.211812269291,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 107.839690631042,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 111.364035858674,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 114.41378098084,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 118.043592898576,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "FP.CPI.TOTL（Consumer price index (2010 = 100)）"
+    }
+  ],
+  "note": "元データは IMF の国際金融統計（世界銀行の指標の説明による）。"
+}

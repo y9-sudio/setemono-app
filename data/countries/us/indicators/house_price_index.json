@@ -1,0 +1,280 @@
+{
+  "id": "us.house_price_index",
+  "place": "US",
+  "title": "住宅価格指数（FHFA、全取引）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "indexBase": {
+    "period": "1980Q1",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1975,
+      "value": 60.84,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 65.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 73.04,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 83.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 94.93,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 102.66,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 107.21,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 108.39,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 116.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 121.44,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 127.64,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 136.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 145.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 153.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 161.09,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 166.13,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 169.29,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 174.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 178.06,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 182.56,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 188.12,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 194.61,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 201.12,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 211.42,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 221.81,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 235.99,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 253.64,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 269.69,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 286.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 313.36,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 348.93,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 373.92,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 378.07,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 358.62,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 338.71,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 324.88,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 312.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 311.45,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 323.07,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 339.08,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 356.46,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 375.05,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 395.25,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 417.05,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 436.38,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 458.96,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 521.99,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 607.57,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 638.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 673.42,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 699.11,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "us-fhfa-hpi",
+      "accessedOn": "2026-12-04",
+      "locator": "hpi_at_us_and_census.csv の USA 行（四半期、季節調整なし）"
+    }
+  ],
+  "note": "四半期の指数を単純平均して年の値にした（小数第2位まで）。"
+}

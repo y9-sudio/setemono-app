@@ -1,0 +1,277 @@
+{
+  "id": "jp.residential_land_price",
+  "place": "JP",
+  "title": "住宅地の平均価格（地価公示、全国）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1975,
+      "value": 41500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 42100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 42400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 44300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 53900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 66200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 79900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 96000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 113000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 117300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 121300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 129200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 168100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 242000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 250800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 286600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 306500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 266100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 234000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 192400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 185000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 176200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 170500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 165700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 157100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 148700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 141800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 134900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 127600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 121200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 117100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 115700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 120200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 126900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 120200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 113700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 112100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 110700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 106300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 101700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 102600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 109800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 112100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 114100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 116900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 119900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 120000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 121500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 125000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 130000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 137100.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-land-price-public-notice",
+      "accessedOn": "2026-12-04",
+      "locator": "「価格・変動率推移表」シート、コード 019900012（全国・住宅）の平均価格（総地点）"
+    }
+  ],
+  "note": "各年1月1日時点。平均価格は、地点ごとの1m²あたりの価格の合計を総地点数で割ったもの（百円単位）。資料の変動率は前年から続く地点だけで別に集計したもので、平均価格の変化とは一致しない（資料の留意事項による）。"
+}

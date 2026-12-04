@@ -1,0 +1,352 @@
+{
+  "id": "jp.population",
+  "place": "JP",
+  "title": "総人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "07-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 93216000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 94055000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 94933000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 95900000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 96903000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 97952000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 98851000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 99879000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 101011000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 102219000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 103403000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 105697000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 107188000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 108707000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 110162000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 111573000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 112775000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 113872000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 114913000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 115890000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 116807000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 117661000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 118480000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 119307000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 120083000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 120837000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 121482000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 122069000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 122578000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 123069000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 123478000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 123964000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 124425000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 124829000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 125178000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 125472000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 125757000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 126057000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 126400000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 126631000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 126843000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 127149000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 127445000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 127718000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 127761000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 127773000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 127854000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 128001000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 128063000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 128047000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 128070000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 127833000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 127629000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 127445000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 127276000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 127141000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 127076000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 126972000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 126811000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 126633000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 126261000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 125681593.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 125124989.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 124516650.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 123975371.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 123366734.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.POP.TOTL（Population, total）"
+    }
+  ],
+  "note": "年央の推計値で、住んでいる人をすべて数える定義（世界銀行の指標の説明による）。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計など。"
+}

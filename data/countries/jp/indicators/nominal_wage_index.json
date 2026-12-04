@@ -1,0 +1,305 @@
+{
+  "id": "jp.nominal_wage_index",
+  "place": "JP",
+  "title": "名目賃金指数（現金給与総額）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "indexBase": {
+    "period": "2020",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1970,
+      "value": 19.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 22.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 26.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 31.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 40.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 46.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 52.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 56.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 60.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 63.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 67.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 71.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 74.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 76.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 79.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 81.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 83.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 85.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 88.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 92.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 99.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 101.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 102.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 104.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 105.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 107.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 109.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 108.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 106.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 106.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 105.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 102.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 102.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 101.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 102.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 103.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 103.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 102.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 97.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 98.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 98.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 97.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 97.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 98.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 99.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 100.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 100.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 101.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 101.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 100.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 104.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 105.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 108.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 111.7,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mhlw-monthly-labour-survey",
+      "accessedOn": "2026-12-04",
+      "locator": "賃金指数 現金給与総額（事業所規模30人以上、就業形態計、調査産業計）「TL」シートの年平均"
+    }
+  ],
+  "note": "事業所規模30人以上。"
+}

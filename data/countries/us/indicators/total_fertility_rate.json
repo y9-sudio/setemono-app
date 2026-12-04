@@ -1,0 +1,346 @@
+{
+  "id": "us.total_fertility_rate",
+  "place": "US",
+  "title": "合計特殊出生率",
+  "unit": "人（女性1人あたり）",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 3.654,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 3.62,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 3.461,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 3.319,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 3.19,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 2.913,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 2.721,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 2.558,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 2.464,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 2.456,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 2.48,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 2.266,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 2.01,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 1.879,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 1.835,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 1.774,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 1.738,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 1.79,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 1.76,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 1.808,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 1.8395,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 1.812,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 1.8275,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 1.799,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 1.8065,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 1.844,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 1.8375,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 1.872,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 1.934,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 2.014,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2.081,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 2.0625,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 2.046,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 2.0195,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 2.0015,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 1.978,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 1.976,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 1.971,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 1.999,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 2.0075,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 2.056,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 2.0305,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 2.0205,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 2.0475,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 2.0515,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 2.057,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 2.108,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 2.12,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 2.072,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 2.002,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 1.931,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 1.8945,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 1.8805,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 1.8575,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 1.8625,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 1.8435,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 1.8205,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 1.7655,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 1.7295,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 1.706,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 1.6415,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 1.664,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 1.6565,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 1.6165,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 1.6265,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+    }
+  ],
+  "note": "元データは国連の世界人口推計など（世界銀行の指標の説明による）。"
+}

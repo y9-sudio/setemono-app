@@ -1,0 +1,341 @@
+{
+  "id": "us.treasury_10y_yield",
+  "place": "US",
+  "title": "10年国債利回り",
+  "unit": "%（年率）",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1962,
+      "value": 3.95,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 4.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 4.19,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 4.28,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 4.93,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 5.07,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 5.64,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 6.67,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 7.35,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 6.16,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 6.21,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 6.85,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 7.56,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 7.99,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 7.61,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 7.42,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 8.41,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 9.43,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 11.43,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 13.92,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 13.01,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 11.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 12.46,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 10.62,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 7.67,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 8.39,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 8.85,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 8.49,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 8.55,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 7.86,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 7.01,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 5.87,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 7.09,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 6.57,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 6.44,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 6.35,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 5.26,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 5.65,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 6.03,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 5.02,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 4.61,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 4.01,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 4.27,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 4.29,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 4.63,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 3.66,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 3.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 3.22,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 2.78,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 1.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 2.35,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 2.54,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 2.14,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 1.84,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 2.33,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 2.91,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 2.14,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 0.89,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 1.45,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 2.95,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 3.96,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 4.21,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 4.29,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "us-frb-h15",
+      "accessedOn": "2026-12-04",
+      "locator": "H15_data.xml の RIFLGFCY10_N.A"
+    }
+  ],
+  "note": "Market yield on U.S. Treasury securities at 10-year constant maturity の年次系列（営業日の平均）。"
+}

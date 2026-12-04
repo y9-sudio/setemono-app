@@ -1,0 +1,351 @@
+{
+  "id": "jp.usd_jpy",
+  "place": "JP",
+  "title": "円ドル相場",
+  "unit": "円/ドル",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 360.000000359,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 350.677693533362,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 303.172499999,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 271.701666666083,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 292.08249999925,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 296.787499999166,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 296.552499999166,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 268.509999999333,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 210.441666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 219.139999999333,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 226.740833332833,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 220.53583333275,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 249.076666665833,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 237.511666666083,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 237.522499999333,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 238.53583333275,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 168.519833333083,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 144.6375,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 128.151666666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 137.964416666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 144.7925,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 134.706666666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 126.651333333333,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 111.197785833333,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 102.207805833333,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 94.0595791666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 108.779056666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 120.9908625,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 130.905300666666,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 113.906805,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 107.765498333333,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 121.5289475,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 125.388019166666,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 115.933464166666,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 108.192569166666,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 110.218211666666,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 116.299311666666,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 117.753529166666,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 103.359493968254,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 93.5700890870456,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 87.779875,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 79.8070198321891,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 79.7904554170065,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 97.5956582776385,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 105.944781034024,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 121.044025684011,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 108.792900046834,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 112.166141081871,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 110.42317934106,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 109.009665900863,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 106.774582262437,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 109.754323839417,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 131.498140443763,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 140.49110006234,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 151.366291302751,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 149.657926890951,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "PA.NUS.FCRF（Official exchange rate (LCU per US$, period average)）"
+    }
+  ],
+  "note": "公式為替レートの期間平均（1ドルあたりの円）。元データは IMF の国際金融統計。"
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "jp-stat-labour-force-survey",
+      "publisher": "総務省統計局",
+      "title": "労働力調査 長期時系列データ（表2 就業状態別15歳以上人口）",
+      "url": "https://www.stat.go.jp/data/roudou/longtime/03roudou.html",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「労働力調査」（総務省統計局）",
+        "modificationNotice": "「労働力調査 長期時系列データ」（総務省統計局）を加工して作成",
+        "redistribution": "allowed",
+        "note": "ファイルは e-Stat から取得する。統計局のサイトの利用規約は公共データ利用規約（第1.0版）で、数値データや簡単な表は著作権の対象ではないと明記されている（https://www.stat.go.jp/info/riyou.html）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_estat.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mhlw-monthly-labour-survey",
+      "publisher": "厚生労働省",
+      "title": "毎月勤労統計調査 長期時系列表（賃金指数 現金給与総額、事業所規模30人以上）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00450071",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「毎月勤労統計調査」（厚生労働省）",
+        "modificationNotice": "「毎月勤労統計調査」（厚生労働省）を加工して作成",
+        "redistribution": "allowed",
+        "note": "厚生労働省のサイトの利用規約は公共データ利用規約（第1.0版）（https://www.mhlw.go.jp/chosakuken/index.html）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_estat.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-boj-time-series-api",
+      "publisher": "日本銀行",
+      "title": "時系列統計データ検索サイト API（基準割引率および基準貸付利率 IR01）",
+      "url": "https://www.stat-search.boj.or.jp/",
+      "license": {
+        "name": "日本銀行 時系列統計データ検索サイト API 利用規約、サイトのご利用上の留意点",
+        "url": "https://www.stat-search.boj.or.jp/info/api_notice.pdf",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "このサービスは、日本銀行時系列統計データ検索サイトの API 機能を使用しています。サービスの内容は日本銀行によって保証されたものではありません。",
+        "redistribution": "not_allowed",
+        "note": "API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。"
+      },
+      "retrieval": {
+        "method": "api",
+        "script": "scripts/toki_data/fetch_jp_boj.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mof-jgb-interest-rates",
+      "publisher": "財務省",
+      "title": "国債金利情報（ヒストリカルデータ jgbcm_all.csv）",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.mof.go.jp/about_mof/notice/index.html",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）",
+        "modificationNotice": "「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）を加工して作成",
+        "redistribution": "allowed"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_mof_jgb.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mlit-land-price-public-notice",
+      "publisher": "国土交通省",
+      "title": "地価公示 全国の平均価格・変動率推移（001989457.xls）",
+      "url": "https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.mlit.go.jp/link.html",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）",
+        "modificationNotice": "「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_mlit.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mlit-housing-starts",
+      "publisher": "国土交通省",
+      "title": "建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数、床面積の合計 001979030.xls）",
+      "url": "https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.mlit.go.jp/link.html",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）",
+        "modificationNotice": "「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_mlit.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "worldbank-wdi",
+      "publisher": "World Bank（世界銀行）",
+      "title": "World Development Indicators（API v2）",
+      "url": "https://datatopics.worldbank.org/world-development-indicators/",
+      "license": {
+        "name": "CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり）",
+        "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：World Bank, World Development Indicators（CC BY 4.0）",
+        "redistribution": "unknown",
+        "note": "規約の本文は、この開発環境のネットワーク制限で読めていない。検索結果で確認できた範囲：世界銀行が作成して公開するデータセットの既定のライセンスは CC BY 4.0、WDI のデータカタログの表示も CC BY 4.0。追加条件として、世界銀行が利用を推奨していると示唆しないこと、世界銀行の名称・ロゴを利用と結びつけて使わないこと。指標ごとの元データは API の sourceOrganization のとおり（人口・出生率は国連の世界人口推計、CPI・為替は IMF の国際金融統計など）。"
+      },
+      "retrieval": {
+        "method": "api",
+        "script": "scripts/toki_data/fetch_worldbank.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-frb-h15",
+      "publisher": "Board of Governors of the Federal Reserve System（連邦準備制度理事会）",
+      "title": "H.15 Selected Interest Rates（FRB_h15_xml.zip）",
+      "url": "https://www.federalreserve.gov/releases/h15/",
+      "license": {
+        "name": "パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内）",
+        "url": "https://www.federalreserve.gov/disclaimer.htm",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "Source: Board of Governors of the Federal Reserve System (US), H.15 Selected Interest Rates",
+        "redistribution": "allowed",
+        "note": "FRB のサイトの情報はパブリックドメインで、出所として FRB を示すよう求めている。Data Download Program の preformatted data package は 2027年3月31日に終了予定と案内されているため、H.15 のページにある XML 一式を使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_us_frb_h15.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-bls",
+      "publisher": "U.S. Bureau of Labor Statistics（米国労働統計局）",
+      "title": "Public Data API（Current Population Survey LNU04000000）",
+      "url": "https://www.bls.gov/cps/",
+      "license": {
+        "name": "要確認（BLS の API 利用規約と著作権の案内）",
+        "url": "https://www.bls.gov/developers/termsOfService.htm",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "Source: U.S. Bureau of Labor Statistics",
+        "redistribution": "unknown",
+        "note": "www.bls.gov はこの開発環境のネットワークで許可されておらず、規約の本文を読めていない（API の api.bls.gov は使える）。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。"
+      },
+      "retrieval": {
+        "method": "api",
+        "script": "scripts/toki_data/fetch_us_bls.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-fhfa-hpi",
+      "publisher": "U.S. Federal Housing Finance Agency（米国連邦住宅金融庁）",
+      "title": "FHFA House Price Index®（All-Transactions Indexes, U.S. and Census Divisions, quarterly）",
+      "url": "https://www.fhfa.gov/data/hpi",
+      "license": {
+        "name": "要確認（FHFA のデータ利用条件）",
+        "url": "https://www.fhfa.gov/about/fhfa-policies",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "Source: U.S. Federal Housing Finance Agency, FHFA House Price Index®",
+        "redistribution": "unknown",
+        "note": "HPI のデータ利用条件の本文は見つけられていない。検索結果で確認できた範囲：FHFA House Price Index は FHFA の登録商標。FHFA の API 利用規約（https://fhfa.gov/about/fhfa-policies/api-terms-of-service）では出所を示すために FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_us_fhfa.py",
+        "keyRequired": false
+      }
+    }
+  ]
+}
