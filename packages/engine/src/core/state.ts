@@ -1,7 +1,16 @@
-import type { Allocation, InitialConditions } from "@toki/schema";
+import type { Allocation, DataKind, InitialConditions } from "@toki/schema";
 
-/** 指標の値（指標ID → 値）。単位は指標の定義（IndicatorSeries.unit）に従う。 */
-export type IndicatorValues = Readonly<Record<string, number>>;
+/**
+ * 指標の1年分の値。単位は指標の定義（IndicatorSeries.unit）に従う。
+ * kind で史実・予測・改変などを区別する（ルール2）。
+ */
+export interface IndicatorValue {
+  readonly value: number;
+  readonly kind: DataKind;
+}
+
+/** 指標の値（指標ID → 値）。その年に値のない指標は入れない（推測で埋めない。ルール1）。 */
+export type IndicatorValues = Readonly<Record<string, IndicatorValue>>;
 
 /** 世界・国の層の状態。 */
 export interface LayerState {

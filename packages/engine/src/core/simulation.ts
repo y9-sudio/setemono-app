@@ -12,7 +12,7 @@ import { runTurn, type YearLog } from "./turn";
  * エンジンの版。計算結果が変わる変更をしたら上げる。
  * セーブデータに記録し、読み込み時に照合する。
  */
-export const ENGINE_VERSION = "0.0.0";
+export const ENGINE_VERSION = "0.1.0";
 
 export interface SimulationInput {
   readonly initial: InitialConditions;
@@ -68,6 +68,7 @@ export function runSimulation(
 ): YearRecord[] {
   const lifeEventRules = options.lifeEventRules ?? [];
   assertUniqueIds(data.eventCards, "事実カード");
+  assertUniqueIds(data.indicators ?? [], "指標の時系列");
   assertUniqueIds(lifeEventRules, "人生の節目の規則");
   const choicesByYear = indexChoicesByYear(input);
   const ctx: SimulationContext = { initial: input.initial, seed: input.seed, data, lifeEventRules };

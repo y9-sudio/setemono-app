@@ -1,4 +1,4 @@
-import type { EventCard, InitialConditions } from "@toki/schema";
+import type { EventCard, IndicatorSeries, InitialConditions } from "@toki/schema";
 import type { GameState } from "./state";
 
 /**
@@ -16,6 +16,8 @@ export interface WorldData {
   /** データの版。セーブデータの dataVersion と照合する */
   readonly version: string;
   readonly eventCards: readonly EventCard[];
+  /** 指標の時系列（世界・国・地域）。省略時は空 */
+  readonly indicators?: readonly IndicatorSeries[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */

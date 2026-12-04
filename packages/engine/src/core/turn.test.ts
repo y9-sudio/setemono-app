@@ -116,6 +116,24 @@ describe("runSimulation", () => {
     );
   });
 
+  it("同じIDの指標の時系列が2つあると例外にする", () => {
+    const series = {
+      id: "jp.test_a",
+      place: "JP",
+      title: "テスト用の指標",
+      unit: "テスト単位",
+      period: "calendar_year" as const,
+      aggregation: "annual_average" as const,
+      priceBasis: { kind: "not_applicable" as const },
+      points: [{ year: 1960, value: 1, kind: "fact" as const }],
+      sources: [{ sourceId: "test-source", accessedOn: "2026-12-04" }],
+    };
+    const data = { version: "test", eventCards: [], indicators: [series, series] };
+    expect(() => runSimulation({ initial: testInitial(), seed: 1, choices: [] }, data)).toThrow(
+      SimulationInputError,
+    );
+  });
+
   it("セーブデータのエンジン版・データ版が合わなければ再計算しない", () => {
     const input = { initial: testInitial(), seed: 1, choices: [] };
     const data = { version: "test", eventCards: [] };
