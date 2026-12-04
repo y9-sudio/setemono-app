@@ -1,0 +1,13 @@
+{
+  "name": "@toki/schema",
+  "version": "0.0.0",
+  "private": true,
+  "description": "データスキーマ（zod）と型。CLAUDE.md 5章",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

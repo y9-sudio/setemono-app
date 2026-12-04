@@ -1,0 +1,13 @@
+{
+  "name": "@toki/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "シミュレーションエンジン（純TypeScript。DOM・React・ブラウザAPIに依存しない）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@toki/schema": "workspace:*"
+  }
+}

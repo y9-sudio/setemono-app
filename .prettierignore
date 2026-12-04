@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+node_modules
+dist
+coverage
+# ユーザーが管理する指示書。整形ツールで書き換えない
+CLAUDE.md
