@@ -16,7 +16,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
-| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり） | 要確認 | 不明（置かない） | `jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.cpi`、`us.population`、`us.real_gdp`、`us.total_fertility_rate` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.population`、`us.real_gdp`、`us.total_fertility_rate` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | （まだない） |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
@@ -65,7 +65,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：API（`scripts/toki_data/fetch_jp_boj.py`）、APIキー：不要
 - 使うデータ：`jp.basic_discount_rate`
-- 利用条件メモ：API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。
+- 利用条件メモ：API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。当面は非商用として扱う（2026-12-04 決定）。公開の前に商用かどうかを判断し直し、商用なら日本銀行に事前に相談する。
 
 ### `jp-mof-jgb-interest-rates`
 
@@ -115,15 +115,15 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 
 - 機関名：World Bank（世界銀行）
 - 資料名：World Development Indicators（API v2）
-- URL：https://datatopics.worldbank.org/world-development-indicators/
+- URL：https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators
 - 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
-- ライセンス：CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり）（https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets）
-- 規約の確認：要確認（2026-12-04）
+- ライセンス：CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき）（https://www.worldbank.org/ext/en/legal/terms-conditions/datasets）
+- 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
-- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
-- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.cpi`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`
-- 利用条件メモ：規約の本文は、この開発環境のネットワーク制限で読めていない。検索結果で確認できた範囲：世界銀行が作成して公開するデータセットの既定のライセンスは CC BY 4.0、WDI のデータカタログの表示も CC BY 4.0。追加条件として、世界銀行が利用を推奨していると示唆しないこと、世界銀行の名称・ロゴを利用と結びつけて使わないこと。指標ごとの元データは API の sourceOrganization のとおり（人口・出生率は国連の世界人口推計、CPI・為替は IMF の国際金融統計など）。
+- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`
+- 利用条件メモ：WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。
 
 ### `us-frb-h15`
 
@@ -142,7 +142,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `us-bls`
 
 - 機関名：U.S. Bureau of Labor Statistics（米国労働統計局）
-- 資料名：Public Data API（Current Population Survey LNU04000000）
+- 資料名：Public Data API（Current Population Survey LNU04000000、CPI-U CUUR0000SA0）
 - URL：https://www.bls.gov/cps/
 - 取得日：（未取得）（データファイルに記録された取得日のうち最新）
 - ライセンス：要確認（BLS の API 利用規約と著作権の案内）（https://www.bls.gov/developers/termsOfService.htm）
@@ -151,7 +151,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：API（`scripts/toki_data/fetch_us_bls.py`）、APIキー：不要
 - 使うデータ：（まだない）
-- 利用条件メモ：www.bls.gov はこの開発環境のネットワークで許可されておらず、規約の本文を読めていない（API の api.bls.gov は使える）。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。
+- 利用条件メモ：www.bls.gov はブラウザ以外からのアクセスを拒否する（2026-12-04、HTTP 403）ため、規約の本文を読めていない。ブラウザで https://www.bls.gov/opub/copyright-information.htm を確認する。API（api.bls.gov）は使える。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。
 
 ### `us-fhfa-hpi`
 
@@ -165,7 +165,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_fhfa.py`）、APIキー：不要
 - 使うデータ：`us.house_price_index`
-- 利用条件メモ：HPI のデータ利用条件の本文は見つけられていない。検索結果で確認できた範囲：FHFA House Price Index は FHFA の登録商標。FHFA の API 利用規約（https://fhfa.gov/about/fhfa-policies/api-terms-of-service）では出所を示すために FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。
+- 利用条件メモ：使っているのは CSV のダウンロードで、HPI のファイルそのものの利用条件は見つけられていない。慎重な扱いとして、FHFA の API 利用規約（https://www.fhfa.gov/about/fhfa-policies/api-terms-of-service、2026-12-04 に本文を確認）の表示文をクレジットに使う。同規約：出所を示すために「Source: FHFA®」のように FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。API で得た内容を改変したり偽って示したりしてはいけない。FHFA House Price Index は FHFA の登録商標。
 
 ## ゲーム内クレジット
 
@@ -182,15 +182,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成
 - 出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）
   - 「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成
-- 出典：World Bank, World Development Indicators（CC BY 4.0）
+- The World Bank: World Development Indicators: United Nations Population Division, World Population Prospects / International Monetary Fund, International Financial Statistics / 各国の統計機関（CC BY 4.0）
 - Source: Board of Governors of the Federal Reserve System (US), H.15 Selected Interest Rates
 - Source: U.S. Bureau of Labor Statistics
-- Source: U.S. Federal Housing Finance Agency, FHFA House Price Index®
+- This product uses FHFA Data but is neither endorsed nor certified by FHFA.
 
 ## 規約の確認待ち
 
 規約の本文を読めていない出典。確認が済むまで生データはリポジトリに置かない。
 
-- `worldbank-wdi`：https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
 - `us-bls`：https://www.bls.gov/developers/termsOfService.htm
 - `us-fhfa-hpi`：https://www.fhfa.gov/about/fhfa-policies

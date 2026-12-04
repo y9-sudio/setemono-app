@@ -58,7 +58,7 @@
         "attributionRequired": true,
         "attribution": "このサービスは、日本銀行時系列統計データ検索サイトの API 機能を使用しています。サービスの内容は日本銀行によって保証されたものではありません。",
         "redistribution": "not_allowed",
-        "note": "API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。"
+        "note": "API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。当面は非商用として扱う（2026-12-04 決定）。公開の前に商用かどうかを判断し直し、商用なら日本銀行に事前に相談する。"
       },
       "retrieval": {
         "method": "api",
@@ -135,16 +135,16 @@
       "id": "worldbank-wdi",
       "publisher": "World Bank（世界銀行）",
       "title": "World Development Indicators（API v2）",
-      "url": "https://datatopics.worldbank.org/world-development-indicators/",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators",
       "license": {
-        "name": "CC BY 4.0（世界銀行 Terms of Use for Datasets。追加条件あり）",
-        "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+        "name": "CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき）",
+        "url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
         "checkedOn": "2026-12-04",
-        "status": "needs_review",
+        "status": "confirmed",
         "attributionRequired": true,
-        "attribution": "出典：World Bank, World Development Indicators（CC BY 4.0）",
-        "redistribution": "unknown",
-        "note": "規約の本文は、この開発環境のネットワーク制限で読めていない。検索結果で確認できた範囲：世界銀行が作成して公開するデータセットの既定のライセンスは CC BY 4.0、WDI のデータカタログの表示も CC BY 4.0。追加条件として、世界銀行が利用を推奨していると示唆しないこと、世界銀行の名称・ロゴを利用と結びつけて使わないこと。指標ごとの元データは API の sourceOrganization のとおり（人口・出生率は国連の世界人口推計、CPI・為替は IMF の国際金融統計など）。"
+        "attribution": "The World Bank: World Development Indicators: United Nations Population Division, World Population Prospects / International Monetary Fund, International Financial Statistics / 各国の統計機関（CC BY 4.0）",
+        "redistribution": "allowed",
+        "note": "WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。"
       },
       "retrieval": {
         "method": "api",
@@ -176,7 +176,7 @@
     {
       "id": "us-bls",
       "publisher": "U.S. Bureau of Labor Statistics（米国労働統計局）",
-      "title": "Public Data API（Current Population Survey LNU04000000）",
+      "title": "Public Data API（Current Population Survey LNU04000000、CPI-U CUUR0000SA0）",
       "url": "https://www.bls.gov/cps/",
       "license": {
         "name": "要確認（BLS の API 利用規約と著作権の案内）",
@@ -186,7 +186,7 @@
         "attributionRequired": true,
         "attribution": "Source: U.S. Bureau of Labor Statistics",
         "redistribution": "unknown",
-        "note": "www.bls.gov はこの開発環境のネットワークで許可されておらず、規約の本文を読めていない（API の api.bls.gov は使える）。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。"
+        "note": "www.bls.gov はブラウザ以外からのアクセスを拒否する（2026-12-04、HTTP 403）ため、規約の本文を読めていない。ブラウザで https://www.bls.gov/opub/copyright-information.htm を確認する。API（api.bls.gov）は使える。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。"
       },
       "retrieval": {
         "method": "api",
@@ -205,9 +205,9 @@
         "checkedOn": "2026-12-04",
         "status": "needs_review",
         "attributionRequired": true,
-        "attribution": "Source: U.S. Federal Housing Finance Agency, FHFA House Price Index®",
+        "attribution": "This product uses FHFA Data but is neither endorsed nor certified by FHFA.",
         "redistribution": "unknown",
-        "note": "HPI のデータ利用条件の本文は見つけられていない。検索結果で確認できた範囲：FHFA House Price Index は FHFA の登録商標。FHFA の API 利用規約（https://fhfa.gov/about/fhfa-policies/api-terms-of-service）では出所を示すために FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。"
+        "note": "使っているのは CSV のダウンロードで、HPI のファイルそのものの利用条件は見つけられていない。慎重な扱いとして、FHFA の API 利用規約（https://www.fhfa.gov/about/fhfa-policies/api-terms-of-service、2026-12-04 に本文を確認）の表示文をクレジットに使う。同規約：出所を示すために「Source: FHFA®」のように FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。API で得た内容を改変したり偽って示したりしてはいけない。FHFA House Price Index は FHFA の登録商標。"
       },
       "retrieval": {
         "method": "file_download",

@@ -10,6 +10,16 @@
   },
   "points": [
     {
+      "year": 1960,
+      "value": 4.12,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 3.88,
+      "kind": "fact"
+    },
+    {
       "year": 1962,
       "value": 3.95,
       "kind": "fact"
@@ -334,8 +344,8 @@
     {
       "sourceId": "us-frb-h15",
       "accessedOn": "2026-12-04",
-      "locator": "H15_data.xml の RIFLGFCY10_N.A"
+      "locator": "H15_data.xml の RIFLGFCY10_N.A（1960・1961年は RIFLGFCY10_N.M）"
     }
   ],
-  "note": "Market yield on U.S. Treasury securities at 10-year constant maturity の年次系列（営業日の平均）。"
+  "note": "Market yield on U.S. Treasury securities at 10-year constant maturity の年次系列（営業日の平均）。1960・1961年は年次系列がないため、月次系列（RIFLGFCY10_N.M）の12か月の単純平均（小数第2位まで）。"
 }
