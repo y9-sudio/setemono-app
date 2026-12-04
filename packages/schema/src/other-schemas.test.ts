@@ -51,6 +51,52 @@ describe("IndicatorSeriesSchema", () => {
   it("指標IDと場所が食い違うと弾かれる", () => {
     expect(issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ place: "US" }))).toContain("id");
   });
+
+  it("projection の点だけの系列でも出典が必須（P1 の決定1）", () => {
+    const points = [{ year: 2030, value: 1, kind: "projection" as const }];
+    expect(
+      issuePaths(IndicatorSeriesSchema, testIndicatorSeries({ points, sources: [] })),
+    ).toContain("sources");
+    const extrapolated = [{ year: 2055, value: 1, kind: "extrapolation" as const }];
+    expect(
+      IndicatorSeriesSchema.safeParse(testIndicatorSeries({ points: extrapolated, sources: [] }))
+        .success,
+    ).toBe(true);
+  });
+
+  it("期間・集計・名目実質のどれかが欠けると弾かれる（P1 の決定3）", () => {
+    for (const key of ["period", "aggregation", "priceBasis"] as const) {
+      const { [key]: _omitted, ...rest } = testIndicatorSeries();
+      expect(issuePaths(IndicatorSeriesSchema, rest)).toContain(key);
+    }
+  });
+
+  it("実質の系列には基準年が必要", () => {
+    const real = testIndicatorSeries({ priceBasis: { kind: "real", baseYear: 2015 } });
+    expect(IndicatorSeriesSchema.safeParse(real).success).toBe(true);
+    const noBase = testIndicatorSeries({ priceBasis: { kind: "real" } as never });
+    expect(issuePaths(IndicatorSeriesSchema, noBase)).toContain("priceBasis.baseYear");
+  });
+
+  it("基準日時点の系列には基準日（MM-DD）が必要で、それ以外には書けない", () => {
+    const pointInTime = testIndicatorSeries({ aggregation: "point_in_time" });
+    expect(issuePaths(IndicatorSeriesSchema, pointInTime)).toContain("referenceDate");
+    const ok = testIndicatorSeries({ aggregation: "point_in_time", referenceDate: "01-01" });
+    expect(IndicatorSeriesSchema.safeParse(ok).success).toBe(true);
+    const misplaced = testIndicatorSeries({ referenceDate: "01-01" });
+    expect(issuePaths(IndicatorSeriesSchema, misplaced)).toContain("referenceDate");
+    const badDate = testIndicatorSeries({ aggregation: "point_in_time", referenceDate: "13-01" });
+    expect(issuePaths(IndicatorSeriesSchema, badDate)).toContain("referenceDate");
+  });
+
+  it("指数の基準は 2020・1991Q1・2020-01 の形式だけを受け付ける", () => {
+    for (const period of ["2020", "1991Q1", "2020-01"]) {
+      const series = testIndicatorSeries({ indexBase: { period, value: 100 } });
+      expect(IndicatorSeriesSchema.safeParse(series).success).toBe(true);
+    }
+    const bad = testIndicatorSeries({ indexBase: { period: "2020年", value: 100 } });
+    expect(issuePaths(IndicatorSeriesSchema, bad)).toContain("indexBase.period");
+  });
 });
 
 describe("SpilloverRuleSchema", () => {

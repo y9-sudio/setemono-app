@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IsoDateSchema, NonEmptyStringSchema, PlaceCodeSchema, SlugSchema } from "./common";
-import { SourceSchema } from "./source";
+import { SourceRefSchema } from "./source";
 
 /**
  * 累進表の1段（所得税の税率表など）。
@@ -54,7 +54,7 @@ export const InstitutionRuleVersionSchema = z.strictObject({
   effectiveUntil: IsoDateSchema.optional(),
   params: z.record(SlugSchema, RuleParamValueSchema),
   /** 制度は事実データなので出典が必須（ルール1） */
-  sources: z.array(SourceSchema).min(1, "制度の版には出典が1件以上必要です（ルール1）"),
+  sources: z.array(SourceRefSchema).min(1, "制度の版には出典が1件以上必要です（ルール1）"),
   note: NonEmptyStringSchema.optional(),
 });
 export type InstitutionRuleVersion = z.infer<typeof InstitutionRuleVersionSchema>;

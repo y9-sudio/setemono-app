@@ -6,16 +6,35 @@ import type { EventCard } from "./event-card";
 import type { IndicatorSeries } from "./indicator-series";
 import type { InstitutionRuleTable } from "./institution-rule";
 import type { CategoryShares, Allocation, SaveData } from "./save-data";
-import type { Source } from "./source";
+import type { SourceRecord, SourceRef, SourceRegistry } from "./source";
 import type { SpilloverRule } from "./spillover-rule";
 
-export function testSource(): Source {
+export function testSourceRecord(overrides: Partial<SourceRecord> = {}): SourceRecord {
   return {
+    id: "test-source",
     publisher: "テスト用の機関",
     title: "テスト用の資料",
     url: "https://example.org/fixture",
-    accessedOn: "2026-12-04",
+    license: {
+      name: "テスト用の規約",
+      url: "https://example.org/terms",
+      checkedOn: "2026-12-04",
+      status: "confirmed",
+      attributionRequired: true,
+      attribution: "出典：テスト用の機関「テスト用の資料」",
+      redistribution: "allowed",
+    },
+    retrieval: { method: "api", script: "scripts/fetch/test_fixture.py", keyRequired: false },
+    ...overrides,
   };
+}
+
+export function testSourceRegistry(sources: SourceRecord[] = [testSourceRecord()]): SourceRegistry {
+  return { schemaVersion: 1, sources };
+}
+
+export function testSourceRef(overrides: Partial<SourceRef> = {}): SourceRef {
+  return { sourceId: "test-source", accessedOn: "2026-12-04", ...overrides };
 }
 
 export function testEventCard(overrides: Partial<EventCard> = {}): EventCard {
@@ -28,7 +47,7 @@ export function testEventCard(overrides: Partial<EventCard> = {}): EventCard {
     title: "テスト用の架空の出来事",
     summary: "スキーマ検証のための架空のデータ。",
     effects: [],
-    sources: [testSource()],
+    sources: [testSourceRef()],
     status: "ok",
     ...overrides,
   };
@@ -38,14 +57,18 @@ export function testIndicatorSeries(overrides: Partial<IndicatorSeries> = {}): I
   return {
     id: "jp.test_indicator",
     place: "JP",
-    unit: "テスト単位（年平均）",
+    title: "テスト用の指標",
+    unit: "テスト単位",
+    period: "calendar_year",
+    aggregation: "annual_average",
+    priceBasis: { kind: "not_applicable" },
     points: [
       { year: 2020, value: 1, kind: "fact" },
       { year: 2025, value: 2, kind: "fact" },
       { year: 2030, value: 3, kind: "projection" },
       { year: 2055, value: 4, kind: "extrapolation" },
     ],
-    sources: [testSource()],
+    sources: [testSourceRef()],
     ...overrides,
   };
 }
@@ -59,7 +82,7 @@ export function testSpilloverRule(overrides: Partial<SpilloverRule> = {}): Spill
     lagYears: { estimate: 5, min: 3, max: 8 },
     strength: 0.5,
     affects: [{ layer: "country", indicator: "jp.test_indicator" }],
-    evidence: [testSource()],
+    evidence: [testSourceRef()],
     verified: true,
     ...overrides,
   };
@@ -84,13 +107,13 @@ export function testInstitutionRule(
             { upTo: null, rate: 0.2 },
           ],
         },
-        sources: [testSource()],
+        sources: [testSourceRef()],
       },
       {
         effectiveFrom: "1995-01-01",
         effectiveUntil: "2007-04-01",
         params: { basic_deduction: 380_000 },
-        sources: [testSource()],
+        sources: [testSourceRef()],
       },
     ],
     ...overrides,

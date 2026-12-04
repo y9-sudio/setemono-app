@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IndicatorIdSchema, LayerSchema, NonEmptyStringSchema } from "./common";
-import { SourceSchema } from "./source";
+import { SourceRefSchema } from "./source";
 
 /** 遅れ年数。負の値なら日本が先行（例：少子高齢化）。 */
 export const LagYearsSchema = z
@@ -41,7 +41,7 @@ export const SpilloverRuleSchema = z
       )
       .min(1),
     /** 遅れを検証した根拠 */
-    evidence: z.array(SourceSchema),
+    evidence: z.array(SourceRefSchema),
     /** 過去データで遅れを確認できたか（検証済みのものだけ有効にする：P2） */
     verified: z.boolean(),
   })

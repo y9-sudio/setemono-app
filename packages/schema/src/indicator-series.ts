@@ -6,7 +6,7 @@ import {
   PlaceCodeSchema,
   YearSchema,
 } from "./common";
-import { SourceSchema } from "./source";
+import { SourceRefSchema, requiresSources } from "./source";
 
 /** 時系列の点が取りうる種類（ルール2）。並び順もこの順（史実 → 予測 → 延長）。 */
 export const SeriesPointKindSchema = DataKindSchema.extract([
@@ -25,15 +25,78 @@ export const SeriesPointSchema = z.strictObject({
 });
 export type SeriesPoint = z.infer<typeof SeriesPointSchema>;
 
+// ---------------------------------------------------------------------------
+// 単位のメタデータ（P1 で承認された決定3、9章）
+// ---------------------------------------------------------------------------
+
+/** 1点が表す期間。暦年（1〜12月）か年度（4月〜翌3月。year は年度の始まる年）。 */
+export const PeriodSchema = z.enum(["calendar_year", "fiscal_year"]);
+export type Period = z.infer<typeof PeriodSchema>;
+
+/**
+ * 1点の値の作り方。
+ * - annual_average: 年平均（月次・日次の平均）
+ * - annual_flow: 1年間の合計や率（GDP、着工戸数、合計特殊出生率など）
+ * - end_of_period: 期末の値（暦年なら12月末、年度なら3月末）
+ * - point_in_time: 決まった基準日の値（referenceDate に MM-DD で書く。例：地価公示は "01-01"）
+ */
+export const AggregationSchema = z.enum([
+  "annual_average",
+  "annual_flow",
+  "end_of_period",
+  "point_in_time",
+]);
+export type Aggregation = z.infer<typeof AggregationSchema>;
+
+/** 名目／実質。実質なら基準年が必要。物価の概念がない指標（人口・率など）は not_applicable。 */
+export const PriceBasisSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("nominal") }),
+  z.strictObject({
+    kind: z.literal("real"),
+    /** 実質化の基準年（例：2015年価格なら 2015） */
+    baseYear: YearSchema,
+  }),
+  z.strictObject({ kind: z.literal("not_applicable") }),
+]);
+export type PriceBasis = z.infer<typeof PriceBasisSchema>;
+
+/** 指数の基準（例：2020年=100 なら { period: "2020", value: 100 }、1991年第1四半期=100 なら "1991Q1"）。 */
+export const IndexBaseSchema = z.strictObject({
+  period: z
+    .string()
+    .regex(
+      /^\d{4}(?:Q[1-4]|-(?:0[1-9]|1[0-2]))?$/,
+      "基準期間は 2020、1991Q1、2020-01 の形式にしてください",
+    ),
+  value: z.number().positive(),
+});
+export type IndexBase = z.infer<typeof IndexBaseSchema>;
+
+/** 月日（MM-DD）。 */
+const MonthDaySchema = z
+  .string()
+  .regex(/^(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/, "基準日は MM-DD の形式にしてください");
+
 /** 指標の時系列（CLAUDE.md 5.2）。 */
 export const IndicatorSeriesSchema = z
   .strictObject({
     id: IndicatorIdSchema,
     place: PlaceCodeSchema,
-    /** 単位。円／千円、実質／名目、年平均／年末値などをはっきり書く（9章） */
+    /** 画面に出す名前（例：完全失業率） */
+    title: NonEmptyStringSchema,
+    /** 単位（例："%"、"円/m²"、"戸"）。期間・集計・名目実質は下の項目で別に持つ（9章） */
     unit: NonEmptyStringSchema,
+    period: PeriodSchema,
+    aggregation: AggregationSchema,
+    /** aggregation が point_in_time のときの基準日（MM-DD） */
+    referenceDate: MonthDaySchema.optional(),
+    priceBasis: PriceBasisSchema,
+    /** 指数のときの基準 */
+    indexBase: IndexBaseSchema.optional(),
     points: z.array(SeriesPointSchema).min(1),
-    sources: z.array(SourceSchema),
+    sources: z.array(SourceRefSchema),
+    /** 定義・注意点（例：旧公定歩合であり現在の政策金利ではない、など） */
+    note: NonEmptyStringSchema.optional(),
   })
   .superRefine((series, ctx) => {
     if (!series.id.startsWith(`${series.place.toLowerCase()}.`)) {
@@ -44,12 +107,27 @@ export const IndicatorSeriesSchema = z
       });
     }
 
-    // ルール1：史実の点を含む系列には出典が必要
-    if (series.points.some((point) => point.kind === "fact") && series.sources.length === 0) {
+    // ルール1：史実と予測の点を含む系列には出典が必要
+    if (series.points.some((point) => requiresSources(point.kind)) && series.sources.length === 0) {
       ctx.addIssue({
         code: "custom",
         path: ["sources"],
-        message: "fact の点を含む系列には出典が1件以上必要です（ルール1）",
+        message: "fact・projection の点を含む系列には出典が1件以上必要です（ルール1）",
+      });
+    }
+
+    if (series.aggregation === "point_in_time" && series.referenceDate === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["referenceDate"],
+        message: "aggregation が point_in_time の系列には基準日（referenceDate）が必要です",
+      });
+    }
+    if (series.aggregation !== "point_in_time" && series.referenceDate !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["referenceDate"],
+        message: "referenceDate は aggregation が point_in_time のときだけ書いてください",
       });
     }
 

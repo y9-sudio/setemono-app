@@ -10,7 +10,7 @@ import {
   PlaceCodeSchema,
   SlugSchema,
 } from "./common";
-import { SourceSchema } from "./source";
+import { SourceRefSchema, requiresSources } from "./source";
 import { addDuplicateIssues } from "./refinements";
 
 /**
@@ -63,16 +63,16 @@ export const EventCardSchema = z
     summary: NonEmptyStringSchema,
     effects: z.array(EffectSchema),
     choices: ChoiceSetSchema.optional(),
-    sources: z.array(SourceSchema),
+    sources: z.array(SourceRefSchema),
     status: DataStatusSchema,
   })
   .superRefine((card, ctx) => {
-    // ルール1：出典のない事実は入れない
-    if (card.kind === "fact" && card.sources.length === 0) {
+    // ルール1：出典のない事実は入れない。予測（projection）も出典が必須（P1 で承認された決定1）
+    if (requiresSources(card.kind) && card.sources.length === 0) {
       ctx.addIssue({
         code: "custom",
         path: ["sources"],
-        message: "kind が fact の事実カードには出典が1件以上必要です（ルール1）",
+        message: `kind が ${card.kind} の事実カードには出典が1件以上必要です（ルール1）`,
       });
     }
     if (!isPlaceConsistentWithLayer(card.layer, card.place)) {

@@ -29,9 +29,7 @@ export function testCard(overrides: Partial<EventCard> = {}): EventCard {
     effects: [],
     sources: [
       {
-        publisher: "テスト用の機関",
-        title: "テスト用の資料",
-        url: "https://example.org/fixture",
+        sourceId: "test-source",
         accessedOn: "2026-12-04",
       },
     ],

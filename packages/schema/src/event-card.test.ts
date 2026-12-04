@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EventCardSchema } from "./event-card";
-import { testEventCard, testSource } from "./test-fixtures";
+import { testEventCard, testSourceRef } from "./test-fixtures";
 
 function issuePaths(value: unknown): string[] {
   const result = EventCardSchema.safeParse(value);
@@ -32,22 +32,26 @@ describe("EventCardSchema", () => {
     expect(EventCardSchema.safeParse(withoutSources).success).toBe(false);
   });
 
-  it("出典の必須項目（URL・取得日）が欠けていると弾かれる", () => {
-    const { url: _url, ...noUrl } = testSource();
-    const { accessedOn: _accessedOn, ...noDate } = testSource();
-    expect(issuePaths(testEventCard({ sources: [noUrl as never] }))).toContain("sources.0.url");
+  it("出典参照の必須項目（出典ID・取得日）が欠けていると弾かれる", () => {
+    const { sourceId: _sourceId, ...noId } = testSourceRef();
+    const { accessedOn: _accessedOn, ...noDate } = testSourceRef();
+    expect(issuePaths(testEventCard({ sources: [noId as never] }))).toContain("sources.0.sourceId");
     expect(issuePaths(testEventCard({ sources: [noDate as never] }))).toContain(
       "sources.0.accessedOn",
     );
   });
 
-  it("出典の URL は http / https だけを受け付ける", () => {
-    const source = { ...testSource(), url: "ftp://example.org/data" };
-    expect(issuePaths(testEventCard({ sources: [source] }))).toContain("sources.0.url");
+  it("出典は台帳の ID で指す。URL などを直接書くと弾かれる", () => {
+    const inline = { ...testSourceRef(), url: "https://example.org/data" };
+    expect(issuePaths(testEventCard({ sources: [inline as never] }))).toContain("sources.0");
   });
 
-  it("projection / scenario / counterfactual は出典なしでも通る", () => {
-    for (const kind of ["projection", "scenario", "counterfactual"] as const) {
+  it("projection のカードも出典が必須（P1 の決定1）", () => {
+    expect(issuePaths(testEventCard({ kind: "projection", sources: [] }))).toContain("sources");
+  });
+
+  it("extrapolation / scenario / counterfactual は出典なしでも通る", () => {
+    for (const kind of ["extrapolation", "scenario", "counterfactual"] as const) {
       expect(EventCardSchema.safeParse(testEventCard({ kind, sources: [] })).success).toBe(true);
     }
   });
