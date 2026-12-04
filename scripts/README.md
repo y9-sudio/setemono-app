@@ -13,20 +13,38 @@ python3 -m venv .venv
 
 ## Windows（PC の `D:\claude\11_LIFEGAME`）での準備と実行
 
-PowerShell で、空のフォルダ `D:\claude\11_LIFEGAME` に入って実行する。
+リポジトリ（GitHub）を正本にして、PC にはその複製を置く。クラウドでの作業も同じリポジトリに入るので、PC では `git pull` すればいつでも最新になる。
+
+必要なもの：Git for Windows と Python 3.13（`winget install --id Git.Git -e`、`winget install --id Python.Python.3.13 -e`。入れたあとは PowerShell を開き直す）。画面やテストも動かすときは Node.js 22 以上と pnpm 10 も入れる。
+
+1回目（フォルダが空でなくても使える。既存のファイルは上書きしない）：
 
 ```powershell
-cd D:\claude\11_LIFEGAME
-git clone https://github.com/y9-sudio/setemono-app.git .
+New-Item -ItemType Directory -Force -Path D:\claude\11_LIFEGAME | Out-Null
+Set-Location D:\claude\11_LIFEGAME
+git init -b main
+git remote add origin https://github.com/y9-sudio/setemono-app.git
+git fetch origin main
+git checkout -t origin/main
 py -3.13 -m venv .venv
-.venv\Scripts\pip install -r scripts\requirements.txt
-.venv\Scripts\python scripts\build_indicators.py --only us_bls
-.venv\Scripts\python scripts\build_sources_md.py
-pnpm install
-pnpm test
+.\.venv\Scripts\python -m pip install -r scripts\requirements.txt
 ```
 
-- 出力ファイルの改行は LF に固定しているので、Windows で作り直しても差分は出ない。
+2回目以降は `git pull --ff-only origin main` で最新にする。
+
+BLS（アメリカの失業率・CPI）を PC で取るとき：
+
+```powershell
+.\.venv\Scripts\python scripts\build_indicators.py --only us_bls
+git add data/countries/us/indicators
+git commit -m "data: アメリカの失業率と CPI を BLS から取得（PC で実行）"
+git pull --rebase origin main
+git push origin main
+```
+
+- コミットするのは指標のファイルだけにする（`data/SOURCES.md` と `data/TODO.md` はクラウド側で作り直す。両方で同時に変えると競合するため）。
+- 初めてのコミットで名前とメールを聞かれたら `git config --global user.name` と `git config --global user.email` を設定する。初めての push ではブラウザで GitHub へのログインを求められる。
+- 出力ファイルの改行は LF に固定している（`.gitattributes`）ので、Windows で作り直しても改行の差分は出ない。
 - BLS の API が「1日の上限に達した」と返すときは、翌日にもう一度実行する。
 
 ## 使い方（リポジトリのルートで）
