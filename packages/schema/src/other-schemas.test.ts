@@ -89,8 +89,8 @@ describe("IndicatorSeriesSchema", () => {
     expect(issuePaths(IndicatorSeriesSchema, badDate)).toContain("referenceDate");
   });
 
-  it("指数の基準は 2020・1991Q1・2020-01 の形式だけを受け付ける", () => {
-    for (const period of ["2020", "1991Q1", "2020-01"]) {
+  it("指数の基準は 2020・1991Q1・2020-01・1982/1984 の形式だけを受け付ける", () => {
+    for (const period of ["2020", "1991Q1", "2020-01", "1982/1984"]) {
       const series = testIndicatorSeries({ indexBase: { period, value: 100 } });
       expect(IndicatorSeriesSchema.safeParse(series).success).toBe(true);
     }

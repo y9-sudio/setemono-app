@@ -60,13 +60,19 @@ export const PriceBasisSchema = z.discriminatedUnion("kind", [
 ]);
 export type PriceBasis = z.infer<typeof PriceBasisSchema>;
 
-/** 指数の基準（例：2020年=100 なら { period: "2020", value: 100 }、1991年第1四半期=100 なら "1991Q1"）。 */
+/**
+ * 指数の基準。期間は次のどれか。
+ * - 年："2020"（2020年=100）
+ * - 四半期："1991Q1"
+ * - 月："2020-01"
+ * - 複数年の平均："1982/1984"（1982〜1984年の平均=100）
+ */
 export const IndexBaseSchema = z.strictObject({
   period: z
     .string()
     .regex(
-      /^\d{4}(?:Q[1-4]|-(?:0[1-9]|1[0-2]))?$/,
-      "基準期間は 2020、1991Q1、2020-01 の形式にしてください",
+      /^\d{4}(?:Q[1-4]|-(?:0[1-9]|1[0-2])|\/\d{4})?$/,
+      "基準期間は 2020、1991Q1、2020-01、1982/1984 の形式にしてください",
     ),
   value: z.number().positive(),
 });
