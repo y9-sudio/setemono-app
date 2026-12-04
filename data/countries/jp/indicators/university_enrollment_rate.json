@@ -1,0 +1,352 @@
+{
+  "id": "jp.university_enrollment_rate",
+  "place": "JP",
+  "title": "大学・短期大学への進学率",
+  "unit": "%",
+  "period": "fiscal_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "05-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 10.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 11.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 12.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 15.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 19.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 16.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 16.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 17.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 19.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 21.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 23.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 26.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 29.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 32.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 35.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 38.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 38.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 37.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 38.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 37.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 37.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 36.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 36.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 34.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 35.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 37.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 34.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 36.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 36.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 36.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 36.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 37.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 38.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 40.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 43.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 45.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 46.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 47.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 48.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 48.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 48.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 48.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 48.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 48.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 49.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 51.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 52.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 53.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 55.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 55.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 56.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 56.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 55.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 54.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 56.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 56.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 56.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 56.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 57.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 57.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 58.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 58.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 59.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 60.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 61.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 61.4,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mext-school-basic-survey",
+      "accessedOn": "2026-12-04",
+      "locator": "年次統計 総括表4「進学率（昭和23年～）」の「大学(学部)・短期大学(本科)への進学率(過年度高卒者等を含む) 計」"
+    }
+  ],
+  "note": "大学学部・短期大学本科の入学者数（浪人などで高校を前年以前に卒業した人を含む）を、3年前の中学校等の卒業者数で割った率（学校基本調査の注による）。学校基本調査は毎年5月1日現在の調査。2025年12月に文部科学省が分母の算出方法を修正しており、修正後の値を使う。"
+}

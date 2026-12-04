@@ -1,0 +1,351 @@
+{
+  "id": "us.female_lfpr",
+  "place": "US",
+  "title": "女性の労働力率（15〜64歳）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 41.96847439,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 42.51229242,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 42.47503304,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 42.89597321,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 43.32241791,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 43.97450854,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 45.1726737,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 46.52401866,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 47.2160841,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 48.47208281,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 49.27749402,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 49.37688283,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 50.14396731,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 51.24918366,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 52.54219582,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 53.43168886,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 54.66551326,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 56.045249,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 57.89143264,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 59.14670988,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 59.92024333,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 60.74569305,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 61.49397209,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 61.94510646,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 62.91989162,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 64.11132813,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 65.12417503,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 66.05986545,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 66.7679116,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 67.7507414,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 67.83346202,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 67.74735101,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 68.40631487,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 68.59313315,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 69.43828748,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 69.722,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 70.119,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 70.71,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 70.706,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 70.733,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 70.715,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 70.404,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 70.055,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 69.672,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 69.168,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 69.176,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 69.299,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 69.068,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 69.296,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 69.026,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 68.394,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 67.81,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 67.58,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 67.165,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 67.117,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 66.935,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 67.307,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 67.894,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 68.188,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 68.852,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 67.841,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 68.234,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 69.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 69.937,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 70.258,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 70.345,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.ELS.SAE,DSD_LFS@DF_LFS_INDIC,1.1 の USA.LF_RATE.PT_POP_SUB.F.Y15T64.LF"
+    }
+  ],
+  "note": "15〜64歳の女性人口に占める労働力人口（就業者＋失業者）の割合。各国の労働力調査を OECD がまとめたもの。"
+}

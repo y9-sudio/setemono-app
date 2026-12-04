@@ -1,0 +1,352 @@
+{
+  "id": "jp.working_age_share",
+  "place": "JP",
+  "title": "生産年齢人口（15〜64歳）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "07-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 64.4237840296967,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 65.0130565101882,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 66.051437825176,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 67.1128306648893,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 67.981764433336,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 68.5837073666981,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 69.1457935091073,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 69.5206514626946,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 69.6376857608144,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 69.6797827852744,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 69.6793126172591,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 69.5429505565711,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 69.2056258685375,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 68.8315114324754,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 68.5055589920637,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 68.233464461494,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 67.9924181414418,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 67.7794138396384,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 67.6059831882109,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 67.4998312649979,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 67.4979910231568,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 67.4132716220143,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 67.3987614843692,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 67.5976758161857,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 67.7644986110077,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 67.9765027959629,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 68.3235903492155,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 68.7231736097774,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 69.1479076440933,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 69.5376485880187,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 69.819769793807,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 69.9613218176703,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 69.9847337321088,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 69.9563328113263,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 69.8641023892526,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 69.7026222846472,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 69.4675750807091,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 69.1717668350581,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 68.8656637769943,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 68.5498804257651,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 68.1776733120971,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 67.7479909107131,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 67.3244500484678,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 66.9575836342452,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 66.5365880427247,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 65.9657352913659,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 65.3532182401032,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 64.7793337379624,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 64.214111256134,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 63.7809247445693,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 63.5310455900648,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 63.0577639232849,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 62.2912286364192,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 61.4978527996995,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 60.8030853939639,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 60.2326202870854,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 59.7647226208824,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 59.4143459524436,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 59.1635617451289,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 59.0046702146202,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 58.861072796091,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 58.7347384818338,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 58.7384165155584,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 58.7888993029413,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 58.7831280041029,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 58.7675052627879,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+    }
+  ],
+  "note": "総人口（年央の推計値）に占める15〜64歳の割合。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計（世界銀行の指標の説明による）。"
+}

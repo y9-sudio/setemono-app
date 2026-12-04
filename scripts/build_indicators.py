@@ -1,4 +1,6 @@
-"""P1 の主要指標（日本12本・アメリカ8本）を取得・整形して data/countries/*/indicators/ に書き出す。
+"""日本・アメリカの指標を取得・整形して data/countries/*/indicators/ に書き出す。
+
+P1 の主要指標（日本12本・アメリカ8本）と、P2 の波及ルールの検証に使う指標。
 
 使い方（リポジトリのルートで）:
     python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
@@ -21,11 +23,15 @@ from toki_data import (  # noqa: E402
     common,
     fetch_jp_boj,
     fetch_jp_estat,
+    fetch_jp_estat_society,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
+    fetch_oecd,
     fetch_us_bls,
+    fetch_us_census,
     fetch_us_fhfa,
     fetch_us_frb_h15,
+    fetch_us_nces,
     fetch_worldbank,
 )
 
@@ -38,6 +44,11 @@ MODULES = {
     "us_frb_h15": fetch_us_frb_h15,
     "us_bls": fetch_us_bls,
     "us_fhfa": fetch_us_fhfa,
+    # P2：波及ルールの検証用
+    "oecd": fetch_oecd,
+    "jp_estat_society": fetch_jp_estat_society,
+    "us_nces": fetch_us_nces,
+    "us_census": fetch_us_census,
 }
 
 

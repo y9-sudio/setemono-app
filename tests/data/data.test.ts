@@ -38,6 +38,33 @@ const P1_INDICATORS = [
   "us.house_price_index",
 ] as const;
 
+/** P2 で承認された波及ルールの検証に使う指標（日米で同じ定義の組）。取得できていないものは data/TODO.md に書く。 */
+const P2_SPILLOVER_INDICATORS = [
+  "us.aging_rate",
+  "jp.working_age_share",
+  "us.working_age_share",
+  "jp.internet_users",
+  "us.internet_users",
+  "jp.mobile_subscriptions",
+  "us.mobile_subscriptions",
+  "jp.female_lfpr",
+  "us.female_lfpr",
+  "jp.services_employment_share",
+  "us.services_employment_share",
+  "jp.industry_employment_share",
+  "us.industry_employment_share",
+  "jp.university_enrollment_rate",
+  "us.college_enrollment_rate",
+  "jp.ecommerce_share",
+  "us.ecommerce_share",
+  "jp.car_ownership",
+  "us.car_ownership",
+  "jp.one_person_household_share",
+  "us.one_person_household_share",
+] as const;
+
+const APPROVED_INDICATORS = [...P1_INDICATORS, ...P2_SPILLOVER_INDICATORS];
+
 function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, "utf-8")) as unknown;
 }
@@ -93,8 +120,8 @@ describe("指標の時系列（data/countries/*/indicators/*.json）", () => {
     }
   });
 
-  it("P1 で承認された20本以外の指標が混ざっていない", () => {
-    const allowed = new Set<string>(P1_INDICATORS);
+  it("承認された指標（P1 の20本と P2 の波及ルール用）以外が混ざっていない", () => {
+    const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
     }
@@ -122,7 +149,7 @@ describe("指標の時系列（data/countries/*/indicators/*.json）", () => {
   it("取得できていない指標は data/TODO.md に載っている", () => {
     const present = new Set(series.map(({ data }) => data.id));
     const todo = readFileSync(path.join(DATA, "TODO.md"), "utf-8");
-    for (const id of P1_INDICATORS.filter((indicator) => !present.has(indicator))) {
+    for (const id of APPROVED_INDICATORS.filter((indicator) => !present.has(indicator))) {
       expect(todo, id).toContain(`\`${id}\``);
     }
   });

@@ -16,10 +16,16 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
-| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.population`、`us.real_gdp`、`us.total_fertility_rate` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | （まだない） |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
+| `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.one_person_household_share` |
+| `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
+| `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us.college_enrollment_rate` |
+| `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us.one_person_household_share` |
+| `us-census-ecommerce` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us.ecommerce_share` |
 
 ## 情報源の詳細
 
@@ -122,7 +128,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
-- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`
+- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
 - 利用条件メモ：WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。
 
 ### `us-frb-h15`
@@ -167,6 +173,92 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`us.house_price_index`
 - 利用条件メモ：使っているのは CSV のダウンロードで、HPI のファイルそのものの利用条件は見つけられていない。慎重な扱いとして、FHFA の API 利用規約（https://www.fhfa.gov/about/fhfa-policies/api-terms-of-service、2026-12-04 に本文を確認）の表示文をクレジットに使う。同規約：出所を示すために「Source: FHFA®」のように FHFA の名称を使えるが、製品などを推奨していると示す使い方は禁止。API で得た内容を改変したり偽って示したりしてはいけない。FHFA House Price Index は FHFA の登録商標。
 
+### `jp-mext-school-basic-survey`
+
+- 機関名：文部科学省
+- 資料名：学校基本調査 年次統計（総括表4 進学率（昭和23年～））
+- URL：https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00400001&tstat=000001011528&stat_infid=000031852304
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「学校基本調査 年次統計」（文部科学省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
+- 使うデータ：`jp.university_enrollment_rate`
+- 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
+
+### `jp-stat-census`
+
+- 機関名：総務省統計局
+- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3）
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
+- 使うデータ：`jp.one_person_household_share`
+- 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
+
+### `oecd-data-explorer`
+
+- 機関名：OECD（経済協力開発機構）
+- 資料名：OECD Data Explorer（SDMX API）：Employment and unemployment by five-year age group and sex - indicators／Employment by activities and status (ALFS)
+- URL：https://data-explorer.oecd.org/
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている）（https://www.oecd.org/en/about/terms-conditions.html）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：API（`scripts/toki_data/fetch_oecd.py`）、APIキー：不要
+- 使うデータ：`jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share`
+- 利用条件メモ：規約ページは自動アクセスを防ぐ確認画面で止まり、本文を読めていない。検索で見つかった OECD の公開物の免責表示には「2024年7月1日以降の公開物は原則 CC ライセンス、それ以前は OECD の Terms and Conditions（CC BY 4.0 に近い条件で商用・非商用に利用可）」とある。データの規約として確定するには、ブラウザで規約ページを確認する。
+
+### `us-nces-digest`
+
+- 機関名：U.S. Department of Education, National Center for Education Statistics（米国教育統計センター）
+- 資料名：Digest of Education Statistics, Table 302.10（Recent high school completers and their enrollment in college）
+- URL：https://nces.ed.gov/programs/digest/d25/tables/dt25_302.10.asp
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（米国教育省 IES のサイトの「Permission to Replicate Information」）（https://nces.ed.gov/help/）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_nces.py`）、APIキー：不要
+- 使うデータ：`us.college_enrollment_rate`
+- 利用条件メモ：nces.ed.gov のヘルプに「Unless stated otherwise, all information on the U.S. Department of Education's IES website at http://ies.ed.gov is in the public domain」とあるが、対象が ies.ed.gov と書かれていて、nces.ed.gov の表に当てはまるかは文面だけでは確定できない。出典は同ページの案内にならって表示する。
+
+### `us-census-cps-households`
+
+- 機関名：U.S. Census Bureau（米国国勢調査局）
+- 資料名：Historical Households Tables, Table HH-4（Households by Size: 1960 to Present）
+- URL：https://www.census.gov/data/tables/time-series/demo/families/households.html
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（Census Bureau の引用の方針）（https://www.census.gov/about/policies/citation.html）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_census.py`）、APIキー：不要
+- 使うデータ：`us.one_person_household_share`
+- 利用条件メモ：引用の方針のページ（2026-12-04 に本文を確認）は出典の書き方を示すもので、利用条件（ライセンス）は書かれていない。「独自に推計した場合は、元データの出典として Census Bureau を示す」とある。
+
+### `us-census-ecommerce`
+
+- 機関名：U.S. Census Bureau（米国国勢調査局）
+- 資料名：Quarterly Retail E-Commerce Sales（Estimated Quarterly U.S. Retail Sales, Not Adjusted）
+- URL：https://www.census.gov/retail/ecommerce.html
+- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- ライセンス：要確認（Census Bureau の引用の方針）（https://www.census.gov/about/policies/citation.html）
+- 規約の確認：要確認（2026-12-04）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_census.py`）、APIキー：不要
+- 使うデータ：`us.ecommerce_share`
+- 利用条件メモ：us-census-cps-households と同じく、利用条件は確定していない。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -186,6 +278,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - Source: Board of Governors of the Federal Reserve System (US), H.15 Selected Interest Rates
 - Source: U.S. Bureau of Labor Statistics
 - This product uses FHFA Data but is neither endorsed nor certified by FHFA.
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「学校基本調査」（文部科学省）
+  - 「学校基本調査 年次統計」（文部科学省）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「国勢調査」（総務省統計局）
+  - 「国勢調査」（総務省統計局）を加工して作成
+- 出典：OECD Data Explorer（OECD）のデータを加工して作成
+- U.S. Department of Education, National Center for Education Statistics, Digest of Education Statistics, Table 302.10
+- Source: U.S. Census Bureau, Current Population Survey, March and Annual Social and Economic Supplements, Table HH-4
+- Source: U.S. Census Bureau, Quarterly Retail E-Commerce Sales
 
 ## 規約の確認待ち
 
@@ -193,3 +293,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 
 - `us-bls`：https://www.bls.gov/developers/termsOfService.htm
 - `us-fhfa-hpi`：https://www.fhfa.gov/about/fhfa-policies
+- `oecd-data-explorer`：https://www.oecd.org/en/about/terms-conditions.html
+- `us-nces-digest`：https://nces.ed.gov/help/
+- `us-census-cps-households`：https://www.census.gov/about/policies/citation.html
+- `us-census-ecommerce`：https://www.census.gov/about/policies/citation.html

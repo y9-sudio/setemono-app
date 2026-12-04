@@ -1,0 +1,271 @@
+{
+  "id": "us.mobile_subscriptions",
+  "place": "US",
+  "title": "携帯電話の契約数（100人あたり）",
+  "unit": "件（100人あたり）",
+  "period": "calendar_year",
+  "aggregation": "end_of_period",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 0.039352779,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 0.14468149,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 0.28706876,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 0.513170208,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 0.854125086,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 1.432490449,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2.129545117,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 3.004111275,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 4.323596882,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 6.186519908,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 9.202002036,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 12.71760532,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 16.37381226,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 20.30588082,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 25.09083926,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 30.82116044,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 38.8931449211963,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 45.2019710071462,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 49.3931508029532,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 55.4096280855899,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 63.1242068595345,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 68.8835039746019,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 76.8586480652849,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 82.5922706237223,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 85.680465188068,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 89.0461412720864,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 91.6593077558393,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 94.682964660635,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 96.1284261999864,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 97.0595305732914,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 99.839569071329,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 101.831958781319,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 102.751864866695,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 102.380562632686,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 103.935307364,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 105.32074052965,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 103.855170008567,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 106.324514306135,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 108.785640656159,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 112.410910606372,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 113.190481805755,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-04",
+      "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+    }
+  ],
+  "note": "携帯電話（公衆移動通信）の契約数を人口100人あたりで表したもの。元データは国際電気通信連合（ITU）（世界銀行の指標の説明による）。"
+}

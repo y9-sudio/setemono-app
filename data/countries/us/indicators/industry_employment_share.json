@@ -1,0 +1,311 @@
+{
+  "id": "us.industry_employment_share",
+  "place": "US",
+  "title": "工業で働く人の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1967,
+      "value": 35.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 35.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 35.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 34.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 32.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 32.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 33.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 32.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 30.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 30.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 30.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 31.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 31.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 30.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 30.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 28.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 25.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 26.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 25.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 25.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 25.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 24.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 24.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 24.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 23.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 22.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 22.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 22.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 22.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 22.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 22.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 22.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 21.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 22.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 21.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 20.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 20.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 20.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 19.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 19.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 19.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 19.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 17.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 17.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 17.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 17.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 17.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 17.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 17.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 17.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 17.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 17.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 17.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 17.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 17.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 17.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 17.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 17.1,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "oecd-data-explorer",
+      "accessedOn": "2026-12-04",
+      "locator": "OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP,1.1 の USA.EMP.PS.N._T.Y_GE15._T.BTF.A ÷ USA.EMP.PS.N._T.Y_GE15._T._T.A"
+    }
+  ],
+  "note": "15歳以上の就業者のうち工業（ISIC B〜F、建設業を含む）で働く人の割合。各国の労働力調査を OECD がまとめたもの。"
+}

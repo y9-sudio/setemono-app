@@ -1,0 +1,151 @@
+{
+  "id": "us.ecommerce_share",
+  "place": "US",
+  "title": "小売に占めるネット通販の割合（EC化率）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 2000,
+      "value": 0.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 1.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 1.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 1.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 2.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 2.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 2.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 3.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 3.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 4.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 4.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 5.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 5.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 6.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 7.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 7.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 8.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 9.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 10.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 14.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 14.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 13.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 15.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 16.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 17.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "us-census-ecommerce",
+      "accessedOn": "2026-12-04",
+      "locator": "Estimated Quarterly U.S. Retail Sales（Not Adjusted）の Total と E-commerce"
+    }
+  ],
+  "note": "四半期の小売売上高（季節調整なし、名目）を年で合計し、ネット通販の売上高の割合を出した（加工値）。四半期の公表は1999年10〜12月期から。"
+}

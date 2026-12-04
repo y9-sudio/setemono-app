@@ -1,0 +1,87 @@
+{
+  "id": "jp.one_person_household_share",
+  "place": "JP",
+  "title": "一人暮らし世帯（単独世帯）の割合",
+  "unit": "%（一般世帯に占める割合）",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 16.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 20.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 19.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 19.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 20.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 23.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 25.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 27.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 29.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 32.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 34.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 38.1,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-04",
+      "locator": "平成17年国勢調査 最終報告書「日本の人口」第55表 世帯の家族類型別割合の「C 単独世帯」（1960〜1990年）"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-04",
+      "locator": "国勢調査 時系列データ 世帯の家族類型3 その3 世帯数割合 全国の「単独世帯」（1995〜2020年）"
+    }
+  ],
+  "note": "5年ごとの国勢調査（10月1日現在）。1965年は表にない。1960年は1%抽出集計で沖縄県を除く（第55表の注による）。1995〜2005年は旧・新の表で値が一致することを確かめている。"
+}

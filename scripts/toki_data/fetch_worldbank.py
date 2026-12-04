@@ -93,6 +93,67 @@ def _cpi_base_year() -> str:
     return match.group(1)
 
 
+AGING_NOTE = "総人口（年央の推計値）に占める65歳以上の割合。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計（世界銀行の指標の説明による）。"
+
+
+def _spillover_series(place: str) -> list[Series]:
+    """P2 の波及ルール（日米の遅れの検証）に使う指標。日本の高齢化率は P1 で作っているので、アメリカ分だけ足す。"""
+    na = {"kind": "not_applicable"}
+    out: list[Series] = []
+    if place == "US":
+        out.append(
+            _series(
+                "US",
+                "SP.POP.65UP.TO.ZS",
+                "aging_rate",
+                "高齢化率（65歳以上人口の割合）",
+                "%",
+                "point_in_time",
+                na,
+                reference_date="07-01",
+                note=AGING_NOTE,
+            )
+        )
+    out.append(
+        _series(
+            place,
+            "SP.POP.1564.TO.ZS",
+            "working_age_share",
+            "生産年齢人口（15〜64歳）の割合",
+            "%",
+            "point_in_time",
+            na,
+            reference_date="07-01",
+            note="総人口（年央の推計値）に占める15〜64歳の割合。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計（世界銀行の指標の説明による）。",
+        )
+    )
+    out.append(
+        _series(
+            place,
+            "IT.NET.USER.ZS",
+            "internet_users",
+            "インターネット利用率",
+            "%（人口に占める割合）",
+            "annual_flow",
+            na,
+            note="過去3か月にインターネットを使った人の割合。元データは国際電気通信連合（ITU）（世界銀行の指標の説明による）。",
+        )
+    )
+    out.append(
+        _series(
+            place,
+            "IT.CEL.SETS.P2",
+            "mobile_subscriptions",
+            "携帯電話の契約数（100人あたり）",
+            "件（100人あたり）",
+            "end_of_period",
+            na,
+            note="携帯電話（公衆移動通信）の契約数を人口100人あたりで表したもの。元データは国際電気通信連合（ITU）（世界銀行の指標の説明による）。",
+        )
+    )
+    return out
+
+
 def build() -> list[Series]:
     na = {"kind": "not_applicable"}
     series: list[Series] = []
@@ -134,6 +195,8 @@ def build() -> list[Series]:
                 note="自国通貨建ての固定価格（連鎖方式の値を参照年の価格に換算したもの。世界銀行の国別メタデータによる）。",
             )
         )
+        # P2：波及ルールの検証に使う指標（日米とも同じ定義で比べる）
+        series.extend(_spillover_series(place))
     # 日本だけで使う指標（アメリカの CPI は BLS、為替は円ドル相場として日本側で持つ）
     series.append(
         _series(
@@ -158,7 +221,7 @@ def build() -> list[Series]:
             "point_in_time",
             na,
             reference_date="07-01",
-            note="総人口（年央の推計値）に占める65歳以上の割合。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計（世界銀行の指標の説明による）。",
+            note=AGING_NOTE,
         )
     )
     series.append(

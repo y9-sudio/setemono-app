@@ -214,6 +214,134 @@
         "script": "scripts/toki_data/fetch_us_fhfa.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-mext-school-basic-survey",
+      "publisher": "文部科学省",
+      "title": "学校基本調査 年次統計（総括表4 進学率（昭和23年～））",
+      "url": "https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00400001&tstat=000001011528&stat_infid=000031852304",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "redistribution": "allowed",
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「学校基本調査」（文部科学省）",
+        "modificationNotice": "「学校基本調査 年次統計」（文部科学省）を加工して作成",
+        "note": "ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_estat_society.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-stat-census",
+      "publisher": "総務省統計局",
+      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200521",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-04",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "redistribution": "allowed",
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「国勢調査」（総務省統計局）",
+        "modificationNotice": "「国勢調査」（総務省統計局）を加工して作成",
+        "note": "ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_estat_society.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "oecd-data-explorer",
+      "publisher": "OECD（経済協力開発機構）",
+      "title": "OECD Data Explorer（SDMX API）：Employment and unemployment by five-year age group and sex - indicators／Employment by activities and status (ALFS)",
+      "url": "https://data-explorer.oecd.org/",
+      "license": {
+        "name": "要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている）",
+        "url": "https://www.oecd.org/en/about/terms-conditions.html",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：OECD Data Explorer（OECD）のデータを加工して作成",
+        "redistribution": "unknown",
+        "note": "規約ページは自動アクセスを防ぐ確認画面で止まり、本文を読めていない。検索で見つかった OECD の公開物の免責表示には「2024年7月1日以降の公開物は原則 CC ライセンス、それ以前は OECD の Terms and Conditions（CC BY 4.0 に近い条件で商用・非商用に利用可）」とある。データの規約として確定するには、ブラウザで規約ページを確認する。"
+      },
+      "retrieval": {
+        "method": "api",
+        "script": "scripts/toki_data/fetch_oecd.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-nces-digest",
+      "publisher": "U.S. Department of Education, National Center for Education Statistics（米国教育統計センター）",
+      "title": "Digest of Education Statistics, Table 302.10（Recent high school completers and their enrollment in college）",
+      "url": "https://nces.ed.gov/programs/digest/d25/tables/dt25_302.10.asp",
+      "license": {
+        "name": "要確認（米国教育省 IES のサイトの「Permission to Replicate Information」）",
+        "url": "https://nces.ed.gov/help/",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "U.S. Department of Education, National Center for Education Statistics, Digest of Education Statistics, Table 302.10",
+        "redistribution": "unknown",
+        "note": "nces.ed.gov のヘルプに「Unless stated otherwise, all information on the U.S. Department of Education's IES website at http://ies.ed.gov is in the public domain」とあるが、対象が ies.ed.gov と書かれていて、nces.ed.gov の表に当てはまるかは文面だけでは確定できない。出典は同ページの案内にならって表示する。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_us_nces.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-census-cps-households",
+      "publisher": "U.S. Census Bureau（米国国勢調査局）",
+      "title": "Historical Households Tables, Table HH-4（Households by Size: 1960 to Present）",
+      "url": "https://www.census.gov/data/tables/time-series/demo/families/households.html",
+      "license": {
+        "name": "要確認（Census Bureau の引用の方針）",
+        "url": "https://www.census.gov/about/policies/citation.html",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "Source: U.S. Census Bureau, Current Population Survey, March and Annual Social and Economic Supplements, Table HH-4",
+        "redistribution": "unknown",
+        "note": "引用の方針のページ（2026-12-04 に本文を確認）は出典の書き方を示すもので、利用条件（ライセンス）は書かれていない。「独自に推計した場合は、元データの出典として Census Bureau を示す」とある。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_us_census.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "us-census-ecommerce",
+      "publisher": "U.S. Census Bureau（米国国勢調査局）",
+      "title": "Quarterly Retail E-Commerce Sales（Estimated Quarterly U.S. Retail Sales, Not Adjusted）",
+      "url": "https://www.census.gov/retail/ecommerce.html",
+      "license": {
+        "name": "要確認（Census Bureau の引用の方針）",
+        "url": "https://www.census.gov/about/policies/citation.html",
+        "checkedOn": "2026-12-04",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "Source: U.S. Census Bureau, Quarterly Retail E-Commerce Sales",
+        "redistribution": "unknown",
+        "note": "us-census-cps-households と同じく、利用条件は確定していない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_us_census.py",
+        "keyRequired": false
+      }
     }
   ]
 }
