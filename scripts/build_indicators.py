@@ -1,0 +1,100 @@
+"""P1 の主要指標（日本12本・アメリカ8本）を取得・整形して data/countries/*/indicators/ に書き出す。
+
+使い方（リポジトリのルートで）:
+    python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
+    .venv/bin/python scripts/build_indicators.py            # 保存済みの生データがあればそれを使う
+    .venv/bin/python scripts/build_indicators.py --refresh  # すべて取り直す
+
+書き出したあと、期間（1960〜2025年）の中で値がなかった年を一覧にして表示する（data/TODO.md の材料）。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+from toki_data import (  # noqa: E402
+    common,
+    fetch_jp_boj,
+    fetch_jp_estat,
+    fetch_jp_mlit,
+    fetch_jp_mof_jgb,
+    fetch_us_bls,
+    fetch_us_fhfa,
+    fetch_us_frb_h15,
+    fetch_worldbank,
+)
+
+MODULES = {
+    "worldbank": fetch_worldbank,
+    "jp_estat": fetch_jp_estat,
+    "jp_boj": fetch_jp_boj,
+    "jp_mof_jgb": fetch_jp_mof_jgb,
+    "jp_mlit": fetch_jp_mlit,
+    "us_frb_h15": fetch_us_frb_h15,
+    "us_bls": fetch_us_bls,
+    "us_fhfa": fetch_us_fhfa,
+}
+
+
+def _ranges(years: list[int]) -> str:
+    if not years:
+        return "なし"
+    parts: list[str] = []
+    start = prev = years[0]
+    for year in years[1:] + [None]:  # type: ignore[list-item]
+        if year is not None and year == prev + 1:
+            prev = year
+            continue
+        parts.append(f"{start}" if start == prev else f"{start}〜{prev}")
+        if year is not None:
+            start = prev = year
+    return "、".join(parts)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="保存済みの生データを使わずに取り直す")
+    parser.add_argument("--only", nargs="*", choices=sorted(MODULES), help="この取得元だけを実行する")
+    args = parser.parse_args()
+    common.set_refresh(args.refresh)
+
+    registry = json.loads(common.SOURCES_JSON.read_text(encoding="utf-8"))
+    known_sources = {record["id"] for record in registry["sources"]}
+
+    failures: list[str] = []
+    summary: list[tuple[str, int, int, int, str]] = []
+    for name in args.only or MODULES:
+        try:
+            built = MODULES[name].build()
+        except Exception as error:  # 1つの取得元が失敗しても、ほかは続ける
+            failures.append(f"{name}: {type(error).__name__}: {error}")
+            continue
+        for series in built:
+            for ref in series.sources:
+                if ref["sourceId"] not in known_sources:
+                    raise SystemExit(f"{series.id}: 出典台帳にない出典IDです: {ref['sourceId']}")
+            path = common.write_series(series)
+            years = [year for year, _ in series.points]
+            summary.append(
+                (series.id, len(years), years[0], years[-1], _ranges(series.missing_years))
+            )
+            print(f"書き出し: {path.relative_to(common.ROOT)}")
+
+    print(f"\n期間 {common.YEAR_FROM}〜{common.YEAR_TO} 年のうち値がない年")
+    for series_id, count, first, last, missing in sorted(summary):
+        print(f"  {series_id:28} {count:3}点 {first}〜{last}  欠け: {missing}")
+    if failures:
+        print("\n失敗した取得元:", file=sys.stderr)
+        for failure in failures:
+            print(f"  {failure}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

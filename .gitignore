@@ -6,3 +6,9 @@ coverage/
 .env
 .env.*
 .DS_Store
+
+# データ取得スクリプトの生データの保存先（再配布の可否と容量を確かめるまでリポジトリに入れない）
+data/raw/
+# データ取得スクリプト用の Python 環境
+.venv/
+__pycache__/

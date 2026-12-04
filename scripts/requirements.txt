@@ -1,0 +1,5 @@
+# データの取得・整形スクリプト用（開発時のみ。Python 3.13 で確認）
+# .xls（旧形式の Excel）を読むため xlrd、.xlsx を読むため openpyxl を使う。
+xlrd==2.0.2
+openpyxl==3.1.5
+et-xmlfile==2.0.0
