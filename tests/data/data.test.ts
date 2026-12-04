@@ -2,9 +2,8 @@
  * データ検証テスト（P1）。data/ 以下のデータファイルがスキーマを通り、出典IDが台帳にあることを確かめる。
  * データそのものは scripts/ のスクリプトで作る（手で編集しない）。
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   IndicatorSeriesSchema,
   SourceRegistrySchema,
@@ -13,9 +12,7 @@ import {
   type SourceRef,
 } from "@toki/schema";
 import { describe, expect, it } from "vitest";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DATA = path.join(ROOT, "data");
+import { DATA, ROOT, indicatorFiles } from "../support/load-data";
 
 /** P1 で承認された主要指標（日本12本・アメリカ8本）。取得できていないものは data/TODO.md に書く。 */
 const P1_INDICATORS = [
@@ -43,19 +40,6 @@ const P1_INDICATORS = [
 
 function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, "utf-8")) as unknown;
-}
-
-function indicatorFiles(): string[] {
-  const countriesDir = path.join(DATA, "countries");
-  return readdirSync(countriesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .flatMap((country) => {
-      const dir = path.join(countriesDir, country.name, "indicators");
-      return readdirSync(dir)
-        .filter((name) => name.endsWith(".json"))
-        .map((name) => path.join(dir, name));
-    })
-    .sort();
 }
 
 const registry = SourceRegistrySchema.parse(readJson(path.join(DATA, "sources.json")));
