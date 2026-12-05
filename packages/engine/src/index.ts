@@ -28,3 +28,31 @@ export {
 } from "./core/simulation";
 export type { MajorityComparison } from "./life/majority";
 export { NO_PLUGINS, type EnginePlugin } from "./plugins";
+export {
+  indexIndicators,
+  MACRO_INPUT_INDICATORS,
+  macroInputsFromData,
+  type CountryInputs,
+  type IndicatorTable,
+  type MacroYearInputs,
+} from "./macro/inputs";
+export { RATE_LIMITS, type RateLimits } from "./macro/limits";
+export {
+  COUNTRIES,
+  stepMacro,
+  type Country,
+  type CountryOutputs,
+  type CountryState,
+  type MacroShock,
+  type MacroState,
+  type MacroYearResult,
+} from "./macro/model";
+export type { CountryParams, JpParams, MacroParams, UsParams } from "./macro/params";
+export {
+  MACRO_STATE_INDICATORS,
+  macroStateFromData,
+  runMacro,
+  type InitialAssumptions,
+  type MacroRunOptions,
+  type MacroRunYear,
+} from "./macro/run";
