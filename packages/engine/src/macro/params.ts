@@ -53,3 +53,50 @@ export interface MacroParams {
   readonly US: UsParams;
   readonly JP: JpParams;
 }
+
+/**
+ * 史実（1961〜2025年）に当てはめた設定値（2026-12-05）。
+ *
+ * 当てはめ方：1960年のデータから2025年まで通しで計算し、日米の実質成長率・物価上昇率・失業率・
+ * 長期金利の誤差が小さくなるように、DESIGN.md「パラメータの範囲」の中で探した（差分進化法）。
+ * 範囲は、改変世界モードで政策や原油を変えたときの効き方がありえないものにならないように決めた。
+ */
+export const DEFAULT_MACRO_PARAMS: MacroParams = {
+  US: {
+    trendProductivityGrowth: 1.2516,
+    expectationPersistence: 0.9498,
+    inflationAnchor: 1.7835,
+    gapPersistence: 0.8967,
+    rateSensitivity: 0.2125,
+    neutralRateBase: 1.6245,
+    neutralRateGrowthLink: 0.4882,
+    oilDemandEffect: 0.0178,
+    foreignGapEffect: 0,
+    phillipsSlope: 0.1069,
+    oilPricePassThrough: 0.0256,
+    fxPassThrough: 0,
+    hysteresis: 0.0105,
+    okunCoefficient: 0.5733,
+    termPremium: 0.3349,
+    longRatePolicyWeight: 0.6511,
+  },
+  JP: {
+    catchUpSpeed: 0.0673,
+    catchUpCeiling: 0.7648,
+    expectationPersistence: 0.7837,
+    inflationAnchor: 3.1369,
+    gapPersistence: 0.7941,
+    rateSensitivity: 0.1065,
+    neutralRateBase: -1.9061,
+    neutralRateGrowthLink: 0.5119,
+    oilDemandEffect: 0.0156,
+    foreignGapEffect: 0.3091,
+    phillipsSlope: 0.212,
+    oilPricePassThrough: 0.0143,
+    fxPassThrough: 0.03,
+    hysteresis: 0.0371,
+    okunCoefficient: 0.3082,
+    termPremium: 1.2502,
+    longRatePolicyWeight: 0.9497,
+  },
+};

@@ -41,6 +41,15 @@ export interface InitialAssumptions {
 }
 
 /**
+ * 1960年から計算するときの開始年の物価上昇率（DEFAULT_MACRO_PARAMS といっしょに当てはめた値）。
+ * 1960年の実績の物価上昇率ではなく、翌年の期待物価上昇率のもとになる「開始時点の物価の勢い」を表す
+ * モデルの設定値（ルール2）。1961年以降から始めるときは使わない（前年の CPI から計算する）。
+ */
+export const DEFAULT_INITIAL_ASSUMPTIONS: InitialAssumptions = {
+  inflationWhenUnknown: { JP: 6.4774, US: 2.331 },
+};
+
+/**
  * startYear の終わりの状態をデータから作る。
  * - 生産性：購買力平価の実質GDP ÷ 生産年齢人口（Penn World Table）
  * - 物価上昇率：前の年の CPI があればそこから計算し、なければ assumptions の値

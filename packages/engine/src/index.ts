@@ -47,8 +47,16 @@ export {
   type MacroState,
   type MacroYearResult,
 } from "./macro/model";
-export type { CountryParams, JpParams, MacroParams, UsParams } from "./macro/params";
 export {
+  DEFAULT_MACRO_PARAMS,
+  type CountryParams,
+  type JpParams,
+  type MacroParams,
+  type UsParams,
+} from "./macro/params";
+export { HISTORICAL_MACRO_SHOCKS } from "./macro/shocks";
+export {
+  DEFAULT_INITIAL_ASSUMPTIONS,
   MACRO_STATE_INDICATORS,
   macroStateFromData,
   runMacro,
