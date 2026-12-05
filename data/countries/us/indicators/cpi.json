@@ -1,0 +1,355 @@
+{
+  "id": "us.cpi",
+  "place": "US",
+  "title": "消費者物価指数（CPI-U、総合）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "indexBase": {
+    "period": "1982/1984",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 29.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 29.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 30.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 30.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 31.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 31.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 32.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 33.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 34.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 36.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 38.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 40.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 41.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 44.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 49.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 53.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 56.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 60.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 65.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 72.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 82.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 90.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 99.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 103.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 107.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 109.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 113.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 118.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 124.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 130.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 136.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 140.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 144.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 148.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 152.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 156.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 160.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 163.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 166.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 172.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 177.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 179.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 184.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 188.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 195.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 201.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 207.342,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 215.303,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 214.537,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 218.056,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 224.939,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 229.594,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 232.957,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 236.736,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 237.017,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 240.007,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 245.12,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 251.107,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 255.657,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 258.811,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 270.97,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 292.655,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 304.702,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 313.689,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 321.943,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "us-bls",
+      "accessedOn": "2026-12-05",
+      "locator": "CUUR0000SA0（CPI-U, U.S. city average, all items, not seasonally adjusted）の年平均"
+    }
+  ],
+  "note": "全米都市平均・総合・季節調整なし。"
+}
