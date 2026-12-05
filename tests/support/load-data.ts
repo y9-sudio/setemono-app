@@ -24,6 +24,7 @@ function jsonFiles(dir: string): string[] {
  * scripts/toki_data/common.py の REGION_DIRS と同じにする。
  */
 export const REGION_DIRS: Readonly<Record<string, string>> = {
+  "jp-28": "jp-hanshin",
   "jp-28214": "jp-hanshin",
 };
 

@@ -157,6 +157,7 @@ def make_points(values: dict[int, float]) -> tuple[list[tuple[int, float]], list
 # 地域・市町村の指標の置き場所（場所コードの小文字 → data/regions/ の下のフォルダ）。
 # 地域を足すときはここに足す（CLAUDE.md 4章：data/regions/jp-hanshin/ は阪神間）。
 REGION_DIRS = {
+    "jp-28": "jp-hanshin",  # 兵庫県（阪神間の舞台の上の地域。県の出来事カードなど）
     "jp-28214": "jp-hanshin",  # 兵庫県宝塚市
 }
 

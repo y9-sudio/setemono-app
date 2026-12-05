@@ -1,0 +1,18 @@
+{
+  "id": "jp-28214-1954-takarazuka-city-founded",
+  "date": "1954-04-01",
+  "layer": "local",
+  "place": "JP-28214",
+  "kind": "fact",
+  "title": "宝塚市が生まれる",
+  "summary": "1954年4月1日、宝塚町と良元村が合併して宝塚市ができた。翌1955年3月に長尾村と西谷村を編入し（旧長尾村の一部は伊丹市に編入）、市の区域はほぼ今の形になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takarazuka-statistical-book",
+      "accessedOn": "2026-12-05",
+      "locator": "宝塚市統計書（令和7年版）表1-1「市域の変遷」（https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/063/009/r6/tshr07.xlsx）"
+    }
+  ],
+  "status": "ok"
+}

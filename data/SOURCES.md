@@ -34,9 +34,11 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
-| `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
+| `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
 | `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change` |
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
+| `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
+| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage` |
 
 ## 情報源の詳細
 
@@ -408,7 +410,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：宝塚市「宝塚市統計書（令和7年版）」を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_takarazuka.py`）、APIキー：不要
-- 使うデータ：`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`
+- 使うデータ：`jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`
 - 利用条件メモ：統計書のページに「このページに掲載されているデータはオープンデータ」とあり、宝塚市のオープンデータ一覧にも統計書が載っている。「オープンデータ利用上の注意事項」（rules_for_using_opendata.pdf）では、オープンデータは CC BY 4.0 で二次利用でき、編集・加工したものを宝塚市が作成したかのように公表してはいけない。表の中に第三者が権利を持つものがある場合は利用者が許諾を得る（統計書の表は総務省などの公的統計を含む）。表2-1（人口の推移）の1992年の行には令和4年の値が入っているため、人口は使わない。
 
 ### `jp-mlit-ksj-land-price`
@@ -440,6 +442,34 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_cao_municipal.py`）、APIキー：不要
 - 使うデータ：`jp-28214.retail_sales`
 - 利用条件メモ：内閣府ホームページの掲載情報には、権利表記のない限り公共データ利用規約（第1.0版）が適用される（jp-esri-sna-1998-68sna と同じ規約、2026-12-05 確認）。e-Gov データポータルの登録では CC BY。元の統計は経済産業省の商業統計調査。
+
+### `jp-takarazuka-press-release`
+
+- 機関名：兵庫県宝塚市
+- 資料名：宝塚市 記者発表資料
+- URL：https://www.city.takarazuka.hyogo.jp/
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：宝塚市ホームページの掲載資料（利用条件の表示なし）（https://www.city.takarazuka.hyogo.jp/aboutus/index.html）
+- 規約の確認：要確認（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28214-1970-nakayamadai-new-town`
+- 利用条件メモ：記者発表資料のページにはライセンスの表示がない（2026-12-05 確認）。事実カードでは、資料に書かれた事実（年・面積・人口など）を自分の言葉で書き、文章は引用しない。生データ（PDF）はリポジトリに置かない。
+
+### `jp-ndma-website`
+
+- 機関名：防災庁（旧・内閣府（防災担当））
+- 資料名：防災庁ウェブサイト（防災情報のページ）：災害対応資料集、阪神・淡路大震災教訓情報資料集
+- URL：https://www.bousai.go.jp/
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし）（https://www.bousai.go.jp/notice.html）
+- 規約の確認：要確認（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`
+- 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
 ## ゲーム内クレジット
 
@@ -489,6 +519,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
 - 出典：内閣府「選択する未来」委員会 市区町村別の経済関係データ（元の統計は経済産業省「商業統計調査」）（https://data.e-gov.go.jp/data/dataset/cao_20150109_0019）
   - 内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
+- 出典：宝塚市 記者発表資料
+- 出典：防災庁ウェブサイト「防災情報のページ」（https://www.bousai.go.jp/）
 
 ## 規約の確認待ち
 
@@ -501,3 +533,5 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `us-census-cps-households`：https://www.census.gov/about/policies/citation.html
 - `us-census-ecommerce`：https://www.census.gov/about/policies/citation.html
 - `jp-takarazuka-population-estimates`：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html
+- `jp-takarazuka-press-release`：https://www.city.takarazuka.hyogo.jp/aboutus/index.html
+- `jp-ndma-website`：https://www.bousai.go.jp/notice.html

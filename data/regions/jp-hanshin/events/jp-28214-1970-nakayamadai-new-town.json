@@ -1,0 +1,18 @@
+{
+  "id": "jp-28214-1970-nakayamadai-new-town",
+  "date": "1970",
+  "layer": "local",
+  "place": "JP-28214",
+  "kind": "fact",
+  "title": "中山台ニュータウンの開発・分譲",
+  "summary": "1970年、宝塚市で総面積約220ヘクタールの大型の分譲住宅地「中山台ニュータウン」が開発・分譲された。いまは約1万2千人が暮らすが、開発から50年以上がたち、少子高齢化による人口の減少や、住宅・施設の老朽化が課題になっている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takarazuka-press-release",
+      "accessedOn": "2026-12-05",
+      "locator": "宝塚市 記者発表資料（令和7年7月23日）「公民連携による『中山台ニュータウン』再生事業を推進します」（https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/059/080/r707_1-1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

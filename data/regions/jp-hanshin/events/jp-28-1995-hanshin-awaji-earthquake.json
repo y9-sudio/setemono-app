@@ -1,0 +1,23 @@
+{
+  "id": "jp-28-1995-hanshin-awaji-earthquake",
+  "date": "1995-01-17",
+  "layer": "region",
+  "place": "JP-28",
+  "kind": "fact",
+  "title": "阪神・淡路大震災",
+  "summary": "1995年1月17日5時46分、淡路島北部を震源とするマグニチュード7.3の地震が起きた。神戸市・芦屋市・西宮市・宝塚市などで震度7を記録し、死者は6,434人にのぼった。住宅は約10万5千棟が全壊した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndma-website",
+      "accessedOn": "2026-12-05",
+      "locator": "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/case199501.html）"
+    },
+    {
+      "sourceId": "jp-ndma-website",
+      "accessedOn": "2026-12-05",
+      "locator": "阪神・淡路大震災教訓情報資料集「阪神・淡路大震災の概要」（https://www.bousai.go.jp/kyoiku/kyokun/hanshin_awaji/earthquake/index.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -95,6 +95,18 @@ const P3_REGION_INDICATORS = [
   "jp-28214.general_account_expenditure",
 ] as const;
 
+/**
+ * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
+ * 鉄道のカードは確かめられる出典が見つかるまで作らない（data/TODO.md の todo-jp-28214-railway-cards）。
+ */
+const P3_REGION_EVENT_CARDS = [
+  "jp-28214-1954-takarazuka-city-founded",
+  "jp-28214-1970-nakayamadai-new-town",
+  "jp-28214-1987-population-200000",
+  "jp-28-1995-hanshin-awaji-earthquake",
+  "jp-28214-1995-earthquake-damage",
+] as const;
+
 const APPROVED_INDICATORS = [
   ...P1_INDICATORS,
   ...P2_SPILLOVER_INDICATORS,
@@ -216,4 +228,22 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
       ),
     ).toStrictEqual([]);
   });
+  it.each(P3_REGION_EVENT_CARDS.map((id) => [id]))(
+    "P3 の阪神間のカード %s が data/regions/jp-hanshin/events/ にあり、出典つきの史実である",
+    (id) => {
+      const file = eventCardFiles().find((candidate) => path.basename(candidate, ".json") === id);
+      expect(file, id).toBeDefined();
+      expect(path.relative(DATA, path.dirname(file ?? "")).split(path.sep)).toStrictEqual([
+        "regions",
+        "jp-hanshin",
+        "events",
+      ]);
+      const card = cards.find((candidate) => candidate.id === id);
+      expect(card?.kind).toBe("fact");
+      expect(card?.status).toBe("ok");
+      expect(["region", "local"]).toContain(card?.layer);
+      expect(["JP-28", "JP-28214"]).toContain(card?.place);
+      expect(card?.sources.length ?? 0).toBeGreaterThan(0);
+    },
+  );
 });

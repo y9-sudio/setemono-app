@@ -590,6 +590,48 @@
         "script": "scripts/toki_data/fetch_jp_cao_municipal.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-takarazuka-press-release",
+      "publisher": "兵庫県宝塚市",
+      "title": "宝塚市 記者発表資料",
+      "url": "https://www.city.takarazuka.hyogo.jp/",
+      "license": {
+        "name": "宝塚市ホームページの掲載資料（利用条件の表示なし）",
+        "url": "https://www.city.takarazuka.hyogo.jp/aboutus/index.html",
+        "checkedOn": "2026-12-05",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：宝塚市 記者発表資料",
+        "redistribution": "unknown",
+        "note": "記者発表資料のページにはライセンスの表示がない（2026-12-05 確認）。事実カードでは、資料に書かれた事実（年・面積・人口など）を自分の言葉で書き、文章は引用しない。生データ（PDF）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ndma-website",
+      "publisher": "防災庁（旧・内閣府（防災担当））",
+      "title": "防災庁ウェブサイト（防災情報のページ）：災害対応資料集、阪神・淡路大震災教訓情報資料集",
+      "url": "https://www.bousai.go.jp/",
+      "license": {
+        "name": "防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし）",
+        "url": "https://www.bousai.go.jp/notice.html",
+        "checkedOn": "2026-12-05",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：防災庁ウェブサイト「防災情報のページ」（https://www.bousai.go.jp/）",
+        "redistribution": "unknown",
+        "note": "「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
     }
   ]
 }

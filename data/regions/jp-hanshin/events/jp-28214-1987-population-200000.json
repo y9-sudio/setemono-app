@@ -1,0 +1,18 @@
+{
+  "id": "jp-28214-1987-population-200000",
+  "date": "1987-11-09",
+  "layer": "local",
+  "place": "JP-28214",
+  "kind": "fact",
+  "title": "宝塚市の人口が20万人を超える",
+  "summary": "宝塚市の人口は1960年代から1970年代にかけて急に増え、1967年1月に10万人、1973年8月に15万人を超えた。1987年11月9日には20万人を超えた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takarazuka-statistical-book",
+      "accessedOn": "2026-12-05",
+      "locator": "宝塚市統計書（令和7年版）表2-1「人口の推移」の注（https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/063/009/r6/tshr07.xlsx）"
+    }
+  ],
+  "status": "ok"
+}
