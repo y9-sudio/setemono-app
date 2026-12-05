@@ -13,7 +13,14 @@ import {
   type SourceRef,
 } from "@toki/schema";
 import { describe, expect, it } from "vitest";
-import { DATA, ROOT, eventCardFiles, indicatorFiles, loadEventCards } from "../support/load-data";
+import {
+  DATA,
+  ROOT,
+  eventCardFiles,
+  expectedIndicatorDir,
+  indicatorFiles,
+  loadEventCards,
+} from "../support/load-data";
 
 /** P1 で承認された主要指標（日本12本・アメリカ8本）。取得できていないものは data/TODO.md に書く。 */
 const P1_INDICATORS = [
@@ -71,7 +78,29 @@ const P2_MACRO_INDICATORS = [
   "us.real_gdp_ppp",
 ] as const;
 
-const APPROVED_INDICATORS = [...P1_INDICATORS, ...P2_SPILLOVER_INDICATORS, ...P2_MACRO_INDICATORS];
+/**
+ * P3 の阪神間（宝塚市）の主要指標（人口・年齢構成・地価・商業・財政）。
+ * インフラと防災は出来事カードで扱う。取得できていない期間は data/TODO.md に書く。
+ */
+const P3_REGION_INDICATORS = [
+  "jp-28214.population",
+  "jp-28214.households",
+  "jp-28214.child_population_share",
+  "jp-28214.working_age_share",
+  "jp-28214.aging_rate",
+  "jp-28214.residential_land_price",
+  "jp-28214.residential_land_price_change",
+  "jp-28214.retail_sales",
+  "jp-28214.general_account_revenue",
+  "jp-28214.general_account_expenditure",
+] as const;
+
+const APPROVED_INDICATORS = [
+  ...P1_INDICATORS,
+  ...P2_SPILLOVER_INDICATORS,
+  ...P2_MACRO_INDICATORS,
+  ...P3_REGION_INDICATORS,
+];
 
 function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, "utf-8")) as unknown;
@@ -97,7 +126,7 @@ describe("出典台帳（data/sources.json）", () => {
   });
 });
 
-describe("指標の時系列（data/world/indicators/*.json、data/countries/*/indicators/*.json）", () => {
+describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/ の indicators/*.json）", () => {
   it("ファイルが1つ以上ある", () => {
     expect(files.length).toBeGreaterThan(0);
   });
@@ -106,9 +135,9 @@ describe("指標の時系列（data/world/indicators/*.json、data/countries/*/i
     "%s はスキーマを通り、置き場所と ID が合っている",
     (_label, file) => {
       const data = IndicatorSeriesSchema.parse(readJson(file));
-      const [country, name] = data.id.split(".", 2);
+      const name = data.id.slice(data.id.indexOf(".") + 1);
       expect(path.basename(file, ".json")).toBe(name);
-      expect(path.basename(path.dirname(path.dirname(file)))).toBe(country);
+      expect(path.relative(DATA, path.dirname(file))).toBe(expectedIndicatorDir(data.id));
     },
   );
 
@@ -128,7 +157,7 @@ describe("指標の時系列（data/world/indicators/*.json、data/countries/*/i
     }
   });
 
-  it("承認された指標（P1 の20本と P2 の波及ルール用・マクロモデル用）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
@@ -163,7 +192,7 @@ describe("指標の時系列（data/world/indicators/*.json、data/countries/*/i
   });
 });
 
-describe("事実カード（data/world/events/*.json、data/countries/*/events/*.json）", () => {
+describe("事実カード（data/world/、data/countries/*/、data/regions/*/ の events/*.json）", () => {
   const cards = loadEventCards();
 
   it.each(eventCardFiles().map((file) => [path.relative(ROOT, file), file]))(

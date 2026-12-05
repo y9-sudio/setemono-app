@@ -1,12 +1,14 @@
 /**
- * 実データでエンジンを回し、史実モードの手順1が世界・国レベルの指標をデータどおりに読むことを確かめる。
- * （マクロモデルの史実再現テスト（ルール4）は tests/calibration/ に P2 で足す）
+ * 実データでエンジンを回し、史実モードの手順1が世界・国レベルの指標を、手順3が舞台（宝塚市）の指標を
+ * データどおりに読むことを確かめる。（マクロモデルの史実再現テスト（ルール4）は tests/calibration/）
  */
 import { runSimulation } from "@toki/engine";
 import { describe, expect, it } from "vitest";
-import { loadCountryIndicators } from "../support/load-data";
+import { loadCountryIndicators, loadRegionIndicators } from "../support/load-data";
 
-const indicators = loadCountryIndicators();
+const countryIndicators = loadCountryIndicators();
+const regionIndicators = loadRegionIndicators();
+const indicators = [...countryIndicators, ...regionIndicators];
 const records = runSimulation(
   {
     initial: {
@@ -26,7 +28,7 @@ const records = runSimulation(
 describe("史実モードで実データを読む（手順1）", () => {
   it("1960〜2025年の各年で、世界・日本・アメリカの指標がデータの値と一致する", () => {
     for (const record of records) {
-      for (const series of indicators) {
+      for (const series of countryIndicators) {
         const layer =
           series.place === "WORLD"
             ? record.state.world
@@ -42,6 +44,31 @@ describe("史実モードで実データを読む（手順1）", () => {
           });
         }
       }
+    }
+  });
+
+  it("1960〜2025年の各年で、宝塚市の指標がデータの値と一致し、ずれ度は 0（手順3）", () => {
+    expect(regionIndicators.length).toBeGreaterThan(0);
+    for (const record of records) {
+      expect(record.state.region.deviation).toBe(0);
+      for (const series of regionIndicators) {
+        const point = series.points.find((candidate) => candidate.year === record.year);
+        const actual = record.state.region.indicators[series.id];
+        if (point === undefined) {
+          expect(actual, `${series.id} ${record.year}`).toBeUndefined();
+        } else {
+          expect(actual, `${series.id} ${record.year}`).toStrictEqual({
+            value: point.value,
+            kind: point.kind,
+          });
+        }
+      }
+    }
+  });
+
+  it("宝塚市の人口は1960〜2025年のすべての年にある（P3 の完了条件）", () => {
+    for (const record of records) {
+      expect(record.state.region.indicators["jp-28214.population"], `${record.year}`).toBeDefined();
     }
   });
 });

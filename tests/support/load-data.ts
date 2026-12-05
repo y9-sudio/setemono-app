@@ -19,20 +19,64 @@ function jsonFiles(dir: string): string[] {
     .map((name) => path.join(dir, name));
 }
 
-/** data/world/indicators/*.json と data/countries/<国>/indicators/*.json のパスを、決まった順で返す。 */
-export function indicatorFiles(): string[] {
-  const countriesDir = path.join(DATA, "countries");
-  const countryFiles = readdirSync(countriesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .flatMap((country) => jsonFiles(path.join(countriesDir, country.name, "indicators")));
-  return [...jsonFiles(path.join(DATA, "world", "indicators")), ...countryFiles].sort();
+/**
+ * 地域・市町村の指標と事実カードの置き場所（場所コードの小文字 → data/regions/ の下のフォルダ）。
+ * scripts/toki_data/common.py の REGION_DIRS と同じにする。
+ */
+export const REGION_DIRS: Readonly<Record<string, string>> = {
+  "jp-28214": "jp-hanshin",
+};
+
+/** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス。 */
+function nestedJsonFiles(kind: "indicators" | "events"): string[] {
+  return ["countries", "regions"].flatMap((group) => {
+    const dir = path.join(DATA, group);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => jsonFiles(path.join(dir, entry.name, kind)));
+  });
 }
 
-/** 世界・国レベルの指標をすべて読み、スキーマで検証して返す。 */
-export function loadCountryIndicators(): IndicatorSeries[] {
+/**
+ * 指標の時系列のファイルのパスを、決まった順で返す。
+ * data/world/indicators/、data/countries/<国>/indicators/、data/regions/<地域>/indicators/。
+ */
+export function indicatorFiles(): string[] {
+  return [
+    ...jsonFiles(path.join(DATA, "world", "indicators")),
+    ...nestedJsonFiles("indicators"),
+  ].sort();
+}
+
+/** 指標IDの場所の部分（"jp"、"world"、"jp-28214"）から、その指標を置くフォルダ（data/ からの相対）を返す。 */
+export function expectedIndicatorDir(id: string): string {
+  const prefix = id.split(".", 1)[0] ?? "";
+  if (prefix === "world") return path.join("world", "indicators");
+  if (prefix.includes("-")) {
+    const region = REGION_DIRS[prefix];
+    if (region === undefined)
+      throw new Error(`地域 ${prefix} の置き場所が REGION_DIRS にありません`);
+    return path.join("regions", region, "indicators");
+  }
+  return path.join("countries", prefix, "indicators");
+}
+
+/** すべての指標（世界・国・地域）を読み、スキーマで検証して返す。 */
+export function loadIndicators(): IndicatorSeries[] {
   return indicatorFiles().map((file) =>
     IndicatorSeriesSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
   );
+}
+
+/** 世界・国レベルの指標だけを返す（地域・市町村の指標を除く）。 */
+export function loadCountryIndicators(): IndicatorSeries[] {
+  return loadIndicators().filter((series) => !series.place.includes("-"));
+}
+
+/** 地域・市町村の指標だけを返す。 */
+export function loadRegionIndicators(): IndicatorSeries[] {
+  return loadIndicators().filter((series) => series.place.includes("-"));
 }
 
 /** data/spillover/*.json（波及ルール）のパスを、決まった順で返す。 */
@@ -44,13 +88,12 @@ export function spilloverFiles(): string[] {
     .sort();
 }
 
-/** data/world/events/*.json と data/countries/<国>/events/*.json（事実カード）のパスを、決まった順で返す。 */
+/**
+ * 事実カードのファイルのパスを、決まった順で返す。
+ * data/world/events/、data/countries/<国>/events/、data/regions/<地域>/events/。
+ */
 export function eventCardFiles(): string[] {
-  const countriesDir = path.join(DATA, "countries");
-  const countryFiles = readdirSync(countriesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .flatMap((country) => jsonFiles(path.join(countriesDir, country.name, "events")));
-  return [...jsonFiles(path.join(DATA, "world", "events")), ...countryFiles].sort();
+  return [...jsonFiles(path.join(DATA, "world", "events")), ...nestedJsonFiles("events")].sort();
 }
 
 /** 事実カードをすべて読み、スキーマで検証して返す。 */
