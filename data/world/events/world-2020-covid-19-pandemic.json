@@ -1,0 +1,23 @@
+{
+  "id": "world-2020-covid-19-pandemic",
+  "date": "2020",
+  "layer": "world",
+  "place": "WORLD",
+  "kind": "fact",
+  "title": "新型コロナウイルス感染症の世界的な流行",
+  "summary": "2020年、新型コロナウイルス感染症が世界に広がり、アメリカでも日本でも経済に大きな打撃を与えた。日本では2月から、まず訪日客による需要がなくなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "us-frb-monetary-policy-report",
+      "accessedOn": "2026-12-05",
+      "locator": "Monetary Policy Report, June 2020, Summary（https://www.federalreserve.gov/monetarypolicy/2020-06-mpr-summary.htm）"
+    },
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-05",
+      "locator": "令和2年度 年次経済財政報告 第1章第1節「感染症流行下の我が国経済の動向」（https://www5.cao.go.jp/j-j/wp/wp-je20/h01-01.html）"
+    }
+  ],
+  "status": "ok"
+}

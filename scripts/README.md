@@ -55,6 +55,8 @@ git push origin main
 .venv/bin/python scripts/build_indicators.py --only us_bls
 .venv/bin/python scripts/build_indicators.py --only worldbank_pink_sheet pwt  # マクロモデルの入力（原油価格・PWT。P2）
 python3 scripts/build_sources_md.py                    # data/sources.json から data/SOURCES.md を作る
+.venv/bin/python scripts/build_event_cards.py           # 事実カード（マクロモデルの出来事）を書き出す。出典のページに根拠があるか確かめる（P2）
+.venv/bin/python scripts/build_indicators.py --only jp_esri_gdp  # 日本の実質GDP（内閣府の国民経済計算を伸び率でつなぐ。P2）
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
 .venv/bin/python -m unittest discover -s scripts/tests # 遅れの推定のテスト
 pnpm test                                              # できたデータがスキーマを通るか確かめる

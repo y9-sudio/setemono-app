@@ -1,0 +1,23 @@
+{
+  "id": "world-2008-global-financial-crisis",
+  "date": "2008",
+  "layer": "world",
+  "place": "WORLD",
+  "kind": "fact",
+  "title": "世界金融危機",
+  "summary": "2008年の後半に金融市場の混乱が深まり、アメリカの経済は大きく弱まった。日本では2008年秋から輸出が急に落ち込み、これまでにない速さで景気が悪くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "us-frb-monetary-policy-report",
+      "accessedOn": "2026-12-05",
+      "locator": "Monetary Policy Report, February 24, 2009, Part 1: Overview（https://www.federalreserve.gov/monetarypolicy/mpr_20090224_part1.htm）"
+    },
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-05",
+      "locator": "平成21年度 年次経済財政報告 第1章「急速な景気後退に陥った日本経済」（https://www5.cao.go.jp/j-j/wp/wp-je09/09b01000.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  EventCardSchema,
   IndicatorSeriesSchema,
   SourceRegistrySchema,
   findUnknownSourceIds,
@@ -12,7 +13,7 @@ import {
   type SourceRef,
 } from "@toki/schema";
 import { describe, expect, it } from "vitest";
-import { DATA, ROOT, indicatorFiles } from "../support/load-data";
+import { DATA, ROOT, eventCardFiles, indicatorFiles, loadEventCards } from "../support/load-data";
 
 /** P1 で承認された主要指標（日本12本・アメリカ8本）。取得できていないものは data/TODO.md に書く。 */
 const P1_INDICATORS = [
@@ -159,5 +160,31 @@ describe("指標の時系列（data/world/indicators/*.json、data/countries/*/i
     for (const id of APPROVED_INDICATORS.filter((indicator) => !present.has(indicator))) {
       expect(todo, id).toContain(`\`${id}\``);
     }
+  });
+});
+
+describe("事実カード（data/world/events/*.json、data/countries/*/events/*.json）", () => {
+  const cards = loadEventCards();
+
+  it.each(eventCardFiles().map((file) => [path.relative(ROOT, file), file]))(
+    "%s はスキーマを通り、ファイル名と ID が合っている",
+    (_label, file) => {
+      const card = EventCardSchema.parse(readJson(file));
+      expect(path.basename(file, ".json")).toBe(card.id);
+    },
+  );
+
+  it("ID が重複していない", () => {
+    const ids = cards.map((card) => card.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("すべての出典IDが台帳にある（ルール1）", () => {
+    expect(
+      findUnknownSourceIds(
+        registry,
+        cards.flatMap((card) => card.sources),
+      ),
+    ).toStrictEqual([]);
   });
 });

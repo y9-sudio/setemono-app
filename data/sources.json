@@ -455,6 +455,51 @@
         "keyRequired": false
       },
       "note": "1955〜1998年の暦年の実質の国内総支出（平成2暦年基準、10億円）。"
+    },
+    {
+      "id": "jp-cao-annual-economic-report",
+      "publisher": "内閣府（旧・経済企画庁）",
+      "title": "年次経済報告（経済白書）・年次経済財政報告（経済財政白書）",
+      "url": "https://www5.cao.go.jp/keizai3/keizaiwp/index.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「年次経済報告」「年次経済財政報告」（内閣府）（https://www5.cao.go.jp/keizai3/keizaiwp/index.html）",
+        "modificationNotice": "「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      },
+      "note": "事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。"
+    },
+    {
+      "id": "us-frb-monetary-policy-report",
+      "publisher": "Board of Governors of the Federal Reserve System（連邦準備制度理事会）",
+      "title": "Monetary Policy Report（金融政策報告）",
+      "url": "https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm",
+      "license": {
+        "name": "パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内）",
+        "url": "https://www.federalreserve.gov/disclaimer.htm",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "Source: Board of Governors of the Federal Reserve System (US), Monetary Policy Report",
+        "redistribution": "allowed",
+        "note": "FRB のサイトの情報はパブリックドメインで、出典として FRB を示すよう求めている（disclaimer.htm、最終更新 2024-08-02）。FRB 以外が作った資料（報告の中の他社の図など）は、その作り手の許可が要る。事実カードには FRB の文章だけを根拠に使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      },
+      "note": "事実カード（出来事）の根拠に使う。"
     }
   ]
 }

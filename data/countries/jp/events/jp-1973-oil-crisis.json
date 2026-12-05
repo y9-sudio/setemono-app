@@ -1,0 +1,18 @@
+{
+  "id": "jp-1973-oil-crisis",
+  "date": "1973",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "第一次石油危機と物価の急騰",
+  "summary": "1973年春から消費者物価が急に上がり始め、秋に石油危機が起きると、海外からの物価の押し上げがさらに強まった。翌1974年にかけて、物価の急騰が日本の経済の大きな問題になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-05",
+      "locator": "昭和49年 年次経済報告（経済企画庁）第1部第2章「2. 物価急騰の要因と影響」（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je74/wp-je74-01201.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -31,6 +31,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-esri-sna-quarterly` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-2015-retroactive` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-1998-68sna` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
+| `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
+| `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 
 ## 情報源の詳細
 
@@ -342,6 +344,37 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。
 - 備考：1955〜1998年の暦年の実質の国内総支出（平成2暦年基準、10億円）。
 
+### `jp-cao-annual-economic-report`
+
+- 機関名：内閣府（旧・経済企画庁）
+- 資料名：年次経済報告（経済白書）・年次経済財政報告（経済財政白書）
+- URL：https://www5.cao.go.jp/keizai3/keizaiwp/index.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
+- 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。
+- 備考：事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。
+
+### `us-frb-monetary-policy-report`
+
+- 機関名：Board of Governors of the Federal Reserve System（連邦準備制度理事会）
+- 資料名：Monetary Policy Report（金融政策報告）
+- URL：https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内）（https://www.federalreserve.gov/disclaimer.htm）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
+- 利用条件メモ：FRB のサイトの情報はパブリックドメインで、出典として FRB を示すよう求めている（disclaimer.htm、最終更新 2024-08-02）。FRB 以外が作った資料（報告の中の他社の図など）は、その作り手の許可が要る。事実カードには FRB の文章だけを根拠に使う。
+- 備考：事実カード（出来事）の根拠に使う。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -379,6 +412,9 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）を加工して作成
 - 出典：「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）
   - 「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）を加工して作成
+- 出典：「年次経済報告」「年次経済財政報告」（内閣府）（https://www5.cao.go.jp/keizai3/keizaiwp/index.html）
+  - 「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成
+- Source: Board of Governors of the Federal Reserve System (US), Monetary Policy Report
 
 ## 規約の確認待ち
 
