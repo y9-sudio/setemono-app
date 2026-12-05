@@ -1,6 +1,6 @@
 """日本・アメリカの指標を取得・整形して data/countries/*/indicators/ に書き出す。
 
-P1 の主要指標（日本12本・アメリカ8本）と、P2 の波及ルールの検証に使う指標。
+P1 の主要指標（日本12本・アメリカ8本）と、P2 の波及ルールの検証とマクロモデルに使う指標。
 
 使い方（リポジトリのルートで）:
     python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
@@ -31,8 +31,10 @@ from toki_data import (  # noqa: E402
     fetch_us_census,
     fetch_us_fhfa,
     fetch_us_frb_h15,
+    fetch_pwt,
     fetch_us_nces,
     fetch_worldbank,
+    fetch_worldbank_pink_sheet,
 )
 
 MODULES = {
@@ -49,6 +51,9 @@ MODULES = {
     "jp_estat_society": fetch_jp_estat_society,
     "us_nces": fetch_us_nces,
     "us_census": fetch_us_census,
+    # P2：マクロモデルの入力
+    "worldbank_pink_sheet": fetch_worldbank_pink_sheet,
+    "pwt": fetch_pwt,
 }
 
 

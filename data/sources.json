@@ -342,6 +342,50 @@
         "script": "scripts/toki_data/fetch_us_census.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "worldbank-pink-sheet",
+      "publisher": "World Bank（世界銀行）",
+      "title": "World Bank Commodity Price Data（The Pink Sheet）年次ファイル CMO-Historical-Data-Annual.xlsx",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "license": {
+        "name": "CC BY 4.0（World Bank が作成したデータセットの既定。Terms of Use for Datasets の追加条件つき）",
+        "url": "https://datacatalog.worldbank.org/public-licenses",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "The World Bank: Commodity Price Data (The Pink Sheet): World Bank（CC BY 4.0）",
+        "modificationNotice": "World Bank Commodity Price Data（The Pink Sheet）の原油価格（Brent・Dubai・WTI の平均）をもとに作成",
+        "redistribution": "allowed",
+        "note": "Commodity Markets のページの「Using this Data」が、Data Access and Licensing（https://datacatalog.worldbank.org/public-licenses#cc-by）と Terms of use for Datasets にリンクしている。Data Access and Licensing のページには「CC-BY 4.0 ... is the default license for all Datasets produced by the World Bank itself」とある。Terms of Use for Datasets（https://www.worldbank.org/ext/en/legal/terms-conditions/datasets）：別の表示がなければ CC BY 4.0。出典は「The World Bank: データセット名: 元データ（分かれば）」の形。第三者が提供したデータは条件が違うことがある。使う「Crude oil, average」は、ファイルの説明シートで出典が World Bank 自身（Brent・Dubai・WTI の単純平均）。Pink Sheet 自身のデータカタログの項目は見つけられなかった（2026-12-05）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_worldbank_pink_sheet.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "ggdc-pwt-11",
+      "publisher": "Groningen Growth and Development Centre（フローニンゲン大学）",
+      "title": "Penn World Table version 11.0（pwt110.xlsx）",
+      "url": "https://www.rug.nl/ggdc/productivity/pwt/",
+      "license": {
+        "name": "CC BY 4.0（Creative Commons Attribution 4.0 International）",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), \"The Next Generation of the Penn World Table\", American Economic Review, 105(10), 3150-3182（www.ggdc.net/pwt）／Penn World Table version 11.0, Groningen Growth and Development Centre, doi:10.34894/FABVLR（CC BY 4.0）",
+        "modificationNotice": "Penn World Table 11.0 の rgdpo をもとに作成",
+        "redistribution": "allowed",
+        "note": "GGDC の PWT 11.0 のページに「licensed under a Creative Commons Attribution 4.0 International License」とあり、利用するときは Feenstra, Inklaar & Timmer (2015) を引用するよう求めている。DataverseNL のデータセット（doi:10.34894/FABVLR、版 2.0）のライセンスも CC-BY-4.0 で、ファイルはすべて公開（restricted: false）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_pwt.py",
+        "keyRequired": false
+      }
     }
   ]
 }

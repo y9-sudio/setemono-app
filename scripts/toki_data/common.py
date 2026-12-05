@@ -3,7 +3,8 @@
 - ダウンロードしたファイルは data/raw/<出典ID>/ に保存し、次からはそれを使う（--refresh で取り直す）。
   data/raw/ は .gitignore 済み。再配布が許されている出典でも、容量と規約の確認が済むまでリポジトリには入れない。
 - 取得日（accessedOn）は、ファイルを実際にダウンロードした日を、横に置く .meta.json に記録して使う。
-- 出力は data/countries/<国>/indicators/<指標名>.json（packages/schema の IndicatorSeriesSchema の形）。
+- 出力は data/countries/<国>/indicators/<指標名>.json（世界の指標は data/world/indicators/）。
+  形は packages/schema の IndicatorSeriesSchema。
 """
 
 from __future__ import annotations
@@ -154,7 +155,9 @@ def make_points(values: dict[int, float]) -> tuple[list[tuple[int, float]], list
 
 def write_series(series: Series) -> pathlib.Path:
     country, name = series.id.split(".", 1)
-    path = ROOT / "data" / "countries" / country / "indicators" / f"{name}.json"
+    # 世界の指標（place が WORLD）は data/world/、国の指標は data/countries/<国>/ に置く
+    base = ROOT / "data" / "world" if country == "world" else ROOT / "data" / "countries" / country
+    path = base / "indicators" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(series.to_json(), ensure_ascii=False, indent=2) + "\n",

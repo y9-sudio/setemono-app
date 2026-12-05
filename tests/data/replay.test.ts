@@ -1,5 +1,5 @@
 /**
- * 実データでエンジンを回し、史実モードの手順1が国レベルの指標をデータどおりに読むことを確かめる。
+ * 実データでエンジンを回し、史実モードの手順1が世界・国レベルの指標をデータどおりに読むことを確かめる。
  * （マクロモデルの史実再現テスト（ルール4）は tests/calibration/ に P2 で足す）
  */
 import { runSimulation } from "@toki/engine";
@@ -24,12 +24,15 @@ const records = runSimulation(
 );
 
 describe("史実モードで実データを読む（手順1）", () => {
-  it("1960〜2025年の各年で、日本とアメリカの指標がデータの値と一致する", () => {
+  it("1960〜2025年の各年で、世界・日本・アメリカの指標がデータの値と一致する", () => {
     for (const record of records) {
       for (const series of indicators) {
-        const place = series.place as "JP" | "US";
+        const layer =
+          series.place === "WORLD"
+            ? record.state.world
+            : record.state.countries[series.place as "JP" | "US"];
         const point = series.points.find((candidate) => candidate.year === record.year);
-        const actual = record.state.countries[place].indicators[series.id];
+        const actual = layer.indicators[series.id];
         if (point === undefined) {
           expect(actual, `${series.id} ${record.year}`).toBeUndefined();
         } else {

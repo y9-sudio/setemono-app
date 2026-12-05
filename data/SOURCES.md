@@ -16,16 +16,18 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
-| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
-| `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | （まだない） |
+| `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
-| `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.one_person_household_share` |
-| `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
-| `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us.college_enrollment_rate` |
-| `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us.one_person_household_share` |
+| `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate`、`us-jp.university_enrollment` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
+| `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
+| `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
 | `us-census-ecommerce` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us.ecommerce_share` |
+| `worldbank-pink-sheet` | World Bank（世界銀行） | CC BY 4.0（World Bank が作成したデータセットの既定。Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `world.crude_oil_price` |
+| `ggdc-pwt-11` | Groningen Growth and Development Centre（フローニンゲン大学） | CC BY 4.0（Creative Commons Attribution 4.0 International） | 確認済み | 可 | `jp.real_gdp_ppp`、`us.real_gdp_ppp` |
 
 ## 情報源の詳細
 
@@ -128,7 +130,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
-- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
+- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
 - 利用条件メモ：WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。
 
 ### `us-frb-h15`
@@ -150,13 +152,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：U.S. Bureau of Labor Statistics（米国労働統計局）
 - 資料名：Public Data API（Current Population Survey LNU04000000、CPI-U CUUR0000SA0）
 - URL：https://www.bls.gov/cps/
-- 取得日：（未取得）（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
 - ライセンス：要確認（BLS の API 利用規約と著作権の案内）（https://www.bls.gov/developers/termsOfService.htm）
 - 規約の確認：要確認（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：API（`scripts/toki_data/fetch_us_bls.py`）、APIキー：不要
-- 使うデータ：（まだない）
+- 使うデータ：`us.cpi`、`us.unemployment_rate`
 - 利用条件メモ：www.bls.gov はブラウザ以外からのアクセスを拒否する（2026-12-04、HTTP 403）ため、規約の本文を読めていない。ブラウザで https://www.bls.gov/opub/copyright-information.htm を確認する。API（api.bls.gov）は使える。API v1 はキー不要。v2 のキーはリクエスト本文で送る仕様なので、使う場合は各自の端末の環境変数 BLS_API_KEY に置き、リポジトリには置かない。
 
 ### `us-fhfa-hpi`
@@ -185,7 +187,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「学校基本調査 年次統計」（文部科学省）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp.university_enrollment_rate`
+- 使うデータ：`jp.university_enrollment_rate`、`us-jp.university_enrollment`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 
 ### `jp-stat-census`
@@ -200,7 +202,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp.one_person_household_share`
+- 使うデータ：`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 
 ### `oecd-data-explorer`
@@ -214,7 +216,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：API（`scripts/toki_data/fetch_oecd.py`）、APIキー：不要
-- 使うデータ：`jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share`
+- 使うデータ：`jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share`
 - 利用条件メモ：規約ページは自動アクセスを防ぐ確認画面で止まり、本文を読めていない。検索で見つかった OECD の公開物の免責表示には「2024年7月1日以降の公開物は原則 CC ライセンス、それ以前は OECD の Terms and Conditions（CC BY 4.0 に近い条件で商用・非商用に利用可）」とある。データの規約として確定するには、ブラウザで規約ページを確認する。
 
 ### `us-nces-digest`
@@ -228,7 +230,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_nces.py`）、APIキー：不要
-- 使うデータ：`us.college_enrollment_rate`
+- 使うデータ：`us-jp.university_enrollment`、`us.college_enrollment_rate`
 - 利用条件メモ：nces.ed.gov のヘルプに「Unless stated otherwise, all information on the U.S. Department of Education's IES website at http://ies.ed.gov is in the public domain」とあるが、対象が ies.ed.gov と書かれていて、nces.ed.gov の表に当てはまるかは文面だけでは確定できない。出典は同ページの案内にならって表示する。
 
 ### `us-census-cps-households`
@@ -242,7 +244,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_census.py`）、APIキー：不要
-- 使うデータ：`us.one_person_household_share`
+- 使うデータ：`us-jp.one_person_household_share`、`us.one_person_household_share`
 - 利用条件メモ：引用の方針のページ（2026-12-04 に本文を確認）は出典の書き方を示すもので、利用条件（ライセンス）は書かれていない。「独自に推計した場合は、元データの出典として Census Bureau を示す」とある。
 
 ### `us-census-ecommerce`
@@ -258,6 +260,36 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_us_census.py`）、APIキー：不要
 - 使うデータ：`us.ecommerce_share`
 - 利用条件メモ：us-census-cps-households と同じく、利用条件は確定していない。
+
+### `worldbank-pink-sheet`
+
+- 機関名：World Bank（世界銀行）
+- 資料名：World Bank Commodity Price Data（The Pink Sheet）年次ファイル CMO-Historical-Data-Annual.xlsx
+- URL：https://www.worldbank.org/en/research/commodity-markets
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 4.0（World Bank が作成したデータセットの既定。Terms of Use for Datasets の追加条件つき）（https://datacatalog.worldbank.org/public-licenses）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：World Bank Commodity Price Data（The Pink Sheet）の原油価格（Brent・Dubai・WTI の平均）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_worldbank_pink_sheet.py`）、APIキー：不要
+- 使うデータ：`world.crude_oil_price`
+- 利用条件メモ：Commodity Markets のページの「Using this Data」が、Data Access and Licensing（https://datacatalog.worldbank.org/public-licenses#cc-by）と Terms of use for Datasets にリンクしている。Data Access and Licensing のページには「CC-BY 4.0 ... is the default license for all Datasets produced by the World Bank itself」とある。Terms of Use for Datasets（https://www.worldbank.org/ext/en/legal/terms-conditions/datasets）：別の表示がなければ CC BY 4.0。出典は「The World Bank: データセット名: 元データ（分かれば）」の形。第三者が提供したデータは条件が違うことがある。使う「Crude oil, average」は、ファイルの説明シートで出典が World Bank 自身（Brent・Dubai・WTI の単純平均）。Pink Sheet 自身のデータカタログの項目は見つけられなかった（2026-12-05）。
+
+### `ggdc-pwt-11`
+
+- 機関名：Groningen Growth and Development Centre（フローニンゲン大学）
+- 資料名：Penn World Table version 11.0（pwt110.xlsx）
+- URL：https://www.rug.nl/ggdc/productivity/pwt/
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 4.0（Creative Commons Attribution 4.0 International）（https://creativecommons.org/licenses/by/4.0/）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：Penn World Table 11.0 の rgdpo をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_pwt.py`）、APIキー：不要
+- 使うデータ：`jp.real_gdp_ppp`、`us.real_gdp_ppp`
+- 利用条件メモ：GGDC の PWT 11.0 のページに「licensed under a Creative Commons Attribution 4.0 International License」とあり、利用するときは Feenstra, Inklaar & Timmer (2015) を引用するよう求めている。DataverseNL のデータセット（doi:10.34894/FABVLR、版 2.0）のライセンスも CC-BY-4.0 で、ファイルはすべて公開（restricted: false）。
 
 ## ゲーム内クレジット
 
@@ -286,6 +318,10 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - U.S. Department of Education, National Center for Education Statistics, Digest of Education Statistics, Table 302.10
 - Source: U.S. Census Bureau, Current Population Survey, March and Annual Social and Economic Supplements, Table HH-4
 - Source: U.S. Census Bureau, Quarterly Retail E-Commerce Sales
+- The World Bank: Commodity Price Data (The Pink Sheet): World Bank（CC BY 4.0）
+  - World Bank Commodity Price Data（The Pink Sheet）の原油価格（Brent・Dubai・WTI の平均）をもとに作成
+- Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table", American Economic Review, 105(10), 3150-3182（www.ggdc.net/pwt）／Penn World Table version 11.0, Groningen Growth and Development Centre, doi:10.34894/FABVLR（CC BY 4.0）
+  - Penn World Table 11.0 の rgdpo をもとに作成
 
 ## 規約の確認待ち
 

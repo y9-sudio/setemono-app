@@ -63,7 +63,14 @@ const P2_SPILLOVER_INDICATORS = [
   "us.one_person_household_share",
 ] as const;
 
-const APPROVED_INDICATORS = [...P1_INDICATORS, ...P2_SPILLOVER_INDICATORS];
+/** P2 で承認されたマクロモデルの入力（macro/DESIGN.md）。 */
+const P2_MACRO_INDICATORS = [
+  "world.crude_oil_price",
+  "jp.real_gdp_ppp",
+  "us.real_gdp_ppp",
+] as const;
+
+const APPROVED_INDICATORS = [...P1_INDICATORS, ...P2_SPILLOVER_INDICATORS, ...P2_MACRO_INDICATORS];
 
 function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, "utf-8")) as unknown;
@@ -89,7 +96,7 @@ describe("出典台帳（data/sources.json）", () => {
   });
 });
 
-describe("指標の時系列（data/countries/*/indicators/*.json）", () => {
+describe("指標の時系列（data/world/indicators/*.json、data/countries/*/indicators/*.json）", () => {
   it("ファイルが1つ以上ある", () => {
     expect(files.length).toBeGreaterThan(0);
   });
@@ -120,7 +127,7 @@ describe("指標の時系列（data/countries/*/indicators/*.json）", () => {
     }
   });
 
-  it("承認された指標（P1 の20本と P2 の波及ルール用）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本と P2 の波及ルール用・マクロモデル用）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);

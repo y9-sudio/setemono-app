@@ -53,6 +53,7 @@ git push origin main
 .venv/bin/python scripts/build_indicators.py          # 主要指標を data/countries/*/indicators/ に書き出す
 .venv/bin/python scripts/build_indicators.py --refresh # 保存済みの生データを使わずに取り直す
 .venv/bin/python scripts/build_indicators.py --only us_bls
+.venv/bin/python scripts/build_indicators.py --only worldbank_pink_sheet pwt  # マクロモデルの入力（原油価格・PWT。P2）
 python3 scripts/build_sources_md.py                    # data/sources.json から data/SOURCES.md を作る
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
 .venv/bin/python -m unittest discover -s scripts/tests # 遅れの推定のテスト

@@ -35,7 +35,7 @@ const FORBIDDEN_GLOBALS = [
 ];
 
 export default defineConfig(
-  globalIgnores(["**/dist/**", "**/coverage/**", "**/node_modules/**"]),
+  globalIgnores(["**/dist/**", "**/coverage/**", "**/node_modules/**", ".venv/**", "data/raw/**"]),
 
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,

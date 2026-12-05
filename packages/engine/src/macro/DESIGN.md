@@ -27,13 +27,13 @@
 5. **長期金利** = 政策金利 + 期待物価上昇率の上乗せ + 期間のプレミアム
 6. 変化の速さの上限（ルール5）：各式の1年あたりの変化に、過去の最大変化率にもとづく上限を設ける。
 
-## 次の作業（引き継ぎ用）
+## 入力データ（2026-12-05 取得）
 
-- 原油価格：世界銀行の商品価格データ（Pink Sheet）の年次ファイル `CMO-Historical-Data-Annual.xlsx`。ファイルのURLは更新のたびに変わるので、https://www.worldbank.org/en/research/commodity-markets のリンクからたどる。
-- 日米の生産性の水準：Penn World Table 11.0（DataverseNL、doi:10.34894/FABVLR）。GGDC の PWT 11.0 のページに CC BY 4.0 と書かれている（2026-12-04 確認）。引用するのは Feenstra, Inklaar & Timmer (2015), American Economic Review 105(10)。
-- どちらも `data/sources.json` に登録して利用条件を確かめてから、`scripts/` に取得スクリプトを書く（ルール7・9章）。
+- 原油価格：`world.crude_oil_price`（世界銀行 Pink Sheet の「Crude oil, average」、ドル/バレル、名目、1960〜2025年）。取得は `scripts/toki_data/fetch_worldbank_pink_sheet.py`。ファイルの URL は更新のたびに変わるので、取れなくなったら https://www.worldbank.org/en/research/commodity-markets のリンクを見てスクリプトの URL を書き換える。
+- 日米の生産性の水準：`jp.real_gdp_ppp`・`us.real_gdp_ppp`（Penn World Table 11.0 の rgdpo、1960〜2023年）。取得は `scripts/toki_data/fetch_pwt.py`。引用するのは Feenstra, Inklaar & Timmer (2015), American Economic Review 105(10)。
+- どちらも `data/sources.json` に登録済み（CC BY 4.0、2026-12-05 確認）。
 
 ## 未決・データ待ち
 
-- アメリカの物価（CPI-U）と失業率は BLS からまだ取得できていない（`data/TODO.md`）。取れるまで、アメリカのこの2つは史実再現テストの対象にできない。
+- アメリカの物価（CPI-U）と失業率は、2026-12-05 に PC で BLS から取得した（1960〜2025年）。
 - 日本の10年国債利回りは1987年から。それより前の年は比べない（承認済みの方針）。

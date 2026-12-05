@@ -8,3 +8,6 @@ CLAUDE.md
 data/SOURCES.md
 # scripts/build_spillover.py が生成する
 data/spillover/VERIFICATION.md
+# データ取得スクリプト用の Python 環境と生データ
+.venv
+data/raw
