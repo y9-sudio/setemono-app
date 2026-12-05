@@ -98,6 +98,7 @@ describe("macroStateFromData（初期状態）", () => {
     expect(state.JP.unemployment).toBe(4.7);
     expect(state.JP.structuralUnemployment).toBe(4.7);
     expect(state.US.outputGap).toBe(0);
+    expect(state.US.realRateGap).toBe(0);
   });
 });
 
@@ -110,14 +111,15 @@ describe("runMacro（通しの計算）", () => {
   });
 
   it("入力を差し替えられる（改変世界モード）", () => {
-    const base = runMacro(initial, 2001, PARAMS, table);
-    const higherRate = runMacro(initial, 2001, PARAMS, table, {
+    const base = runMacro(initial, 2002, PARAMS, table);
+    const higherRate = runMacro(initial, 2002, PARAMS, table, {
       inputsForYear: (year) => {
         const inputs = macroInputsFromData(table, year);
         return { ...inputs, US: { ...inputs.US, policyRate: 8 } };
       },
     });
-    expect(higherRate[0]?.outputs.US.realGrowth).toBeLessThan(base[0]?.outputs.US.realGrowth ?? 0);
+    // 金利の効きは1年遅れなので、2年目に成長率が下がる
+    expect(higherRate[1]?.outputs.US.realGrowth).toBeLessThan(base[1]?.outputs.US.realGrowth ?? 0);
   });
 
   it("同じ入力なら同じ結果になる（ルール3）", () => {

@@ -50,6 +50,7 @@ const COUNTRY: CountryState = {
   inflation: 2,
   unemployment: 4,
   structuralUnemployment: 4,
+  realRateGap: 0,
 };
 
 /**
@@ -84,17 +85,20 @@ describe("stepMacro（マクロモデルの1年）", () => {
     expect(() => stepMacro(STEADY, inputs(2003), PARAMS)).toThrow(RangeError);
   });
 
-  it("政策金利を上げると、成長率と物価上昇率が下がり、失業率が上がる", () => {
-    const base = stepMacro(STEADY, inputs(2001), PARAMS).outputs.US;
-    const tight = stepMacro(
-      STEADY,
-      inputs(2001, { US: { workingAgePopulation: 200e6, policyRate: 6 } }),
-      PARAMS,
-    ).outputs.US;
-    expect(tight.realGrowth).toBeLessThan(base.realGrowth);
-    expect(tight.inflation).toBeLessThan(base.inflation);
-    expect(tight.unemployment).toBeGreaterThan(base.unemployment);
-    expect(tight.longRate).toBeGreaterThan(base.longRate);
+  it("政策金利を上げると、翌年に成長率と物価上昇率が下がり、失業率が上がる", () => {
+    const highRate = { US: { workingAgePopulation: 200e6, policyRate: 6 } };
+    const base1 = stepMacro(STEADY, inputs(2001), PARAMS);
+    const tight1 = stepMacro(STEADY, inputs(2001, highRate), PARAMS);
+    // その年は長期金利だけが動く（需給のずれへの効きは1年遅れ）
+    expect(tight1.outputs.US.realGrowth).toBeCloseTo(base1.outputs.US.realGrowth, 12);
+    expect(tight1.outputs.US.longRate).toBeGreaterThan(base1.outputs.US.longRate);
+    expect(tight1.state.US.realRateGap).toBeCloseTo(3, 10);
+
+    const base2 = stepMacro(base1.state, inputs(2002), PARAMS).outputs.US;
+    const tight2 = stepMacro(tight1.state, inputs(2002), PARAMS).outputs.US;
+    expect(tight2.realGrowth).toBeLessThan(base2.realGrowth);
+    expect(tight2.inflation).toBeLessThan(base2.inflation);
+    expect(tight2.unemployment).toBeGreaterThan(base2.unemployment);
   });
 
   it("原油が上がると、物価上昇率が上がり、成長率が下がる", () => {

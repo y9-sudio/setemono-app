@@ -45,7 +45,7 @@ export interface InitialAssumptions {
  * - 生産性：購買力平価の実質GDP ÷ 生産年齢人口（Penn World Table）
  * - 物価上昇率：前の年の CPI があればそこから計算し、なければ assumptions の値
  * - 失業率：その年の値。構造的な失業率も同じ値から始める
- * - 需給のずれ：0 から始める（モデルの仮定）
+ * - 需給のずれ・実質金利と中立の金利の差：0 から始める（モデルの仮定）
  */
 export function macroStateFromData(
   table: IndicatorTable,
@@ -69,6 +69,7 @@ export function macroStateFromData(
           : 100 * Math.log(cpi / previousCpi),
       unemployment,
       structuralUnemployment: unemployment,
+      realRateGap: 0,
     };
   };
   return { year: startYear, inputs, JP: countryState("JP"), US: countryState("US") };

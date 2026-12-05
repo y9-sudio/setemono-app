@@ -24,6 +24,8 @@ export interface CountryState {
   readonly unemployment: number;
   /** 構造的な失業率（%）。実際の失業率に少しずつ引き寄せられる（履歴効果） */
   readonly structuralUnemployment: number;
+  /** 実質の政策金利と中立の実質金利の差（%ポイント）。需給のずれには翌年に効く */
+  readonly realRateGap: number;
 }
 
 export interface MacroState {
@@ -124,12 +126,13 @@ function stepCountry(args: CountryStepArgs): { state: CountryState; outputs: Cou
   const expectedInflation =
     p.expectationPersistence * prev.inflation + (1 - p.expectationPersistence) * p.inflationAnchor;
 
-  // 2. 需給のずれ：実質の政策金利が中立の金利より高いほど、原油が上がるほど弱くなる
+  // 2. 需給のずれ：前の年の実質の政策金利が中立の金利より高いほど、原油が上がるほど弱くなる
+  //    （金融政策は1年遅れて効く。実質金利 = 政策金利 − 期待物価上昇率）
   const neutralRealRate = p.neutralRateBase + p.neutralRateGrowthLink * potentialGrowth;
-  const realPolicyRate = inputs[country].policyRate - expectedInflation;
+  const realRateGap = inputs[country].policyRate - expectedInflation - neutralRealRate;
   let outputGap =
     p.gapPersistence * prev.outputGap -
-    p.rateSensitivity * (realPolicyRate - neutralRealRate) -
+    p.rateSensitivity * prev.realRateGap -
     p.oilDemandEffect * localOilChange +
     p.foreignGapEffect * args.foreignOutputGap +
     shockSum(shocks, country, year, "demand");
@@ -176,6 +179,7 @@ function stepCountry(args: CountryStepArgs): { state: CountryState; outputs: Cou
       inflation,
       unemployment,
       structuralUnemployment,
+      realRateGap,
     },
     outputs: {
       realGrowth,
