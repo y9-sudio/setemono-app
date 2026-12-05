@@ -16,7 +16,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
-| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
@@ -28,6 +28,9 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-census-ecommerce` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us.ecommerce_share` |
 | `worldbank-pink-sheet` | World Bank（世界銀行） | CC BY 4.0（World Bank が作成したデータセットの既定。Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `world.crude_oil_price` |
 | `ggdc-pwt-11` | Groningen Growth and Development Centre（フローニンゲン大学） | CC BY 4.0（Creative Commons Attribution 4.0 International） | 確認済み | 可 | `jp.real_gdp_ppp`、`us.real_gdp_ppp` |
+| `jp-esri-sna-quarterly` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
+| `jp-esri-sna-2015-retroactive` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
+| `jp-esri-sna-1998-68sna` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 
 ## 情報源の詳細
 
@@ -130,7 +133,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
-- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.real_gdp`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
+- 使うデータ：`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
 - 利用条件メモ：WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。
 
 ### `us-frb-h15`
@@ -291,6 +294,54 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp.real_gdp_ppp`、`us.real_gdp_ppp`
 - 利用条件メモ：GGDC の PWT 11.0 のページに「licensed under a Creative Commons Attribution 4.0 International License」とあり、利用するときは Feenstra, Inklaar & Timmer (2015) を引用するよう求めている。DataverseNL のデータセット（doi:10.34894/FABVLR、版 2.0）のライセンスも CC-BY-4.0 で、ファイルはすべて公開（restricted: false）。
 
+### `jp-esri-sna-quarterly`
+
+- 機関名：内閣府 経済社会総合研究所
+- 資料名：国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年
+- URL：https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_esri_gdp.py`）、APIキー：不要
+- 使うデータ：`jp.real_gdp`
+- 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。
+- 備考：1994年からの暦年の実質GDP（2020暦年連鎖価格）。取得したのは2026年7-9月期 1次速報（2026年11月16日公表）の表。
+
+### `jp-esri-sna-2015-retroactive`
+
+- 機関名：内閣府 経済社会総合研究所
+- 資料名：2015年（平成27年）基準支出側GDP系列簡易遡及
+- URL：https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_esri_gdp.py`）、APIキー：不要
+- 使うデータ：`jp.real_gdp`
+- 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。
+- 備考：1980〜1994年の暦年の実質GDP（2015暦年連鎖価格）。内閣府は簡易な方法による参考系列としている。
+
+### `jp-esri-sna-1998-68sna`
+
+- 機関名：内閣府 経済社会総合研究所
+- 資料名：1998年度国民経済計算（1990基準・68SNA）
+- URL：https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_esri_gdp.py`）、APIキー：不要
+- 使うデータ：`jp.real_gdp`
+- 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。
+- 備考：1955〜1998年の暦年の実質の国内総支出（平成2暦年基準、10億円）。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -322,6 +373,12 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - World Bank Commodity Price Data（The Pink Sheet）の原油価格（Brent・Dubai・WTI の平均）をもとに作成
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table", American Economic Review, 105(10), 3150-3182（www.ggdc.net/pwt）／Penn World Table version 11.0, Groningen Growth and Development Centre, doi:10.34894/FABVLR（CC BY 4.0）
   - Penn World Table 11.0 の rgdpo をもとに作成
+- 出典：「国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html）
+  - 「国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html）を加工して作成
+- 出典：「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）
+  - 「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）を加工して作成
+- 出典：「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）
+  - 「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）を加工して作成
 
 ## 規約の確認待ち
 

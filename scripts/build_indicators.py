@@ -23,6 +23,7 @@ from toki_data import (  # noqa: E402
     common,
     fetch_jp_boj,
     fetch_jp_estat,
+    fetch_jp_esri_gdp,
     fetch_jp_estat_society,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
@@ -54,6 +55,7 @@ MODULES = {
     # P2：マクロモデルの入力
     "worldbank_pink_sheet": fetch_worldbank_pink_sheet,
     "pwt": fetch_pwt,
+    "jp_esri_gdp": fetch_jp_esri_gdp,
 }
 
 

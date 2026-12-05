@@ -183,18 +183,21 @@ def build() -> list[Series]:
                 note="元データは国連の世界人口推計など（世界銀行の指標の説明による）。",
             )
         )
-        series.append(
-            _series(
-                place,
-                "NY.GDP.MKTP.KN",
-                "real_gdp",
-                "実質GDP",
-                "円" if place == "JP" else "ドル",
-                "annual_flow",
-                {"kind": "real", "baseYear": _reference_year(COUNTRIES[place])},
-                note="自国通貨建ての固定価格（連鎖方式の値を参照年の価格に換算したもの。世界銀行の国別メタデータによる）。",
+        # 日本の実質GDPは内閣府の国民経済計算から取る（fetch_jp_esri_gdp.py）。WDI の日本の系列は
+        # 1969年と1970年のあいだにつなぎ目があり、1970年の伸びが実際と大きく違うため（2026-12-05 承認）
+        if place == "US":
+            series.append(
+                _series(
+                    place,
+                    "NY.GDP.MKTP.KN",
+                    "real_gdp",
+                    "実質GDP",
+                    "ドル",
+                    "annual_flow",
+                    {"kind": "real", "baseYear": _reference_year(COUNTRIES[place])},
+                    note="自国通貨建ての固定価格（連鎖方式の値を参照年の価格に換算したもの。世界銀行の国別メタデータによる）。",
+                )
             )
-        )
         # P2：波及ルールの検証に使う指標（日米とも同じ定義で比べる）
         series.extend(_spillover_series(place))
     # 日本だけで使う指標（アメリカの CPI は BLS、為替は円ドル相場として日本側で持つ）

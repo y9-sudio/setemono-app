@@ -386,6 +386,75 @@
         "script": "scripts/toki_data/fetch_pwt.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-esri-sna-quarterly",
+      "publisher": "内閣府 経済社会総合研究所",
+      "title": "国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html）",
+        "modificationNotice": "「国民経済計算 四半期別GDP速報（2020年基準・2008SNA）統計表一覧 実質暦年」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_esri_gdp.py",
+        "keyRequired": false
+      },
+      "note": "1994年からの暦年の実質GDP（2020暦年連鎖価格）。取得したのは2026年7-9月期 1次速報（2026年11月16日公表）の表。"
+    },
+    {
+      "id": "jp-esri-sna-2015-retroactive",
+      "publisher": "内閣府 経済社会総合研究所",
+      "title": "2015年（平成27年）基準支出側GDP系列簡易遡及",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）",
+        "modificationNotice": "「2015年（平成27年）基準支出側GDP系列簡易遡及」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/h27_retroactive/27kani_top.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_esri_gdp.py",
+        "keyRequired": false
+      },
+      "note": "1980〜1994年の暦年の実質GDP（2015暦年連鎖価格）。内閣府は簡易な方法による参考系列としている。"
+    },
+    {
+      "id": "jp-esri-sna-1998-68sna",
+      "publisher": "内閣府 経済社会総合研究所",
+      "title": "1998年度国民経済計算（1990基準・68SNA）",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）",
+        "modificationNotice": "「1998年度国民経済計算（1990基準・68SNA）」（内閣府経済社会総合研究所）（https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h10/12annual_report_j.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。経済社会総合研究所のページの著作権表示は「© Cabinet Office, Government of Japan」。PDL1.0 では出典の記載と、加工したときはその旨の記載が必要。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_esri_gdp.py",
+        "keyRequired": false
+      },
+      "note": "1955〜1998年の暦年の実質の国内総支出（平成2暦年基準、10億円）。"
     }
   ]
 }

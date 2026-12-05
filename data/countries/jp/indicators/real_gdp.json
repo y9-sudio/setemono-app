@@ -2,7 +2,7 @@
   "id": "jp.real_gdp",
   "place": "JP",
   "title": "実質GDP",
-  "unit": "円",
+  "unit": "10億円",
   "period": "calendar_year",
   "aggregation": "annual_flow",
   "priceBasis": {
@@ -12,341 +12,351 @@
   "points": [
     {
       "year": 1960,
-      "value": 74972786500000.0,
+      "value": 70129.6,
       "kind": "fact"
     },
     {
       "year": 1961,
-      "value": 84002161300000.0,
+      "value": 78442.1,
       "kind": "fact"
     },
     {
       "year": 1962,
-      "value": 91485891200000.0,
+      "value": 85185.5,
       "kind": "fact"
     },
     {
       "year": 1963,
-      "value": 99238078500000.0,
+      "value": 92671.1,
       "kind": "fact"
     },
     {
       "year": 1964,
-      "value": 110825819400000.0,
+      "value": 103037.0,
       "kind": "fact"
     },
     {
       "year": 1965,
-      "value": 117275558300000.0,
+      "value": 108882.3,
       "kind": "fact"
     },
     {
       "year": 1966,
-      "value": 129751990800000.0,
+      "value": 120041.0,
       "kind": "fact"
     },
     {
       "year": 1967,
-      "value": 144131291100000.0,
+      "value": 133346.3,
       "kind": "fact"
     },
     {
       "year": 1968,
-      "value": 162698958800000.0,
+      "value": 149226.4,
       "kind": "fact"
     },
     {
       "year": 1969,
-      "value": 183000363300000.0,
+      "value": 167063.6,
       "kind": "fact"
     },
     {
       "year": 1970,
-      "value": 183730627368000.0,
+      "value": 184241.7,
       "kind": "fact"
     },
     {
       "year": 1971,
-      "value": 192364114927000.0,
+      "value": 192328.4,
       "kind": "fact"
     },
     {
       "year": 1972,
-      "value": 208548760638000.0,
+      "value": 208510.0,
       "kind": "fact"
     },
     {
       "year": 1973,
-      "value": 225300648332000.0,
+      "value": 225258.8,
       "kind": "fact"
     },
     {
       "year": 1974,
-      "value": 222540175057000.0,
+      "value": 222498.8,
       "kind": "fact"
     },
     {
       "year": 1975,
-      "value": 229420173513000.0,
+      "value": 229377.4,
       "kind": "fact"
     },
     {
       "year": 1976,
-      "value": 238539588912000.0,
+      "value": 238495.3,
       "kind": "fact"
     },
     {
       "year": 1977,
-      "value": 249012283010000.0,
+      "value": 248966.0,
       "kind": "fact"
     },
     {
       "year": 1978,
-      "value": 262140064906000.0,
+      "value": 262091.5,
       "kind": "fact"
     },
     {
       "year": 1979,
-      "value": 276515935725000.0,
+      "value": 276464.5,
       "kind": "fact"
     },
     {
       "year": 1980,
-      "value": 284307024417000.0,
+      "value": 284254.2,
       "kind": "fact"
     },
     {
       "year": 1981,
-      "value": 296274463669000.0,
+      "value": 296365.2,
       "kind": "fact"
     },
     {
       "year": 1982,
-      "value": 306088427102000.0,
+      "value": 306085.2,
       "kind": "fact"
     },
     {
       "year": 1983,
-      "value": 316872060083000.0,
+      "value": 317196.7,
       "kind": "fact"
     },
     {
       "year": 1984,
-      "value": 331137623802000.0,
+      "value": 331187.9,
       "kind": "fact"
     },
     {
       "year": 1985,
-      "value": 348467317114000.0,
+      "value": 348276.5,
       "kind": "fact"
     },
     {
       "year": 1986,
-      "value": 360059171682000.0,
+      "value": 359748.9,
       "kind": "fact"
     },
     {
       "year": 1987,
-      "value": 377092367994000.0,
+      "value": 376473.2,
       "kind": "fact"
     },
     {
       "year": 1988,
-      "value": 402678160994000.0,
+      "value": 401552.4,
       "kind": "fact"
     },
     {
       "year": 1989,
-      "value": 422240417809000.0,
+      "value": 421332.0,
       "kind": "fact"
     },
     {
       "year": 1990,
-      "value": 442899429900000.0,
+      "value": 441728.4,
       "kind": "fact"
     },
     {
       "year": 1991,
-      "value": 458035503575000.0,
+      "value": 457292.1,
       "kind": "fact"
     },
     {
       "year": 1992,
-      "value": 461919963352000.0,
+      "value": 461410.4,
       "kind": "fact"
     },
     {
       "year": 1993,
-      "value": 459527588184000.0,
+      "value": 459291.5,
       "kind": "fact"
     },
     {
       "year": 1994,
-      "value": 464091002092000.0,
+      "value": 464267.4,
       "kind": "fact"
     },
     {
       "year": 1995,
-      "value": 474960270755000.0,
+      "value": 475140.8,
       "kind": "fact"
     },
     {
       "year": 1996,
-      "value": 489567518637000.0,
+      "value": 489753.6,
       "kind": "fact"
     },
     {
       "year": 1997,
-      "value": 496240182402000.0,
+      "value": 496428.8,
       "kind": "fact"
     },
     {
       "year": 1998,
-      "value": 487443625915000.0,
+      "value": 487628.9,
       "kind": "fact"
     },
     {
       "year": 1999,
-      "value": 485749269928000.0,
+      "value": 485933.9,
       "kind": "fact"
     },
     {
       "year": 2000,
-      "value": 500216471041000.0,
+      "value": 500406.6,
       "kind": "fact"
     },
     {
       "year": 2001,
-      "value": 501640129918000.0,
+      "value": 501830.8,
       "kind": "fact"
     },
     {
       "year": 2002,
-      "value": 502066467870000.0,
+      "value": 502257.3,
       "kind": "fact"
     },
     {
       "year": 2003,
-      "value": 508995534178000.0,
+      "value": 509189.0,
       "kind": "fact"
     },
     {
       "year": 2004,
-      "value": 519750346345000.0,
+      "value": 519947.9,
       "kind": "fact"
     },
     {
       "year": 2005,
-      "value": 529356794998000.0,
+      "value": 529558.0,
       "kind": "fact"
     },
     {
       "year": 2006,
-      "value": 537542283748000.0,
+      "value": 537746.6,
       "kind": "fact"
     },
     {
       "year": 2007,
-      "value": 546833052388000.0,
+      "value": 547040.9,
       "kind": "fact"
     },
     {
       "year": 2008,
-      "value": 540453577184000.0,
+      "value": 540659.0,
       "kind": "fact"
     },
     {
       "year": 2009,
-      "value": 508372570962000.0,
+      "value": 508565.8,
       "kind": "fact"
     },
     {
       "year": 2010,
-      "value": 529401178128000.0,
+      "value": 529602.4,
       "kind": "fact"
     },
     {
       "year": 2011,
-      "value": 528340481292000.0,
+      "value": 528541.3,
       "kind": "fact"
     },
     {
       "year": 2012,
-      "value": 537052469923000.0,
+      "value": 537256.6,
       "kind": "fact"
     },
     {
       "year": 2013,
-      "value": 547778892880000.0,
+      "value": 547987.1,
       "kind": "fact"
     },
     {
       "year": 2014,
-      "value": 552741306700000.0,
+      "value": 552951.4,
       "kind": "fact"
     },
     {
       "year": 2015,
-      "value": 562690525068000.0,
+      "value": 562904.4,
       "kind": "fact"
     },
     {
       "year": 2016,
-      "value": 566657417279000.0,
+      "value": 566872.8,
       "kind": "fact"
     },
     {
       "year": 2017,
-      "value": 575856820647000.0,
+      "value": 576075.7,
       "kind": "fact"
     },
     {
       "year": 2018,
-      "value": 580660294878000.0,
+      "value": 580881.0,
       "kind": "fact"
     },
     {
       "year": 2019,
-      "value": 578868975746000.0,
+      "value": 579089.0,
       "kind": "fact"
     },
     {
       "year": 2020,
-      "value": 554074400000000.0,
+      "value": 554285.0,
       "kind": "fact"
     },
     {
       "year": 2021,
-      "value": 573822693805000.0,
+      "value": 574163.7,
       "kind": "fact"
     },
     {
       "year": 2022,
-      "value": 581463989399000.0,
+      "value": 581290.7,
       "kind": "fact"
     },
     {
       "year": 2023,
-      "value": 585655096387000.0,
+      "value": 586498.2,
       "kind": "fact"
     },
     {
       "year": 2024,
-      "value": 584249030823000.0,
+      "value": 586884.0,
       "kind": "fact"
     },
     {
       "year": 2025,
-      "value": 591219781287000.0,
+      "value": 593820.5,
       "kind": "fact"
     }
   ],
   "sources": [
     {
-      "sourceId": "worldbank-wdi",
-      "accessedOn": "2026-12-04",
-      "locator": "NY.GDP.MKTP.KN（GDP (constant LCU)）"
+      "sourceId": "jp-esri-sna-quarterly",
+      "accessedOn": "2026-12-05",
+      "locator": "実質暦年（gaku-jcy）の国内総生産（支出側）。1994年〜"
+    },
+    {
+      "sourceId": "jp-esri-sna-2015-retroactive",
+      "accessedOn": "2026-12-05",
+      "locator": "gaku-jcy_2780.csv の国内総生産（支出側）。1981〜1994年の伸び率"
+    },
+    {
+      "sourceId": "jp-esri-sna-1998-68sna",
+      "accessedOn": "2026-12-05",
+      "locator": "55fcm1r.xls シート「実数」の「5. 国内総支出」。1961〜1980年の伸び率"
     }
   ],
-  "note": "自国通貨建ての固定価格（連鎖方式の値を参照年の価格に換算したもの。世界銀行の国別メタデータによる）。"
+  "note": "2020暦年連鎖価格（10億円）。1994年以降は四半期別GDP速報の値。1993年以前は、1981〜1994年を2015年基準の簡易遡及（内閣府の参考系列）、1961〜1980年を1990年基準・68SNA の前年比で1994年の値から逆にたどった値（基準の違う系列を伸び率でつないだもの）。"
 }
