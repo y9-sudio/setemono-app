@@ -240,7 +240,7 @@
     {
       "id": "jp-stat-census",
       "publisher": "総務省統計局",
-      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3）",
+      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村）",
       "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200521",
       "license": {
         "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
@@ -257,7 +257,8 @@
         "method": "file_download",
         "script": "scripts/toki_data/fetch_jp_estat_society.py",
         "keyRequired": false
-      }
+      },
+      "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。"
     },
     {
       "id": "oecd-data-explorer",
@@ -500,6 +501,95 @@
         "keyRequired": false
       },
       "note": "事実カード（出来事）の根拠に使う。"
+    },
+    {
+      "id": "jp-takarazuka-population-estimates",
+      "publisher": "兵庫県宝塚市",
+      "title": "年別推計人口（昭和29年から）（nenbetus2026.xls）",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html",
+      "license": {
+        "name": "宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない",
+        "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html",
+        "checkedOn": "2026-12-05",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：宝塚市「年別推計人口（昭和29年から）」（https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html）",
+        "modificationNotice": "宝塚市「年別推計人口（昭和29年から）」を加工して作成",
+        "redistribution": "unknown",
+        "note": "宝塚市の「オープンデータ利用上の注意事項」では、ページに CC BY 4.0 を表示したデータを二次利用できるとしている。このファイルを載せた「統計調査」のページにはその表示がない（2026-12-05 確認）。同じ表（表2-1 人口の推移、資料 市民相談課）は、オープンデータとして公開されている「宝塚市統計書」にも載っている。生データはリポジトリに置かない。市に利用条件を問い合わせるか、統計書の表を使うかは要確認。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_takarazuka.py",
+        "keyRequired": false
+      },
+      "note": "各年10月1日現在の人口・世帯数（1954〜2026年）。国勢調査の年は国勢調査の値、それ以外は市の推計人口。"
+    },
+    {
+      "id": "jp-takarazuka-statistical-book",
+      "publisher": "兵庫県宝塚市",
+      "title": "宝塚市統計書（令和7年版）（tshr07.xlsx）",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/1018036/1063009/index.html",
+      "license": {
+        "name": "CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ）",
+        "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：宝塚市「宝塚市統計書（令和7年版）」（https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/1018036/1063009/index.html）（CC BY 4.0）",
+        "modificationNotice": "宝塚市「宝塚市統計書（令和7年版）」を加工して作成",
+        "redistribution": "allowed",
+        "note": "統計書のページに「このページに掲載されているデータはオープンデータ」とあり、宝塚市のオープンデータ一覧にも統計書が載っている。「オープンデータ利用上の注意事項」（rules_for_using_opendata.pdf）では、オープンデータは CC BY 4.0 で二次利用でき、編集・加工したものを宝塚市が作成したかのように公表してはいけない。表の中に第三者が権利を持つものがある場合は利用者が許諾を得る（統計書の表は総務省などの公的統計を含む）。表2-1（人口の推移）の1992年の行には令和4年の値が入っているため、人口は使わない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_takarazuka.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mlit-ksj-land-price",
+      "publisher": "国土交通省",
+      "title": "国土数値情報（地価公示データ）令和7年 兵庫県（L01-25_28）",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ）",
+        "url": "https://nlftp.mlit.go.jp/ksj/other/agreement.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）",
+        "modificationNotice": "「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成",
+        "redistribution": "allowed",
+        "note": "データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_ksj_land_price.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-cao-municipal-economy-data",
+      "publisher": "内閣府",
+      "title": "「選択する未来」委員会 市区町村別の経済関係データ（file06.xls 小売販売額）",
+      "url": "https://data.e-gov.go.jp/data/dataset/cao_20150109_0019",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-05",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：内閣府「選択する未来」委員会 市区町村別の経済関係データ（元の統計は経済産業省「商業統計調査」）（https://data.e-gov.go.jp/data/dataset/cao_20150109_0019）",
+        "modificationNotice": "内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページの掲載情報には、権利表記のない限り公共データ利用規約（第1.0版）が適用される（jp-esri-sna-1998-68sna と同じ規約、2026-12-05 確認）。e-Gov データポータルの登録では CC BY。元の統計は経済産業省の商業統計調査。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_cao_municipal.py",
+        "keyRequired": false
+      }
     }
   ]
 }

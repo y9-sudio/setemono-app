@@ -1,0 +1,67 @@
+{
+  "id": "jp-28214.aging_rate",
+  "place": "JP-28214",
+  "title": "宝塚市の高齢化率（65歳以上の人口の割合）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 7.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 8.41,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 10.14,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 12.52,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 15.31,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 18.89,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 22.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 27.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 28.59,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-05",
+      "locator": "国勢調査 時系列データ 第6表（兵庫県、da0628.xlsx）地域コード 28214"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

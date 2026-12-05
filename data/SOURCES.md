@@ -21,7 +21,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 | `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate`、`us-jp.university_enrollment` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -33,6 +33,10 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-esri-sna-1998-68sna` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
+| `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
+| `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
+| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change` |
+| `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
 
 ## 情報源の詳細
 
@@ -198,17 +202,18 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-stat-census`
 
 - 機関名：総務省統計局
-- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3）
+- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村）
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
-- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp.one_person_household_share`、`us-jp.one_person_household_share`
+- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
+- 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。
 
 ### `oecd-data-explorer`
 
@@ -375,6 +380,67 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 利用条件メモ：FRB のサイトの情報はパブリックドメインで、出典として FRB を示すよう求めている（disclaimer.htm、最終更新 2024-08-02）。FRB 以外が作った資料（報告の中の他社の図など）は、その作り手の許可が要る。事実カードには FRB の文章だけを根拠に使う。
 - 備考：事実カード（出来事）の根拠に使う。
 
+### `jp-takarazuka-population-estimates`
+
+- 機関名：兵庫県宝塚市
+- 資料名：年別推計人口（昭和29年から）（nenbetus2026.xls）
+- URL：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない（https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html）
+- 規約の確認：要確認（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：宝塚市「年別推計人口（昭和29年から）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_takarazuka.py`）、APIキー：不要
+- 使うデータ：`jp-28214.households`、`jp-28214.population`
+- 利用条件メモ：宝塚市の「オープンデータ利用上の注意事項」では、ページに CC BY 4.0 を表示したデータを二次利用できるとしている。このファイルを載せた「統計調査」のページにはその表示がない（2026-12-05 確認）。同じ表（表2-1 人口の推移、資料 市民相談課）は、オープンデータとして公開されている「宝塚市統計書」にも載っている。生データはリポジトリに置かない。市に利用条件を問い合わせるか、統計書の表を使うかは要確認。
+- 備考：各年10月1日現在の人口・世帯数（1954〜2026年）。国勢調査の年は国勢調査の値、それ以外は市の推計人口。
+
+### `jp-takarazuka-statistical-book`
+
+- 機関名：兵庫県宝塚市
+- 資料名：宝塚市統計書（令和7年版）（tshr07.xlsx）
+- URL：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/1018036/1063009/index.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：宝塚市「宝塚市統計書（令和7年版）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_takarazuka.py`）、APIキー：不要
+- 使うデータ：`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`
+- 利用条件メモ：統計書のページに「このページに掲載されているデータはオープンデータ」とあり、宝塚市のオープンデータ一覧にも統計書が載っている。「オープンデータ利用上の注意事項」（rules_for_using_opendata.pdf）では、オープンデータは CC BY 4.0 で二次利用でき、編集・加工したものを宝塚市が作成したかのように公表してはいけない。表の中に第三者が権利を持つものがある場合は利用者が許諾を得る（統計書の表は総務省などの公的統計を含む）。表2-1（人口の推移）の1992年の行には令和4年の値が入っているため、人口は使わない。
+
+### `jp-mlit-ksj-land-price`
+
+- 機関名：国土交通省
+- 資料名：国土数値情報（地価公示データ）令和7年 兵庫県（L01-25_28）
+- URL：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ）（https://nlftp.mlit.go.jp/ksj/other/agreement.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_land_price.py`）、APIキー：不要
+- 使うデータ：`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`
+- 利用条件メモ：データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。
+
+### `jp-cao-municipal-economy-data`
+
+- 機関名：内閣府
+- 資料名：「選択する未来」委員会 市区町村別の経済関係データ（file06.xls 小売販売額）
+- URL：https://data.e-gov.go.jp/data/dataset/cao_20150109_0019
+- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
+- 規約の確認：確認済み（2026-12-05）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_cao_municipal.py`）、APIキー：不要
+- 使うデータ：`jp-28214.retail_sales`
+- 利用条件メモ：内閣府ホームページの掲載情報には、権利表記のない限り公共データ利用規約（第1.0版）が適用される（jp-esri-sna-1998-68sna と同じ規約、2026-12-05 確認）。e-Gov データポータルの登録では CC BY。元の統計は経済産業省の商業統計調査。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -415,6 +481,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：「年次経済報告」「年次経済財政報告」（内閣府）（https://www5.cao.go.jp/keizai3/keizaiwp/index.html）
   - 「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成
 - Source: Board of Governors of the Federal Reserve System (US), Monetary Policy Report
+- 出典：宝塚市「年別推計人口（昭和29年から）」（https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html）
+  - 宝塚市「年別推計人口（昭和29年から）」を加工して作成
+- 出典：宝塚市「宝塚市統計書（令和7年版）」（https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/1018036/1063009/index.html）（CC BY 4.0）
+  - 宝塚市「宝塚市統計書（令和7年版）」を加工して作成
+- 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）
+  - 「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
+- 出典：内閣府「選択する未来」委員会 市区町村別の経済関係データ（元の統計は経済産業省「商業統計調査」）（https://data.e-gov.go.jp/data/dataset/cao_20150109_0019）
+  - 内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
 
 ## 規約の確認待ち
 
@@ -426,3 +500,4 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `us-nces-digest`：https://nces.ed.gov/help/
 - `us-census-cps-households`：https://www.census.gov/about/policies/citation.html
 - `us-census-ecommerce`：https://www.census.gov/about/policies/citation.html
+- `jp-takarazuka-population-estimates`：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html

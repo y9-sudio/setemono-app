@@ -1,6 +1,7 @@
-"""日本・アメリカの指標を取得・整形して data/countries/*/indicators/ に書き出す。
+"""日本・アメリカ・地域の指標を取得・整形して data/ の indicators/ に書き出す。
 
-P1 の主要指標（日本12本・アメリカ8本）と、P2 の波及ルールの検証とマクロモデルに使う指標。
+P1 の主要指標（日本12本・アメリカ8本）、P2 の波及ルールの検証とマクロモデルに使う指標、
+P3 の阪神間（宝塚市）の指標（data/regions/jp-hanshin/indicators/）。
 
 使い方（リポジトリのルートで）:
     python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
@@ -22,11 +23,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from toki_data import (  # noqa: E402
     common,
     fetch_jp_boj,
+    fetch_jp_cao_municipal,
+    fetch_jp_census_municipal,
     fetch_jp_estat,
     fetch_jp_esri_gdp,
     fetch_jp_estat_society,
+    fetch_jp_ksj_land_price,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
+    fetch_jp_takarazuka,
     fetch_oecd,
     fetch_us_bls,
     fetch_us_census,
@@ -56,6 +61,11 @@ MODULES = {
     "worldbank_pink_sheet": fetch_worldbank_pink_sheet,
     "pwt": fetch_pwt,
     "jp_esri_gdp": fetch_jp_esri_gdp,
+    # P3：阪神間（宝塚市）の地域・市町村の指標
+    "jp_takarazuka": fetch_jp_takarazuka,
+    "jp_census_municipal": fetch_jp_census_municipal,
+    "jp_ksj_land_price": fetch_jp_ksj_land_price,
+    "jp_cao_municipal": fetch_jp_cao_municipal,
 }
 
 

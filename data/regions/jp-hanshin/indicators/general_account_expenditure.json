@@ -1,0 +1,251 @@
+{
+  "id": "jp-28214.general_account_expenditure",
+  "place": "JP-28214",
+  "title": "宝塚市の一般会計の歳出（決算）",
+  "unit": "千円",
+  "period": "fiscal_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1979,
+      "value": 30179443.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 36080935.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 33688173.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 33077220.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 40502921.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 34852131.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 40107732.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 45357515.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 46227321.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 49183217.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 52279937.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 58105299.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 64668869.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 73306985.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 74012382.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 73497436.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 97327724.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 78351333.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 77969065.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 82803624.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 85278265.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 76011237.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 77632830.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 71284094.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 69383442.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 72949622.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 64048974.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 68672896.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 64617256.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 64154234.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 69036458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 71475785.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 68440403.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 67745780.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 72708337.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 71829965.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 73453627.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 76050609.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 76346756.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 77021644.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 79761567.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 103614796.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 91088016.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 89954234.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 92785253.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 117397753.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-takarazuka-statistical-book",
+      "accessedOn": "2026-12-05",
+      "locator": "表16-1 歳入歳出決算の推移（歳出・一般会計）"
+    }
+  ],
+  "note": "宝塚市の一般会計の決算額（年度、名目、千円）。特別会計（国民健康保険・介護保険など）と企業会計（水道・病院・下水道）は含まない。"
+}

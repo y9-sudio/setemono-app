@@ -1,0 +1,232 @@
+{
+  "id": "jp-28214.residential_land_price_change",
+  "place": "JP-28214",
+  "title": "宝塚市の住宅地の平均変動率（地価公示）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1984,
+      "value": 3.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 2.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 1.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 3.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 27.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 40.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 41.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 10.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": -23.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": -22.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": -8.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": -4.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": -6.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": -2.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": -1.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": -4.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": -8.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": -7.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": -10.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": -10.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": -9.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": -4.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 0.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 1.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 3.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": -2.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": -4.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": -2.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": -0.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": -0.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": -0.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": -0.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 0.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 0.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 0.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 0.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 1.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 1.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 2.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-05",
+      "locator": "L01-25_28（兵庫県）行政区域コード 28214、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 7地点、2025年 48地点。平均変動率は、前の年と今年の両方に価格のある標準地の、前年からの変化率（%）の単純平均。"
+}

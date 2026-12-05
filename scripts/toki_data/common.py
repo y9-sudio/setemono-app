@@ -3,7 +3,8 @@
 - ダウンロードしたファイルは data/raw/<出典ID>/ に保存し、次からはそれを使う（--refresh で取り直す）。
   data/raw/ は .gitignore 済み。再配布が許されている出典でも、容量と規約の確認が済むまでリポジトリには入れない。
 - 取得日（accessedOn）は、ファイルを実際にダウンロードした日を、横に置く .meta.json に記録して使う。
-- 出力は data/countries/<国>/indicators/<指標名>.json（世界の指標は data/world/indicators/）。
+- 出力は data/countries/<国>/indicators/<指標名>.json（世界の指標は data/world/indicators/、
+  地域・市町村の指標は data/regions/<地域>/indicators/）。
   形は packages/schema の IndicatorSeriesSchema。
 """
 
@@ -153,10 +154,28 @@ def make_points(values: dict[int, float]) -> tuple[list[tuple[int, float]], list
     return points, missing
 
 
+# 地域・市町村の指標の置き場所（場所コードの小文字 → data/regions/ の下のフォルダ）。
+# 地域を足すときはここに足す（CLAUDE.md 4章：data/regions/jp-hanshin/ は阪神間）。
+REGION_DIRS = {
+    "jp-28214": "jp-hanshin",  # 兵庫県宝塚市
+}
+
+
+def series_dir(place_prefix: str) -> pathlib.Path:
+    """指標IDの「場所」の部分から、書き出すフォルダを決める。"""
+    if place_prefix == "world":
+        return ROOT / "data" / "world"
+    if "-" in place_prefix:
+        if place_prefix not in REGION_DIRS:
+            raise ValueError(f"地域 {place_prefix} の置き場所が REGION_DIRS にありません")
+        return ROOT / "data" / "regions" / REGION_DIRS[place_prefix]
+    return ROOT / "data" / "countries" / place_prefix
+
+
 def write_series(series: Series) -> pathlib.Path:
-    country, name = series.id.split(".", 1)
-    # 世界の指標（place が WORLD）は data/world/、国の指標は data/countries/<国>/ に置く
-    base = ROOT / "data" / "world" if country == "world" else ROOT / "data" / "countries" / country
+    place_prefix, name = series.id.split(".", 1)
+    # 世界の指標は data/world/、国の指標は data/countries/<国>/、地域の指標は data/regions/<地域>/ に置く
+    base = series_dir(place_prefix)
     path = base / "indicators" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
