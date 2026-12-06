@@ -38,11 +38,48 @@ export const RateBracketTableSchema = z
     });
   });
 
+/**
+ * 金額を求める区分表の1段（給与所得控除・基礎控除など）。
+ * 入力の金額 x がこの段にあるとき、値は rate × x + amount。upTo の決まりは累進表と同じ。
+ * 例：給与所得控除「180万円超360万円以下は 収入金額×30%＋8万円」→ { upTo: 3600000, rate: 0.3, amount: 80000 }
+ */
+export const AmountBracketSchema = z.strictObject({
+  upTo: z.number().positive().nullable(),
+  rate: z.number().min(0).max(1),
+  amount: z.number(),
+});
+export type AmountBracket = z.infer<typeof AmountBracketSchema>;
+
+export const AmountBracketTableSchema = z
+  .array(AmountBracketSchema)
+  .min(1)
+  .superRefine((brackets, ctx) => {
+    brackets.forEach((bracket, index) => {
+      const isLast = index === brackets.length - 1;
+      if (isLast !== (bracket.upTo === null)) {
+        ctx.addIssue({
+          code: "custom",
+          path: [index, "upTo"],
+          message: "upTo が null（上限なし）なのは最後の段だけにしてください",
+        });
+      }
+      const previous = index > 0 ? brackets[index - 1] : undefined;
+      if (previous?.upTo != null && bracket.upTo !== null && bracket.upTo <= previous.upTo) {
+        ctx.addIssue({
+          code: "custom",
+          path: [index, "upTo"],
+          message: "区分表の upTo は昇順にしてください",
+        });
+      }
+    });
+  });
+
 export const RuleParamValueSchema = z.union([
   z.number(),
   z.string(),
   z.boolean(),
   RateBracketTableSchema,
+  AmountBracketTableSchema,
 ]);
 export type RuleParamValue = z.infer<typeof RuleParamValueSchema>;
 

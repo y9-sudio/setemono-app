@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
+import { CrossSectionTableSchema, type CrossSectionTable } from "./cross-section";
 import { IndicatorSeriesSchema } from "./indicator-series";
 import { InstitutionRuleTableSchema } from "./institution-rule";
 import { SaveDataSchema } from "./save-data";
@@ -9,6 +10,7 @@ import {
   testIndicatorSeries,
   testInstitutionRule,
   testSaveData,
+  testSourceRef,
   testSpilloverRule,
 } from "./test-fixtures";
 
@@ -169,6 +171,86 @@ describe("InstitutionRuleTableSchema", () => {
     const rule = { ...base, versions: [{ ...first, params: { rates: brokenRates } }] };
     const paths = issuePaths(InstitutionRuleTableSchema, rule);
     expect(paths).toContain("versions.0.params.rates.1.upTo");
+  });
+});
+
+describe("InstitutionRuleTableSchema の金額の区分表", () => {
+  it("給与所得控除のような区分表（rate × x + amount）を受け付ける", () => {
+    const base = testInstitutionRule({
+      paramUnits: { deduction: "円/年（収入は円/年）" },
+    });
+    const [first] = base.versions;
+    if (first === undefined) throw new Error("fixture");
+    const deduction = [
+      { upTo: 1_625_000, rate: 0, amount: 550_000 },
+      { upTo: 1_800_000, rate: 0.4, amount: -100_000 },
+      { upTo: null, rate: 0, amount: 1_950_000 },
+    ];
+    const rule = { ...base, versions: [{ ...first, params: { deduction } }] };
+    expect(InstitutionRuleTableSchema.safeParse(rule).success).toBe(true);
+  });
+
+  it("区分表の upTo が昇順でなければ弾かれる", () => {
+    const base = testInstitutionRule({ paramUnits: { deduction: "円/年" } });
+    const [first] = base.versions;
+    if (first === undefined) throw new Error("fixture");
+    const deduction = [
+      { upTo: 2_000_000, rate: 0, amount: 1 },
+      { upTo: 1_000_000, rate: 0, amount: 2 },
+      { upTo: null, rate: 0, amount: 3 },
+    ];
+    const rule = { ...base, versions: [{ ...first, params: { deduction } }] };
+    expect(issuePaths(InstitutionRuleTableSchema, rule).length).toBeGreaterThan(0);
+  });
+});
+
+function testCrossSection(overrides: Partial<CrossSectionTable> = {}): CrossSectionTable {
+  return {
+    id: "jp.test_table",
+    place: "JP",
+    title: "テスト用の表",
+    unit: "千円/年",
+    year: 2025,
+    kind: "fact",
+    dimensions: {
+      education: { title: "学歴", values: { high_school: "高校", university: "大学" } },
+      age: { title: "年齢", values: { "20_24": "20〜24歳" } },
+    },
+    rows: [
+      { dims: { education: "high_school", age: "20_24" }, value: 3000 },
+      { dims: { education: "university", age: "20_24" }, value: 3500 },
+    ],
+    sources: [testSourceRef()],
+    ...overrides,
+  };
+}
+
+describe("CrossSectionTableSchema", () => {
+  it("正しい断面の表は通る", () => {
+    expect(CrossSectionTableSchema.safeParse(testCrossSection()).success).toBe(true);
+  });
+
+  it("出典のない表は弾かれる（ルール1）", () => {
+    expect(issuePaths(CrossSectionTableSchema, testCrossSection({ sources: [] }))).toContain(
+      "sources",
+    );
+  });
+
+  it("軸の定義にない値や、軸の足りない行は弾かれる", () => {
+    const rows = [
+      { dims: { education: "graduate", age: "20_24" }, value: 1 },
+      { dims: { education: "university" }, value: 2 },
+    ];
+    const paths = issuePaths(CrossSectionTableSchema, testCrossSection({ rows }));
+    expect(paths).toContain("rows.0.dims.education");
+    expect(paths).toContain("rows.1.dims");
+  });
+
+  it("同じ軸の組み合わせの行が重複していれば弾かれる", () => {
+    const row = { dims: { education: "university", age: "20_24" }, value: 1 };
+    expect(issuePaths(CrossSectionTableSchema, testCrossSection({ rows: [row, row] }))).toContain(
+      "rows.1",
+    );
   });
 });
 
