@@ -1,4 +1,9 @@
-import type { Allocation, DataKind, InitialConditions } from "@toki/schema";
+import type { DataKind, InitialConditions } from "@toki/schema";
+import { EMPTY_PENSION_RECORD } from "../rules/payroll";
+import { LIFE_PARAMS } from "../life/params";
+import type { ProtagonistState } from "../life/types";
+
+export type { ProtagonistState } from "../life/types";
 
 /**
  * 指標の1年分の値。単位は指標の定義（IndicatorSeries.unit）に従う。
@@ -24,13 +29,6 @@ export interface RegionState extends LayerState {
   readonly deviation: number;
 }
 
-/** 主人公の状態（P4 で収入・資産・健康・家族・立場・影響力を足す）。 */
-export interface ProtagonistState {
-  readonly birthYear: number;
-  /** その年に実際に使った資源配分。null は「何もしない（既定の行動）」またはまだ生まれていない */
-  readonly allocation: Allocation | null;
-}
-
 /**
  * ゲームの状態。year は「最後に処理し終えた年」。
  * 状態は変更せず、毎年あたらしいオブジェクトを作る（参照の共有はよいが、書き換えはしない）。
@@ -51,7 +49,28 @@ export function createInitialState(initial: InitialConditions): GameState {
     world: { indicators: {} },
     countries: { JP: { indicators: {} }, US: { indicators: {} } },
     region: { place: initial.homePlace, indicators: {}, deviation: 0 },
-    protagonist: { birthYear: initial.birthYear, allocation: null },
+    protagonist: createUnbornProtagonist(initial.birthYear),
+  };
+}
+
+/** 生まれる前の主人公（能力は生まれたときの値）。 */
+export function createUnbornProtagonist(birthYear: number): ProtagonistState {
+  return {
+    birthYear,
+    allocation: null,
+    age: null,
+    stage: "unborn",
+    path: "undecided",
+    education: "none",
+    abilities: { ...LIFE_PARAMS.initial },
+    family: { married: false, marriedYear: null, childBirthYears: [] },
+    housing: "with_parents",
+    position: "resident",
+    savings: 0,
+    housingFund: 0,
+    pension: EMPTY_PENSION_RECORD,
+    incomeRecord: null,
+    money: null,
   };
 }
 

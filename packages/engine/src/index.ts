@@ -1,6 +1,7 @@
 export { deriveSeed, Rng, type RngState } from "./core/rng";
 export {
   createInitialState,
+  createUnbornProtagonist,
   isBorn,
   type GameState,
   type IndicatorValues,
@@ -64,3 +65,72 @@ export {
   type MacroRunOptions,
   type MacroRunYear,
 } from "./macro/run";
+export {
+  bracketAmount,
+  findVersion,
+  indexRules,
+  progressiveTax,
+  referenceDate,
+  ruleForYear,
+  RULES_FACT_THROUGH_YEAR,
+  type AppliedRule,
+  type RuleIndex,
+} from "./rules/lookup";
+export {
+  EMPTY_PENSION_RECORD,
+  employmentIncomeDeduction,
+  healthInsuranceRuleId,
+  incomeTax,
+  pensionBenefit,
+  residentTax,
+  RULE_IDS,
+  socialInsurance,
+  sumItems,
+  totalPay,
+  type IncomeTaxResult,
+  type MoneyItem,
+  type Pay,
+  type PensionBenefit,
+  type PensionRecord,
+  type PreviousYearIncome,
+  type SocialInsurance,
+} from "./rules/payroll";
+export { lifeCourse, type LifeCourse } from "./life/course";
+export { indicatorAt, LIFE_INDICATORS, livingCostBase, type LivingCostBase } from "./life/economy";
+export {
+  councilWinProbability,
+  effort,
+  LIFE_EVENT_IDS,
+  LIFE_EVENT_LABELS_JA,
+  LIFE_EVENT_RULES,
+  universityPassProbability,
+} from "./life/events";
+export {
+  DEFAULT_ALLOCATIONS,
+  LIFE_PARAMS,
+  LIFE_RULE_EXPLANATIONS,
+  type ExplainedRule,
+} from "./life/params";
+export {
+  defaultAllocation,
+  takeYearTurn,
+  type AllocationSource,
+  type YearAllocation,
+} from "./life/turn";
+export {
+  EDUCATION_LABELS_JA,
+  HOUSING_LABELS_JA,
+  LIFE_STAGE_LABELS_JA,
+  POSITION_LABELS_JA,
+  type Abilities,
+  type CareerPath,
+  type CategoryAmounts,
+  type EducationLevel,
+  type Family,
+  type HousingStatus,
+  type LifeStage,
+  type Position,
+  type YearMoney,
+} from "./life/types";
+export { householdSize, rulesOf } from "./life/update";
+export { averageEarnings, EARNINGS_TABLE_ID, skillFactor } from "./life/wages";

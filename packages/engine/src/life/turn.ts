@@ -1,21 +1,59 @@
 import type { Allocation, TurnChoice } from "@toki/schema";
 import { SimulationInputError } from "../core/context";
-import { isBorn, type GameState } from "../core/state";
+import type { GameState } from "../core/state";
+import type { LifeCourse } from "./course";
+import { DEFAULT_ALLOCATIONS, LIFE_PARAMS } from "./params";
+import type { LifeStage } from "./types";
+
+/** その年の配分がどこから来たか。player：選択の履歴 / default：既定の配分 / none：配分しない年 */
+export type AllocationSource = "player" | "default" | "none";
+
+export interface YearAllocation {
+  readonly allocation: Allocation | null;
+  readonly source: AllocationSource;
+}
+
+/** 段階ごとの既定の配分。配分しない段階（生まれる前・子ども）は null。 */
+export function defaultAllocation(stage: LifeStage): Allocation | null {
+  switch (stage) {
+    case "unborn":
+    case "child":
+      return null;
+    case "high_school":
+    case "university":
+      return DEFAULT_ALLOCATIONS.student;
+    case "working":
+      return DEFAULT_ALLOCATIONS.working;
+    case "unemployed":
+      return DEFAULT_ALLOCATIONS.unemployed;
+    case "retired":
+      return DEFAULT_ALLOCATIONS.retired;
+  }
+}
 
 /**
  * 手順5：主人公の年ターン。資源（時間・お金・体力）を7分類に配分する（D5・D6）。
- * 選択の記録がない年は「何もしない（既定の行動）」として null を返す。
- *
- * P0 では枠だけ。既定の行動の中身は P4、ズームイン画面への移行は P5 で実装する。
+ * 選択の記録がない年は、その段階の既定の配分を使う。資源を配分できるのは15歳から。
+ * ズームイン画面への移行は P5 で実装する。
  */
 export function takeYearTurn(
   state: GameState,
   year: number,
   choice: TurnChoice | undefined,
-): Allocation | null {
-  const allocation = choice?.allocation ?? null;
-  if (allocation !== null && !isBorn(state, year)) {
-    throw new SimulationInputError(`${year}年は主人公が生まれる前なので、資源を配分できません`);
+  course: LifeCourse,
+): YearAllocation {
+  const allocation = choice?.allocation;
+  const age = year - state.protagonist.birthYear;
+  if (allocation !== undefined && age < LIFE_PARAMS.stages.allocationAge) {
+    throw new SimulationInputError(
+      age < 0
+        ? `${year}年は主人公が生まれる前なので、資源を配分できません`
+        : `${year}年の主人公は${age}歳で、資源を配分できるのは${LIFE_PARAMS.stages.allocationAge}歳からです`,
+    );
   }
-  return allocation;
+  if (allocation !== undefined) return { allocation, source: "player" };
+  const fallback = defaultAllocation(course.stage);
+  return fallback === null
+    ? { allocation: null, source: "none" }
+    : { allocation: fallback, source: "default" };
 }

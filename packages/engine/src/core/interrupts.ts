@@ -8,14 +8,17 @@ export interface FiredEvent {
   readonly id: string;
   /** history：歴史的出来事（事実カード） / life：人生の節目 */
   readonly origin: "history" | "life";
-  /** 選んだ選択肢のID。選択肢がない、または回答の記録がないときは null */
+  /** 選択の履歴にある回答（選んだ選択肢のID）。選択肢がない、または回答の記録がないときは null */
   readonly response: string | null;
+  /** 実際に使った選択肢。回答がなければ既定の選び方（人生の節目）。選択肢がなければ null */
+  readonly appliedOption: string | null;
 }
 
 interface DetectedEvent {
   readonly id: string;
   readonly origin: FiredEvent["origin"];
   readonly optionIds: readonly string[];
+  readonly defaultOption: string | null;
 }
 
 /** ロケールに左右されない並べ替え（UTF-16 コード単位の順）。 */
@@ -47,12 +50,13 @@ function detectInterrupts(state: GameState, year: number, ctx: SimulationContext
       id: card.id,
       origin: "history" as const,
       optionIds: card.choices?.options.map((option) => option.id) ?? [],
+      defaultOption: null,
     }));
 
   const life = ctx.lifeEventRules
     .toSorted(compareIds)
     .filter((rule) => {
-      const probability = rule.probability(state, year);
+      const probability = rule.probability(state, year, ctx);
       if (!(probability >= 0 && probability <= 1)) {
         throw new SimulationInputError(
           `人生の節目 ${rule.id} の確率が 0〜1 の範囲外です（${year}年: ${probability}）`,
@@ -60,7 +64,16 @@ function detectInterrupts(state: GameState, year: number, ctx: SimulationContext
       }
       return Rng.forStream(ctx.seed, year, "life-event", rule.id).chance(probability);
     })
-    .map((rule) => ({ id: rule.id, origin: "life" as const, optionIds: [] }));
+    .map((rule) => {
+      const optionIds = rule.optionIds ?? [];
+      const defaultOption = rule.defaultOption?.(state, year, ctx) ?? null;
+      if (defaultOption !== null && !optionIds.includes(defaultOption)) {
+        throw new SimulationInputError(
+          `人生の節目 ${rule.id} の既定の選択肢 ${defaultOption} が選択肢にありません`,
+        );
+      }
+      return { id: rule.id, origin: "life" as const, optionIds, defaultOption };
+    });
 
   return [...history, ...life];
 }
@@ -80,14 +93,21 @@ function attachResponses(
   );
   const fired = detected.map((event): FiredEvent => {
     const optionId = pending.get(event.id);
-    if (optionId === undefined) return { id: event.id, origin: event.origin, response: null };
+    if (optionId === undefined) {
+      return {
+        id: event.id,
+        origin: event.origin,
+        response: null,
+        appliedOption: event.defaultOption,
+      };
+    }
     if (!event.optionIds.includes(optionId)) {
       throw new SimulationInputError(
         `${year}年のイベント ${event.id} に選択肢 ${optionId} はありません`,
       );
     }
     pending.delete(event.id);
-    return { id: event.id, origin: event.origin, response: optionId };
+    return { id: event.id, origin: event.origin, response: optionId, appliedOption: optionId };
   });
   const [unmatched] = pending.keys();
   if (unmatched !== undefined) {

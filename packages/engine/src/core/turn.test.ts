@@ -26,7 +26,13 @@ describe("runTurn", () => {
     const snapshot = JSON.stringify(before);
     const { state, log } = runTurn(before, ctx, undefined);
     expect(state.year).toBe(1960);
-    expect(log).toStrictEqual({ year: 1960, events: [], allocation: null, comparisons: [] });
+    expect(log).toStrictEqual({
+      year: 1960,
+      events: [],
+      allocation: null,
+      allocationSource: "none",
+      comparisons: [],
+    });
     expect(JSON.stringify(before)).toBe(snapshot);
   });
 
@@ -37,7 +43,7 @@ describe("runTurn", () => {
     const prev = { ...createInitialState(ctx.initial), year: 1994 };
     const choice = { year: 1995, eventResponses: [{ eventId: "test-event", optionId: "move" }] };
     expect(runTurn(prev, ctx, choice).log.events).toStrictEqual([
-      { id: "test-event", origin: "history", response: "move" },
+      { id: "test-event", origin: "history", response: "move", appliedOption: "move" },
     ]);
   });
 

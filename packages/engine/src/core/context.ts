@@ -1,14 +1,25 @@
-import type { EventCard, IndicatorSeries, InitialConditions } from "@toki/schema";
+import type {
+  CrossSectionTable,
+  EventCard,
+  IndicatorSeries,
+  InitialConditions,
+  InstitutionRuleTable,
+} from "@toki/schema";
 import type { GameState } from "./state";
 
 /**
- * 人生の節目（割り込みイベント）の発生規則。P4 で中身を足す。
+ * 人生の節目（割り込みイベント）の発生規則。
  * probability は状態から決定論的に計算すること（乱数はエンジンが用途別の系列から引く）。
+ * state は前の年を処理し終えた状態に、その年の手順1〜3（世界・国・地域の更新）を加えたもの。
  */
 export interface LifeEventRule {
   readonly id: string;
   /** その年に発生する確率（0〜1） */
-  probability(state: GameState, year: number): number;
+  probability(state: GameState, year: number, ctx: SimulationContext): number;
+  /** 選べる選択肢のID（省略時は選択肢なし） */
+  readonly optionIds?: readonly string[];
+  /** 選択の履歴に回答がないときに使う選択肢（optionIds のどれか） */
+  defaultOption?(state: GameState, year: number, ctx: SimulationContext): string;
 }
 
 /** シミュレーションに読み込むデータ一式。 */
@@ -18,6 +29,10 @@ export interface WorldData {
   readonly eventCards: readonly EventCard[];
   /** 指標の時系列（世界・国・地域）。省略時は空 */
   readonly indicators?: readonly IndicatorSeries[];
+  /** 年度別の制度（税・社会保険など）。省略時は空（その計算は「制度データなし」になる） */
+  readonly rules?: readonly InstitutionRuleTable[];
+  /** 断面の表（年齢・学歴別の年収など）。省略時は空 */
+  readonly tables?: readonly CrossSectionTable[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */

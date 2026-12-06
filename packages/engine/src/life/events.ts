@@ -1,0 +1,204 @@
+import type { Allocation, LifeCategory } from "@toki/schema";
+import type { LifeEventRule } from "../core/context";
+import type { GameState } from "../core/state";
+import { indicatorAt, LIFE_INDICATORS } from "./economy";
+import { LIFE_PARAMS } from "./params";
+
+/**
+ * 人生の節目（割り込みイベント）の規則（手順4）。起きる確率はゲームの決まり（params.ts）で、
+ * 失業だけはその年の完全失業率（統計）をもとにする。選択肢のある節目は、回答がなければ既定の選び方をする。
+ * 確率は前の年を終えた主人公の状態（年齢はその年の満年齢）から計算する。
+ */
+
+export const LIFE_EVENT_IDS = {
+  careerPath: "life-career-path",
+  marriage: "life-marriage",
+  childBirth: "life-child-birth",
+  jobLoss: "life-job-loss",
+  illness: "life-illness",
+  neighborhoodRole: "life-neighborhood-role",
+  councilElection: "life-council-election",
+} as const;
+
+export const LIFE_EVENT_LABELS_JA: Readonly<
+  Record<string, { title: string; options: Readonly<Record<string, string>> }>
+> = {
+  [LIFE_EVENT_IDS.careerPath]: {
+    title: "進路を決める（18歳）",
+    options: { university: "大学を受験する", work: "就職する" },
+  },
+  [LIFE_EVENT_IDS.marriage]: {
+    title: "結婚の機会",
+    options: { marry: "結婚する", decline: "今はしない" },
+  },
+  [LIFE_EVENT_IDS.childBirth]: {
+    title: "子どもを持つか考える",
+    options: { have: "子どもを持つ", wait: "今は持たない" },
+  },
+  [LIFE_EVENT_IDS.jobLoss]: { title: "失業", options: {} },
+  [LIFE_EVENT_IDS.illness]: {
+    title: "病気",
+    options: { treat: "治療する（お金がかかる）", rest: "仕事を休んで養生する（収入が減る）" },
+  },
+  [LIFE_EVENT_IDS.neighborhoodRole]: {
+    title: "自治会の役員を頼まれる",
+    options: { accept: "引き受ける", decline: "断る" },
+  },
+  [LIFE_EVENT_IDS.councilElection]: {
+    title: "市議会議員選挙に出ないかと誘われる",
+    options: { run: "立候補する", not_run: "立候補しない" },
+  },
+};
+
+function ageIn(state: GameState, year: number): number {
+  return year - state.protagonist.birthYear;
+}
+
+/** ある分類への努力（0〜1）：時間と体力の配分の加重平均。配分のない年は 0。 */
+export function effort(allocation: Allocation | null, category: LifeCategory): number {
+  if (allocation === null) return 0;
+  const { timeWeight } = LIFE_PARAMS.growth;
+  return (
+    (timeWeight * allocation.time[category] + (1 - timeWeight) * allocation.stamina[category]) / 100
+  );
+}
+
+function familyFactor(state: GameState): number {
+  const { familyEffortLow, familyEffortSlope } = LIFE_PARAMS.events;
+  return familyEffortLow + familyEffortSlope * effort(state.protagonist.allocation, "family");
+}
+
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
+function isWorkingAge(state: GameState, year: number): boolean {
+  const stage = state.protagonist.stage;
+  return (
+    (stage === "working" || stage === "unemployed") &&
+    ageIn(state, year) < LIFE_PARAMS.stages.retirementAge
+  );
+}
+
+function isCivicAge(state: GameState, year: number): boolean {
+  const age = ageIn(state, year);
+  return age >= LIFE_PARAMS.events.civicMinAge && age <= LIFE_PARAMS.events.civicMaxAge;
+}
+
+const careerPath: LifeEventRule = {
+  id: LIFE_EVENT_IDS.careerPath,
+  optionIds: ["university", "work"],
+  probability: (state, year) =>
+    ageIn(state, year) === LIFE_PARAMS.stages.decisionAge && state.protagonist.path === "undecided"
+      ? 1
+      : 0,
+  defaultOption: (state) =>
+    state.protagonist.abilities.study >= LIFE_PARAMS.events.universityDefaultStudy
+      ? "university"
+      : "work",
+};
+
+const marriage: LifeEventRule = {
+  id: LIFE_EVENT_IDS.marriage,
+  optionIds: ["marry", "decline"],
+  probability: (state, year) => {
+    if (state.protagonist.family.married) return 0;
+    const age = ageIn(state, year);
+    const band = LIFE_PARAMS.events.marriageBase.find((b) => age >= b.fromAge && age <= b.toAge);
+    return band === undefined ? 0 : clamp01(band.probability * familyFactor(state));
+  },
+  defaultOption: () => "marry",
+};
+
+const childBirth: LifeEventRule = {
+  id: LIFE_EVENT_IDS.childBirth,
+  optionIds: ["have", "wait"],
+  probability: (state, year) => {
+    const { family } = state.protagonist;
+    const age = ageIn(state, year);
+    const { childFromAge, childToAge, childBase } = LIFE_PARAMS.events;
+    if (!family.married || family.childBirthYears.length >= LIFE_PARAMS.household.maxChildren)
+      return 0;
+    if (age < childFromAge || age > childToAge) return 0;
+    return clamp01(childBase * familyFactor(state));
+  },
+  defaultOption: () => "have",
+};
+
+const jobLoss: LifeEventRule = {
+  id: LIFE_EVENT_IDS.jobLoss,
+  probability: (state, year, ctx) => {
+    if (!isWorkingAge(state, year) || state.protagonist.stage !== "working") return 0;
+    const rate = indicatorAt(ctx, LIFE_INDICATORS.unemploymentRate, year, "level", state);
+    if (rate === undefined) return 0;
+    const { jobLossSkillHigh, jobLossSkillSlope } = LIFE_PARAMS.events;
+    return clamp01(
+      (rate.value / 100) *
+        (jobLossSkillHigh - (jobLossSkillSlope * state.protagonist.abilities.work) / 100),
+    );
+  },
+};
+
+const illness: LifeEventRule = {
+  id: LIFE_EVENT_IDS.illness,
+  optionIds: ["treat", "rest"],
+  probability: (state, year) => {
+    const age = ageIn(state, year);
+    if (age < LIFE_PARAMS.stages.highSchoolAge) return 0;
+    const e = LIFE_PARAMS.events;
+    return clamp01(
+      e.illnessBase +
+        Math.max(0, e.illnessHealthThreshold - state.protagonist.abilities.health) /
+          e.illnessHealthDivisor +
+        Math.max(0, age - e.illnessAgeFrom) * e.illnessAgePerYear,
+    );
+  },
+  defaultOption: () => "treat",
+};
+
+const neighborhoodRole: LifeEventRule = {
+  id: LIFE_EVENT_IDS.neighborhoodRole,
+  optionIds: ["accept", "decline"],
+  probability: (state, year) =>
+    state.protagonist.position === "resident" &&
+    isCivicAge(state, year) &&
+    state.protagonist.abilities.influence >= LIFE_PARAMS.events.neighborhoodRoleInfluence
+      ? LIFE_PARAMS.events.neighborhoodRoleProbability
+      : 0,
+  defaultOption: () => "accept",
+};
+
+const councilElection: LifeEventRule = {
+  id: LIFE_EVENT_IDS.councilElection,
+  optionIds: ["run", "not_run"],
+  probability: (state, year) =>
+    state.protagonist.position === "neighborhood_officer" &&
+    isCivicAge(state, year) &&
+    state.protagonist.abilities.influence >= LIFE_PARAMS.events.councilElectionInfluence
+      ? LIFE_PARAMS.events.councilElectionProbability
+      : 0,
+  defaultOption: () => "not_run",
+};
+
+/** 人生モデルの節目の規則（標準）。 */
+export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
+  careerPath,
+  marriage,
+  childBirth,
+  jobLoss,
+  illness,
+  neighborhoodRole,
+  councilElection,
+];
+
+/** 大学に合格する確率（学力から。ゲームの決まり）。 */
+export function universityPassProbability(study: number): number {
+  const { universityPassOffset, universityPassRange } = LIFE_PARAMS.events;
+  return clamp01((study - universityPassOffset) / universityPassRange);
+}
+
+/** 市議会議員選挙に当選する確率（影響力から。ゲームの決まり）。 */
+export function councilWinProbability(influence: number): number {
+  const { councilWinOffset, councilWinRange } = LIFE_PARAMS.events;
+  return clamp01((influence - councilWinOffset) / councilWinRange);
+}

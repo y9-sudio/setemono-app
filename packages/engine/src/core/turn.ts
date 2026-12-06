@@ -1,6 +1,7 @@
 import type { Allocation, TurnChoice } from "@toki/schema";
 import { compareWithMajority, type MajorityComparison } from "../life/majority";
-import { takeYearTurn } from "../life/turn";
+import { lifeCourse } from "../life/course";
+import { takeYearTurn, type AllocationSource } from "../life/turn";
 import { updateProtagonist } from "../life/update";
 import { updateWorldAndCountries } from "../macro/update";
 import { updateRegion } from "../region/update";
@@ -13,8 +14,10 @@ import type { GameState } from "./state";
 export interface YearLog {
   readonly year: number;
   readonly events: readonly FiredEvent[];
-  /** その年の資源配分。null は「何もしない（既定の行動）」 */
+  /** その年の資源配分。null は配分しない年（生まれる前・子ども） */
   readonly allocation: Allocation | null;
+  /** 配分がどこから来たか（選択の履歴・既定の配分・配分なし） */
+  readonly allocationSource: AllocationSource;
   readonly comparisons: readonly MajorityComparison[];
 }
 
@@ -45,12 +48,13 @@ export function runTurn(
   state = updateRegion(state, year, ctx);
   // 4. 割り込みイベントの判定
   const events = resolveInterrupts(state, year, ctx, choice);
-  // 5. 主人公の年ターン（資源配分）
-  const allocation = takeYearTurn(state, year, choice);
+  // 5. 主人公の年ターン（資源配分）。段階（年齢・進路・失業）はその年の節目から決まる
+  const course = lifeCourse(state.protagonist, year, events, ctx);
+  const { allocation, source } = takeYearTurn(state, year, choice, course);
   // 6. 主人公の状態を更新
-  state = { ...updateProtagonist(state, year, allocation, events), year };
+  state = { ...updateProtagonist(state, year, course, allocation, events, ctx), year };
   // 7. 多数派との比較を計算し、年次ログに記録
   const comparisons = compareWithMajority(state, year, ctx);
 
-  return { state, log: { year, events, allocation, comparisons } };
+  return { state, log: { year, events, allocation, allocationSource: source, comparisons } };
 }

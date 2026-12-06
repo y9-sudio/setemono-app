@@ -5,6 +5,7 @@ import {
   type SimulationContext,
   type WorldData,
 } from "./context";
+import { LIFE_EVENT_RULES } from "../life/events";
 import { createInitialState, type GameState } from "./state";
 import { runTurn, type YearLog } from "./turn";
 
@@ -12,7 +13,7 @@ import { runTurn, type YearLog } from "./turn";
  * エンジンの版。計算結果が変わる変更をしたら上げる。
  * セーブデータに記録し、読み込み時に照合する。
  */
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.2.0";
 
 export interface SimulationInput {
   readonly initial: InitialConditions;
@@ -21,7 +22,7 @@ export interface SimulationInput {
 }
 
 export interface SimulationOptions {
-  /** 人生の節目の規則（既定は空。P4 で足す） */
+  /** 人生の節目の規則（既定は人生モデルの標準の規則 LIFE_EVENT_RULES） */
   readonly lifeEventRules?: readonly LifeEventRule[];
 }
 
@@ -66,10 +67,12 @@ export function runSimulation(
   data: WorldData,
   options: SimulationOptions = {},
 ): YearRecord[] {
-  const lifeEventRules = options.lifeEventRules ?? [];
+  const lifeEventRules = options.lifeEventRules ?? LIFE_EVENT_RULES;
   assertUniqueIds(data.eventCards, "事実カード");
   assertUniqueIds(data.indicators ?? [], "指標の時系列");
   assertUniqueIds(lifeEventRules, "人生の節目の規則");
+  assertUniqueIds(data.rules ?? [], "制度");
+  assertUniqueIds(data.tables ?? [], "断面の表");
   const choicesByYear = indexChoicesByYear(input);
   const ctx: SimulationContext = { initial: input.initial, seed: input.seed, data, lifeEventRules };
 

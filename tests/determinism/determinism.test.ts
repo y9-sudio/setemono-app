@@ -58,8 +58,9 @@ describe("決定論", () => {
       id: "test-1995-fixture-event",
       origin: "history",
       response: "stay",
+      appliedOption: "stay",
     });
-    expect(first.filter((r) => r.log.allocation !== null)).toHaveLength(4);
+    expect(first.filter((r) => r.log.allocationSource === "player")).toHaveLength(4);
   });
 
   it("別の入力で走らせたあとでも結果は変わらない（隠れた共有状態がない）", () => {
