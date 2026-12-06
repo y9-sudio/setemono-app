@@ -1,0 +1,78 @@
+import {
+  ALLOCATION_TOTAL,
+  LIFE_CATEGORIES,
+  type Allocation,
+  type CategoryShares,
+  type TurnChoice,
+} from "@toki/schema";
+
+/**
+ * 選択の履歴（TurnChoice[]）を画面の操作で書き換える関数。履歴は年の昇順で、何もしない年は記録しない。
+ *
+ * ある年の選択を変えると、その後の年に起きる節目が変わりうる。起きなくなった節目への回答が
+ * 残るとエンジンが例外にするので、変えた年より後の節目への回答は消す（配分は残す）。
+ */
+
+function normalize(choices: readonly TurnChoice[]): TurnChoice[] {
+  return choices
+    .filter((choice) => choice.allocation !== undefined || (choice.eventResponses ?? []).length > 0)
+    .toSorted((a, b) => a.year - b.year);
+}
+
+function dropLaterResponses(choices: readonly TurnChoice[], year: number): TurnChoice[] {
+  return choices.map((choice) => {
+    if (choice.year <= year || choice.eventResponses === undefined) return choice;
+    const { eventResponses: _dropped, ...rest } = choice;
+    return rest;
+  });
+}
+
+function update(
+  choices: readonly TurnChoice[],
+  year: number,
+  change: (current: TurnChoice) => TurnChoice,
+): TurnChoice[] {
+  const current = choices.find((choice) => choice.year === year) ?? { year };
+  const others = choices.filter((choice) => choice.year !== year);
+  return normalize(dropLaterResponses([...others, change(current)], year));
+}
+
+/** その年の配分を記録する（undefined なら記録を消して既定の配分に戻す）。 */
+export function setAllocation(
+  choices: readonly TurnChoice[],
+  year: number,
+  allocation: Allocation | undefined,
+): TurnChoice[] {
+  return update(choices, year, (current) => {
+    const { allocation: _old, ...rest } = current;
+    return allocation === undefined ? rest : { ...rest, allocation };
+  });
+}
+
+/** その年の節目への回答を記録する。 */
+export function setEventResponse(
+  choices: readonly TurnChoice[],
+  year: number,
+  eventId: string,
+  optionId: string,
+): TurnChoice[] {
+  return update(choices, year, (current) => ({
+    ...current,
+    eventResponses: [
+      ...(current.eventResponses ?? []).filter((response) => response.eventId !== eventId),
+      { eventId, optionId },
+    ],
+  }));
+}
+
+export function sharesTotal(shares: CategoryShares): number {
+  return LIFE_CATEGORIES.reduce((sum, category) => sum + shares[category], 0);
+}
+
+export function isCompleteAllocation(allocation: Allocation): boolean {
+  return (
+    sharesTotal(allocation.time) === ALLOCATION_TOTAL &&
+    sharesTotal(allocation.money) === ALLOCATION_TOTAL &&
+    sharesTotal(allocation.stamina) === ALLOCATION_TOTAL
+  );
+}

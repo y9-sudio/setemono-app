@@ -1,0 +1,66 @@
+import {
+  EDUCATION_LABELS_JA,
+  HOUSING_LABELS_JA,
+  householdSize,
+  LIFE_STAGE_LABELS_JA,
+  POSITION_LABELS_JA,
+  type ProtagonistState,
+} from "@toki/engine";
+import { GameRuleBadge } from "./badges";
+import { yen } from "./format";
+
+const ABILITY_LABELS = {
+  health: "健康",
+  study: "学力",
+  work: "仕事の力",
+  influence: "地域での影響力",
+} as const;
+
+/** 主人公の状態（年齢・段階・家族・立場・能力・貯金）。 */
+export function StatusPanel({
+  protagonist,
+  year,
+}: {
+  readonly protagonist: ProtagonistState;
+  readonly year: number;
+}) {
+  const p = protagonist;
+  if (p.age === null) return <p>まだ生まれていません。</p>;
+  const children = p.family.childBirthYears.length;
+  return (
+    <section className="panel">
+      <h2>
+        {year}年 ・ {p.age}歳 ・ {LIFE_STAGE_LABELS_JA[p.stage]}
+      </h2>
+      <dl className="facts">
+        <dt>学歴</dt>
+        <dd>{EDUCATION_LABELS_JA[p.education]}</dd>
+        <dt>住まい</dt>
+        <dd>{HOUSING_LABELS_JA[p.housing]}</dd>
+        <dt>家族</dt>
+        <dd>
+          {p.family.married ? `配偶者あり（${p.family.marriedYear ?? ""}年に結婚）` : "独身"}
+          {children > 0 && `、子ども${children}人`}（世帯 {householdSize(p.family, year)}人）
+        </dd>
+        <dt>立場</dt>
+        <dd>{POSITION_LABELS_JA[p.position]}</dd>
+        <dt>貯金</dt>
+        <dd className={p.savings < 0 ? "negative" : ""}>{yen(p.savings)}</dd>
+        <dt>住宅資金</dt>
+        <dd>{yen(p.housingFund)}</dd>
+      </dl>
+      <h3>
+        能力 <GameRuleBadge />
+      </h3>
+      <ul className="abilities">
+        {(Object.keys(ABILITY_LABELS) as (keyof typeof ABILITY_LABELS)[]).map((key) => (
+          <li key={key}>
+            <span>{ABILITY_LABELS[key]}</span>
+            <meter min={0} max={100} value={p.abilities[key]} />
+            <span>{Math.round(p.abilities[key])}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

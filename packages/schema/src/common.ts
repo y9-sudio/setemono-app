@@ -97,6 +97,15 @@ export const DataKindSchema = z.enum([
 ]);
 export type DataKind = z.infer<typeof DataKindSchema>;
 
+/** 画面に出すデータの種類の名前（ルール2：UI でも区別して表示する）。 */
+export const DATA_KIND_LABELS_JA: Readonly<Record<DataKind, string>> = {
+  fact: "史実",
+  projection: "公式推計",
+  extrapolation: "推計の期間外を延長",
+  scenario: "シナリオ",
+  counterfactual: "改変世界",
+};
+
 /** データの整備状況。todo は出典や内容の確認が済んでいないもの（ゲームでは使わない）。 */
 export const DataStatusSchema = z.enum(["ok", "todo"]);
 export type DataStatus = z.infer<typeof DataStatusSchema>;

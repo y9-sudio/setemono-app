@@ -1,0 +1,50 @@
+import { LIFE_EVENT_LABELS_JA, LIFE_STAGE_LABELS_JA, type YearRecord } from "@toki/engine";
+import type { EventCard } from "@toki/schema";
+
+/** 年表：節目や出来事のあった年の一覧。クリックでその年を表示する。 */
+export function YearLogList({
+  records,
+  cards,
+  selectedYear,
+  onSelect,
+}: {
+  readonly records: readonly YearRecord[];
+  readonly cards: ReadonlyMap<string, EventCard>;
+  readonly selectedYear: number;
+  readonly onSelect: (year: number) => void;
+}) {
+  const rows = records.filter((record) => record.log.events.length > 0);
+  return (
+    <section className="panel">
+      <h2>年表</h2>
+      <ol className="timeline">
+        {rows.map((record) => (
+          <li key={record.year} className={record.year === selectedYear ? "selected" : ""}>
+            <button
+              type="button"
+              onClick={() => {
+                onSelect(record.year);
+              }}
+            >
+              {record.year}年
+              {record.state.protagonist.age !== null &&
+                `（${record.state.protagonist.age}歳・${LIFE_STAGE_LABELS_JA[record.state.protagonist.stage]}）`}
+            </button>
+            ：
+            {record.log.events
+              .map((event) => {
+                if (event.origin === "history") return cards.get(event.id)?.title ?? event.id;
+                const label = LIFE_EVENT_LABELS_JA[event.id];
+                const option =
+                  event.appliedOption === null
+                    ? ""
+                    : `→${label?.options[event.appliedOption] ?? event.appliedOption}`;
+                return `${label?.title ?? event.id}${option}`;
+              })
+              .join("、")}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
