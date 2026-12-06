@@ -53,6 +53,8 @@ def html_text(body: bytes) -> str:
     text = re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)
     # HTML のコメント（<!-- ... -->）の中は画面に出ないので、根拠に使わない
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    # 画像の代替テキスト（alt）は画面の文字として読める（計算式を画像で示すページがある）
+    text = re.sub(r'<img\b[^>]*?\balt="([^"]*)"[^>]*>', r"\n\1\n", text, flags=re.I)
     text = re.sub(r"<(br|/p|/tr|/li|/h\d|/div|/td|/th)\b[^>]*>", "\n", text, flags=re.I)
     return html.unescape(re.sub(r"<[^>]+>", "", text))
 

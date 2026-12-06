@@ -6,6 +6,7 @@ e-Stat の「一般労働者 産業大分類」第1表「学歴、年齢階級�
 
 年収（千円/年）＝ きまって支給する現金給与額（6月分、千円）× 12 ＋ 年間賞与その他特別給与額（前年1年間、千円）。
 この組み合わせ方は人生モデルの計算のしかたで、表の値そのものではない（表の note に書く）。
+2003年3月までの厚生年金保険料は賞与にかからなかったので、「毎月の給与×12」と「賞与」を別の行（component）で持つ。
 e-Stat のファイルのダウンロード URL から取る。スクレイピングはしない。
 """
 
@@ -73,6 +74,11 @@ AGE_TITLES = {
     "70_plus": "70歳以上",
 }
 
+COMPONENT_TITLES = {
+    "scheduled": "きまって支給する現金給与額×12",
+    "bonus": "年間賞与その他特別給与額",
+}
+
 # 列（0始まり）：2 区分、3 年齢、7 きまって支給する現金給与額（千円）、9 年間賞与その他特別給与額（千円）
 LABEL_COL, MONTHLY_COL, BONUS_COL = 2, 7, 9
 
@@ -114,12 +120,13 @@ def build_tables() -> list[dict[str, Any]]:
         monthly, bonus = row[MONTHLY_COL], row[BONUS_COL]
         if not isinstance(monthly, (int, float)) or not isinstance(bonus, (int, float)):
             continue  # 「-」（該当者なし）
-        out_rows.append(
-            {
-                "dims": {"education": education, "age": AGE_LABELS[key]},
-                "value": round_value(float(monthly) * 12 + float(bonus), 1),
-            }
-        )
+        for component, value in (("scheduled", float(monthly) * 12), ("bonus", float(bonus))):
+            out_rows.append(
+                {
+                    "dims": {"education": education, "age": AGE_LABELS[key], "component": component},
+                    "value": round_value(value, 1),
+                }
+            )
 
     if seen_sections != set(EDUCATION_TITLES):
         raise ValueError(f"学歴の区分がそろっていません: {sorted(seen_sections)}")
@@ -135,6 +142,7 @@ def build_tables() -> list[dict[str, Any]]:
             "dimensions": {
                 "education": {"title": "学歴", "values": EDUCATION_TITLES},
                 "age": {"title": "年齢階級", "values": AGE_TITLES},
+                "component": {"title": "内訳", "values": COMPONENT_TITLES},
             },
             "rows": out_rows,
             "sources": [
@@ -146,8 +154,8 @@ def build_tables() -> list[dict[str, Any]]:
                 )
             ],
             "note": (
-                "年収は「きまって支給する現金給与額（6月分）× 12 ＋ 年間賞与その他特別給与額（前年1年間）」で計算した値"
-                "（人生モデルの計算のしかた。表に年収の欄はない）。一般労働者（短時間労働者を除く）。"
+                "年収は「きまって支給する現金給与額（6月分）× 12」（scheduled）と「年間賞与その他特別給与額（前年1年間）」"
+                "（bonus）の合計（人生モデルの計算のしかた。表に年収の欄はない。×12 も計算）。一般労働者（短時間労働者を除く）。"
                 "19歳以下の大学・大学院卒など、該当者のいない組み合わせは行がない。"
             ),
         }

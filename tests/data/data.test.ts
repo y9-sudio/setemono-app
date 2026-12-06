@@ -131,6 +131,7 @@ const P4_RULES = [
   "jp.employment_insurance",
   "jp.welfare_pension_insurance",
   "jp-28.health_insurance",
+  "jp.old_age_pension",
 ] as const;
 
 /** P4 の断面の表（scripts/build_tables.py）。 */

@@ -703,6 +703,67 @@ def health_insurance_hyogo() -> Table:
 
 
 # ---------------------------------------------------------------------------
+# 年金の受け取り額（老齢基礎年金・老齢厚生年金の報酬比例部分）
+# ---------------------------------------------------------------------------
+
+NENKIN_BASIC = "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html"
+NENKIN_HOSHUHIREI = "https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html"
+
+OLD_AGE_PENSION = Table(
+    id="jp.old_age_pension",
+    place="JP",
+    category="social_insurance",
+    title="老齢年金の年金額の計算（老齢基礎年金の満額・報酬比例部分の給付乗率）",
+    param_units={
+        "basic_full_amount": "円/年",
+        "basic_full_months": "月",
+        "accrual_rate_before_2003_04": "割合（平均標準報酬月額に対して、加入1か月あたり）",
+        "accrual_rate_from_2003_04": "割合（平均標準報酬額に対して、加入1か月あたり）",
+    },
+    versions=[
+        Version(
+            "2026-04-01",
+            {
+                "basic_full_amount": 847_300,
+                "basic_full_months": 480,
+                "accrual_rate_before_2003_04": 0.007125,
+                "accrual_rate_from_2003_04": 0.005481,
+            },
+            (
+                Evidence(
+                    NENKIN,
+                    NENKIN_BASIC,
+                    "日本年金機構「老齢基礎年金の受給要件・支給開始時期・年金額」の「年金額（令和8年4月分から）」"
+                    "（計算式は画像の代替テキスト）",
+                    (
+                        "年金額（令和8年4月分から）",
+                        "昭和31年4月2日以後生まれの方",
+                        "847,300円（※）×（保険料納付月数",
+                        "÷（40年（加入可能年数）×12月）",
+                    ),
+                ),
+                Evidence(
+                    NENKIN,
+                    NENKIN_HOSHUHIREI,
+                    "日本年金機構「年金用語集 報酬比例部分」（計算式は画像の代替テキスト）",
+                    (
+                        "平均標準報酬月額（※2）×（7.125（※4）÷1000）×平成15年3月までの加入期間の月数",
+                        "平均標準報酬月額（※3）×（5.481（※4）÷1000）×平成15年4月以降の加入期間の月数",
+                        "昭和21年4月1日以前に生まれた方については、給付乗率が異なります。",
+                    ),
+                ),
+            ),
+            note=(
+                "令和8年4月分からの額（昭和31年4月2日以後生まれ）と、本来水準の給付乗率。"
+                "それより前の年度の満額は入れていない（制度データなし）。再評価率、従前額保障、経過的加算、"
+                "加給年金、マクロ経済スライドは入れていない。"
+            ),
+        )
+    ],
+)
+
+
+# ---------------------------------------------------------------------------
 
 
 def _verify_versions(table: Table, known: set[str]) -> dict[str, Any]:
@@ -753,6 +814,7 @@ def main() -> int:
         EMPLOYMENT_INSURANCE,
         welfare_pension(),
         health_insurance_hyogo(),
+        OLD_AGE_PENSION,
     ]
     for table in tables:
         path = _path(table)
