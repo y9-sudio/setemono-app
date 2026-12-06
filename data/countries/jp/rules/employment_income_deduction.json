@@ -1,0 +1,96 @@
+{
+  "id": "jp.employment_income_deduction",
+  "place": "JP",
+  "category": "tax",
+  "title": "給与所得控除",
+  "paramUnits": {
+    "deduction": "円/年（給与等の収入金額は円/年）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2020-01-01",
+      "params": {
+        "deduction": [
+          {
+            "upTo": 1625000,
+            "rate": 0,
+            "amount": 550000
+          },
+          {
+            "upTo": 1800000,
+            "rate": 0.4,
+            "amount": -100000
+          },
+          {
+            "upTo": 3600000,
+            "rate": 0.3,
+            "amount": 80000
+          },
+          {
+            "upTo": 6600000,
+            "rate": 0.2,
+            "amount": 440000
+          },
+          {
+            "upTo": 8500000,
+            "rate": 0.1,
+            "amount": 1100000
+          },
+          {
+            "upTo": null,
+            "rate": 0,
+            "amount": 1950000
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.1410「給与所得控除」の令和2年分から令和6年分の表（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm）"
+        }
+      ],
+      "note": "令和2年分から令和6年分。令和元年分以前の表は、国税庁のページで確かめられないので入れていない。給与等の収入金額が660万円未満のときは、実際には所得税法別表第五で求める（ここでは表の式で計算する）。"
+    },
+    {
+      "effectiveFrom": "2025-01-01",
+      "params": {
+        "deduction": [
+          {
+            "upTo": 1900000,
+            "rate": 0,
+            "amount": 650000
+          },
+          {
+            "upTo": 3600000,
+            "rate": 0.3,
+            "amount": 80000
+          },
+          {
+            "upTo": 6600000,
+            "rate": 0.2,
+            "amount": 440000
+          },
+          {
+            "upTo": 8500000,
+            "rate": 0.1,
+            "amount": 1100000
+          },
+          {
+            "upTo": null,
+            "rate": 0,
+            "amount": 1950000
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.1410「給与所得控除」の令和7年分の表（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm）"
+        }
+      ],
+      "note": "令和7年分。令和8年分・令和9年分の改正（最低額74万円）は、まだ入れていない。"
+    }
+  ]
+}

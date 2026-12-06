@@ -1,0 +1,117 @@
+{
+  "id": "jp.employment_insurance",
+  "place": "JP",
+  "category": "social_insurance",
+  "title": "雇用保険料率（一般の事業、労働者負担）",
+  "paramUnits": {
+    "worker_rate": "割合（賃金総額に対して）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2015-04-01",
+      "effectiveUntil": "2016-04-01",
+      "params": {
+        "worker_rate": 0.005
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「平成27年度 雇用保険料率表」の一般の事業（https://www.mhlw.go.jp/file/06-Seisakujouhou-11600000-Shokugyouanteikyoku/0000073918.pdf）"
+        }
+      ],
+      "note": "平成27年度。平成28年度から令和2年度までは出典を確かめていない（制度データなし）。"
+    },
+    {
+      "effectiveFrom": "2021-04-01",
+      "params": {
+        "worker_rate": 0.003
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和３年度の雇用保険料率について」の一般の事業（https://www.mhlw.go.jp/content/000739455.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2022-04-01",
+      "params": {
+        "worker_rate": 0.003
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和４年度の雇用保険料率について」の一般の事業（令和4年4月～9月）（https://www.mhlw.go.jp/content/000921550.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2022-10-01",
+      "params": {
+        "worker_rate": 0.005
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和４年度の雇用保険料率について」の一般の事業（令和4年10月～）（https://www.mhlw.go.jp/content/000921550.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2023-04-01",
+      "params": {
+        "worker_rate": 0.006
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和５年度の雇用保険料率について」の一般の事業（https://www.mhlw.go.jp/content/001050206.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2024-04-01",
+      "params": {
+        "worker_rate": 0.006
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和６年度の雇用保険料率について」の一般の事業（https://www.mhlw.go.jp/content/001211914.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2025-04-01",
+      "params": {
+        "worker_rate": 0.0055
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和7年度の雇用保険料率について」の一般の事業（https://www.mhlw.go.jp/content/001401966.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2026-04-01",
+      "params": {
+        "worker_rate": 0.005
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「令和８年度の雇用保険料率について」の一般の事業（https://www.mhlw.go.jp/content/001692566.pdf）"
+        }
+      ]
+    }
+  ]
+}

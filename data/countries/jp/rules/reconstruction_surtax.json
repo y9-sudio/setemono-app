@@ -1,0 +1,25 @@
+{
+  "id": "jp.reconstruction_surtax",
+  "place": "JP",
+  "category": "tax",
+  "title": "復興特別所得税",
+  "paramUnits": {
+    "rate": "割合（基準所得税額に対して）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2013-01-01",
+      "params": {
+        "rate": 0.021
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.2260「所得税の税率」の※2（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm）"
+        }
+      ],
+      "note": "平成25年から令和29年までの各年分。令和9年以後の税率の引下げと防衛特別所得税は、まだ入れていない。"
+    }
+  ]
+}

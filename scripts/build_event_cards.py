@@ -18,33 +18,15 @@ data/raw/ に保存し、カードの根拠になる言葉が本文にあるこ�
 from __future__ import annotations
 
 import argparse
-import hashlib
-import html
-import io
 import json
 import pathlib
-import re
-import unicodedata
 import sys
 from dataclasses import dataclass
 
-import openpyxl
-import pypdf
-
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from toki_data import common  # noqa: E402
-
-
-@dataclass(frozen=True)
-class Evidence:
-    source_id: str
-    url: str
-    locator: str
-    # ページの本文にこの言葉がすべてあることを確かめる（空白を除いて比べる）
-    must_contain: tuple[str, ...]
-    # Excel のときは、このシートの中だけを探す
-    sheet: str | None = None
+from toki_data import common, documents  # noqa: E402
+from toki_data.documents import Evidence  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -263,62 +245,6 @@ CARDS: tuple[Card, ...] = (
 )
 
 
-def _decode(body: bytes) -> str:
-    for encoding in ("utf-8", "cp932", "euc_jp"):
-        try:
-            return body.decode(encoding)
-        except UnicodeDecodeError:
-            continue
-    raise ValueError("ページの文字コードを判定できません")
-
-
-def _strip_spaces(text: str) -> str:
-    """空白を除き、互換漢字（例：U+FA10 の「塚」）や全角英数字を NFKC でそろえる。"""
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
-
-
-def _html_text(body: bytes) -> str:
-    text = _decode(body)
-    text = re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)
-    return html.unescape(re.sub(r"<[^>]+>", "", text))
-
-
-def _xlsx_text(body: bytes, sheet: str | None) -> str:
-    book = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True)
-    sheets = [book[sheet]] if sheet is not None else book.worksheets
-    cells = (
-        cell
-        for ws in sheets
-        for row in ws.iter_rows(values_only=True)
-        for cell in row
-        if isinstance(cell, str)
-    )
-    return "\n".join(cells)
-
-
-def _pdf_text(body: bytes) -> str:
-    reader = pypdf.PdfReader(io.BytesIO(body))
-    if reader.is_encrypted:
-        raise ValueError("暗号化された PDF は、本文を確かめられないので出典に使わない")
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
-
-
-def _document_text(body: bytes, url: str, sheet: str | None) -> str:
-    """出典の本文（文字だけ）を取り出す。形式はファイルの中身で見分ける。"""
-    if body.startswith(b"%PDF"):
-        return _pdf_text(body)
-    if body.startswith(b"PK") and url.endswith(".xlsx"):
-        return _xlsx_text(body, sheet)
-    return _html_text(body)
-
-
-def _extension(url: str) -> str:
-    for ext in (".pdf", ".xlsx"):
-        if url.lower().endswith(ext):
-            return ext
-    return ".html"
-
-
 def _card_path(card: Card) -> pathlib.Path:
     name = f"{card.id}.json"
     if card.layer == "world":
@@ -330,24 +256,7 @@ def _card_path(card: Card) -> pathlib.Path:
 
 
 def build_card(card: Card, known_sources: set[str]) -> dict[str, object]:
-    refs: list[dict[str, str]] = []
-    for evidence in card.evidence:
-        if evidence.source_id not in known_sources:
-            raise SystemExit(f"{card.id}: 出典台帳にない出典IDです: {evidence.source_id}")
-        # ページごとに別のファイル名で保存する
-        filename = hashlib.sha1(evidence.url.encode()).hexdigest()[:12] + _extension(evidence.url)
-        got = common.download(evidence.url, evidence.source_id, filename)
-        text = _strip_spaces(_document_text(got.body, evidence.url, evidence.sheet))
-        for phrase in evidence.must_contain:
-            if _strip_spaces(phrase) not in text:
-                raise SystemExit(f"{card.id}: {evidence.url} に「{phrase}」が見つかりません")
-        refs.append(
-            {
-                "sourceId": evidence.source_id,
-                "accessedOn": got.retrieved_on,
-                "locator": f"{evidence.locator}（{evidence.url}）",
-            }
-        )
+    refs = [documents.verify(evidence, known_sources, card.id) for evidence in card.evidence]
     return {
         "id": card.id,
         "date": card.date,

@@ -1,0 +1,376 @@
+{
+  "id": "jp.income_tax",
+  "place": "JP",
+  "category": "tax",
+  "title": "所得税の税率（超過累進）",
+  "paramUnits": {
+    "brackets": "割合（課税所得金額は円/年）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "1984-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 500000,
+            "rate": 0.105
+          },
+          {
+            "upTo": 1200000,
+            "rate": 0.12
+          },
+          {
+            "upTo": 2000000,
+            "rate": 0.14
+          },
+          {
+            "upTo": 3000000,
+            "rate": 0.17
+          },
+          {
+            "upTo": 4000000,
+            "rate": 0.21
+          },
+          {
+            "upTo": 6000000,
+            "rate": 0.25
+          },
+          {
+            "upTo": 8000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": 10000000,
+            "rate": 0.35
+          },
+          {
+            "upTo": 12000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": 15000000,
+            "rate": 0.45
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.5
+          },
+          {
+            "upTo": 30000000,
+            "rate": 0.55
+          },
+          {
+            "upTo": 50000000,
+            "rate": 0.6
+          },
+          {
+            "upTo": 80000000,
+            "rate": 0.65
+          },
+          {
+            "upTo": null,
+            "rate": 0.7
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 59年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "昭和59年分。財務省の表は課税所得金額の区分と税率だけで、賦課制限（注1）は計算に入れていない。"
+    },
+    {
+      "effectiveFrom": "1987-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 1500000,
+            "rate": 0.105
+          },
+          {
+            "upTo": 2000000,
+            "rate": 0.12
+          },
+          {
+            "upTo": 3000000,
+            "rate": 0.16
+          },
+          {
+            "upTo": 5000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 6000000,
+            "rate": 0.25
+          },
+          {
+            "upTo": 8000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": 10000000,
+            "rate": 0.35
+          },
+          {
+            "upTo": 12000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": 15000000,
+            "rate": 0.45
+          },
+          {
+            "upTo": 30000000,
+            "rate": 0.5
+          },
+          {
+            "upTo": 50000000,
+            "rate": 0.55
+          },
+          {
+            "upTo": null,
+            "rate": 0.6
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 62年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "昭和62年分。"
+    },
+    {
+      "effectiveFrom": "1988-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 3000000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 6000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 10000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": 50000000,
+            "rate": 0.5
+          },
+          {
+            "upTo": null,
+            "rate": 0.6
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 63年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "昭和63年分。"
+    },
+    {
+      "effectiveFrom": "1989-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 3000000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 6000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 10000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": null,
+            "rate": 0.5
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 平成元年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "平成元年分。"
+    },
+    {
+      "effectiveFrom": "1995-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 3300000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 9000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 18000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": 30000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": null,
+            "rate": 0.5
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の ７年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "平成7年分。"
+    },
+    {
+      "effectiveFrom": "1999-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 3300000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 9000000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 18000000,
+            "rate": 0.3
+          },
+          {
+            "upTo": null,
+            "rate": 0.37
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 11年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "平成11年分。"
+    },
+    {
+      "effectiveFrom": "2007-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 1950000,
+            "rate": 0.05
+          },
+          {
+            "upTo": 3300000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 6950000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 9000000,
+            "rate": 0.23
+          },
+          {
+            "upTo": 18000000,
+            "rate": 0.33
+          },
+          {
+            "upTo": null,
+            "rate": 0.4
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 19年 の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        }
+      ],
+      "note": "平成19年分。"
+    },
+    {
+      "effectiveFrom": "2015-01-01",
+      "params": {
+        "brackets": [
+          {
+            "upTo": 1950000,
+            "rate": 0.05
+          },
+          {
+            "upTo": 3300000,
+            "rate": 0.1
+          },
+          {
+            "upTo": 6950000,
+            "rate": 0.2
+          },
+          {
+            "upTo": 9000000,
+            "rate": 0.23
+          },
+          {
+            "upTo": 18000000,
+            "rate": 0.33
+          },
+          {
+            "upTo": 40000000,
+            "rate": 0.4
+          },
+          {
+            "upTo": null,
+            "rate": 0.45
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-tax-policy",
+          "accessedOn": "2026-12-06",
+          "locator": "財務省「所得税の税率構造の推移」の 27年～ の列（https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf）"
+        },
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.2260「所得税の税率」の速算表（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm）"
+        }
+      ],
+      "note": "平成27年分以後。課税所得金額は1,000円未満を切り捨てる（国税庁の速算表）。"
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "id": "jp.annual_earnings_by_age_education",
+  "place": "JP",
+  "title": "年齢・学歴別の年収（一般労働者、男女計）",
+  "unit": "千円/年",
+  "year": 2025,
+  "kind": "fact",
+  "dimensions": {
+    "education": {
+      "title": "学歴",
+      "values": {
+        "all": "学歴計",
+        "junior_high": "中学卒",
+        "high_school": "高校卒",
+        "vocational": "専門学校卒",
+        "junior_college": "高専・短大卒",
+        "university": "大学卒",
+        "graduate": "大学院卒"
+      }
+    },
+    "age": {
+      "title": "年齢階級",
+      "values": {
+        "15_19": "19歳以下",
+        "20_24": "20〜24歳",
+        "25_29": "25〜29歳",
+        "30_34": "30〜34歳",
+        "35_39": "35〜39歳",
+        "40_44": "40〜44歳",
+        "45_49": "45〜49歳",
+        "50_54": "50〜54歳",
+        "55_59": "55〜59歳",
+        "60_64": "60〜64歳",
+        "65_69": "65〜69歳",
+        "70_plus": "70歳以上"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dims": {
+        "education": "all",
+        "age": "15_19"
+      },
+      "value": 2853.4
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "20_24"
+      },
+      "value": 3613.7
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "25_29"
+      },
+      "value": 4482.0
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "30_34"
+      },
+      "value": 5072.8
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "35_39"
+      },
+      "value": 5567.1
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "40_44"
+      },
+      "value": 5946.8
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "45_49"
+      },
+      "value": 6136.2
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "50_54"
+      },
+      "value": 6338.5
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "55_59"
+      },
+      "value": 6413.5
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "60_64"
+      },
+      "value": 5062.7
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "65_69"
+      },
+      "value": 4017.2
+    },
+    {
+      "dims": {
+        "education": "all",
+        "age": "70_plus"
+      },
+      "value": 3528.5
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "15_19"
+      },
+      "value": 2662.2
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "20_24"
+      },
+      "value": 3357.4
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "25_29"
+      },
+      "value": 3805.7
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "30_34"
+      },
+      "value": 4186.9
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "35_39"
+      },
+      "value": 4516.0
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "40_44"
+      },
+      "value": 4791.1
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "45_49"
+      },
+      "value": 4930.1
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "50_54"
+      },
+      "value": 4858.6
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "55_59"
+      },
+      "value": 4942.7
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "60_64"
+      },
+      "value": 4125.8
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "65_69"
+      },
+      "value": 3413.4
+    },
+    {
+      "dims": {
+        "education": "junior_high",
+        "age": "70_plus"
+      },
+      "value": 3027.5
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "15_19"
+      },
+      "value": 2871.3
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "20_24"
+      },
+      "value": 3589.1
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "25_29"
+      },
+      "value": 4033.1
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "30_34"
+      },
+      "value": 4459.9
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "35_39"
+      },
+      "value": 4861.1
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "40_44"
+      },
+      "value": 5012.3
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "45_49"
+      },
+      "value": 5248.4
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "50_54"
+      },
+      "value": 5446.4
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "55_59"
+      },
+      "value": 5315.8
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "60_64"
+      },
+      "value": 4400.2
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "65_69"
+      },
+      "value": 3555.1
+    },
+    {
+      "dims": {
+        "education": "high_school",
+        "age": "70_plus"
+      },
+      "value": 3230.0
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "20_24"
+      },
+      "value": 3429.9
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "25_29"
+      },
+      "value": 4096.0
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "30_34"
+      },
+      "value": 4365.1
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "35_39"
+      },
+      "value": 4780.7
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "40_44"
+      },
+      "value": 5095.9
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "45_49"
+      },
+      "value": 5296.7
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "50_54"
+      },
+      "value": 5683.4
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "55_59"
+      },
+      "value": 5759.4
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "60_64"
+      },
+      "value": 4679.8
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "65_69"
+      },
+      "value": 3840.6
+    },
+    {
+      "dims": {
+        "education": "vocational",
+        "age": "70_plus"
+      },
+      "value": 3388.1
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "20_24"
+      },
+      "value": 3625.7
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "25_29"
+      },
+      "value": 4456.5
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "30_34"
+      },
+      "value": 4865.9
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "35_39"
+      },
+      "value": 5053.0
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "40_44"
+      },
+      "value": 5421.0
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "45_49"
+      },
+      "value": 5520.1
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "50_54"
+      },
+      "value": 5702.7
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "55_59"
+      },
+      "value": 5955.6
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "60_64"
+      },
+      "value": 4661.6
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "65_69"
+      },
+      "value": 3894.2
+    },
+    {
+      "dims": {
+        "education": "junior_college",
+        "age": "70_plus"
+      },
+      "value": 4480.9
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "20_24"
+      },
+      "value": 3841.3
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "25_29"
+      },
+      "value": 4845.4
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "30_34"
+      },
+      "value": 5637.6
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "35_39"
+      },
+      "value": 6342.4
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "40_44"
+      },
+      "value": 7073.5
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "45_49"
+      },
+      "value": 7550.1
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "50_54"
+      },
+      "value": 8286.2
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "55_59"
+      },
+      "value": 8804.4
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "60_64"
+      },
+      "value": 6575.4
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "65_69"
+      },
+      "value": 5138.3
+    },
+    {
+      "dims": {
+        "education": "university",
+        "age": "70_plus"
+      },
+      "value": 4745.3
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "20_24"
+      },
+      "value": 3762.4
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "25_29"
+      },
+      "value": 5665.9
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "30_34"
+      },
+      "value": 7100.3
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "35_39"
+      },
+      "value": 8075.8
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "40_44"
+      },
+      "value": 9625.5
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "45_49"
+      },
+      "value": 10510.9
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "50_54"
+      },
+      "value": 10859.1
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "55_59"
+      },
+      "value": 11232.2
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "60_64"
+      },
+      "value": 9645.5
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "65_69"
+      },
+      "value": 8465.5
+    },
+    {
+      "dims": {
+        "education": "graduate",
+        "age": "70_plus"
+      },
+      "value": 7865.2
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mhlw-wage-structure-survey",
+      "accessedOn": "2026-12-06",
+      "locator": "令和7年 一般労働者 産業大分類 第1表 学歴、年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（産業計、民営事業所、企業規模計（10人以上）、男女計）"
+    }
+  ],
+  "note": "年収は「きまって支給する現金給与額（6月分）× 12 ＋ 年間賞与その他特別給与額（前年1年間）」で計算した値（人生モデルの計算のしかた。表に年収の欄はない）。一般労働者（短時間労働者を除く）。19歳以下の大学・大学院卒など、該当者のいない組み合わせは行がない。"
+}

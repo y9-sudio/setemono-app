@@ -1,0 +1,126 @@
+{
+  "id": "jp.basic_deduction",
+  "place": "JP",
+  "category": "tax",
+  "title": "基礎控除（所得税）",
+  "paramUnits": {
+    "deduction": "円/年（納税者本人の合計所得金額は円/年）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2019-01-01",
+      "params": {
+        "deduction": [
+          {
+            "upTo": null,
+            "rate": 0,
+            "amount": 380000
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.1199「基礎控除」の（注４）（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm）"
+        }
+      ],
+      "note": "令和元年分以前は一律38万円。いつから38万円かは出典で確かめていないので、令和元年（2019年）分から入れる（それより前は制度データなし）。"
+    },
+    {
+      "effectiveFrom": "2020-01-01",
+      "params": {
+        "deduction": [
+          {
+            "upTo": 24000000,
+            "rate": 0,
+            "amount": 480000
+          },
+          {
+            "upTo": 24500000,
+            "rate": 0,
+            "amount": 320000
+          },
+          {
+            "upTo": 25000000,
+            "rate": 0,
+            "amount": 160000
+          },
+          {
+            "upTo": null,
+            "rate": 0,
+            "amount": 0
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.1199「基礎控除」の表（令和6年分以前の列）（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm）"
+        }
+      ],
+      "note": "令和2年分から令和6年分。"
+    },
+    {
+      "effectiveFrom": "2025-01-01",
+      "params": {
+        "deduction": [
+          {
+            "upTo": 1320000,
+            "rate": 0,
+            "amount": 950000
+          },
+          {
+            "upTo": 3360000,
+            "rate": 0,
+            "amount": 880000
+          },
+          {
+            "upTo": 4890000,
+            "rate": 0,
+            "amount": 680000
+          },
+          {
+            "upTo": 6550000,
+            "rate": 0,
+            "amount": 630000
+          },
+          {
+            "upTo": 23500000,
+            "rate": 0,
+            "amount": 580000
+          },
+          {
+            "upTo": 24000000,
+            "rate": 0,
+            "amount": 480000
+          },
+          {
+            "upTo": 24500000,
+            "rate": 0,
+            "amount": 320000
+          },
+          {
+            "upTo": 25000000,
+            "rate": 0,
+            "amount": 160000
+          },
+          {
+            "upTo": null,
+            "rate": 0,
+            "amount": 0
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-tax-answer",
+          "accessedOn": "2026-12-06",
+          "locator": "国税庁タックスアンサー No.1199「基礎控除」の表（令和7年分の列）（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm）"
+        }
+      ],
+      "note": "令和7年分。令和8年分以後の改正は、まだ入れていない。"
+    }
+  ]
+}

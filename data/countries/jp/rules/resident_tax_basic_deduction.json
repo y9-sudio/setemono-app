@@ -1,0 +1,25 @@
+{
+  "id": "jp.resident_tax_basic_deduction",
+  "place": "JP",
+  "category": "tax",
+  "title": "基礎控除（個人住民税）",
+  "paramUnits": {
+    "amount": "円/年"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2022-04-01",
+      "params": {
+        "amount": 430000
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-06",
+          "locator": "総務省「個人住民税」の資料（所得税と個人住民税の計算の比較、令和４年度分）（https://www.soumu.go.jp/main_content/000874330.pdf）"
+        }
+      ],
+      "note": "最高額43万円。令和4年度に有効だったことを確かめた版で、施行年度は出典で確かめていない（それより前は制度データなし）。"
+    }
+  ]
+}

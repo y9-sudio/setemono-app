@@ -39,6 +39,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
 | `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage` |
+| `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
+| `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education` |
+| `jp-mof-tax-policy` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.income_tax` |
+| `jp-nta-tax-answer` | 国税庁 | 国税庁ホームページの利用規約（内容は未確認） | 要確認 | 不明（置かない） | `jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax` |
+| `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.resident_tax`、`jp.resident_tax_basic_deduction` |
+| `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.employment_insurance`、`jp.welfare_pension_insurance` |
+| `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.welfare_pension_insurance` |
+| `jp-kyoukaikenpo-website` | 全国健康保険協会（協会けんぽ） | 全国健康保険協会ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp-28.health_insurance` |
 
 ## 情報源の詳細
 
@@ -471,6 +479,121 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`
 - 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
+### `jp-stat-family-income-expenditure-survey`
+
+- 機関名：総務省統計局
+- 資料名：家計調査 長期時系列表（用途分類：収入及び支出金額 二人以上の世帯（2000年～））
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「家計調査 長期時系列表」（総務省統計局）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_household_survey.py`）、APIキー：不要
+- 使うデータ：`jp.household_consumption`、`jp.household_size`
+
+### `jp-mhlw-wage-structure-survey`
+
+- 機関名：厚生労働省
+- 資料名：賃金構造基本統計調査（令和7年）一般労働者 産業大分類 第1表
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00450091&tstat=000001011429
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「賃金構造基本統計調査」（厚生労働省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_wage_structure.py`）、APIキー：不要
+- 使うデータ：`jp.annual_earnings_by_age_education`
+
+### `jp-mof-tax-policy`
+
+- 機関名：財務省
+- 資料名：税制についての資料（所得税の税率構造の推移ほか）
+- URL：https://www.mof.go.jp/tax_policy/summary/income/b02.htm
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mof.go.jp/about_mof/notice/index.html）
+- 規約の確認：確認済み（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：財務省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.income_tax`
+- 利用条件メモ：「著作権・リンク等について」（2026-12-06 確認）で、特記のない限り PDL1.0 が適用されるとされている。PDF は編集禁止の暗号化がかかっているが、文字の抽出（コピー）は許可されている。
+
+### `jp-nta-tax-answer`
+
+- 機関名：国税庁
+- 資料名：タックスアンサー（No.1199 基礎控除、No.1410 給与所得控除、No.2260 所得税の税率）
+- URL：https://www.nta.go.jp/taxes/shiraberu/taxanswer/index2.htm
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：国税庁ホームページの利用規約（内容は未確認）（https://www.nta.go.jp/chosaku/index.htm）
+- 規約の確認：要確認（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax`
+- 利用条件メモ：著作権のページ（https://www.nta.go.jp/chosaku/index.htm）を取得したが、利用条件の本文を確かめられていない。ゲームでは税率・控除額の数値を計算に使うだけで、ページの文章は載せない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-mic-local-tax`
+
+- 機関名：総務省
+- 資料名：地方税制度（やさしい地方税 個人住民税、個人住民税の資料）
+- URL：https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
+- 規約の確認：確認済み（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：総務省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.resident_tax`、`jp.resident_tax_basic_deduction`
+- 利用条件メモ：「著作権について」（2026-12-06 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている。
+
+### `jp-mhlw-website`
+
+- 機関名：厚生労働省
+- 資料名：厚生労働省ウェブサイト（雇用保険料率のお知らせ、年金制度改正の資料）
+- URL：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mhlw.go.jp/chosakuken/index.html）
+- 規約の確認：確認済み（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：厚生労働省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.employment_insurance`、`jp.welfare_pension_insurance`
+- 利用条件メモ：「著作権について」（2026-12-06 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている。
+
+### `jp-nenkin-website`
+
+- 機関名：日本年金機構
+- 資料名：日本年金機構ウェブサイト（厚生年金保険料率の変遷、厚生年金保険の保険料）
+- URL：https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.html
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：日本年金機構ホームページの利用条件（未確認）（https://www.nenkin.go.jp/）
+- 規約の確認：要確認（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.welfare_pension_insurance`
+- 利用条件メモ：利用条件のページを見つけられていない。ゲームでは料率の数値を計算に使うだけで、資料の文章は載せない。生データ（PDF・HTML）はリポジトリに置かない。
+
+### `jp-kyoukaikenpo-website`
+
+- 機関名：全国健康保険協会（協会けんぽ）
+- 資料名：都道府県毎の保険料率（平成24年度～令和8年度）
+- URL：https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/
+- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- ライセンス：全国健康保険協会ホームページの利用条件（未確認）（https://www.kyoukaikenpo.or.jp/）
+- 規約の確認：要確認（2026-12-06）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp-28.health_insurance`
+- 利用条件メモ：利用条件のページを見つけられていない（公的機関だが政府ではないので、政府標準利用規約は当てはまらない）。ゲームでは兵庫支部の料率の数値を計算に使うだけで、ページの文章は載せない。生データ（HTML）はリポジトリに置かない。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -521,6 +644,19 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
 - 出典：宝塚市 記者発表資料
 - 出典：防災庁ウェブサイト「防災情報のページ」（https://www.bousai.go.jp/）
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「家計調査」（総務省統計局）
+  - 「家計調査 長期時系列表」（総務省統計局）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「賃金構造基本統計調査」（厚生労働省）
+  - 「賃金構造基本統計調査」（厚生労働省）を加工して作成
+- 出典：財務省ウェブサイト
+  - 財務省ウェブサイトの資料を加工して作成
+- 出典：国税庁ホームページ「タックスアンサー」
+- 出典：総務省ウェブサイト
+  - 総務省ウェブサイトの資料を加工して作成
+- 出典：厚生労働省ウェブサイト
+  - 厚生労働省ウェブサイトの資料を加工して作成
+- 出典：日本年金機構ホームページ
+- 出典：全国健康保険協会（協会けんぽ）ホームページ
 
 ## 規約の確認待ち
 
@@ -535,3 +671,6 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `jp-takarazuka-population-estimates`：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html
 - `jp-takarazuka-press-release`：https://www.city.takarazuka.hyogo.jp/aboutus/index.html
 - `jp-ndma-website`：https://www.bousai.go.jp/notice.html
+- `jp-nta-tax-answer`：https://www.nta.go.jp/chosaku/index.htm
+- `jp-nenkin-website`：https://www.nenkin.go.jp/
+- `jp-kyoukaikenpo-website`：https://www.kyoukaikenpo.or.jp/

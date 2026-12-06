@@ -58,6 +58,9 @@ python3 scripts/build_sources_md.py                    # data/sources.json か�
 .venv/bin/python scripts/build_event_cards.py           # 事実カード（マクロモデルの出来事）を書き出す。出典のページに根拠があるか確かめる（P2）
 .venv/bin/python scripts/build_indicators.py --only jp_esri_gdp  # 日本の実質GDP（内閣府の国民経済計算を伸び率でつなぐ。P2）
 .venv/bin/python scripts/build_indicators.py --only jp_takarazuka jp_census_municipal jp_ksj_land_price jp_cao_municipal  # 宝塚市の指標（P3。data/regions/jp-hanshin/）
+.venv/bin/python scripts/build_indicators.py --only jp_household_survey  # 家計調査の消費支出・世帯人員（P4。人生モデルの生活費）
+.venv/bin/python scripts/build_tables.py               # 年齢・学歴別の年収の断面の表（賃金構造基本統計調査。P4。data/countries/jp/tables/）
+.venv/bin/python scripts/build_institutions.py         # 年度別の制度（税・社会保険。P4。data/countries/jp/rules/ と data/regions/jp-hanshin/rules/）。出典の本文で値を確かめる
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
 .venv/bin/python -m unittest discover -s scripts/tests # 遅れの推定のテスト
 pnpm test                                              # できたデータがスキーマを通るか確かめる

@@ -1,0 +1,50 @@
+"""断面の表（ある1年の、分け方ごとの値）を data/countries/<国>/tables/ に書き出す（P4）。
+
+形は packages/schema の CrossSectionTableSchema。いまは賃金構造基本統計調査の年齢・学歴別の年収だけ。
+
+使い方（リポジトリのルートで）:
+    .venv/bin/python scripts/build_tables.py
+    .venv/bin/python scripts/build_tables.py --refresh  # 保存済みの生データを使わずに取り直す
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+from toki_data import common, fetch_jp_wage_structure  # noqa: E402
+
+MODULES = [fetch_jp_wage_structure]
+
+
+def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="保存済みの生データを使わずに取り直す")
+    args = parser.parse_args()
+    common.set_refresh(args.refresh)
+    registry = json.loads(common.SOURCES_JSON.read_text(encoding="utf-8"))
+    known = {record["id"] for record in registry["sources"]}
+
+    for module in MODULES:
+        for table in module.build_tables():
+            for ref in table["sources"]:
+                if ref["sourceId"] not in known:
+                    raise SystemExit(f"{table['id']}: 出典台帳にない出典IDです: {ref['sourceId']}")
+            place_prefix, name = table["id"].split(".", 1)
+            path = common.series_dir(place_prefix) / "tables" / f"{name}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
+            print(f"書き出し: {path.relative_to(common.ROOT)}（{len(table['rows'])}行）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

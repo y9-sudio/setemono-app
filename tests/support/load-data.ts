@@ -3,10 +3,14 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
+  InstitutionRuleTableSchema,
+  type CrossSectionTable,
   type EventCard,
   type IndicatorSeries,
+  type InstitutionRuleTable,
 } from "@toki/schema";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -28,8 +32,8 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28214": "jp-hanshin",
 };
 
-/** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス。 */
-function nestedJsonFiles(kind: "indicators" | "events"): string[] {
+/** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス（kind：indicators・events・rules・tables）。 */
+function nestedJsonFiles(kind: "indicators" | "events" | "rules" | "tables"): string[] {
   return ["countries", "regions"].flatMap((group) => {
     const dir = path.join(DATA, group);
     if (!existsSync(dir)) return [];
@@ -102,4 +106,33 @@ export function loadEventCards(): EventCard[] {
   return eventCardFiles().map((file) =>
     EventCardSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
   );
+}
+
+/** 年度別の制度（data/countries/<国>/rules/、data/regions/<地域>/rules/）のパスを、決まった順で返す。 */
+export function ruleFiles(): string[] {
+  return nestedJsonFiles("rules").sort();
+}
+
+/** 年度別の制度をすべて読み、スキーマで検証して返す。 */
+export function loadRules(): InstitutionRuleTable[] {
+  return ruleFiles().map((file) =>
+    InstitutionRuleTableSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+  );
+}
+
+/** 断面の表（data/countries/<国>/tables/、data/regions/<地域>/tables/）のパスを、決まった順で返す。 */
+export function tableFiles(): string[] {
+  return nestedJsonFiles("tables").sort();
+}
+
+/** 断面の表をすべて読み、スキーマで検証して返す。 */
+export function loadTables(): CrossSectionTable[] {
+  return tableFiles().map((file) =>
+    CrossSectionTableSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+  );
+}
+
+/** ID の場所の部分から、制度（rules）・断面の表（tables）を置くフォルダ（data/ からの相対）を返す。 */
+export function expectedDataDir(id: string, kind: "rules" | "tables"): string {
+  return path.join(path.dirname(expectedIndicatorDir(id)), kind);
 }

@@ -5,8 +5,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
+  InstitutionRuleTableSchema,
   SourceRegistrySchema,
   findUnknownSourceIds,
   type IndicatorSeries,
@@ -17,9 +19,14 @@ import {
   DATA,
   ROOT,
   eventCardFiles,
+  expectedDataDir,
   expectedIndicatorDir,
   indicatorFiles,
   loadEventCards,
+  loadRules,
+  loadTables,
+  ruleFiles,
+  tableFiles,
 } from "../support/load-data";
 
 /** P1 で承認された主要指標（日本12本・アメリカ8本）。取得できていないものは data/TODO.md に書く。 */
@@ -107,11 +114,34 @@ const P3_REGION_EVENT_CARDS = [
   "jp-28214-1995-earthquake-damage",
 ] as const;
 
+/** P4 の人生モデルの生活費に使う指標（家計調査）。 */
+const P4_LIFE_INDICATORS = ["jp.household_consumption", "jp.household_size"] as const;
+
+/**
+ * P4 の年度別の制度（scripts/build_institutions.py が出典の本文で値を確かめて作る）。
+ * 出典の取れる版だけを入れ、取れない年は data/TODO.md に書く（2026-12-06 承認）。
+ */
+const P4_RULES = [
+  "jp.income_tax",
+  "jp.reconstruction_surtax",
+  "jp.employment_income_deduction",
+  "jp.basic_deduction",
+  "jp.resident_tax",
+  "jp.resident_tax_basic_deduction",
+  "jp.employment_insurance",
+  "jp.welfare_pension_insurance",
+  "jp-28.health_insurance",
+] as const;
+
+/** P4 の断面の表（scripts/build_tables.py）。 */
+const P4_TABLES = ["jp.annual_earnings_by_age_education"] as const;
+
 const APPROVED_INDICATORS = [
   ...P1_INDICATORS,
   ...P2_SPILLOVER_INDICATORS,
   ...P2_MACRO_INDICATORS,
   ...P3_REGION_INDICATORS,
+  ...P4_LIFE_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -169,7 +199,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
@@ -246,4 +276,57 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
       expect(card?.sources.length ?? 0).toBeGreaterThan(0);
     },
   );
+});
+
+describe("年度別の制度（data/countries/*/rules/、data/regions/*/rules/）", () => {
+  const rules = loadRules();
+
+  it.each(ruleFiles().map((file) => [path.relative(ROOT, file), file]))(
+    "%s はスキーマを通り、置き場所と ID が合っている",
+    (_label, file) => {
+      const rule = InstitutionRuleTableSchema.parse(readJson(file));
+      expect(path.basename(file, ".json")).toBe(rule.id.slice(rule.id.indexOf(".") + 1));
+      expect(path.relative(DATA, path.dirname(file))).toBe(expectedDataDir(rule.id, "rules"));
+    },
+  );
+
+  it("P4 で作る制度がそろっていて、それ以外は混ざっていない", () => {
+    expect(rules.map((rule) => rule.id).sort()).toStrictEqual([...P4_RULES].sort());
+  });
+
+  it("すべての版の出典IDが台帳にある（ルール1）", () => {
+    const refs = rules.flatMap((rule) => rule.versions.flatMap((version) => version.sources));
+    expect(findUnknownSourceIds(registry, refs)).toStrictEqual([]);
+  });
+
+  it("制度の欠けている期間は data/TODO.md に載っている", () => {
+    const todo = readFileSync(path.join(DATA, "TODO.md"), "utf-8");
+    for (const rule of rules) expect(todo, rule.id).toContain(`\`${rule.id}\``);
+  });
+});
+
+describe("断面の表（data/countries/*/tables/）", () => {
+  const tables = loadTables();
+
+  it.each(tableFiles().map((file) => [path.relative(ROOT, file), file]))(
+    "%s はスキーマを通り、置き場所と ID が合っている",
+    (_label, file) => {
+      const table = CrossSectionTableSchema.parse(readJson(file));
+      expect(path.basename(file, ".json")).toBe(table.id.slice(table.id.indexOf(".") + 1));
+      expect(path.relative(DATA, path.dirname(file))).toBe(expectedDataDir(table.id, "tables"));
+    },
+  );
+
+  it("P4 で作る表がそろっている", () => {
+    expect(tables.map((table) => table.id).sort()).toStrictEqual([...P4_TABLES].sort());
+  });
+
+  it("すべての出典IDが台帳にある（ルール1）", () => {
+    expect(
+      findUnknownSourceIds(
+        registry,
+        tables.flatMap((table) => table.sources),
+      ),
+    ).toStrictEqual([]);
+  });
 });

@@ -1,0 +1,312 @@
+{
+  "id": "jp-28.health_insurance",
+  "place": "JP-28",
+  "category": "social_insurance",
+  "title": "健康保険料率（協会けんぽ 兵庫支部）",
+  "paramUnits": {
+    "rate": "割合（標準報酬に対して、労使の合計）",
+    "employee_share": "割合（被保険者の負担分）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2012-03-01",
+      "params": {
+        "rate": 0.1,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成24年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2013-04-01",
+      "params": {
+        "rate": 0.1,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成25年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h25/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成25年度の兵庫支部の健康保険料率（介護保険料を含まない）。ページに適用月の記載がないので、年度の始まり（4月）からとする。"
+    },
+    {
+      "effectiveFrom": "2014-03-01",
+      "params": {
+        "rate": 0.1,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成26年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h26/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成26年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2015-04-01",
+      "params": {
+        "rate": 0.1004,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成27年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h27/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成27年度の兵庫支部の健康保険料率（介護保険料を含まない）。ページに適用月の記載がないので、年度の始まり（4月）からとする。"
+    },
+    {
+      "effectiveFrom": "2016-03-01",
+      "params": {
+        "rate": 0.1007,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成28年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h28/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成28年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2017-03-01",
+      "params": {
+        "rate": 0.1006,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成29年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h29/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成29年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2018-03-01",
+      "params": {
+        "rate": 0.101,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成30年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h30/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成30年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2019-03-01",
+      "params": {
+        "rate": 0.1014,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成31年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r01/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "平成31年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2020-03-01",
+      "params": {
+        "rate": 0.1014,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和2年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r02/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和2年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2021-03-01",
+      "params": {
+        "rate": 0.1024,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和3年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r03/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和3年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2022-03-01",
+      "params": {
+        "rate": 0.1013,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和4年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r04/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和4年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2023-03-01",
+      "params": {
+        "rate": 0.1017,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和5年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r05/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和5年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2024-03-01",
+      "params": {
+        "rate": 0.1018,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和6年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r06/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和6年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2025-03-01",
+      "params": {
+        "rate": 0.1016,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和7年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r07/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和7年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    },
+    {
+      "effectiveFrom": "2026-03-01",
+      "params": {
+        "rate": 0.1012,
+        "employee_share": 0.5
+      },
+      "sources": [
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「令和8年度の都道府県単位保険料率」の兵庫県（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/）"
+        },
+        {
+          "sourceId": "jp-kyoukaikenpo-website",
+          "accessedOn": "2026-12-06",
+          "locator": "協会けんぽ「平成24年度の都道府県単位保険料率」の注記（https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/h24/）"
+        }
+      ],
+      "note": "令和8年度の兵庫支部の健康保険料率（介護保険料を含まない）。3月分（4月納付分）から適用。"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "id": "jp.welfare_pension_insurance",
+  "place": "JP",
+  "category": "social_insurance",
+  "title": "厚生年金保険料率",
+  "paramUnits": {
+    "rate": "割合（標準報酬に対して、労使の合計）",
+    "employee_share": "割合（被保険者の負担分）",
+    "bonus_included": "真偽（賞与に同じ料率がかかるか）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "1960-05-01",
+      "params": {
+        "rate": 0.035,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1965-05-01",
+      "params": {
+        "rate": 0.055,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1969-11-01",
+      "params": {
+        "rate": 0.062,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1971-11-01",
+      "params": {
+        "rate": 0.064,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1973-11-01",
+      "params": {
+        "rate": 0.076,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1976-08-01",
+      "params": {
+        "rate": 0.091,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1980-10-01",
+      "params": {
+        "rate": 0.106,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1985-10-01",
+      "params": {
+        "rate": 0.124,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1990-01-01",
+      "params": {
+        "rate": 0.143,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1991-01-01",
+      "params": {
+        "rate": 0.145,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1994-11-01",
+      "params": {
+        "rate": 0.165,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "1996-10-01",
+      "params": {
+        "rate": 0.1735,
+        "employee_share": 0.5,
+        "bonus_included": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。賞与には一般の保険料率がかからない（平成7年4月からの特別保険料1%は入れていない）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2003-04-01",
+      "params": {
+        "rate": 0.1358,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        },
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-06",
+          "locator": "厚生労働省「年金制度改正（平成12年）」の「総報酬制の導入（平成１５年４月実施）」（https://www.mhlw.go.jp/www1/topics/nenkin-s/tp0226-1_20.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。平成15年4月から賞与にも同じ料率がかかる（総報酬制）。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2004-10-01",
+      "params": {
+        "rate": 0.13934,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2005-09-01",
+      "params": {
+        "rate": 0.14288,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2006-09-01",
+      "params": {
+        "rate": 0.14642,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2007-09-01",
+      "params": {
+        "rate": 0.14996,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2008-09-01",
+      "params": {
+        "rate": 0.1535,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2009-09-01",
+      "params": {
+        "rate": 0.15704,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2010-09-01",
+      "params": {
+        "rate": 0.16058,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2011-09-01",
+      "params": {
+        "rate": 0.16412,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2012-09-01",
+      "params": {
+        "rate": 0.16766,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2013-09-01",
+      "params": {
+        "rate": 0.1712,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2014-09-01",
+      "params": {
+        "rate": 0.17474,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2015-09-01",
+      "params": {
+        "rate": 0.17828,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2016-09-01",
+      "params": {
+        "rate": 0.18182,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    },
+    {
+      "effectiveFrom": "2017-09-01",
+      "params": {
+        "rate": 0.183,
+        "employee_share": 0.5,
+        "bonus_included": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険料率の変遷」の第1種の列（‰）（https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf）"
+        },
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-06",
+          "locator": "日本年金機構「厚生年金保険の保険料」（https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html）"
+        }
+      ],
+      "note": "第1種（男子）の料率。労使折半は、現在の日本年金機構のページで確かめた決まりを過去の版にも使う。標準報酬月額の上限・下限は入れていない。"
+    }
+  ]
+}

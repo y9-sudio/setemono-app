@@ -1,0 +1,30 @@
+{
+  "id": "jp.resident_tax",
+  "place": "JP",
+  "category": "tax",
+  "title": "個人住民税の所得割の税率（標準税率）",
+  "paramUnits": {
+    "income_rate": "割合（課税所得金額は円/年）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "2007-04-01",
+      "params": {
+        "income_rate": 0.1
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-06",
+          "locator": "総務省「個人住民税」の資料（個人住民税の税率構造）（https://www.soumu.go.jp/main_content/000874330.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-06",
+          "locator": "総務省「やさしい地方税 個人住民税」の「均等割と所得割」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html）"
+        }
+      ],
+      "note": "平成19年度から10％の比例税率（道府県民税4％、市町村民税6％）。均等割と調整控除は入れていない。"
+    }
+  ]
+}

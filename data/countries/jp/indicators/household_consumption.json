@@ -1,0 +1,151 @@
+{
+  "id": "jp.household_consumption",
+  "place": "JP",
+  "title": "消費支出（二人以上の世帯、1か月平均）",
+  "unit": "円/月",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 2000,
+      "value": 317328.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 309054.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 305953.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 301841.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 302975.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 300531.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 294943.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 297782.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 296932.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 291737.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 290244.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 282966.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 286169.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 290454.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 291194.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 287373.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 282188.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 283027.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 287315.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 293379.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 277926.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 279024.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 290865.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 293997.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 300243.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 314001.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-family-income-expenditure-survey",
+      "accessedOn": "2026-12-06",
+      "locator": "長期時系列表 用途分類 二人以上の世帯（2000年～）、支出金額（年）"
+    }
+  ],
+  "note": "家計調査の二人以上の世帯（農林漁家世帯を含む）の1世帯当たり1か月間の消費支出の年平均。2000年から。"
+}
