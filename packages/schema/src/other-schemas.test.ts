@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import { CrossSectionTableSchema, type CrossSectionTable } from "./cross-section";
+import { PlaceSeriesTableSchema, type PlaceSeriesTable } from "./place-series";
 import { IndicatorSeriesSchema } from "./indicator-series";
 import { InstitutionRuleTableSchema } from "./institution-rule";
 import { SaveDataSchema } from "./save-data";
@@ -251,6 +252,74 @@ describe("CrossSectionTableSchema", () => {
     expect(issuePaths(CrossSectionTableSchema, testCrossSection({ rows: [row, row] }))).toContain(
       "rows.1",
     );
+  });
+});
+
+function testPlaceSeries(overrides: Partial<PlaceSeriesTable> = {}): PlaceSeriesTable {
+  return {
+    id: "jp.test_land_price",
+    place: "JP",
+    title: "テスト用の市区町村の地価",
+    unit: "円/m²",
+    period: "calendar_year",
+    aggregation: "point_in_time",
+    referenceDate: "01-01",
+    priceBasis: { kind: "nominal" },
+    places: {
+      "JP-28214": {
+        name: "宝塚市",
+        parent: "兵庫県",
+        points: [
+          { year: 1983, value: 192571, kind: "fact" },
+          { year: 1984, value: 200000, kind: "fact" },
+        ],
+      },
+    },
+    sources: [testSourceRef()],
+    ...overrides,
+  };
+}
+
+describe("PlaceSeriesTableSchema", () => {
+  it("正しい表は通る", () => {
+    expect(PlaceSeriesTableSchema.safeParse(testPlaceSeries()).success).toBe(true);
+  });
+
+  it("出典のない表は弾かれる（ルール1）", () => {
+    expect(issuePaths(PlaceSeriesTableSchema, testPlaceSeries({ sources: [] }))).toContain(
+      "sources",
+    );
+  });
+
+  it("場所の点の年が昇順でなければ、その場所の点の位置で弾かれる", () => {
+    const places = {
+      "JP-28214": {
+        name: "宝塚市",
+        parent: "兵庫県",
+        points: [
+          { year: 1984, value: 1, kind: "fact" as const },
+          { year: 1983, value: 2, kind: "fact" as const },
+        ],
+      },
+    };
+    expect(issuePaths(PlaceSeriesTableSchema, testPlaceSeries({ places }))).toContain(
+      "places.JP-28214.points.1.year",
+    );
+  });
+
+  it("表の場所の下にない場所コードや、場所が1つもない表は弾かれる", () => {
+    const entry = testPlaceSeries().places["JP-28214"];
+    if (entry === undefined) throw new Error("fixture");
+    expect(
+      issuePaths(PlaceSeriesTableSchema, testPlaceSeries({ places: { "US-06": entry } })),
+    ).toContain("places.US-06");
+    expect(issuePaths(PlaceSeriesTableSchema, testPlaceSeries({ places: {} }))).toContain("places");
+  });
+
+  it("基準日時点の表には基準日が必要", () => {
+    expect(
+      issuePaths(PlaceSeriesTableSchema, testPlaceSeries({ referenceDate: undefined })),
+    ).toContain("referenceDate");
   });
 });
 

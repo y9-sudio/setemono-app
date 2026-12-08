@@ -25,6 +25,32 @@ export const SeriesPointSchema = z.strictObject({
 });
 export type SeriesPoint = z.infer<typeof SeriesPointSchema>;
 
+/** 時系列の点の並び（年の昇順・重複なし、種類は fact → projection → extrapolation の順）を確かめる。 */
+export function addSeriesPointIssues(
+  points: readonly SeriesPoint[],
+  basePath: readonly (string | number)[],
+  ctx: z.RefinementCtx,
+): void {
+  points.forEach((point, index) => {
+    const previous = index > 0 ? points[index - 1] : undefined;
+    if (previous === undefined) return;
+    if (point.year <= previous.year) {
+      ctx.addIssue({
+        code: "custom",
+        path: [...basePath, index, "year"],
+        message: "points は年の昇順に並べ、同じ年を重複させないでください",
+      });
+    }
+    if (KIND_ORDER[point.kind] < KIND_ORDER[previous.kind]) {
+      ctx.addIssue({
+        code: "custom",
+        path: [...basePath, index, "kind"],
+        message: "points の種類は fact → projection → extrapolation の順に並べてください",
+      });
+    }
+  });
+}
+
 // ---------------------------------------------------------------------------
 // 単位のメタデータ（P1 で承認された決定3、9章）
 // ---------------------------------------------------------------------------
@@ -137,23 +163,6 @@ export const IndicatorSeriesSchema = z
       });
     }
 
-    series.points.forEach((point, index) => {
-      const previous = index > 0 ? series.points[index - 1] : undefined;
-      if (previous === undefined) return;
-      if (point.year <= previous.year) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["points", index, "year"],
-          message: "points は年の昇順に並べ、同じ年を重複させないでください",
-        });
-      }
-      if (KIND_ORDER[point.kind] < KIND_ORDER[previous.kind]) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["points", index, "kind"],
-          message: "points の種類は fact → projection → extrapolation の順に並べてください",
-        });
-      }
-    });
+    addSeriesPointIssues(series.points, ["points"], ctx);
   });
 export type IndicatorSeries = z.infer<typeof IndicatorSeriesSchema>;

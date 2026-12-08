@@ -5,4 +5,5 @@ export * from "./indicator-series";
 export * from "./spillover-rule";
 export * from "./institution-rule";
 export * from "./cross-section";
+export * from "./place-series";
 export * from "./save-data";
