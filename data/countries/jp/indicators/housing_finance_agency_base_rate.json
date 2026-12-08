@@ -1,0 +1,257 @@
+{
+  "id": "jp.housing_finance_agency_base_rate",
+  "place": "JP",
+  "title": "旧住宅金融公庫の融資の基準金利",
+  "unit": "%（年率）",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "07-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1976,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 5.05,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 5.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 4.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 4.35,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 4.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 5.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 4.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 3.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 3.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 3.35,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 3.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 2.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 2.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 2.75,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 2.55,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 2.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 2.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 2.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 3.06,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 3.68,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 3.59,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 3.74,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 4.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 3.18,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 3.14,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 2.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 2.43,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 2.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 1.96,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 1.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 1.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 1.27,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 1.13,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-jhf-kouko-base-rate",
+      "accessedOn": "2026-12-08",
+      "locator": "（参考）旧公庫融資基準金利の推移（100506193.pdf）の「基準金利」の欄"
+    },
+    {
+      "sourceId": "jp-jhf-kouko-base-rate",
+      "accessedOn": "2026-12-08",
+      "locator": "（参考）旧公庫融資基準金利の推移（100506194.pdf）の「基準金利」の欄"
+    },
+    {
+      "sourceId": "jp-jhf-kouko-base-rate",
+      "accessedOn": "2026-12-08",
+      "locator": "（参考）旧公庫融資基準金利の推移（100506195.pdf）の「基準金利」の欄"
+    },
+    {
+      "sourceId": "jp-jhf-kouko-base-rate",
+      "accessedOn": "2026-12-08",
+      "locator": "（参考）旧公庫融資基準金利の推移（300201875.pdf）の「基準金利」の欄"
+    }
+  ],
+  "note": "実施日ごとの改定の表から、各年7月1日に有効だった基準金利をその年の値にした。1976年は、1975年（月日の記載なし）から変わっていない値。2007年に住宅金融公庫は住宅金融支援機構になり、表の題も「旧公庫融資基準金利」。表の更新は2020年2月末で終わっている。"
+}

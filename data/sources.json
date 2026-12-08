@@ -67,6 +67,48 @@
       }
     },
     {
+      "id": "jp-boj-prime-rate",
+      "publisher": "日本銀行",
+      "title": "プライムレート（主要行）の推移（2001年以降、1989年～2000年、1966年～1988年）",
+      "url": "https://www.boj.or.jp/statistics/dl/loan/prime/prime.htm",
+      "license": {
+        "name": "日本銀行ホームページ「著作権・免責事項」",
+        "url": "https://www.boj.or.jp/about/copyright.htm",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：日本銀行「プライムレート（主要行）の推移」",
+        "redistribution": "not_allowed",
+        "note": "「著作権・免責事項」（2026-12-09 確認）：出所を明記すれば転載・複製できるが、商用目的の転載・複製は事前に日本銀行（情報サービス局）に相談する。日本銀行に無断で改変はできない。ゲームでは年ごとの金利の数値だけを計算と表示に使い、表そのものは載せない。生データ（HTML）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_loan_rates.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jhf-kouko-base-rate",
+      "publisher": "住宅金融支援機構",
+      "title": "（参考）旧公庫融資基準金利の推移（昭和50年～平成10年、平成11年～平成20年、平成21年～平成26年、平成27年～令和2年2月）",
+      "url": "https://jhffaq.jp/jhffaq/jhf/web/listByCategory_kijunkinri.html",
+      "license": {
+        "name": "住宅金融支援機構「サイトのご利用にあたって」（2. 著作権について）",
+        "url": "https://www.jhf.go.jp/terms/index.html",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：住宅金融支援機構「（参考）旧公庫融資基準金利の推移」",
+        "redistribution": "not_allowed",
+        "note": "「サイトのご利用にあたって」（2026-12-09 確認）：私的使用・引用など著作権法で認められた場合を除き、無断で転載・改変はできない。引用するときは出所を明示する。ゲームでは年ごとの金利の数値（事実）だけを計算と表示に使い、表そのものは載せない。生データ（PDF）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_loan_rates.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-mof-jgb-interest-rates",
       "publisher": "財務省",
       "title": "国債金利情報（ヒストリカルデータ jgbcm_all.csv）",
@@ -112,7 +154,7 @@
     {
       "id": "jp-mlit-housing-starts",
       "publisher": "国土交通省",
-      "title": "建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数、床面積の合計 001979030.xls）",
+      "title": "建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数・床面積 001979030.xls、構造別・用途別 都道府県別 001998976.xls）",
       "url": "https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）",
@@ -123,7 +165,7 @@
         "attribution": "出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）",
         "modificationNotice": "「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成",
         "redistribution": "allowed",
-        "note": "加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。"
+        "note": "加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。 都道府県別の建築単価（001998976.xls）は scripts/toki_data/fetch_jp_building_cost.py で取る（P5）。"
       },
       "retrieval": {
         "method": "file_download",
@@ -550,7 +592,7 @@
     {
       "id": "jp-mlit-ksj-land-price",
       "publisher": "国土交通省",
-      "title": "国土数値情報（地価公示データ）令和7年 兵庫県（L01-25_28）",
+      "title": "国土数値情報（地価公示データ）令和7年 都府県別（L01-25_<都道府県コード>：兵庫県、関東・関西・九州の都府県）",
       "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ）",
@@ -561,7 +603,7 @@
         "attribution": "出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）",
         "modificationNotice": "「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成",
         "redistribution": "allowed",
-        "note": "データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。"
+        "note": "データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。 P5 で関東・関西・九州の都府県のファイルを追加（2026-12-09、同じ利用許諾条件のページ）。"
       },
       "retrieval": {
         "method": "file_download",
@@ -737,6 +779,28 @@
       "retrieval": {
         "method": "file_download",
         "script": "scripts/build_institutions.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mic-local-government-codes",
+      "publisher": "総務省",
+      "title": "全国地方公共団体コード（都道府県コード及び市区町村コード、令和6年1月1日現在）",
+      "url": "https://www.soumu.go.jp/denshijiti/code.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：総務省ウェブサイト",
+        "modificationNotice": "総務省ウェブサイトの資料を加工して作成",
+        "redistribution": "allowed",
+        "note": "「著作権について」で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている（jp-mic-local-tax と同じページ、2026-12-09 確認）。市区町村コードと名前の対応だけに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/municipal_codes.py",
         "keyRequired": false
       }
     },

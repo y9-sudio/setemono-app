@@ -7,10 +7,12 @@ import {
   EventCardSchema,
   IndicatorSeriesSchema,
   InstitutionRuleTableSchema,
+  PlaceSeriesTableSchema,
   type CrossSectionTable,
   type EventCard,
   type IndicatorSeries,
   type InstitutionRuleTable,
+  type PlaceSeriesTable,
 } from "@toki/schema";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -32,8 +34,10 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28214": "jp-hanshin",
 };
 
-/** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス（kind：indicators・events・rules・tables）。 */
-function nestedJsonFiles(kind: "indicators" | "events" | "rules" | "tables"): string[] {
+type DataKind = "indicators" | "events" | "rules" | "tables" | "place_tables";
+
+/** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス。 */
+function nestedJsonFiles(kind: DataKind): string[] {
   return ["countries", "regions"].flatMap((group) => {
     const dir = path.join(DATA, group);
     if (!existsSync(dir)) return [];
@@ -132,7 +136,19 @@ export function loadTables(): CrossSectionTable[] {
   );
 }
 
-/** ID の場所の部分から、制度（rules）・断面の表（tables）を置くフォルダ（data/ からの相対）を返す。 */
-export function expectedDataDir(id: string, kind: "rules" | "tables"): string {
+/** 場所ごとの時系列の表（data/countries/<国>/place_tables/）のパスを、決まった順で返す（P5）。 */
+export function placeTableFiles(): string[] {
+  return nestedJsonFiles("place_tables").sort();
+}
+
+/** 場所ごとの時系列の表をすべて読み、スキーマで検証して返す。 */
+export function loadPlaceTables(): PlaceSeriesTable[] {
+  return placeTableFiles().map((file) =>
+    PlaceSeriesTableSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+  );
+}
+
+/** ID の場所の部分から、制度（rules）・断面の表（tables）などを置くフォルダ（data/ からの相対）を返す。 */
+export function expectedDataDir(id: string, kind: "rules" | "tables" | "place_tables"): string {
   return path.join(path.dirname(expectedIndicatorDir(id)), kind);
 }

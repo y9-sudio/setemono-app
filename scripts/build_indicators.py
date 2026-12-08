@@ -1,7 +1,8 @@
 """日本・アメリカ・地域の指標を取得・整形して data/ の indicators/ に書き出す。
 
 P1 の主要指標（日本12本・アメリカ8本）、P2 の波及ルールの検証とマクロモデルに使う指標、
-P3 の阪神間（宝塚市）の指標（data/regions/jp-hanshin/indicators/）、P4 の人生モデルの生活費に使う指標。
+P3 の阪神間（宝塚市）の指標（data/regions/jp-hanshin/indicators/）、P4 の人生モデルの生活費に使う指標、
+P5 の住宅ローンの金利の土台。
 
 使い方（リポジトリのルートで）:
     python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
@@ -30,6 +31,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_estat_society,
     fetch_jp_household_survey,
     fetch_jp_ksj_land_price,
+    fetch_jp_loan_rates,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
     fetch_jp_takarazuka,
@@ -69,6 +71,8 @@ MODULES = {
     "jp_cao_municipal": fetch_jp_cao_municipal,
     # P4：人生モデル（生活費の水準）
     "jp_household_survey": fetch_jp_household_survey,
+    # P5：住宅購入のズームイン（ローンの金利の土台）
+    "jp_loan_rates": fetch_jp_loan_rates,
 }
 
 

@@ -13,9 +13,11 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-stat-labour-force-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.unemployment_rate` |
 | `jp-mhlw-monthly-labour-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.nominal_wage_index` |
 | `jp-boj-time-series-api` | 日本銀行 | 日本銀行 時系列統計データ検索サイト API 利用規約、サイトのご利用上の留意点 | 確認済み | 不可 | `jp.basic_discount_rate` |
+| `jp-boj-prime-rate` | 日本銀行 | 日本銀行ホームページ「著作権・免責事項」 | 確認済み | 不可 | `jp.short_term_prime_rate` |
+| `jp-jhf-kouko-base-rate` | 住宅金融支援機構 | 住宅金融支援機構「サイトのご利用にあたって」（2. 著作権について） | 確認済み | 不可 | `jp.housing_finance_agency_base_rate` |
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
-| `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts` |
+| `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood` |
 | `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
@@ -35,7 +37,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
 | `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
-| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change` |
+| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
 | `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage` |
@@ -44,8 +46,9 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-tax-policy` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.income_tax` |
 | `jp-nta-tax-answer` | 国税庁 | 国税庁ホームページの利用規約（内容は未確認） | 要確認 | 不明（置かない） | `jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax` |
 | `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.resident_tax`、`jp.resident_tax_basic_deduction` |
+| `jp-mic-local-government-codes` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality` |
 | `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.employment_insurance`、`jp.welfare_pension_insurance` |
-| `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.welfare_pension_insurance` |
+| `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.old_age_pension`、`jp.welfare_pension_insurance` |
 | `jp-kyoukaikenpo-website` | 全国健康保険協会（協会けんぽ） | 全国健康保険協会ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp-28.health_insurance` |
 
 ## 情報源の詳細
@@ -94,6 +97,34 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp.basic_discount_rate`
 - 利用条件メモ：API 利用規約：上のクレジット表示が必要。サービスを公開するときは日本銀行に連絡する。高い頻度で呼び出さない。サイトのご利用上の留意点（https://www.stat-search.boj.or.jp/info/notice.html）：出所を明記すれば転載・複製できるが、商用目的の場合は事前に日本銀行に相談が必要。日本銀行に無断で改変はできない。生データは置かない（not_allowed は商用利用の可能性を考えた慎重な扱い）。当面は非商用として扱う（2026-12-04 決定）。公開の前に商用かどうかを判断し直し、商用なら日本銀行に事前に相談する。
 
+### `jp-boj-prime-rate`
+
+- 機関名：日本銀行
+- 資料名：プライムレート（主要行）の推移（2001年以降、1989年～2000年、1966年～1988年）
+- URL：https://www.boj.or.jp/statistics/dl/loan/prime/prime.htm
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：日本銀行ホームページ「著作権・免責事項」（https://www.boj.or.jp/about/copyright.htm）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_loan_rates.py`）、APIキー：不要
+- 使うデータ：`jp.short_term_prime_rate`
+- 利用条件メモ：「著作権・免責事項」（2026-12-09 確認）：出所を明記すれば転載・複製できるが、商用目的の転載・複製は事前に日本銀行（情報サービス局）に相談する。日本銀行に無断で改変はできない。ゲームでは年ごとの金利の数値だけを計算と表示に使い、表そのものは載せない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-jhf-kouko-base-rate`
+
+- 機関名：住宅金融支援機構
+- 資料名：（参考）旧公庫融資基準金利の推移（昭和50年～平成10年、平成11年～平成20年、平成21年～平成26年、平成27年～令和2年2月）
+- URL：https://jhffaq.jp/jhffaq/jhf/web/listByCategory_kijunkinri.html
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：住宅金融支援機構「サイトのご利用にあたって」（2. 著作権について）（https://www.jhf.go.jp/terms/index.html）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_loan_rates.py`）、APIキー：不要
+- 使うデータ：`jp.housing_finance_agency_base_rate`
+- 利用条件メモ：「サイトのご利用にあたって」（2026-12-09 確認）：私的使用・引用など著作権法で認められた場合を除き、無断で転載・改変はできない。引用するときは出所を明示する。ゲームでは年ごとの金利の数値（事実）だけを計算と表示に使い、表そのものは載せない。生データ（PDF）はリポジトリに置かない。
+
 ### `jp-mof-jgb-interest-rates`
 
 - 機関名：財務省
@@ -126,17 +157,17 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-mlit-housing-starts`
 
 - 機関名：国土交通省
-- 資料名：建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数、床面積の合計 001979030.xls）
+- 資料名：建築着工統計調査 時系列一覧（利用関係別－新設住宅の戸数・床面積 001979030.xls、構造別・用途別 都道府県別 001998976.xls）
 - URL：https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html
-- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mlit.py`）、APIキー：不要
-- 使うデータ：`jp.housing_starts`
-- 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
+- 使うデータ：`jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`
+- 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。 都道府県別の建築単価（001998976.xls）は scripts/toki_data/fetch_jp_building_cost.py で取る（P5）。
 
 ### `worldbank-wdi`
 
@@ -424,17 +455,17 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-mlit-ksj-land-price`
 
 - 機関名：国土交通省
-- 資料名：国土数値情報（地価公示データ）令和7年 兵庫県（L01-25_28）
+- 資料名：国土数値情報（地価公示データ）令和7年 都府県別（L01-25_<都道府県コード>：兵庫県、関東・関西・九州の都府県）
 - URL：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html
-- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ）（https://nlftp.mlit.go.jp/ksj/other/agreement.html）
 - 規約の確認：確認済み（2026-12-05）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_land_price.py`）、APIキー：不要
-- 使うデータ：`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`
-- 利用条件メモ：データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。
+- 使うデータ：`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality`
+- 利用条件メモ：データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。 P5 で関東・関西・九州の都府県のファイルを追加（2026-12-09、同じ利用許諾条件のページ）。
 
 ### `jp-cao-municipal-economy-data`
 
@@ -551,6 +582,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp.resident_tax`、`jp.resident_tax_basic_deduction`
 - 利用条件メモ：「著作権について」（2026-12-06 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている。
 
+### `jp-mic-local-government-codes`
+
+- 機関名：総務省
+- 資料名：全国地方公共団体コード（都道府県コード及び市区町村コード、令和6年1月1日現在）
+- URL：https://www.soumu.go.jp/denshijiti/code.html
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：総務省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/municipal_codes.py`）、APIキー：不要
+- 使うデータ：`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality`
+- 利用条件メモ：「著作権について」で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている（jp-mic-local-tax と同じページ、2026-12-09 確認）。市区町村コードと名前の対応だけに使う。
+
 ### `jp-mhlw-website`
 
 - 機関名：厚生労働省
@@ -577,7 +623,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp.welfare_pension_insurance`
+- 使うデータ：`jp.old_age_pension`、`jp.welfare_pension_insurance`
 - 利用条件メモ：利用条件のページを見つけられていない。ゲームでは料率の数値を計算に使うだけで、資料の文章は載せない。生データ（PDF・HTML）はリポジトリに置かない。
 
 ### `jp-kyoukaikenpo-website`
@@ -603,6 +649,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「毎月勤労統計調査」（厚生労働省）
   - 「毎月勤労統計調査」（厚生労働省）を加工して作成
 - このサービスは、日本銀行時系列統計データ検索サイトの API 機能を使用しています。サービスの内容は日本銀行によって保証されたものではありません。
+- 出典：日本銀行「プライムレート（主要行）の推移」
+- 出典：住宅金融支援機構「（参考）旧公庫融資基準金利の推移」
 - 出典：「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）
   - 「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）を加工して作成
 - 出典：「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）
@@ -651,6 +699,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：財務省ウェブサイト
   - 財務省ウェブサイトの資料を加工して作成
 - 出典：国税庁ホームページ「タックスアンサー」
+- 出典：総務省ウェブサイト
+  - 総務省ウェブサイトの資料を加工して作成
 - 出典：総務省ウェブサイト
   - 総務省ウェブサイトの資料を加工して作成
 - 出典：厚生労働省ウェブサイト

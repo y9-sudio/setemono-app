@@ -1,4 +1,8 @@
-"""国土数値情報（地価公示データ、令和7年）から、市区町村の住宅地の地価を作る（P3）。
+"""国土数値情報（地価公示データ、令和7年）から、市区町村の住宅地の地価を作る（P3、P5）。
+
+- P3：宝塚市の住宅地の平均価格と平均変動率（指標の時系列）
+- P5：関東・関西・九州の都府県の全市区町村の住宅地の平均価格（場所ごとの時系列の表）。
+  住宅購入のズームインで、どこで買うかを比べるために使う。
 
 令和7年（2025年）の地価公示データ（L01-25、兵庫県）には、各標準地の昭和58年（1983年）からの毎年の
 価格（円/m²、各年1月1日時点。選ばれていない年は 0）が入っている。これを使って、宝塚市の住宅地
@@ -22,11 +26,12 @@ import json
 import zipfile
 from typing import Any
 
-from .common import Series, download, make_points, round_value, source_ref
+from . import municipal_codes
+from .common import Downloaded, Series, download, in_range, make_points, round_value, source_ref
 
 SOURCE_ID = "jp-mlit-ksj-land-price"
-URL = "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_28_GML.zip"
-GEOJSON = "L01-25_28_GML/L01-25_28.geojson"
+URL = "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_{pref}_GML.zip"
+GEOJSON = "L01-25_{pref}_GML/L01-25_{pref}.geojson"
 DATA_YEAR = 2025
 FIRST_YEAR = 1983
 
@@ -44,15 +49,19 @@ def _price_key(year: int) -> str:
     return f"L01_{FIRST_PRICE_COLUMN + year - FIRST_YEAR:03d}"
 
 
-def _features() -> tuple[list[dict[str, Any]], Any]:
+def _features(pref: str = "28") -> tuple[list[dict[str, Any]], Downloaded]:
+    geojson = GEOJSON.format(pref=pref)
+
     def validate(body: bytes) -> None:
         with zipfile.ZipFile(io.BytesIO(body)) as archive:
-            if GEOJSON not in archive.namelist():
-                raise ValueError(f"{GEOJSON} がありません")
+            if geojson not in archive.namelist():
+                raise ValueError(f"{geojson} がありません")
 
-    got = download(URL, SOURCE_ID, "L01-25_28_GML.zip", validate=validate)
+    got = download(
+        URL.format(pref=pref), SOURCE_ID, f"L01-25_{pref}_GML.zip", validate=validate
+    )
     with zipfile.ZipFile(io.BytesIO(got.body)) as archive:
-        data = json.loads(archive.read(GEOJSON).decode("utf-8"))
+        data = json.loads(archive.read(geojson).decode("utf-8"))
     features = [feature["properties"] for feature in data["features"]]
     if not features or any(props[YEAR] != DATA_YEAR for props in features):
         raise ValueError(f"{DATA_YEAR}年のデータではない地点があります")
@@ -65,6 +74,18 @@ def _features() -> tuple[list[dict[str, Any]], Any]:
     return features, got
 
 
+def _average_by_year(points_here: list[dict[str, Any]]) -> tuple[dict[int, float], dict[int, int]]:
+    """その年に価格のある標準地の単純平均（国土交通省の「平均価格」と同じ考え方）と地点数。"""
+    average: dict[int, float] = {}
+    counts: dict[int, int] = {}
+    for year in range(FIRST_YEAR, DATA_YEAR + 1):
+        prices = [p[_price_key(year)] for p in points_here if p[_price_key(year)] > 0]
+        if prices:
+            average[year] = float(round(sum(prices) / len(prices)))
+            counts[year] = len(prices)
+    return average, counts
+
+
 def build() -> list[Series]:
     features, got = _features()
     out: list[Series] = []
@@ -72,14 +93,9 @@ def build() -> list[Series]:
         points_here = [p for p in features if p[CODE] == code and p[USE] == RESIDENTIAL]
         if not points_here:
             raise ValueError(f"{code} の住宅地の標準地がありません")
-        average: dict[int, float] = {}
+        average, counts = _average_by_year(points_here)
         change: dict[int, float] = {}
-        counts: dict[int, int] = {}
         for year in range(FIRST_YEAR, DATA_YEAR + 1):
-            prices = [p[_price_key(year)] for p in points_here if p[_price_key(year)] > 0]
-            if prices:
-                average[year] = float(round(sum(prices) / len(prices)))
-                counts[year] = len(prices)
             if year > FIRST_YEAR:
                 pairs = [
                     (p[_price_key(year - 1)], p[_price_key(year)])
@@ -135,3 +151,79 @@ def build() -> list[Series]:
             )
         )
     return out
+
+
+# P5：住宅購入で比べる地域（都道府県コード → 地方）。関東は1都6県、関西は2府4県、九州は7県（沖縄県は含めない）
+REGIONS = {
+    "kanto": ("関東", ["08", "09", "10", "11", "12", "13", "14"]),
+    "kansai": ("関西", ["25", "26", "27", "28", "29", "30"]),
+    "kyushu": ("九州", ["40", "41", "42", "43", "44", "45", "46"]),
+}
+
+
+def build_place_tables() -> list[dict[str, Any]]:
+    """関東・関西・九州の市区町村ごとの住宅地の平均価格（場所ごとの時系列の表）。"""
+    names, names_got = municipal_codes.load()
+    places: dict[str, dict[str, Any]] = {}
+    refs: list[dict[str, str]] = []
+    total_points = 0
+    for _key, (region_name, prefs) in REGIONS.items():
+        for pref in prefs:
+            features, got = _features(pref)
+            refs.append(
+                source_ref(SOURCE_ID, got, f"L01-25_{pref}（{names_pref(pref, names)}）用途区分 000（住宅地）")
+            )
+            by_code: dict[str, list[dict[str, Any]]] = {}
+            for props in features:
+                if props[USE] == RESIDENTIAL:
+                    by_code.setdefault(props[CODE], []).append(props)
+            for code, points_here in sorted(by_code.items()):
+                if not code.startswith(pref):
+                    raise ValueError(f"{pref} のファイルに別の都道府県の地点があります: {code}")
+                municipality = names.get(code)
+                if municipality is None:
+                    raise ValueError(f"行政区域コード {code} の名前が団体コードの一覧にありません")
+                average, counts = _average_by_year(points_here)
+                points = [
+                    {"year": year, "value": value, "kind": "fact"}
+                    for year, value in sorted(average.items())
+                    if in_range(year)
+                ]
+                if not points:
+                    continue
+                total_points += len(points_here)
+                first, last = points[0]["year"], points[-1]["year"]
+                places[f"JP-{code}"] = {
+                    "name": municipality.name,
+                    "parent": f"{municipality.prefecture}（{region_name}）",
+                    "points": points,
+                    "note": f"標準地の数は {first}年 {counts[first]}地点、{last}年 {counts[last]}地点。",
+                }
+    refs.append(source_ref(municipal_codes.SOURCE_ID, names_got, "R6.1.1現在の団体、R6.1.1政令指定都市（市区町村名）"))
+    return [
+        {
+            "id": "jp.residential_land_price_by_municipality",
+            "place": "JP",
+            "title": "市区町村の住宅地の平均価格（地価公示、関東・関西・九州）",
+            "unit": "円/m²",
+            "period": "calendar_year",
+            "aggregation": "point_in_time",
+            "referenceDate": "01-01",
+            "priceBasis": {"kind": "nominal"},
+            "places": places,
+            "sources": refs,
+            "note": (
+                "地価公示（各年1月1日時点）。2025年の地価公示データに残っている住宅地の標準地の、1983年からの価格の"
+                "単純平均（その年に価格のある地点だけ）。途中で廃止された標準地は含まないので、古い年ほど地点が少なく、"
+                "地点が1つもない年は値がない。政令指定都市は区ごと。住宅地の標準地がない市区町村は含まない。"
+                f"関東は1都6県、関西は2府4県、九州は7県（沖縄県は含めない）。標準地は全部で {total_points} 地点。"
+            ),
+        }
+    ]
+
+
+def names_pref(pref: str, names: dict[str, municipal_codes.Municipality]) -> str:
+    for code, municipality in names.items():
+        if code.startswith(pref):
+            return municipality.prefecture
+    raise ValueError(f"都道府県 {pref} の名前がありません")

@@ -9,6 +9,7 @@ import {
   EventCardSchema,
   IndicatorSeriesSchema,
   InstitutionRuleTableSchema,
+  PlaceSeriesTableSchema,
   SourceRegistrySchema,
   findUnknownSourceIds,
   type IndicatorSeries,
@@ -24,7 +25,9 @@ import {
   indicatorFiles,
   loadEventCards,
   loadRules,
+  loadPlaceTables,
   loadTables,
+  placeTableFiles,
   ruleFiles,
   tableFiles,
 } from "../support/load-data";
@@ -117,6 +120,19 @@ const P3_REGION_EVENT_CARDS = [
 /** P4 の人生モデルの生活費に使う指標（家計調査）。 */
 const P4_LIFE_INDICATORS = ["jp.household_consumption", "jp.household_size"] as const;
 
+/** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
+const P5_LOAN_INDICATORS = [
+  "jp.housing_finance_agency_base_rate",
+  "jp.short_term_prime_rate",
+] as const;
+
+/** P5 の場所ごとの時系列の表（scripts/build_place_tables.py）。 */
+const P5_PLACE_TABLES = [
+  "jp.residential_land_price_by_municipality",
+  "jp.residential_building_cost_wood",
+  "jp.residential_building_cost_non_wood",
+] as const;
+
 /**
  * P4 の年度別の制度（scripts/build_institutions.py が出典の本文で値を確かめて作る）。
  * 出典の取れる版だけを入れ、取れない年は data/TODO.md に書く（2026-12-06 承認）。
@@ -143,6 +159,7 @@ const APPROVED_INDICATORS = [
   ...P2_MACRO_INDICATORS,
   ...P3_REGION_INDICATORS,
   ...P4_LIFE_INDICATORS,
+  ...P5_LOAN_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -329,5 +346,50 @@ describe("断面の表（data/countries/*/tables/）", () => {
         tables.flatMap((table) => table.sources),
       ),
     ).toStrictEqual([]);
+  });
+});
+
+describe("場所ごとの時系列の表（data/countries/*/place_tables/）", () => {
+  const tables = loadPlaceTables();
+
+  it.each(placeTableFiles().map((file) => [path.relative(ROOT, file), file]))(
+    "%s はスキーマを通り、置き場所と ID が合っている",
+    (_label, file) => {
+      const table = PlaceSeriesTableSchema.parse(readJson(file));
+      expect(path.basename(file, ".json")).toBe(table.id.slice(table.id.indexOf(".") + 1));
+      expect(path.relative(DATA, path.dirname(file))).toBe(
+        expectedDataDir(table.id, "place_tables"),
+      );
+    },
+  );
+
+  it("P5 で作る表がそろっている", () => {
+    expect(tables.map((table) => table.id).sort()).toStrictEqual([...P5_PLACE_TABLES].sort());
+  });
+
+  it("すべての出典IDが台帳にある（ルール1）", () => {
+    expect(
+      findUnknownSourceIds(
+        registry,
+        tables.flatMap((table) => table.sources),
+      ),
+    ).toStrictEqual([]);
+  });
+
+  it("関東・関西・九州の市区町村と、47都道府県の建築単価がある", () => {
+    const land = tables.find((table) => table.id === "jp.residential_land_price_by_municipality");
+    const prefectures = new Set(Object.keys(land?.places ?? {}).map((code) => code.slice(3, 5)));
+    expect([...prefectures].sort()).toStrictEqual(
+      [8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 29, 30, 40, 41, 42, 43, 44, 45, 46].map((n) =>
+        String(n).padStart(2, "0"),
+      ),
+    );
+    expect(land?.places["JP-28214"]?.name).toBe("宝塚市");
+    for (const id of [
+      "jp.residential_building_cost_wood",
+      "jp.residential_building_cost_non_wood",
+    ]) {
+      expect(Object.keys(tables.find((table) => table.id === id)?.places ?? {})).toHaveLength(47);
+    }
   });
 });
