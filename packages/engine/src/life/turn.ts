@@ -34,7 +34,7 @@ export function defaultAllocation(stage: LifeStage): Allocation | null {
 /**
  * 手順5：主人公の年ターン。資源（時間・お金・体力）を7分類に配分する（D5・D6）。
  * 選択の記録がない年は、その段階の既定の配分を使う。資源を配分できるのは15歳から。
- * ズームイン画面への移行は P5 で実装する。
+ * ズームイン（住宅購入・就職）の選択は、その段階で選べるものかをここで確かめる（P5）。
  */
 export function takeYearTurn(
   state: GameState,
@@ -51,9 +51,31 @@ export function takeYearTurn(
         : `${year}年の主人公は${age}歳で、資源を配分できるのは${LIFE_PARAMS.stages.allocationAge}歳からです`,
     );
   }
+  validateZoomIn(year, choice, course);
   if (allocation !== undefined) return { allocation, source: "player" };
   const fallback = defaultAllocation(course.stage);
   return fallback === null
     ? { allocation: null, source: "none" }
     : { allocation: fallback, source: "default" };
+}
+
+/**
+ * ズームインの選択を、その年の段階で選べるか確かめる。
+ * 住宅購入は働いている年だけ。就職の応募は働いている年と失業中の年だけ。
+ */
+function validateZoomIn(year: number, choice: TurnChoice | undefined, course: LifeCourse): void {
+  if (choice?.housePurchase !== undefined && course.stage !== "working") {
+    throw new SimulationInputError(
+      `${year}年の主人公は働いていないので、住宅購入のズームインは選べません`,
+    );
+  }
+  if (
+    choice?.jobApplication !== undefined &&
+    course.stage !== "working" &&
+    course.stage !== "unemployed"
+  ) {
+    throw new SimulationInputError(
+      `${year}年の主人公は働く段階ではないので、就職の応募は選べません`,
+    );
+  }
 }

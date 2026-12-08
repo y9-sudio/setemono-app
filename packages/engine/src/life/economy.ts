@@ -1,4 +1,4 @@
-import type { DataKind, IndicatorSeries } from "@toki/schema";
+import type { DataKind, IndicatorSeries, PlaceSeriesTable, SeriesPoint } from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
 import { LIFE_PARAMS } from "./params";
@@ -24,8 +24,13 @@ function seriesById(ctx: SimulationContext, id: string): IndicatorSeries | undef
   return index.get(id);
 }
 
-function factPoints(series: IndicatorSeries): { year: number; value: number }[] {
-  return series.points
+interface YearValue {
+  readonly year: number;
+  readonly value: number;
+}
+
+function factPoints(points: readonly SeriesPoint[]): YearValue[] {
+  return points
     .filter((point) => point.kind === "fact")
     .map(({ year, value }) => ({ year, value }))
     .toSorted((a, b) => a.year - b.year);
@@ -46,6 +51,32 @@ function dataValue(
 }
 
 /**
+ * データの最後の年より後の値（標準シナリオ。種類は scenario）。最初の年より前・途中の欠けは埋めない。
+ * level：直近 trendYears 年の平均の水準が続く / growth：直近 trendYears 年の平均の伸び率が続く。
+ */
+export function extendPoints(
+  points: readonly SeriesPoint[],
+  year: number,
+  method: ExtendMethod,
+): IndicatorValue | undefined {
+  const facts = factPoints(points);
+  const last = facts.at(-1);
+  if (last === undefined || year < last.year) return undefined;
+  const window = LIFE_PARAMS.scenario.trendYears;
+  if (method === "level") {
+    const recent = facts.filter((point) => point.year > last.year - window);
+    const average = recent.reduce((sum, point) => sum + point.value, 0) / recent.length;
+    return { value: average, kind: "scenario" };
+  }
+  // 直近 window 年の平均の伸び率（window 年前の値から最後の値までの年率）
+  const first = facts.find((point) => point.year >= last.year - window);
+  if (first === undefined || first.year === last.year) return undefined;
+  if (first.value <= 0 || last.value <= 0) return undefined;
+  const growth = (last.value / first.value) ** (1 / (last.year - first.year));
+  return { value: last.value * growth ** (year - last.year), kind: "scenario" };
+}
+
+/**
  * その年の値。データの最後の年より後は延ばした値（scenario）。
  * state は「その年の手順1を終えた状態」を渡す（省略時はデータだけを見る）。
  */
@@ -58,24 +89,38 @@ export function indicatorAt(
 ): IndicatorValue | undefined {
   const series = seriesById(ctx, id);
   if (series === undefined) return undefined;
-  const direct = dataValue(state, series, year);
-  if (direct !== undefined) return direct;
+  return dataValue(state, series, year) ?? extendPoints(series.points, year, method);
+}
 
-  const points = factPoints(series);
-  const last = points.at(-1);
-  if (last === undefined || year < last.year) return undefined; // 最初の年より前・途中の欠けは埋めない
-  const window = LIFE_PARAMS.scenario.trendYears;
-  if (method === "level") {
-    const recent = points.filter((point) => point.year > last.year - window);
-    const average = recent.reduce((sum, point) => sum + point.value, 0) / recent.length;
-    return { value: average, kind: "scenario" };
+const placeTableCache = new WeakMap<object, ReadonlyMap<string, PlaceSeriesTable>>();
+
+/** 場所ごとの時系列の表（ID で引く）。 */
+export function placeTableById(ctx: SimulationContext, id: string): PlaceSeriesTable | undefined {
+  const tables = ctx.data.placeTables ?? [];
+  let index = placeTableCache.get(tables);
+  if (index === undefined) {
+    index = new Map(tables.map((table) => [table.id, table]));
+    placeTableCache.set(tables, index);
   }
-  // 直近 window 年の平均の伸び率（window 年前の値から最後の値までの年率）
-  const first = points.find((point) => point.year >= last.year - window);
-  if (first === undefined || first.year === last.year) return undefined;
-  if (first.value <= 0 || last.value <= 0) return undefined;
-  const growth = (last.value / first.value) ** (1 / (last.year - first.year));
-  return { value: last.value * growth ** (year - last.year), kind: "scenario" };
+  return index.get(id);
+}
+
+/**
+ * 場所ごとの時系列の表の、ある場所・ある年の値。データの最後の年より後は indicatorAt と同じ決まりで延ばす。
+ * 表や場所がない、データの最初の年より前、途中の欠けの年は undefined（推測しない）。
+ */
+export function placeSeriesAt(
+  ctx: SimulationContext,
+  tableId: string,
+  place: string,
+  year: number,
+  method: ExtendMethod,
+): IndicatorValue | undefined {
+  const entry = placeTableById(ctx, tableId)?.places[place];
+  if (entry === undefined) return undefined;
+  const point = entry.points.find((candidate) => candidate.year === year);
+  if (point !== undefined) return { value: point.value, kind: point.kind };
+  return extendPoints(entry.points, year, method);
 }
 
 /** 指標の画面用の名前（データにある title）。 */
@@ -120,7 +165,7 @@ export function livingCostBase(
 
   const series = seriesById(ctx, LIFE_INDICATORS.householdConsumption);
   if (series === undefined) return undefined;
-  const points = factPoints(series);
+  const points = factPoints(series.points);
   const firstYear = points[0]?.year;
   const lastYear = points.at(-1)?.year;
   if (firstYear === undefined || lastYear === undefined) return undefined;

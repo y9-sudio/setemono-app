@@ -48,11 +48,15 @@ export function runTurn(
   state = updateRegion(state, year, ctx);
   // 4. 割り込みイベントの判定
   const events = resolveInterrupts(state, year, ctx, choice);
-  // 5. 主人公の年ターン（資源配分）。段階（年齢・進路・失業）はその年の節目から決まる
+  // 5. 主人公の年ターン（資源配分とズームイン）。段階（年齢・進路・失業）はその年の節目から決まる
   const course = lifeCourse(state.protagonist, year, events, ctx);
   const { allocation, source } = takeYearTurn(state, year, choice, course);
   // 6. 主人公の状態を更新
-  state = { ...updateProtagonist(state, year, course, allocation, events, ctx), year };
+  const zoom = {
+    ...(choice?.housePurchase === undefined ? {} : { housePurchase: choice.housePurchase }),
+    ...(choice?.jobApplication === undefined ? {} : { jobApplication: choice.jobApplication }),
+  };
+  state = { ...updateProtagonist(state, year, course, allocation, events, ctx, zoom), year };
   // 7. 多数派との比較を計算し、年次ログに記録
   const comparisons = compareWithMajority(state, year, ctx);
 

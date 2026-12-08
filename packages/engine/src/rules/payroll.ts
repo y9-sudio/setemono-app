@@ -162,19 +162,24 @@ export interface IncomeTaxResult {
   readonly basicDeduction: MoneyItem;
   /** 課税所得金額（円/年）。所得税を計算できないときは null */
   readonly taxableIncome: number | null;
+  /** 所得税（税額控除を引いた後） */
   readonly incomeTax: MoneyItem;
   readonly reconstructionSurtax: MoneyItem;
+  /** 所得税から実際に引いた税額控除（住宅ローン控除。円/年） */
+  readonly creditApplied: number;
 }
 
 /**
  * 所得税（給与所得者。控除は給与所得控除・社会保険料控除・基礎控除だけ。配偶者控除・扶養控除などは入れていない）。
  * 給与所得控除・基礎控除・税率のどれかがない年は、所得税は「制度データなし」。
+ * taxCredit は税額控除（住宅ローン控除）。税額を超える分は引かない。復興特別所得税は引いた後の税額にかかる。
  */
 export function incomeTax(
   rules: RuleIndex,
   year: number,
   gross: number,
   socialInsurancePaid: number,
+  taxCredit = 0,
 ): IncomeTaxResult {
   if (gross <= 0) {
     return {
@@ -183,6 +188,7 @@ export function incomeTax(
       taxableIncome: null,
       incomeTax: NOT_APPLICABLE,
       reconstructionSurtax: NOT_APPLICABLE,
+      creditApplied: 0,
     };
   }
   const empDeduction = employmentIncomeDeduction(rules, year, gross);
@@ -208,6 +214,7 @@ export function incomeTax(
       taxableIncome: null,
       incomeTax: noData(missing),
       reconstructionSurtax: noData(missing),
+      creditApplied: 0,
     };
   }
 
@@ -215,7 +222,9 @@ export function incomeTax(
     0,
     floorThousand(totalIncome - socialInsurancePaid - basicDeduction.amount),
   );
-  const tax = progressiveTax(rateBracketsParam(rateRule, "brackets"), taxableIncome);
+  const taxBeforeCredit = progressiveTax(rateBracketsParam(rateRule, "brackets"), taxableIncome);
+  const creditApplied = Math.min(Math.max(0, taxCredit), Math.round(taxBeforeCredit));
+  const tax = taxBeforeCredit - creditApplied;
   const kinds = [empDeduction.kind, basicDeduction.kind].filter(
     (kind): kind is DataKind => kind !== undefined,
   );
@@ -233,6 +242,7 @@ export function incomeTax(
     taxableIncome,
     incomeTax: incomeTaxItem,
     reconstructionSurtax,
+    creditApplied,
   };
 }
 
@@ -242,11 +252,14 @@ export interface PreviousYearIncome {
   readonly gross: number;
   readonly employmentIncomeDeduction: MoneyItem;
   readonly socialInsurancePaid: number;
+  /** 所得税から引ききれなかった住宅ローン控除のうち、翌年の住民税から引く額（円） */
+  readonly housingLoanResidentCredit?: number;
 }
 
 /**
  * 個人住民税の所得割（前の年の所得に、その年度の税率・基礎控除をあてはめる）。
- * 均等割・調整控除・住宅ローン控除などは入れていない。
+ * 前の年の住宅ローン控除の繰り越し（housingLoanResidentCredit）は、所得割から引く（所得割を超える分は引かない）。
+ * 均等割・調整控除などは入れていない。
  */
 export function residentTax(
   rules: RuleIndex,
@@ -275,8 +288,9 @@ export function residentTax(
     ),
   );
   const extra = previous.employmentIncomeDeduction.kind;
+  const beforeCredit = taxable * numberParam(rateRule, "income_rate");
   return okItem(
-    taxable * numberParam(rateRule, "income_rate"),
+    beforeCredit - Math.min(beforeCredit, previous.housingLoanResidentCredit ?? 0),
     [rateRule, basicRule],
     extra === undefined ? [] : [extra],
   );

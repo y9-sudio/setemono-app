@@ -1,5 +1,7 @@
 import type { Allocation, LifeCategory } from "@toki/schema";
 import type { MoneyItem, Pay, PensionRecord, PreviousYearIncome } from "../rules/payroll";
+import type { HomeLoan, LoanRate, OwnedHome } from "./housing";
+import type { JobApplicationResult, JobPosition } from "./jobs";
 
 /** 人生の段階。 */
 export type LifeStage =
@@ -36,12 +38,13 @@ export const POSITION_LABELS_JA: Readonly<Record<Position, string>> = {
   city_councilor: "市議会議員",
 };
 
-/** 住まい（住宅の購入は P5 のズームイン）。 */
-export type HousingStatus = "with_parents" | "rent";
+/** 住まい（own：住宅購入のズームインで家を買った。P5）。 */
+export type HousingStatus = "with_parents" | "rent" | "own";
 
 export const HOUSING_LABELS_JA: Readonly<Record<HousingStatus, string>> = {
   with_parents: "親と同居",
   rent: "賃貸",
+  own: "持ち家",
 };
 
 /** 能力（0〜100 の点数。ゲームの決まり）。 */
@@ -70,9 +73,23 @@ export interface YearMoney {
   readonly employmentIncomeDeduction: MoneyItem;
   readonly basicDeduction: MoneyItem;
   readonly taxableIncome: number | null;
+  /** 所得税（住宅ローン控除を引いた後） */
   readonly incomeTax: MoneyItem;
   readonly reconstructionSurtax: MoneyItem;
+  /** 住民税の所得割（前の年の住宅ローン控除の繰り越しを引いた後） */
   readonly residentTax: MoneyItem;
+  /** 住宅ローン控除の、その年の控除額（所得税から引ける上限） */
+  readonly housingLoanDeduction: MoneyItem;
+  /** 住宅ローン控除のうち、所得税から実際に引いた額 */
+  readonly housingLoanTaxCredit: number;
+  /** 前の年の住宅ローン控除のうち、この年の住民税から引いた額 */
+  readonly housingLoanResidentCredit: number;
+  /** 住宅ローンの返済額（利息＋元金） */
+  readonly loanRepayment: MoneyItem;
+  /** 返済額のうち利息 */
+  readonly loanInterest: number;
+  /** その年のローンの金利 */
+  readonly loanRate: LoanRate | null;
   readonly welfarePension: MoneyItem;
   readonly healthInsurance: MoneyItem;
   readonly employmentInsurance: MoneyItem;
@@ -86,7 +103,7 @@ export interface YearMoney {
   readonly livingCost: MoneyItem;
   /** 生活費のほかにかかったお金（病気の治療など） */
   readonly extraCost: number;
-  /** 手取り − 生活費 − ほかの出費。正なら配分どおりに使う（お金→貯金、住まい→住宅資金） */
+  /** 手取り − 生活費 − ほかの出費 − ローンの返済。正なら配分どおりに使う（お金→貯金、住まい→住宅資金） */
   readonly surplus: number;
   readonly spending: CategoryAmounts;
   /** 制度データ・統計がなくて計算に入れられなかったもの（制度IDや指標ID） */
@@ -109,8 +126,16 @@ export interface ProtagonistState {
   readonly position: Position;
   /** 貯金（円。負なら借金） */
   readonly savings: number;
-  /** 住宅資金（円。住まいに配分したお金。P5 の住宅購入で使う） */
+  /** 住宅資金（円。住まいに配分したお金。住宅購入の頭金に使う） */
   readonly housingFund: number;
+  /** 買った家（P5）。買っていなければ null */
+  readonly home: OwnedHome | null;
+  /** 住宅ローン（年末の残高など）。借りていない・返し終わったら null */
+  readonly loan: HomeLoan | null;
+  /** 勤め先（P5 の就職のズームインで採用された企業規模・雇用形態）。null は統計の平均の働き方 */
+  readonly job: JobPosition | null;
+  /** その年の就職の応募の結果。応募しなかった年は null */
+  readonly jobApplication: JobApplicationResult | null;
   readonly pension: PensionRecord;
   /** その年の所得の記録（翌年の住民税の計算に使う） */
   readonly incomeRecord: PreviousYearIncome | null;

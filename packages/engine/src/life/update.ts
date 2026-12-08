@@ -1,9 +1,18 @@
-import { LIFE_CATEGORIES, type Allocation, type LifeCategory } from "@toki/schema";
+import {
+  LIFE_CATEGORIES,
+  type Allocation,
+  type HousePurchase,
+  type JobApplication,
+  type LifeCategory,
+} from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { FiredEvent } from "../core/interrupts";
 import type { GameState } from "../core/state";
-import { indexRules, ruleForYear, numberParam, type RuleIndex } from "../rules/lookup";
+import { ruleForYear, numberParam } from "../rules/lookup";
+import { rulesOf } from "./rules-index";
+import { deductionForYear } from "../rules/housing-loan-deduction";
 import {
+  employmentIncomeDeduction,
   incomeTax,
   NOT_APPLICABLE,
   pensionBenefit,
@@ -30,20 +39,16 @@ import type {
   ProtagonistState,
   YearMoney,
 } from "./types";
-import { averageEarnings, scalePay, skillFactor } from "./wages";
+import { loanYear, purchaseHouse, type HomeLoan, type OwnedHome } from "./housing";
+import {
+  EMPLOYMENT_EARNINGS_TABLE_ID,
+  jobPayFactor,
+  resolveJobApplication,
+  type JobPosition,
+} from "./jobs";
+import { averageEarnings, skillFactor } from "./wages";
 
-const ruleIndexCache = new WeakMap<object, RuleIndex>();
-
-/** 制度データを制度IDで引ける形にする（同じデータなら作り直さない）。 */
-export function rulesOf(ctx: SimulationContext): RuleIndex {
-  const rules = ctx.data.rules ?? [];
-  let index = ruleIndexCache.get(rules);
-  if (index === undefined) {
-    index = indexRules(rules);
-    ruleIndexCache.set(rules, index);
-  }
-  return index;
-}
+export { rulesOf };
 
 function option(events: readonly FiredEvent[], id: string): string | null | undefined {
   const event = firedEvent(events, id);
@@ -78,8 +83,10 @@ function updateHousing(
   course: LifeCourse,
   family: Family,
   allocation: Allocation | null,
+  home: OwnedHome | null,
 ): HousingStatus {
-  if (prev === "rent") return "rent";
+  if (home !== null) return "own";
+  if (prev === "rent" || prev === "own") return prev;
   if (family.married) return "rent";
   const { moveOutAge, moveOutHousingShare } = LIFE_PARAMS.household;
   const wantsToMove =
@@ -121,6 +128,8 @@ interface MoneyResult {
   readonly incomeRecord: PreviousYearIncome | null;
   readonly base: LivingCostBase | undefined;
   readonly payShare: number;
+  /** 返済した後のローン */
+  readonly loan: HomeLoan | null;
 }
 
 /** 手順6のお金：給与 → 税・社会保険料 → 手取り → 生活費 → 余りを配分どおりに使う。 */
@@ -133,6 +142,9 @@ function computeMoney(
   housing: HousingStatus,
   allocation: Allocation | null,
   events: readonly FiredEvent[],
+  job: JobPosition | null,
+  home: OwnedHome | null,
+  loan: HomeLoan | null,
 ): MoneyResult {
   const prev = state.protagonist;
   const rules = rulesOf(ctx);
@@ -150,16 +162,27 @@ function computeMoney(
       (illness === "rest" ? LIFE_PARAMS.wages.illnessRestPayShare : 1);
     const education = course.education === "university" ? "university" : "high_school";
     const average = averageEarnings(ctx, education, age, year, state);
-    if (average === undefined) {
-      gross = noDataItem(LIFE_INDICATORS.wageIndex);
+    const jobFactor = jobPayFactor(ctx, job, age);
+    if (average === undefined || jobFactor === undefined) {
+      gross = noDataItem(
+        average === undefined ? LIFE_INDICATORS.wageIndex : EMPLOYMENT_EARNINGS_TABLE_ID,
+      );
       payShare = 0;
     } else {
-      pay = scalePay(average.pay, skillFactor(workSkillAtStart(prev, course)) * payShare);
+      const factor = skillFactor(workSkillAtStart(prev, course)) * payShare;
+      pay = {
+        scheduled: Math.round(average.pay.scheduled * factor * jobFactor.scheduled),
+        bonus: Math.round(average.pay.bonus * factor * jobFactor.bonus),
+      };
       gross = {
         amount: totalPay(pay),
         status: "ok",
         kind: average.kind,
-        basis: ["jp.annual_earnings_by_age_education", LIFE_INDICATORS.wageIndex],
+        basis: [
+          "jp.annual_earnings_by_age_education",
+          LIFE_INDICATORS.wageIndex,
+          ...(job === null ? [] : [EMPLOYMENT_EARNINGS_TABLE_ID]),
+        ],
       };
     }
   }
@@ -170,8 +193,44 @@ function computeMoney(
     social.healthInsurance,
     social.employmentInsurance,
   ]);
-  const tax = incomeTax(rules, year, totalPay(pay), socialPaid);
+  // 住宅ローンの返済と、住宅ローン控除（住み始めた年の制度）
+  const repaid = loan === null ? undefined : loanYear(ctx, loan, year, state);
+  const empDeduction = employmentIncomeDeduction(rules, year, totalPay(pay));
+  const totalIncome = totalPay(pay) - (empDeduction.status === "ok" ? empDeduction.amount : 0);
+  const deduction =
+    home?.deduction != null && repaid !== undefined
+      ? deductionForYear(
+          rules,
+          home.deduction,
+          year - home.purchaseYear + 1,
+          repaid.endBalance,
+          totalIncome,
+        )
+      : undefined;
+  const deductionItem = deduction?.item ?? NOT_APPLICABLE;
+  const tax = incomeTax(
+    rules,
+    year,
+    totalPay(pay),
+    socialPaid,
+    deductionItem.status === "ok" ? deductionItem.amount : 0,
+  );
+  // 所得税から引ききれない額は、翌年の住民税から引く（制度にあるときだけ）
+  const leftover = deductionItem.status === "ok" ? deductionItem.amount - tax.creditApplied : 0;
+  const nextResidentCredit =
+    deduction !== undefined && deduction.residentRate > 0 && tax.taxableIncome !== null
+      ? Math.min(
+          leftover,
+          Math.floor(deduction.residentRate * tax.taxableIncome),
+          deduction.residentCap,
+        )
+      : 0;
   const resident = residentTax(rules, year, prev.incomeRecord);
+  const residentWithoutCredit =
+    prev.incomeRecord?.housingLoanResidentCredit === undefined
+      ? resident
+      : residentTax(rules, year, { ...prev.incomeRecord, housingLoanResidentCredit: 0 });
+  const residentCreditApplied = Math.max(0, residentWithoutCredit.amount - resident.amount);
 
   // 年金（引退後）
   const wageIndex = indicatorAt(ctx, LIFE_INDICATORS.wageIndex, year, "growth", state);
@@ -250,7 +309,12 @@ function computeMoney(
     illness === "treat" && base !== undefined
       ? Math.round(base.perEquivalentAdult * LIFE_PARAMS.events.illnessTreatCostShare)
       : 0;
-  const surplus = takeHome - livingCost.amount - extraCost;
+  const loanRepayment: MoneyItem = repaid?.repayment ?? NOT_APPLICABLE;
+  const surplus =
+    takeHome -
+    livingCost.amount -
+    extraCost -
+    (loanRepayment.status === "ok" ? loanRepayment.amount : 0);
 
   const items = [
     gross,
@@ -261,6 +325,8 @@ function computeMoney(
     pension.earningsRelated,
     spouseIncome,
     livingCost,
+    loanRepayment,
+    deductionItem,
   ];
   const missing = [
     ...new Set(
@@ -277,6 +343,12 @@ function computeMoney(
     incomeTax: tax.incomeTax,
     reconstructionSurtax: tax.reconstructionSurtax,
     residentTax: resident,
+    housingLoanDeduction: deductionItem,
+    housingLoanTaxCredit: tax.creditApplied,
+    housingLoanResidentCredit: residentCreditApplied,
+    loanRepayment,
+    loanInterest: repaid?.interest ?? 0,
+    loanRate: repaid?.rate ?? null,
     welfarePension: social.welfarePension,
     healthInsurance: social.healthInsurance,
     employmentInsurance: social.employmentInsurance,
@@ -297,9 +369,10 @@ function computeMoney(
           gross: totalPay(pay),
           employmentIncomeDeduction: tax.employmentIncomeDeduction,
           socialInsurancePaid: socialPaid,
+          ...(nextResidentCredit > 0 ? { housingLoanResidentCredit: nextResidentCredit } : {}),
         }
       : null;
-  return { money, incomeRecord, base, payShare };
+  return { money, incomeRecord, base, payShare, loan: repaid === undefined ? loan : repaid.loan };
 }
 
 /** その年の初めの仕事の力。働き始めた年は、学力を土台にした値から始める（ゲームの決まり）。 */
@@ -458,6 +531,12 @@ function updatePensionRecord(
   };
 }
 
+/** その年のズームインで決めたこと（選択の履歴から）。 */
+export interface ZoomInChoices {
+  readonly housePurchase?: HousePurchase;
+  readonly jobApplication?: JobApplication;
+}
+
 /**
  * 手順6：主人公の状態を更新する（収入、資産、健康、家族、立場、影響力）。
  * 学生の間はお金の出入りを計算しない（親が負担する簡略化）。
@@ -469,18 +548,56 @@ export function updateProtagonist(
   allocation: Allocation | null,
   events: readonly FiredEvent[],
   ctx: SimulationContext,
+  zoom: ZoomInChoices = {},
 ): GameState {
   const prev = state.protagonist;
   if (course.stage === "unborn") {
     return { ...state, protagonist: { ...prev, allocation: null } };
   }
 
+  // 就職のズームイン：失業したら勤め先はなくなり、応募して採用されたらその年から新しい勤め先
+  let job = firedEvent(events, LIFE_EVENT_IDS.jobLoss) === undefined ? prev.job : null;
+  if (course.stage === "retired") job = null;
+  const jobApplication =
+    zoom.jobApplication === undefined
+      ? null
+      : resolveJobApplication(
+          ctx,
+          year,
+          zoom.jobApplication,
+          workSkillAtStart(prev, course),
+          state,
+        );
+  if (jobApplication?.hired === true) job = { ...jobApplication.application, since: year };
+
+  // 住宅購入のズームイン：その年の初めに買い、その年から住んで返す
+  const bought =
+    zoom.housePurchase === undefined
+      ? undefined
+      : purchaseHouse(ctx, state, year, zoom.housePurchase);
+  const home = bought?.home ?? prev.home;
+  const startLoan = bought === undefined ? prev.loan : bought.loan;
+  const startFund = bought?.housingFund ?? prev.housingFund;
+  const startSavings = bought?.savings ?? prev.savings;
+
   const family = updateFamily(prev.family, year, events);
-  const housing = updateHousing(prev.housing, course, family, allocation);
+  const housing = updateHousing(prev.housing, course, family, allocation, home);
   const earns =
     course.stage === "working" || course.stage === "unemployed" || course.stage === "retired";
   const moneyResult = earns
-    ? computeMoney(state, year, ctx, course, family, housing, allocation, events)
+    ? computeMoney(
+        state,
+        year,
+        ctx,
+        course,
+        family,
+        housing,
+        allocation,
+        events,
+        job,
+        home,
+        startLoan,
+      )
     : undefined;
   const money = moneyResult?.money ?? null;
   const abilities = updateAbilities(
@@ -516,8 +633,12 @@ export function updateProtagonist(
     family,
     housing,
     position,
-    savings: prev.savings + (money?.spending.finance ?? 0) + Math.min(0, surplus),
-    housingFund: prev.housingFund + (money?.spending.housing ?? 0),
+    savings: startSavings + (money?.spending.finance ?? 0) + Math.min(0, surplus),
+    housingFund: startFund + (money?.spending.housing ?? 0),
+    home,
+    loan: moneyResult === undefined ? startLoan : moneyResult.loan,
+    job,
+    jobApplication,
     pension,
     incomeRecord: moneyResult?.incomeRecord ?? null,
     money,

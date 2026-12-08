@@ -4,6 +4,7 @@ import type {
   IndicatorSeries,
   InitialConditions,
   InstitutionRuleTable,
+  PlaceSeriesTable,
 } from "@toki/schema";
 import type { GameState } from "./state";
 
@@ -33,6 +34,8 @@ export interface WorldData {
   readonly rules?: readonly InstitutionRuleTable[];
   /** 断面の表（年齢・学歴別の年収など）。省略時は空 */
   readonly tables?: readonly CrossSectionTable[];
+  /** 場所ごとの時系列の表（市区町村の地価・都道府県の建築単価など。P5）。省略時は空 */
+  readonly placeTables?: readonly PlaceSeriesTable[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */
