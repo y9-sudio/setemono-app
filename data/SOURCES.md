@@ -18,6 +18,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood` |
+| `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
 | `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
@@ -42,10 +43,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
 | `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
-| `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education` |
+| `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size` |
+| `jp-mhlw-employment-referrals` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.job_openings_ratio` |
 | `jp-mof-tax-policy` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.income_tax` |
-| `jp-nta-tax-answer` | 国税庁 | 国税庁ホームページの利用規約（内容は未確認） | 要確認 | 不明（置かない） | `jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax` |
-| `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.resident_tax`、`jp.resident_tax_basic_deduction` |
+| `jp-mof-fiscal-history` | 財務省 財務総合政策研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
+| `jp-nta-tax-answer` | 国税庁 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax` |
+| `jp-nta-housing-loan-deduction` | 国税庁 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
+| `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction`、`jp.resident_tax`、`jp.resident_tax_basic_deduction` |
 | `jp-mic-local-government-codes` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality` |
 | `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.employment_insurance`、`jp.welfare_pension_insurance` |
 | `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.old_age_pension`、`jp.welfare_pension_insurance` |
@@ -168,6 +172,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mlit.py`）、APIキー：不要
 - 使うデータ：`jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`
 - 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。 都道府県別の建築単価（001998976.xls）は scripts/toki_data/fetch_jp_building_cost.py で取る（P5）。
+
+### `jp-mlit-website`
+
+- 機関名：国土交通省
+- 資料名：国土交通省ウェブサイトの資料（住宅ローン減税の制度概要・経緯等の審議会資料）
+- URL：https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：国土交通省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.housing_loan_deduction`
+- 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
 
 ### `worldbank-wdi`
 
@@ -527,16 +546,31 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-mhlw-wage-structure-survey`
 
 - 機関名：厚生労働省
-- 資料名：賃金構造基本統計調査（令和7年）一般労働者 産業大分類 第1表
+- 資料名：賃金構造基本統計調査（令和7年）一般労働者 産業大分類 第1表、雇用形態別 第1表
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00450091&tstat=000001011429
-- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-06）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「賃金構造基本統計調査」（厚生労働省）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_wage_structure.py`）、APIキー：不要
-- 使うデータ：`jp.annual_earnings_by_age_education`
+- 使うデータ：`jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size`
+
+### `jp-mhlw-employment-referrals`
+
+- 機関名：厚生労働省
+- 資料名：職業安定業務統計（一般職業紹介状況）長期時系列表 第1表 労働市場関係指標
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00450222&tstat=000001020327
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「職業安定業務統計」（厚生労働省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_job_openings.py`）、APIキー：不要
+- 使うデータ：`jp.job_openings_ratio`
+- 利用条件メモ：長期時系列表は毎月新しい statInfId で出し直される。スクリプトは取得した版の ID を固定して使う。
 
 ### `jp-mof-tax-policy`
 
@@ -553,33 +587,64 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp.income_tax`
 - 利用条件メモ：「著作権・リンク等について」（2026-12-06 確認）で、特記のない限り PDL1.0 が適用されるとされている。PDF は編集禁止の暗号化がかかっているが、文字の抽出（コピー）は許可されている。
 
+### `jp-mof-fiscal-history`
+
+- 機関名：財務省 財務総合政策研究所
+- 資料名：平成財政史―平成元～12年度 第4巻 租税（第2章 第3節・第3章 第3節「所得税その2」住宅税制）
+- URL：https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mof.go.jp/about_mof/notice/index.html）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：財務省ウェブサイトの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.housing_loan_deduction`
+- 利用条件メモ：財務省ウェブサイトの「著作権について」で、特記のない限り PDL1.0。PDF に別の権利表記は見当たらない。使うのは制度の数値（事実）だけ。PDF のフォントに文字の対応表がないので、CID を JIS X 0208 の並びで文字に戻して照合する（scripts/toki_data/documents.py）。
+
 ### `jp-nta-tax-answer`
 
 - 機関名：国税庁
 - 資料名：タックスアンサー（No.1199 基礎控除、No.1410 給与所得控除、No.2260 所得税の税率）
 - URL：https://www.nta.go.jp/taxes/shiraberu/taxanswer/index2.htm
 - 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
-- ライセンス：国税庁ホームページの利用規約（内容は未確認）（https://www.nta.go.jp/chosaku/index.htm）
-- 規約の確認：要確認（2026-12-06）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.nta.go.jp/chuijiko/copy.htm）
+- 規約の確認：確認済み（2026-12-09）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
-- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 加工したことの表示：国税庁ホームページの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
 - 使うデータ：`jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax`
-- 利用条件メモ：著作権のページ（https://www.nta.go.jp/chosaku/index.htm）を取得したが、利用条件の本文を確かめられていない。ゲームでは税率・控除額の数値を計算に使うだけで、ページの文章は載せない。生データ（HTML）はリポジトリに置かない。
+- 利用条件メモ：「国税庁ホームページの利用規約」（2026-12-09 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている（以前の著作権のページ /chosaku/index.htm は今はない）。
+
+### `jp-nta-housing-loan-deduction`
+
+- 機関名：国税庁
+- 資料名：住宅借入金等特別控除の資料（国税庁 情報「住宅借入金(取得)等特別控除の変遷」ほか、年末調整のしかた〔参考〕控除限度額等の一覧表、タックスアンサー No.1211-1・1212・1213）
+- URL：https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.nta.go.jp/chuijiko/copy.htm）
+- 規約の確認：確認済み（2026-12-09）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：国税庁ホームページの資料を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.housing_loan_deduction`
+- 利用条件メモ：居住年ごとの控除の率・年末残高の上限・控除期間を、scripts/build_institutions.py で根拠の言葉を照合して取る（P5）。
 
 ### `jp-mic-local-tax`
 
 - 機関名：総務省
-- 資料名：地方税制度（やさしい地方税 個人住民税、個人住民税の資料）
+- 資料名：地方税制度（やさしい地方税 個人住民税、個人住民税の資料、個人住民税の住宅ローン控除）
 - URL：https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html
-- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
 - 規約の確認：確認済み（2026-12-06）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：総務省ウェブサイトの資料を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp.resident_tax`、`jp.resident_tax_basic_deduction`
+- 使うデータ：`jp.housing_loan_deduction`、`jp.resident_tax`、`jp.resident_tax_basic_deduction`
 - 利用条件メモ：「著作権について」（2026-12-06 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている。
 
 ### `jp-mic-local-government-codes`
@@ -657,6 +722,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成
 - 出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）
   - 「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）を加工して作成
+- 出典：国土交通省ウェブサイト
+  - 国土交通省ウェブサイトの資料を加工して作成
 - The World Bank: World Development Indicators: United Nations Population Division, World Population Prospects / International Monetary Fund, International Financial Statistics / 各国の統計機関（CC BY 4.0）
 - Source: Board of Governors of the Federal Reserve System (US), H.15 Selected Interest Rates
 - Source: U.S. Bureau of Labor Statistics
@@ -696,9 +763,16 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「家計調査 長期時系列表」（総務省統計局）を加工して作成
 - 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「賃金構造基本統計調査」（厚生労働省）
   - 「賃金構造基本統計調査」（厚生労働省）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「職業安定業務統計」（厚生労働省）
+  - 「職業安定業務統計」（厚生労働省）を加工して作成
 - 出典：財務省ウェブサイト
   - 財務省ウェブサイトの資料を加工して作成
+- 出典：財務省ウェブサイト（財務総合政策研究所『平成財政史―平成元～12年度』）
+  - 財務省ウェブサイトの資料を加工して作成
 - 出典：国税庁ホームページ「タックスアンサー」
+  - 国税庁ホームページの資料を加工して作成
+- 出典：国税庁ホームページ（住宅借入金等特別控除の資料）
+  - 国税庁ホームページの資料を加工して作成
 - 出典：総務省ウェブサイト
   - 総務省ウェブサイトの資料を加工して作成
 - 出典：総務省ウェブサイト
@@ -721,6 +795,5 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `jp-takarazuka-population-estimates`：https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/index.html
 - `jp-takarazuka-press-release`：https://www.city.takarazuka.hyogo.jp/aboutus/index.html
 - `jp-ndma-website`：https://www.bousai.go.jp/notice.html
-- `jp-nta-tax-answer`：https://www.nta.go.jp/chosaku/index.htm
 - `jp-nenkin-website`：https://www.nenkin.go.jp/
 - `jp-kyoukaikenpo-website`：https://www.kyoukaikenpo.or.jp/

@@ -30,6 +30,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_esri_gdp,
     fetch_jp_estat_society,
     fetch_jp_household_survey,
+    fetch_jp_job_openings,
     fetch_jp_ksj_land_price,
     fetch_jp_loan_rates,
     fetch_jp_mlit,
@@ -73,6 +74,8 @@ MODULES = {
     "jp_household_survey": fetch_jp_household_survey,
     # P5：住宅購入のズームイン（ローンの金利の土台）
     "jp_loan_rates": fetch_jp_loan_rates,
+    # P5：就職のズームイン（求人の多さ）
+    "jp_job_openings": fetch_jp_job_openings,
 }
 
 

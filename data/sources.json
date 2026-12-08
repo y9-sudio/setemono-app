@@ -174,6 +174,28 @@
       }
     },
     {
+      "id": "jp-mlit-website",
+      "publisher": "国土交通省",
+      "title": "国土交通省ウェブサイトの資料（住宅ローン減税の制度概要・経緯等の審議会資料）",
+      "url": "https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.mlit.go.jp/link.html",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：国土交通省ウェブサイト",
+        "modificationNotice": "国土交通省ウェブサイトの資料を加工して作成",
+        "redistribution": "allowed",
+        "note": "加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_institutions.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "worldbank-wdi",
       "publisher": "World Bank（世界銀行）",
       "title": "World Development Indicators（API v2）",
@@ -699,7 +721,7 @@
     {
       "id": "jp-mhlw-wage-structure-survey",
       "publisher": "厚生労働省",
-      "title": "賃金構造基本統計調査（令和7年）一般労働者 産業大分類 第1表",
+      "title": "賃金構造基本統計調査（令和7年）一般労働者 産業大分類 第1表、雇用形態別 第1表",
       "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00450091&tstat=000001011429",
       "license": {
         "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
@@ -714,6 +736,28 @@
       "retrieval": {
         "method": "file_download",
         "script": "scripts/toki_data/fetch_jp_wage_structure.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mhlw-employment-referrals",
+      "publisher": "厚生労働省",
+      "title": "職業安定業務統計（一般職業紹介状況）長期時系列表 第1表 労働市場関係指標",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00450222&tstat=000001020327",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「職業安定業務統計」（厚生労働省）",
+        "modificationNotice": "「職業安定業務統計」（厚生労働省）を加工して作成",
+        "redistribution": "allowed",
+        "note": "長期時系列表は毎月新しい statInfId で出し直される。スクリプトは取得した版の ID を固定して使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_job_openings.py",
         "keyRequired": false
       }
     },
@@ -740,19 +784,64 @@
       }
     },
     {
+      "id": "jp-mof-fiscal-history",
+      "publisher": "財務省 財務総合政策研究所",
+      "title": "平成財政史―平成元～12年度 第4巻 租税（第2章 第3節・第3章 第3節「所得税その2」住宅税制）",
+      "url": "https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.mof.go.jp/about_mof/notice/index.html",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：財務省ウェブサイト（財務総合政策研究所『平成財政史―平成元～12年度』）",
+        "modificationNotice": "財務省ウェブサイトの資料を加工して作成",
+        "redistribution": "allowed",
+        "note": "財務省ウェブサイトの「著作権について」で、特記のない限り PDL1.0。PDF に別の権利表記は見当たらない。使うのは制度の数値（事実）だけ。PDF のフォントに文字の対応表がないので、CID を JIS X 0208 の並びで文字に戻して照合する（scripts/toki_data/documents.py）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_institutions.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-nta-tax-answer",
       "publisher": "国税庁",
       "title": "タックスアンサー（No.1199 基礎控除、No.1410 給与所得控除、No.2260 所得税の税率）",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/index2.htm",
       "license": {
-        "name": "国税庁ホームページの利用規約（内容は未確認）",
-        "url": "https://www.nta.go.jp/chosaku/index.htm",
-        "checkedOn": "2026-12-06",
-        "status": "needs_review",
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.nta.go.jp/chuijiko/copy.htm",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
         "attributionRequired": true,
         "attribution": "出典：国税庁ホームページ「タックスアンサー」",
-        "redistribution": "unknown",
-        "note": "著作権のページ（https://www.nta.go.jp/chosaku/index.htm）を取得したが、利用条件の本文を確かめられていない。ゲームでは税率・控除額の数値を計算に使うだけで、ページの文章は載せない。生データ（HTML）はリポジトリに置かない。"
+        "modificationNotice": "国税庁ホームページの資料を加工して作成",
+        "redistribution": "allowed",
+        "note": "「国税庁ホームページの利用規約」（2026-12-09 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている（以前の著作権のページ /chosaku/index.htm は今はない）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_institutions.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nta-housing-loan-deduction",
+      "publisher": "国税庁",
+      "title": "住宅借入金等特別控除の資料（国税庁 情報「住宅借入金(取得)等特別控除の変遷」ほか、年末調整のしかた〔参考〕控除限度額等の一覧表、タックスアンサー No.1211-1・1212・1213）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.nta.go.jp/chuijiko/copy.htm",
+        "checkedOn": "2026-12-09",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：国税庁ホームページ（住宅借入金等特別控除の資料）",
+        "modificationNotice": "国税庁ホームページの資料を加工して作成",
+        "redistribution": "allowed",
+        "note": "居住年ごとの控除の率・年末残高の上限・控除期間を、scripts/build_institutions.py で根拠の言葉を照合して取る（P5）。"
       },
       "retrieval": {
         "method": "file_download",
@@ -763,7 +852,7 @@
     {
       "id": "jp-mic-local-tax",
       "publisher": "総務省",
-      "title": "地方税制度（やさしい地方税 個人住民税、個人住民税の資料）",
+      "title": "地方税制度（やさしい地方税 個人住民税、個人住民税の資料、個人住民税の住宅ローン控除）",
       "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）",

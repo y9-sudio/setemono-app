@@ -99,18 +99,115 @@ export const EventResponseSchema = z.strictObject({
 });
 export type EventResponse = z.infer<typeof EventResponseSchema>;
 
+// ---------------------------------------------------------------------------
+// ズームイン（D7。P5：住宅購入と就職）
+// ---------------------------------------------------------------------------
+
+/** 建物の構造。建築単価の表（木造／木造以外）に対応する。 */
+export const HOUSE_STRUCTURES = ["wood", "non_wood"] as const;
+export const HouseStructureSchema = z.enum(HOUSE_STRUCTURES);
+export type HouseStructure = z.infer<typeof HouseStructureSchema>;
+
+export const HOUSE_STRUCTURE_LABELS_JA: Readonly<Record<HouseStructure, string>> = {
+  wood: "木造",
+  non_wood: "木造以外（鉄筋コンクリート造・鉄骨造など）",
+};
+
+/** 住宅ローン控除の住宅の種類（借入限度額・控除期間の区分）。入居年に区分がなければ一般の住宅として扱う。 */
+export const HOUSE_TYPES = ["general", "certified", "zeh", "energy_efficient"] as const;
+export const HouseTypeSchema = z.enum(HOUSE_TYPES);
+export type HouseType = z.infer<typeof HouseTypeSchema>;
+
+export const HOUSE_TYPE_LABELS_JA: Readonly<Record<HouseType, string>> = {
+  general: "一般の住宅（省エネ基準を満たさない住宅を含む）",
+  certified: "認定住宅（認定長期優良住宅・認定低炭素住宅）",
+  zeh: "ZEH水準省エネ住宅",
+  energy_efficient: "省エネ基準適合住宅",
+};
+
+/** 住宅ローンの商品。 */
+export const LOAN_PRODUCTS = ["public_fixed", "private_variable"] as const;
+export const LoanProductSchema = z.enum(LOAN_PRODUCTS);
+export type LoanProduct = z.infer<typeof LoanProductSchema>;
+
+export const LOAN_PRODUCT_LABELS_JA: Readonly<Record<LoanProduct, string>> = {
+  public_fixed: "公的な固定金利（旧住宅金融公庫の基準金利）",
+  private_variable: "民間の変動金利（短期プライムレート＋上乗せ）",
+};
+
+/** 住宅ローンの返済期間の上限（年）。 */
+export const LOAN_YEARS_MAX = 35;
+
+/** 住宅購入のズームインで決めたこと（新築の一戸建て・注文住宅を、土地と建物に分けて買う）。 */
+export const HousePurchaseSchema = z.strictObject({
+  /** 買う場所（市区町村の場所コード。例："JP-28214"） */
+  place: PlaceCodeSchema.refine((place) => /^JP-\d{5}$/.test(place), {
+    error: "place には市区町村の場所コード（例：JP-28214）を指定してください",
+  }),
+  /** 敷地の面積（m²） */
+  landArea: z.int().min(30).max(2000),
+  /** 建物の延べ床面積（m²） */
+  floorArea: z.int().min(30).max(1000),
+  structure: HouseStructureSchema,
+  houseType: HouseTypeSchema,
+  /** 頭金（円）。住宅資金から先に使い、足りない分を貯金から出す */
+  downPayment: z.int().min(0),
+  loanProduct: LoanProductSchema,
+  /** 返済期間（年）。頭金だけで買うときも書く（借入が0なら使わない） */
+  loanYears: z.int().min(1).max(LOAN_YEARS_MAX),
+});
+export type HousePurchase = z.infer<typeof HousePurchaseSchema>;
+
+/** 企業規模（賃金構造基本統計調査の区分）。 */
+export const FIRM_SIZES = ["large", "medium", "small"] as const;
+export const FirmSizeSchema = z.enum(FIRM_SIZES);
+export type FirmSize = z.infer<typeof FirmSizeSchema>;
+
+export const FIRM_SIZE_LABELS_JA: Readonly<Record<FirmSize, string>> = {
+  large: "大企業（1,000人以上）",
+  medium: "中企業（100〜999人）",
+  small: "小企業（10〜99人）",
+};
+
+/** 雇用形態（賃金構造基本統計調査の区分）。 */
+export const EMPLOYMENT_TYPES = ["regular", "non_regular"] as const;
+export const EmploymentTypeSchema = z.enum(EMPLOYMENT_TYPES);
+export type EmploymentType = z.infer<typeof EmploymentTypeSchema>;
+
+export const EMPLOYMENT_TYPE_LABELS_JA: Readonly<Record<EmploymentType, string>> = {
+  regular: "正社員・正職員",
+  non_regular: "正社員・正職員以外",
+};
+
+/** 就職のズームインで応募する仕事（働き始める年、失業中、転職したい年に選べる）。 */
+export const JobApplicationSchema = z.strictObject({
+  firmSize: FirmSizeSchema,
+  employment: EmploymentTypeSchema,
+});
+export type JobApplication = z.infer<typeof JobApplicationSchema>;
+
 /** ある年に主人公が行った選択。何も記録がない年は「何もしない（既定の行動）」。 */
 export const TurnChoiceSchema = z
   .strictObject({
     year: YearSchema,
     allocation: AllocationSchema.optional(),
     eventResponses: z.array(EventResponseSchema).optional(),
+    /** 住宅購入のズームイン（P5） */
+    housePurchase: HousePurchaseSchema.optional(),
+    /** 就職のズームイン（P5） */
+    jobApplication: JobApplicationSchema.optional(),
   })
   .superRefine((choice, ctx) => {
-    if (choice.allocation === undefined && (choice.eventResponses ?? []).length === 0) {
+    if (
+      choice.allocation === undefined &&
+      (choice.eventResponses ?? []).length === 0 &&
+      choice.housePurchase === undefined &&
+      choice.jobApplication === undefined
+    ) {
       ctx.addIssue({
         code: "custom",
-        message: "allocation か eventResponses のどちらかが必要です（何もしない年は記録しない）",
+        message:
+          "allocation・eventResponses・housePurchase・jobApplication のどれかが必要です（何もしない年は記録しない）",
       });
     }
     addDuplicateIssues(

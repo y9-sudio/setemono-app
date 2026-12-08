@@ -764,6 +764,846 @@ OLD_AGE_PENSION = Table(
 
 
 # ---------------------------------------------------------------------------
+# 住宅ローン控除（新築の住宅。居住年別。P5）
+# ---------------------------------------------------------------------------
+# 版の effectiveFrom は「その日以後に住み始めた人」に使う版（居住年の版。控除の期間中は住み始めた年の版が続く）。
+# 控除額は、年末残高（balance_cap までに抑えた額）を phase_N の区分表にあてはめて求める
+# （rate × 残高 ＋ amount）。「1,000万円以下の部分×1.5％＋…」のように部分ごとに率を変える式は、
+# 同じ値になる区分表の形に直して入れている（例：1,000万円超2,000万円以下は 1%×残高＋5万円）。
+
+FISCAL_HISTORY = "jp-mof-fiscal-history"
+NTA_DEDUCTION = "jp-nta-housing-loan-deduction"
+MLIT_WEB = "jp-mlit-website"
+
+HEISEI_1_7 = "https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf"
+HEISEI_7_12 = "https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_3_3.pdf"
+MLIT_DEDUCTION_HISTORY = "https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf"
+NTA_2002 = "https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/021122/pdf/14.pdf"
+NTA_2008 = "https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/081219/pdf/02.pdf"
+NTA_2009 = "https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf"
+NTA_2013 = "https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/131022/pdf/01.pdf"
+NTA_NENCHO_2023 = "https://www.nta.go.jp/publication/pamph/gensen/nencho2023/pdf/10.pdf"
+NTA_NENCHO_2025 = "https://www.nta.go.jp/publication/pamph/gensen/nencho2025/pdf/108.pdf"
+NTA_TA_1211_1 = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm"
+NTA_TA_1212 = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1212.htm"
+NTA_TA_1213 = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1213.htm"
+MIC_HOUSING_LOAN = "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html"
+
+
+def fiscal_history(url: str, locator: str, phrases: tuple[str, ...]) -> Evidence:
+    """財務省『平成財政史』の PDF。フォントに文字の対応表がないので CID から文字に戻して照合する。
+    戻した文字では「㎡」が「N2」になり、隣の字が入れ替わることがある（根拠の言葉もその形で書く）。"""
+    return Evidence(FISCAL_HISTORY, url, locator, phrases, pdf_font="adobe_japan1_jis")
+
+
+def flat(rate_percent: float) -> list[dict[str, Any]]:
+    """残高 × 率（区分なし）。"""
+    return [{"upTo": None, "rate": round(rate_percent / 100, 5), "amount": 0}]
+
+
+def tiers(rows: list[tuple[float | None, float, float]]) -> list[dict[str, Any]]:
+    """[(上限の万円 or None, 率%, 足す万円)] → 区分表（AmountBracket）。"""
+    return [
+        {"upTo": None if limit is None else man(limit), "rate": round(rate / 100, 5), "amount": man(add)}
+        for limit, rate, add in rows
+    ]
+
+
+# 1991〜1992年：2,000万円以下の部分×1％ ＋ 2,000万円超3,000万円以下の部分×0.5％
+TIERS_1991 = tiers([(2000, 1, 0), (None, 0.5, 10)])
+# 1993〜1996年の当初2年：1,000万円以下×1.5％、1,000万〜2,000万円×1.0％、2,000万〜3,000万円×0.5％
+TIERS_1993_FIRST = tiers([(1000, 1.5, 0), (2000, 1, 5), (None, 0.5, 15)])
+# 1997〜1998年：1〜3年目（2％／1％＋10万円／0.5％＋20万円）、4〜6年目（1％／0.5％＋10万円）
+TIERS_1997_FIRST = tiers([(1000, 2, 0), (2000, 1, 10), (None, 0.5, 20)])
+TIERS_1997_LATER = tiers([(2000, 1, 0), (None, 0.5, 10)])
+
+HOUSING_LOAN_DEDUCTION_UNITS = {
+    "deduction_years": "年（控除を受けられる年数）",
+    "phase_1_years": "年",
+    "phase_1": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_2_years": "年",
+    "phase_2": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_3_years": "年",
+    "phase_3": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_1_certified": "区分表（認定住宅の1期目。年末残高（円）→ 控除額（円/年））",
+    "balance_cap": "円（年末残高の上限。その他の住宅）",
+    "balance_cap_certified": "円（認定長期優良住宅・認定低炭素住宅）",
+    "balance_cap_zeh": "円（ZEH水準省エネ住宅）",
+    "balance_cap_energy_efficient": "円（省エネ基準適合住宅）",
+    "family_balance_cap_certified": "円（子育て世帯・若者夫婦世帯の認定住宅）",
+    "family_balance_cap_zeh": "円（子育て世帯・若者夫婦世帯の ZEH 水準省エネ住宅）",
+    "family_balance_cap_energy_efficient": "円（子育て世帯・若者夫婦世帯の省エネ基準適合住宅）",
+    "family_child_age_below": "歳（この年齢未満の子がいる世帯）",
+    "family_spouse_age_below": "歳（夫婦のどちらかがこの年齢未満の世帯）",
+    "public_loan_weight": "割合（公的機関からの借入金を残高に算入する割合）",
+    "income_limit": "円/年（合計所得金額の上限。超える年は控除なし）",
+    "floor_area_min": "㎡（床面積の下限）",
+    "floor_area_max": "㎡（床面積の上限）",
+    "price_limit_phase": "期（この期は、住宅の対価の額による上限もかかる）",
+    "price_limit_rate": "割合（（対価の額－消費税額）×この率÷price_limit_divisor が上限）",
+    "price_limit_divisor": "数",
+    "consumption_tax_rate": "割合（対価の額から消費税額を除くときの税率）",
+    "resident_tax_rate": "割合（所得税から引ききれない額を、課税総所得金額等のこの割合まで住民税から引く）",
+    "resident_tax_cap": "円/年（住民税から引ける額の上限）",
+}
+
+_HEISEI_1_7_P16 = "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の298ページ）"
+_HEISEI_1_7_P17 = "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の299ページ）"
+_HEISEI_1_7_P18 = "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 表2-3-4（本の300ページ）"
+_HEISEI_1_7_P19 = "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の301ページ）"
+_HEISEI_1_7_P20 = "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」の注4（本の302ページ）"
+
+_BEFORE_1988 = fiscal_history(
+    HEISEI_1_7,
+    f"{_HEISEI_1_7_P16}、{_HEISEI_1_7_P20}",
+    (
+        "控除が認められるローンの上限は2000万円",
+        # 昭和63年度改正より前：公的金融機関のローンは半額だけ算入、所得要件1000万円、床面積の上限200㎡
+        "これまでは半額しか算入が認められなかった",
+        "所得要件が1000万円",
+        "の上限（200N2）が撤廃された",
+        # 戻した文字で「居住開始後3年」が「居住開3後始 年」になっている
+        "昭和62年度税制改正で住宅居住開3後始 年から 5 年に延",
+    ),
+)
+_CREATED_1986 = Evidence(
+    MLIT_WEB,
+    MLIT_DEDUCTION_HISTORY,
+    "国土交通省 審議会資料「住宅ローン減税の主な改正経緯」（3ページ）",
+    ("昭和61年度改正 住宅取得促進税制の創設", "住宅ローン残高の一定割合を控除する制度として再編"),
+)
+
+HOUSING_LOAN_DEDUCTION = Table(
+    id="jp.housing_loan_deduction",
+    place="JP",
+    category="housing_loan_deduction",
+    title="住宅ローン控除（住宅取得促進税制・住宅借入金等特別控除。新築住宅、居住年別）",
+    param_units=HOUSING_LOAN_DEDUCTION_UNITS,
+    versions=[
+        Version(
+            "1986-01-01",
+            {
+                "deduction_years": 3,
+                "phase_1_years": 3,
+                "phase_1": flat(1),
+                "balance_cap": man(2000),
+                "public_loan_weight": 0.5,
+                "income_limit": man(1000),
+                "floor_area_max": 200,
+            },
+            (_CREATED_1986, _BEFORE_1988),
+            note=(
+                "昭和61年度改正で創設された住宅取得促進税制（控除期間3年）。施行日（どの日以後の居住から）は"
+                "出典で確かめられないので、1986年1月1日とした。床面積の下限は出典にないので入れていない。"
+                "所得要件は当時「年所得」。所得税だけ（住民税への繰り越しはない）。"
+            ),
+        ),
+        Version(
+            "1987-01-01",
+            {
+                "deduction_years": 5,
+                "phase_1_years": 5,
+                "phase_1": flat(1),
+                "balance_cap": man(2000),
+                "public_loan_weight": 0.5,
+                "income_limit": man(1000),
+                "floor_area_max": 200,
+            },
+            (_BEFORE_1988,),
+            note="昭和62年度改正で控除期間を3年から5年に延長。施行日は出典で確かめられないので、1987年1月1日とした。",
+        ),
+        Version(
+            "1988-01-01",
+            {
+                "deduction_years": 5,
+                "phase_1_years": 5,
+                "phase_1": flat(1),
+                "balance_cap": man(2000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 40,
+            },
+            (
+                fiscal_history(
+                    HEISEI_1_7,
+                    _HEISEI_1_7_P16,
+                    (
+                        "控除が認められるローンの上限は2000万円",
+                        "購入住宅の床面積が40N2以上",
+                        "から3000万円に大きく引き上げられた",
+                        "の上限（200N2）が撤廃された",
+                    ),
+                ),
+            ),
+            note=(
+                "昭和63年度改正：公的金融機関（住宅金融公庫など）のローンも全額を算入、所得要件を3000万円に、"
+                "床面積の上限を撤廃。施行日は出典で確かめられないので、1988年1月1日とした。"
+            ),
+        ),
+        Version(
+            "1990-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 6,
+                "phase_1": flat(1),
+                "balance_cap": man(2000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 40,
+            },
+            (
+                fiscal_history(
+                    HEISEI_1_7,
+                    _HEISEI_1_7_P16,
+                    ("年間から 6 年間に延長された", "購入住宅の床面積が40N2以上"),
+                ),
+            ),
+            note="平成2年度改正で控除期間を6年に延長。施行日は出典で確かめられないので、1990年1月1日とした。",
+        ),
+        Version(
+            "1991-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 6,
+                "phase_1": TIERS_1991,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 40,
+                "floor_area_max": 220,
+            },
+            (
+                fiscal_history(
+                    HEISEI_1_7,
+                    _HEISEI_1_7_P17,
+                    (
+                        "2000万円超から3000万円までの部分で",
+                        "新たに0.5％の税額",
+                        "所得要件は3000万円から2000万円に引き下げ",
+                        "上限も220N2に設定した",
+                    ),
+                ),
+            ),
+            note="平成3年度改正。施行日は出典で確かめられないので、1991年1月1日とした。",
+        ),
+        Version(
+            "1993-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 2,
+                "phase_1": TIERS_1993_FIRST,
+                "phase_2_years": 4,
+                "phase_2": TIERS_1991,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 50,
+                "floor_area_max": 240,
+            },
+            (
+                fiscal_history(
+                    HEISEI_1_7,
+                    _HEISEI_1_7_P18,
+                    (
+                        "のうち当初の 2 年間",
+                        "・1,000万円以下の部分×1.5％",
+                        "＊最大控除額は30万円",
+                        "のうち残りの 4 年間",
+                        "＊最大控除額は25万円",
+                        "床面積要件の下限引上げ（40N2→50N2）は平成 5 年度改正で施実された",
+                    ),
+                ),
+                fiscal_history(
+                    HEISEI_1_7,
+                    _HEISEI_1_7_P17,
+                    ("上限を220N2から240N2に拡充",),
+                ),
+            ),
+            note=(
+                "平成5年の総合経済対策（当初2年の控除の上乗せ）と平成5年度改正（床面積50〜240㎡）。"
+                "施行日は出典で確かめられないので、1993年1月1日とした。"
+            ),
+        ),
+        Version(
+            "1994-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 2,
+                "phase_1": TIERS_1993_FIRST,
+                "phase_2_years": 4,
+                "phase_2": TIERS_1991,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "floor_area_max": 240,
+            },
+            (fiscal_history(HEISEI_1_7, _HEISEI_1_7_P19, ("ら再び3000万円に戻されるにとどまり",)),),
+            note=(
+                "平成6年度改正で所得要件を3000万円に戻した。施行日は出典で確かめられないので、1994年1月1日とした。"
+                "控除の期間中の所得要件は、住み始めた年の版を使い続ける（簡略化）。"
+            ),
+        ),
+        Version(
+            "1995-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 2,
+                "phase_1": TIERS_1993_FIRST,
+                "phase_2_years": 4,
+                "phase_2": TIERS_1991,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 50,
+                "floor_area_max": 240,
+            },
+            (fiscal_history(HEISEI_1_7, _HEISEI_1_7_P19, ("2000万円に引き下げられた。",)),),
+            note="平成7年度改正で所得要件を再び2000万円に。施行日は出典で確かめられないので、1995年1月1日とした。",
+        ),
+        Version(
+            "1997-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 3,
+                "phase_1": TIERS_1997_FIRST,
+                "phase_2_years": 3,
+                "phase_2": TIERS_1997_LATER,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 50,
+                "floor_area_max": 240,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2002,
+                    "国税庁 情報（平成14年11月）「第２ 住宅借入金(取得)等特別控除の変遷」（1ページ）",
+                    (
+                        "平成９年１月１日から 平成９年12月31日まで",
+                        "a 1年目から3年目まで",
+                        "×0.5％＋20万円",
+                        "b 4年目から6年目まで",
+                        "×0.5％＋10万円",
+                        "(最高 3,000万円)",
+                        "240㎡ 以下",
+                    ),
+                ),
+            ),
+        ),
+        Version(
+            "1998-01-01",
+            {
+                "deduction_years": 6,
+                "phase_1_years": 3,
+                "phase_1": TIERS_1997_FIRST,
+                "phase_2_years": 3,
+                "phase_2": TIERS_1997_LATER,
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "floor_area_max": 240,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2002,
+                    "国税庁 情報（平成14年11月）「第２ 住宅借入金(取得)等特別控除の変遷」（1ページ）",
+                    ("平成10年１月１日から 平成10年12月31日まで", "3,000万円 以下"),
+                ),
+                fiscal_history(
+                    HEISEI_7_12,
+                    "財務省『平成財政史―平成元～12年度』第4巻 第3章 第3節 3「住宅税制」（本の624ページ）",
+                    ("の所得要件が2000万円から3000万円に引き上げられたが",),
+                ),
+            ),
+        ),
+        Version(
+            "1999-01-01",
+            {
+                "deduction_years": 15,
+                "phase_1_years": 6,
+                "phase_1": flat(1),
+                "phase_2_years": 5,
+                "phase_2": flat(0.75),
+                "phase_3_years": 4,
+                "phase_3": flat(0.5),
+                "balance_cap": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2008,
+                    "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）",
+                    (
+                        "平成11年１月１日から 平成13年６月30日まで",
+                        "Ａ １年目から６年目まで",
+                        "Ｂ ７年目から11年目まで",
+                        "Ｃ 12年目から15年目まで",
+                        "（最高5,000万円）",
+                        "50㎡以上",
+                    ),
+                ),
+            ),
+            note="住民税への経過措置（1999〜2006年に住み始めた人）は計算式を確かめられないので入れていない（data/TODO.md）。",
+        ),
+        Version(
+            "2001-07-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "balance_cap": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2008,
+                    "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）",
+                    ("平成13年７月１日から 平成16年12月31日まで", "１年目から10年目まで"),
+                ),
+            ),
+            note="住民税への経過措置は入れていない（data/TODO.md）。",
+        ),
+        Version(
+            "2005-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 8,
+                "phase_1": flat(1),
+                "phase_2_years": 2,
+                "phase_2": flat(0.5),
+                "balance_cap": man(4000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2008,
+                    "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）",
+                    ("平成17年 Ａ １年目から８年目まで", "Ｂ ９年目及び10年目", "（最高4,000万円）"),
+                ),
+            ),
+            note="住民税への経過措置は入れていない（data/TODO.md）。",
+        ),
+        Version(
+            "2006-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 7,
+                "phase_1": flat(1),
+                "phase_2_years": 3,
+                "phase_2": flat(0.5),
+                "balance_cap": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2008,
+                    "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）",
+                    ("平成18年 Ａ １年目から７年目まで", "Ｂ ８年目から10年目まで", "（最高3,000万円）"),
+                ),
+            ),
+            note="住民税への経過措置は入れていない（data/TODO.md）。",
+        ),
+        Version(
+            "2007-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 6,
+                "phase_1": flat(1),
+                "phase_2_years": 4,
+                "phase_2": flat(0.5),
+                "balance_cap": man(2500),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2009,
+                    "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」",
+                    ("19年分 控除率：Ａ×１％ 控除率：Ａ×0.5％", "～28年分 限度額：25万円 限度額：12万5千円"),
+                ),
+            ),
+            note="10年の本則（控除期間15年の特例は選べない簡略化）。",
+        ),
+        Version(
+            "2008-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 6,
+                "phase_1": flat(1),
+                "phase_2_years": 4,
+                "phase_2": flat(0.5),
+                "balance_cap": man(2000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2009,
+                    "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」",
+                    ("20年分 控除率：Ａ×１％ 控除率：Ａ×0.5％", "～29年分 限度額：20万円 限度額：10万円"),
+                ),
+            ),
+            note="10年の本則（控除期間15年の特例は選べない簡略化）。1〜6年目が1％であることは2007年と同じ（国税庁の居住年別控除額表）。",
+        ),
+        Version(
+            "2009-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "phase_1_certified": flat(1.2),
+                "balance_cap": man(5000),
+                "balance_cap_certified": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2009,
+                    "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」",
+                    ("～30年分 限度額：50万円", "控除率：Ａ×1.2％", "～30年分 限度額：60万円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+            note="認定長期優良住宅は2009年6月4日以後の居住から。年ターンの決まり（7月1日の版）でその年は認定住宅も使えるとする。",
+        ),
+        Version(
+            "2011-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "phase_1_certified": flat(1.2),
+                "balance_cap": man(4000),
+                "balance_cap_certified": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2009,
+                    "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」",
+                    ("～32年分 限度額：40万円", "～32年分 限度額：60万円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+        ),
+        Version(
+            "2012-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "balance_cap": man(3000),
+                "balance_cap_certified": man(4000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2009,
+                    "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」",
+                    ("～33年分 限度額：30万円", "～33年分 限度額：40万円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+            note="認定低炭素住宅（2012年12月4日以後）も認定住宅として同じ上限とする。",
+        ),
+        Version(
+            "2013-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "balance_cap": man(2000),
+                "balance_cap_certified": man(3000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2013,
+                    "国税庁 情報（平成25年10月）「住宅借入金等特別控除等の改正の概要等について」（3ページ）",
+                    ("2,000 万円 1.0％ 10 年間 20 万円 200 万円", "3,000 万円 1.0％ 10 年間 30 万円 300 万円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+        ),
+        Version(
+            "2014-04-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "balance_cap": man(4000),
+                "balance_cap_certified": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.07,
+                "resident_tax_cap": 136_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_2013,
+                    "国税庁 情報（平成25年10月）「住宅借入金等特別控除等の改正の概要等について」（3ページ）",
+                    ("該当する場合 4,000 万円 1.0％ 10 年間 40 万円", "該当する場合 5,000 万円 1.0％ 10 年間 50 万円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の7％(136,500円を限度)(C)",),
+                ),
+            ),
+            note=(
+                "特定取得（住宅の対価に8％または10％の消費税がかかる取得）の場合。新築住宅は特定取得にあたるとする。"
+                "2014年1〜3月の居住（上限2,000万円）は年ターンの決まり（7月1日の版）で使わない。"
+            ),
+        ),
+        Version(
+            "2019-10-01",
+            {
+                "deduction_years": 13,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "phase_2_years": 3,
+                "phase_2": flat(1),
+                "price_limit_phase": 2,
+                "price_limit_rate": 0.02,
+                "price_limit_divisor": 3,
+                "consumption_tax_rate": 0.10,
+                "balance_cap": man(4000),
+                "balance_cap_certified": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.07,
+                "resident_tax_cap": 136_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_TA_1212,
+                    "国税庁 タックスアンサー No.1212「消費税率10％への引上げに伴う住宅ローン控除の特例」",
+                    (
+                        "②（住宅取得等対価の額－消費税額）〔上限4,000万円〕×２％÷３",
+                        "この特別控除を受ける年分の合計所得金額が、3,000万円以下であること。",
+                    ),
+                ),
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_TA_1213,
+                    "国税庁 タックスアンサー No.1213（認定住宅の新築等をした場合）",
+                    ("②（住宅取得等対価の額－消費税額）〔上限5,000万円〕×２％÷３",),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の7％(136,500円を限度)(C)",),
+                ),
+            ),
+            note=(
+                "特別特定取得（消費税10％）で2019年10月1日〜2020年12月31日に住み始めた場合の13年の特例。"
+                "11〜13年目は、残高×1％と（住宅の対価の額－消費税額）〔上限は残高の上限と同じ〕×2％÷3 の少ないほう。"
+            ),
+        ),
+        Version(
+            "2021-01-01",
+            {
+                "deduction_years": 10,
+                "phase_1_years": 10,
+                "phase_1": flat(1),
+                "balance_cap": man(4000),
+                "balance_cap_certified": man(5000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(3000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.07,
+                "resident_tax_cap": 136_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_NENCHO_2023,
+                    "国税庁『令和5年分 年末調整のしかた』〔参考〕控除限度額等の一覧表（28ページ）",
+                    ("平成２６年４月１日から 令和３年１２月３１日まで", "１ ．０ ％ ― ４０ 万 円"),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の7％(136,500円を限度)(C)",),
+                ),
+            ),
+            note=(
+                "2021年の居住の本則（10年）。契約の期限つきの13年の特例（特別特例取得）は、契約日を持たないので入れていない。"
+            ),
+        ),
+        Version(
+            "2022-01-01",
+            {
+                "deduction_years": 13,
+                "phase_1_years": 13,
+                "phase_1": flat(0.7),
+                "balance_cap": man(3000),
+                "balance_cap_certified": man(5000),
+                "balance_cap_zeh": man(4500),
+                "balance_cap_energy_efficient": man(4000),
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_NENCHO_2023,
+                    "国税庁『令和5年分 年末調整のしかた』〔参考〕控除限度額等の一覧表（29ページ）",
+                    (
+                        "令和４年１月１日から 令和４年１２月３１日ま で 本則 １３ 年 間",
+                        "３ ，０００ 万 円",
+                        "５ ，０００ 万 円",
+                        "４ ，５ ０ ０ 万 円",
+                        "４ ，０００ 万 円",
+                        "０．７％",
+                    ),
+                ),
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_TA_1211_1,
+                    "国税庁 タックスアンサー No.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合」",
+                    ("この特別控除を受ける年分の合計所得金額が、2,000万円以下であること。",),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+            note=(
+                "2022〜2023年の居住。床面積40〜50㎡（合計所得1,000万円以下）の特例は入れていない（床面積の下限は50㎡）。"
+            ),
+        ),
+        Version(
+            "2024-01-01",
+            {
+                "deduction_years": 13,
+                "phase_1_years": 13,
+                "phase_1": flat(0.7),
+                "balance_cap": 0,
+                "balance_cap_certified": man(4500),
+                "balance_cap_zeh": man(3500),
+                "balance_cap_energy_efficient": man(3000),
+                "family_balance_cap_certified": man(5000),
+                "family_balance_cap_zeh": man(4500),
+                "family_balance_cap_energy_efficient": man(4000),
+                "family_child_age_below": 19,
+                "family_spouse_age_below": 40,
+                "public_loan_weight": 1.0,
+                "income_limit": man(2000),
+                "floor_area_min": 50,
+                "resident_tax_rate": 0.05,
+                "resident_tax_cap": 97_500,
+            },
+            (
+                Evidence(
+                    NTA_DEDUCTION,
+                    NTA_TA_1211_1,
+                    "国税庁 タックスアンサー No.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合」",
+                    (
+                        "年末残高等×0.7％（31.5万円）（注1）",
+                        "年末残高等×0.7％（24.5万円）（注2）",
+                        "年末残高等×0.7％（21万円）（注3）",
+                        "この特別控除を受ける年分の合計所得金額が、2,000万円以下であること。",
+                    ),
+                ),
+                Evidence(
+                    MLIT_WEB,
+                    MLIT_DEDUCTION_HISTORY,
+                    "国土交通省 審議会資料「住宅ローン減税の概要」（2ページ）",
+                    (
+                        "（2023年までに新築の建築確認 ： 2,000万円）",
+                        "※「19歳未満の子を有する世帯」又は「夫婦のいずれかが40歳未満の世帯」",
+                    ),
+                ),
+                Evidence(
+                    MIC,
+                    MIC_HOUSING_LOAN,
+                    "総務省「個人住民税の住宅ローン控除がうけられる場合があります」",
+                    ("前年分の所得税の課税総所得金額等の5％(97,500円を限度)(B)",),
+                ),
+            ),
+            note=(
+                "2024〜2025年の居住。その他の住宅は0円（2023年までに建築確認を受けたものは2,000万円・10年だが、"
+                "建築確認の日を持たないので入れていない）。子育て世帯・若者夫婦世帯は2022〜2023年と同じ上限。"
+            ),
+        ),
+    ],
+)
+
+
+# ---------------------------------------------------------------------------
 
 
 def _verify_versions(table: Table, known: set[str]) -> dict[str, Any]:
@@ -815,6 +1655,7 @@ def main() -> int:
         welfare_pension(),
         health_insurance_hyogo(),
         OLD_AGE_PENSION,
+        HOUSING_LOAN_DEDUCTION,
     ]
     for table in tables:
         path = _path(table)

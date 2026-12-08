@@ -1,0 +1,994 @@
+{
+  "id": "jp.housing_loan_deduction",
+  "place": "JP",
+  "category": "housing_loan_deduction",
+  "title": "住宅ローン控除（住宅取得促進税制・住宅借入金等特別控除。新築住宅、居住年別）",
+  "paramUnits": {
+    "deduction_years": "年（控除を受けられる年数）",
+    "phase_1_years": "年",
+    "phase_1": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_2_years": "年",
+    "phase_2": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_3_years": "年",
+    "phase_3": "区分表（年末残高（円）→ 控除額（円/年））",
+    "phase_1_certified": "区分表（認定住宅の1期目。年末残高（円）→ 控除額（円/年））",
+    "balance_cap": "円（年末残高の上限。その他の住宅）",
+    "balance_cap_certified": "円（認定長期優良住宅・認定低炭素住宅）",
+    "balance_cap_zeh": "円（ZEH水準省エネ住宅）",
+    "balance_cap_energy_efficient": "円（省エネ基準適合住宅）",
+    "family_balance_cap_certified": "円（子育て世帯・若者夫婦世帯の認定住宅）",
+    "family_balance_cap_zeh": "円（子育て世帯・若者夫婦世帯の ZEH 水準省エネ住宅）",
+    "family_balance_cap_energy_efficient": "円（子育て世帯・若者夫婦世帯の省エネ基準適合住宅）",
+    "family_child_age_below": "歳（この年齢未満の子がいる世帯）",
+    "family_spouse_age_below": "歳（夫婦のどちらかがこの年齢未満の世帯）",
+    "public_loan_weight": "割合（公的機関からの借入金を残高に算入する割合）",
+    "income_limit": "円/年（合計所得金額の上限。超える年は控除なし）",
+    "floor_area_min": "㎡（床面積の下限）",
+    "floor_area_max": "㎡（床面積の上限）",
+    "price_limit_phase": "期（この期は、住宅の対価の額による上限もかかる）",
+    "price_limit_rate": "割合（（対価の額－消費税額）×この率÷price_limit_divisor が上限）",
+    "price_limit_divisor": "数",
+    "consumption_tax_rate": "割合（対価の額から消費税額を除くときの税率）",
+    "resident_tax_rate": "割合（所得税から引ききれない額を、課税総所得金額等のこの割合まで住民税から引く）",
+    "resident_tax_cap": "円/年（住民税から引ける額の上限）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "1986-01-01",
+      "params": {
+        "deduction_years": 3,
+        "phase_1_years": 3,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "public_loan_weight": 0.5,
+        "income_limit": 10000000,
+        "floor_area_max": 200
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mlit-website",
+          "accessedOn": "2026-12-08",
+          "locator": "国土交通省 審議会資料「住宅ローン減税の主な改正経緯」（3ページ）（https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf）"
+        },
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の298ページ）、財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」の注4（本の302ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "昭和61年度改正で創設された住宅取得促進税制（控除期間3年）。施行日（どの日以後の居住から）は出典で確かめられないので、1986年1月1日とした。床面積の下限は出典にないので入れていない。所得要件は当時「年所得」。所得税だけ（住民税への繰り越しはない）。"
+    },
+    {
+      "effectiveFrom": "1987-01-01",
+      "params": {
+        "deduction_years": 5,
+        "phase_1_years": 5,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "public_loan_weight": 0.5,
+        "income_limit": 10000000,
+        "floor_area_max": 200
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の298ページ）、財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」の注4（本の302ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "昭和62年度改正で控除期間を3年から5年に延長。施行日は出典で確かめられないので、1987年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1988-01-01",
+      "params": {
+        "deduction_years": 5,
+        "phase_1_years": 5,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 40
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の298ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "昭和63年度改正：公的金融機関（住宅金融公庫など）のローンも全額を算入、所得要件を3000万円に、床面積の上限を撤廃。施行日は出典で確かめられないので、1988年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1990-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 6,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 40
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の298ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "平成2年度改正で控除期間を6年に延長。施行日は出典で確かめられないので、1990年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1991-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 6,
+        "phase_1": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 40,
+        "floor_area_max": 220
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の299ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "平成3年度改正。施行日は出典で確かめられないので、1991年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1993-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 2,
+        "phase_1": [
+          {
+            "upTo": 10000000,
+            "rate": 0.015,
+            "amount": 0
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 50000
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 150000
+          }
+        ],
+        "phase_2_years": 4,
+        "phase_2": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 50,
+        "floor_area_max": 240
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 表2-3-4（本の300ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        },
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の299ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "平成5年の総合経済対策（当初2年の控除の上乗せ）と平成5年度改正（床面積50〜240㎡）。施行日は出典で確かめられないので、1993年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1994-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 2,
+        "phase_1": [
+          {
+            "upTo": 10000000,
+            "rate": 0.015,
+            "amount": 0
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 50000
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 150000
+          }
+        ],
+        "phase_2_years": 4,
+        "phase_2": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "floor_area_max": 240
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の301ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "平成6年度改正で所得要件を3000万円に戻した。施行日は出典で確かめられないので、1994年1月1日とした。控除の期間中の所得要件は、住み始めた年の版を使い続ける（簡略化）。"
+    },
+    {
+      "effectiveFrom": "1995-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 2,
+        "phase_1": [
+          {
+            "upTo": 10000000,
+            "rate": 0.015,
+            "amount": 0
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 50000
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 150000
+          }
+        ],
+        "phase_2_years": 4,
+        "phase_2": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 50,
+        "floor_area_max": 240
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第2章 第3節 2「住宅税制」（本の301ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_3.pdf）"
+        }
+      ],
+      "note": "平成7年度改正で所得要件を再び2000万円に。施行日は出典で確かめられないので、1995年1月1日とした。"
+    },
+    {
+      "effectiveFrom": "1997-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 3,
+        "phase_1": [
+          {
+            "upTo": 10000000,
+            "rate": 0.02,
+            "amount": 0
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 100000
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 200000
+          }
+        ],
+        "phase_2_years": 3,
+        "phase_2": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 50,
+        "floor_area_max": 240
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成14年11月）「第２ 住宅借入金(取得)等特別控除の変遷」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/021122/pdf/14.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1998-01-01",
+      "params": {
+        "deduction_years": 6,
+        "phase_1_years": 3,
+        "phase_1": [
+          {
+            "upTo": 10000000,
+            "rate": 0.02,
+            "amount": 0
+          },
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 100000
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 200000
+          }
+        ],
+        "phase_2_years": 3,
+        "phase_2": [
+          {
+            "upTo": 20000000,
+            "rate": 0.01,
+            "amount": 0
+          },
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 100000
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "floor_area_max": 240
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成14年11月）「第２ 住宅借入金(取得)等特別控除の変遷」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/021122/pdf/14.pdf）"
+        },
+        {
+          "sourceId": "jp-mof-fiscal-history",
+          "accessedOn": "2026-12-08",
+          "locator": "財務省『平成財政史―平成元～12年度』第4巻 第3章 第3節 3「住宅税制」（本の624ページ）（https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_3_3.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1999-01-01",
+      "params": {
+        "deduction_years": 15,
+        "phase_1_years": 6,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 5,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.0075,
+            "amount": 0
+          }
+        ],
+        "phase_3_years": 4,
+        "phase_3": [
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/081219/pdf/02.pdf）"
+        }
+      ],
+      "note": "住民税への経過措置（1999〜2006年に住み始めた人）は計算式を確かめられないので入れていない（data/TODO.md）。"
+    },
+    {
+      "effectiveFrom": "2001-07-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/081219/pdf/02.pdf）"
+        }
+      ],
+      "note": "住民税への経過措置は入れていない（data/TODO.md）。"
+    },
+    {
+      "effectiveFrom": "2005-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 8,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 2,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 40000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/081219/pdf/02.pdf）"
+        }
+      ],
+      "note": "住民税への経過措置は入れていない（data/TODO.md）。"
+    },
+    {
+      "effectiveFrom": "2006-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 7,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 3,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成20年12月）「第２ (特定増改築等)住宅借入金等特別控除の居住年別控除額表」（1ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/081219/pdf/02.pdf）"
+        }
+      ],
+      "note": "住民税への経過措置は入れていない（data/TODO.md）。"
+    },
+    {
+      "effectiveFrom": "2007-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 6,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 4,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 25000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf）"
+        }
+      ],
+      "note": "10年の本則（控除期間15年の特例は選べない簡略化）。"
+    },
+    {
+      "effectiveFrom": "2008-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 6,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 4,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.005,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf）"
+        }
+      ],
+      "note": "10年の本則（控除期間15年の特例は選べない簡略化）。1〜6年目が1％であることは2007年と同じ（国税庁の居住年別控除額表）。"
+    },
+    {
+      "effectiveFrom": "2009-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_1_certified": [
+          {
+            "upTo": null,
+            "rate": 0.012,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 50000000,
+        "balance_cap_certified": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "認定長期優良住宅は2009年6月4日以後の居住から。年ターンの決まり（7月1日の版）でその年は認定住宅も使えるとする。"
+    },
+    {
+      "effectiveFrom": "2011-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_1_certified": [
+          {
+            "upTo": null,
+            "rate": 0.012,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 40000000,
+        "balance_cap_certified": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2012-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 30000000,
+        "balance_cap_certified": 40000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成21年4月）資料1「住宅税制一覧表」（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/090400/pdf/shiryo01.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "認定低炭素住宅（2012年12月4日以後）も認定住宅として同じ上限とする。"
+    },
+    {
+      "effectiveFrom": "2013-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 20000000,
+        "balance_cap_certified": 30000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成25年10月）「住宅借入金等特別控除等の改正の概要等について」（3ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/131022/pdf/01.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2014-04-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 40000000,
+        "balance_cap_certified": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.07,
+        "resident_tax_cap": 136500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 情報（平成25年10月）「住宅借入金等特別控除等の改正の概要等について」（3ページ）（https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/131022/pdf/01.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "特定取得（住宅の対価に8％または10％の消費税がかかる取得）の場合。新築住宅は特定取得にあたるとする。2014年1〜3月の居住（上限2,000万円）は年ターンの決まり（7月1日の版）で使わない。"
+    },
+    {
+      "effectiveFrom": "2019-10-01",
+      "params": {
+        "deduction_years": 13,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "phase_2_years": 3,
+        "phase_2": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "price_limit_phase": 2,
+        "price_limit_rate": 0.02,
+        "price_limit_divisor": 3,
+        "consumption_tax_rate": 0.1,
+        "balance_cap": 40000000,
+        "balance_cap_certified": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.07,
+        "resident_tax_cap": 136500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 タックスアンサー No.1212「消費税率10％への引上げに伴う住宅ローン控除の特例」（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1212.htm）"
+        },
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 タックスアンサー No.1213（認定住宅の新築等をした場合）（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1213.htm）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "特別特定取得（消費税10％）で2019年10月1日〜2020年12月31日に住み始めた場合の13年の特例。11〜13年目は、残高×1％と（住宅の対価の額－消費税額）〔上限は残高の上限と同じ〕×2％÷3 の少ないほう。"
+    },
+    {
+      "effectiveFrom": "2021-01-01",
+      "params": {
+        "deduction_years": 10,
+        "phase_1_years": 10,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.01,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 40000000,
+        "balance_cap_certified": 50000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 30000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.07,
+        "resident_tax_cap": 136500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁『令和5年分 年末調整のしかた』〔参考〕控除限度額等の一覧表（28ページ）（https://www.nta.go.jp/publication/pamph/gensen/nencho2023/pdf/10.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "2021年の居住の本則（10年）。契約の期限つきの13年の特例（特別特例取得）は、契約日を持たないので入れていない。"
+    },
+    {
+      "effectiveFrom": "2022-01-01",
+      "params": {
+        "deduction_years": 13,
+        "phase_1_years": 13,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.007,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 30000000,
+        "balance_cap_certified": 50000000,
+        "balance_cap_zeh": 45000000,
+        "balance_cap_energy_efficient": 40000000,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁『令和5年分 年末調整のしかた』〔参考〕控除限度額等の一覧表（29ページ）（https://www.nta.go.jp/publication/pamph/gensen/nencho2023/pdf/10.pdf）"
+        },
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 タックスアンサー No.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合」（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "2022〜2023年の居住。床面積40〜50㎡（合計所得1,000万円以下）の特例は入れていない（床面積の下限は50㎡）。"
+    },
+    {
+      "effectiveFrom": "2024-01-01",
+      "params": {
+        "deduction_years": 13,
+        "phase_1_years": 13,
+        "phase_1": [
+          {
+            "upTo": null,
+            "rate": 0.007,
+            "amount": 0
+          }
+        ],
+        "balance_cap": 0,
+        "balance_cap_certified": 45000000,
+        "balance_cap_zeh": 35000000,
+        "balance_cap_energy_efficient": 30000000,
+        "family_balance_cap_certified": 50000000,
+        "family_balance_cap_zeh": 45000000,
+        "family_balance_cap_energy_efficient": 40000000,
+        "family_child_age_below": 19,
+        "family_spouse_age_below": 40,
+        "public_loan_weight": 1.0,
+        "income_limit": 20000000,
+        "floor_area_min": 50,
+        "resident_tax_rate": 0.05,
+        "resident_tax_cap": 97500
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nta-housing-loan-deduction",
+          "accessedOn": "2026-12-08",
+          "locator": "国税庁 タックスアンサー No.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合」（https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm）"
+        },
+        {
+          "sourceId": "jp-mlit-website",
+          "accessedOn": "2026-12-08",
+          "locator": "国土交通省 審議会資料「住宅ローン減税の概要」（2ページ）（https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf）"
+        },
+        {
+          "sourceId": "jp-mic-local-tax",
+          "accessedOn": "2026-12-08",
+          "locator": "総務省「個人住民税の住宅ローン控除がうけられる場合があります」（https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/090929.html）"
+        }
+      ],
+      "note": "2024〜2025年の居住。その他の住宅は0円（2023年までに建築確認を受けたものは2,000万円・10年だが、建築確認の日を持たないので入れていない）。子育て世帯・若者夫婦世帯は2022〜2023年と同じ上限。"
+    }
+  ]
+}

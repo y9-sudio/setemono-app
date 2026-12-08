@@ -1,0 +1,1793 @@
+{
+  "id": "jp.annual_earnings_by_age_employment_firm_size",
+  "place": "JP",
+  "title": "年齢・雇用形態・企業規模別の年収（一般労働者、男女計・学歴計）",
+  "unit": "千円/年",
+  "year": 2025,
+  "kind": "fact",
+  "dimensions": {
+    "employment": {
+      "title": "雇用形態",
+      "values": {
+        "regular": "正社員・正職員",
+        "non_regular": "正社員・正職員以外"
+      }
+    },
+    "firm_size": {
+      "title": "企業規模",
+      "values": {
+        "all": "企業規模計（10人以上）",
+        "large": "1,000人以上",
+        "medium": "100〜999人",
+        "small": "10〜99人"
+      }
+    },
+    "age": {
+      "title": "年齢階級",
+      "values": {
+        "15_19": "19歳以下",
+        "20_24": "20〜24歳",
+        "25_29": "25〜29歳",
+        "30_34": "30〜34歳",
+        "35_39": "35〜39歳",
+        "40_44": "40〜44歳",
+        "45_49": "45〜49歳",
+        "50_54": "50〜54歳",
+        "55_59": "55〜59歳",
+        "60_64": "60〜64歳",
+        "65_69": "65〜69歳",
+        "70_plus": "70歳以上"
+      }
+    },
+    "component": {
+      "title": "内訳",
+      "values": {
+        "scheduled": "きまって支給する現金給与額×12",
+        "bonus": "年間賞与その他特別給与額"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2727.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 164.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2913.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 215.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2636.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 145.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2581.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 114.3
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3261.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 454.5
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3548.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 534.1
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3174.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 447.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 2940.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 338.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3829.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 795.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 4268.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 1014.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3681.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 747.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3387.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 537.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4300.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 980.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4917.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 1296.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4125.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 926.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 3745.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 648.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4688.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1146.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 5485.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1568.1
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4438.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1050.5
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4016.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 745.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4978.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1278.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 5931.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1854.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4746.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1148.1
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4197.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 794.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 5146.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1352.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 6200.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1988.3
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 4938.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1246.5
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 4332.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 837.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 5334.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 1490.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 6387.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 2245.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 5157.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 1364.3
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 4436.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 846.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 5444.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 1530.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 6594.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 2366.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 5218.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 1357.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 4429.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 802.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 4662.0
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 1045.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 5468.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 1712.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 4603.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 994.9
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 4214.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 674.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 4119.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 559.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 5187.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 1053.5
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 4455.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 606.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3781.2
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 447.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3730.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "all",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 399.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 5590.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "large",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 769.7
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3963.6
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "medium",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 363.4
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3496.8
+    },
+    {
+      "dims": {
+        "employment": "regular",
+        "firm_size": "small",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 373.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2482.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 16.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2577.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 11.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2512.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 21.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2312.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 13.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 2706.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 57.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 2838.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 58.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 2710.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 51.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 2487.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 67.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3056.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 92.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3316.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 92.7
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 2946.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 93.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 2697.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 86.9
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 3082.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 122.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 3264.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 117.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 2989.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 120.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 2857.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 138.7
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 2982.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 128.5
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 3151.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 125.5
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 2916.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 123.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 2744.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 146.1
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 2965.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 151.7
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 3130.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 149.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 2876.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 147.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 2774.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 166.1
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 3000.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 170.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 3121.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 172.1
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 2950.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 157.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 2816.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 189.7
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 2946.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 156.9
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 3034.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 162.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 2889.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 146.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 2844.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 162.5
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 2976.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 160.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 3104.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 164.7
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 2896.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 160.1
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 2844.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 151.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 3583.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 615.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 3787.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 750.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 3536.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 581.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 3252.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 402.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3166.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 290.3
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3277.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 308.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3186.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 282.9
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3001.2
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 280.9
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 2870.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "all",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 141.8
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3195.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "large",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 139.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 2870.4
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "medium",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 134.6
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 2640.0
+    },
+    {
+      "dims": {
+        "employment": "non_regular",
+        "firm_size": "small",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 153.7
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mhlw-wage-structure-survey",
+      "accessedOn": "2026-12-08",
+      "locator": "令和7年 一般労働者 雇用形態別 第1表 雇用形態、年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（正社員・正職員計、産業計、民営事業所、statInfId=000040421141）の男女計・学歴計"
+    },
+    {
+      "sourceId": "jp-mhlw-wage-structure-survey",
+      "accessedOn": "2026-12-08",
+      "locator": "令和7年 一般労働者 雇用形態別 第1表 雇用形態、年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（正社員・正職員以外計、産業計、民営事業所、statInfId=000040421142）の男女計・学歴計"
+    }
+  ],
+  "note": "年収の組み合わせ方は jp.annual_earnings_by_age_education と同じ（6月分のきまって支給する現金給与額×12 と、前年1年間の賞与）。一般労働者（短時間労働者を除く）なので、正社員・正職員以外にはパートタイムの人は入らない。該当者のいない組み合わせは行がない。"
+}

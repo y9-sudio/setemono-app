@@ -32,6 +32,9 @@ class Evidence:
     must_contain: tuple[str, ...]
     # Excel のときは、このシートの中だけを探す
     sheet: str | None = None
+    # PDF の文字の戻し方。"adobe_japan1_jis"：フォントに文字の対応表（ToUnicode）がなく、pypdf が
+    # Adobe-Japan1 の CID をそのまま出す PDF（財務省『財政史』など）。CID を JIS X 0208 の並びで文字に戻す
+    pdf_font: str | None = None
 
 
 def _decode(body: bytes) -> str:
@@ -76,7 +79,52 @@ def xlsx_text(body: bytes, sheet: str | None) -> str:
 _PDF_EXTRACT_BIT = 1 << 4
 
 
-def pdf_text(body: bytes) -> str:
+def _jis_char(row: int, cell: int) -> str | None:
+    try:
+        return bytes([row + 0xA0, cell + 0xA0]).decode("euc_jp")
+    except UnicodeDecodeError:
+        return None
+
+
+def _adobe_japan1_jis_map() -> dict[int, str]:
+    """Adobe-Japan1 の CID → 文字。CID 1〜95 は ASCII、633〜 は JIS X 0208 の1〜7区（記号・かな）、
+    1125〜 は16〜84区（漢字）が JIS の並びのまま続く（未定義の位置は詰める）。"""
+    table = {1 + i: chr(0x20 + i) for i in range(95)}
+    for start, rows in ((633, range(1, 8)), (1125, range(16, 85))):
+        cid = start
+        for row in rows:
+            for cell in range(1, 95):
+                char = _jis_char(row, cell)
+                if char is not None:
+                    table[cid] = char
+                    cid += 1
+    return table
+
+
+_ADOBE_JAPAN1_JIS: dict[int, str] | None = None
+# 抽出した文字に混じる、書字方向の制御文字
+_BIDI_MARKS = {0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)}
+
+
+def _decode_adobe_japan1(text: str) -> str:
+    """pypdf が CID の番号をそのまま文字として出したテキストを、文字に戻す。抽出の都合で、
+    隣どうしの字が入れ替わることがある（根拠の言葉は、そうなっていない部分を選ぶ）。"""
+    global _ADOBE_JAPAN1_JIS
+    if _ADOBE_JAPAN1_JIS is None:
+        _ADOBE_JAPAN1_JIS = _adobe_japan1_jis_map()
+    out: list[str] = []
+    for char in text:
+        code = ord(char)
+        if code in _BIDI_MARKS:
+            continue
+        if char == "\n" or 0x20 <= code < 0x80:
+            out.append(char)
+        else:
+            out.append(_ADOBE_JAPAN1_JIS.get(code, "〓"))
+    return "".join(out)
+
+
+def pdf_text(body: bytes, font: str | None = None) -> str:
     reader = pypdf.PdfReader(io.BytesIO(body))
     if reader.is_encrypted:
         if reader.decrypt("") == 0:
@@ -84,13 +132,20 @@ def pdf_text(body: bytes) -> str:
         permissions = int(reader.trailer["/Encrypt"].get_object()["/P"])
         if not permissions & _PDF_EXTRACT_BIT:
             raise ValueError("文字の抽出が許可されていない PDF は出典に使わない")
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    if font is None:
+        return text
+    if font == "adobe_japan1_jis":
+        return _decode_adobe_japan1(text)
+    raise ValueError(f"PDF の文字の戻し方 {font} は使えません")
 
 
-def document_text(body: bytes, url: str, sheet: str | None = None) -> str:
+def document_text(
+    body: bytes, url: str, sheet: str | None = None, pdf_font: str | None = None
+) -> str:
     """出典の本文（文字だけ）を取り出す。形式はファイルの中身で見分ける。"""
     if body.startswith(b"%PDF"):
-        return pdf_text(body)
+        return pdf_text(body, pdf_font)
     if body.startswith(b"PK") and url.lower().endswith(".xlsx"):
         return xlsx_text(body, sheet)
     return html_text(body)
@@ -107,7 +162,7 @@ def fetch(evidence: Evidence) -> tuple[common.Downloaded, str]:
     """出典を取得して（保存済みならそれを使い）、本文の文字を返す。ページごとに別のファイル名で保存する。"""
     filename = hashlib.sha1(evidence.url.encode()).hexdigest()[:12] + _extension(evidence.url)
     got = common.download(evidence.url, evidence.source_id, filename)
-    return got, document_text(got.body, evidence.url, evidence.sheet)
+    return got, document_text(got.body, evidence.url, evidence.sheet, evidence.pdf_font)
 
 
 def verify(evidence: Evidence, known_sources: set[str], label: str) -> dict[str, str]:

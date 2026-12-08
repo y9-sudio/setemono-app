@@ -88,6 +88,10 @@ def _key(text: object) -> str:
 
 
 def build_tables() -> list[dict[str, Any]]:
+    return [_education_table(), _employment_table()]
+
+
+def _education_table() -> dict[str, Any]:
     got = download(URL, SOURCE_ID, "chingin_r07_sangyo_daibunrui_01.xlsx")
     book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
     rows = [tuple(row) for row in book[SHEET].iter_rows(values_only=True)]
@@ -131,32 +135,158 @@ def build_tables() -> list[dict[str, Any]]:
     if seen_sections != set(EDUCATION_TITLES):
         raise ValueError(f"学歴の区分がそろっていません: {sorted(seen_sections)}")
 
-    return [
-        {
-            "id": "jp.annual_earnings_by_age_education",
-            "place": "JP",
-            "title": "年齢・学歴別の年収（一般労働者、男女計）",
-            "unit": "千円/年",
-            "year": SURVEY_YEAR,
-            "kind": "fact",
-            "dimensions": {
-                "education": {"title": "学歴", "values": EDUCATION_TITLES},
-                "age": {"title": "年齢階級", "values": AGE_TITLES},
-                "component": {"title": "内訳", "values": COMPONENT_TITLES},
-            },
-            "rows": out_rows,
-            "sources": [
-                source_ref(
-                    SOURCE_ID,
-                    got,
-                    "令和7年 一般労働者 産業大分類 第1表 学歴、年齢階級別きまって支給する現金給与額、"
-                    "所定内給与額及び年間賞与その他特別給与額（産業計、民営事業所、企業規模計（10人以上）、男女計）",
-                )
-            ],
-            "note": (
-                "年収は「きまって支給する現金給与額（6月分）× 12」（scheduled）と「年間賞与その他特別給与額（前年1年間）」"
-                "（bonus）の合計（人生モデルの計算のしかた。表に年収の欄はない。×12 も計算）。一般労働者（短時間労働者を除く）。"
-                "19歳以下の大学・大学院卒など、該当者のいない組み合わせは行がない。"
-            ),
-        }
-    ]
+    return {
+        "id": "jp.annual_earnings_by_age_education",
+        "place": "JP",
+        "title": "年齢・学歴別の年収（一般労働者、男女計）",
+        "unit": "千円/年",
+        "year": SURVEY_YEAR,
+        "kind": "fact",
+        "dimensions": {
+            "education": {"title": "学歴", "values": EDUCATION_TITLES},
+            "age": {"title": "年齢階級", "values": AGE_TITLES},
+            "component": {"title": "内訳", "values": COMPONENT_TITLES},
+        },
+        "rows": out_rows,
+        "sources": [
+            source_ref(
+                SOURCE_ID,
+                got,
+                "令和7年 一般労働者 産業大分類 第1表 学歴、年齢階級別きまって支給する現金給与額、"
+                "所定内給与額及び年間賞与その他特別給与額（産業計、民営事業所、企業規模計（10人以上）、男女計）",
+            )
+        ],
+        "note": (
+            "年収は「きまって支給する現金給与額（6月分）× 12」（scheduled）と「年間賞与その他特別給与額（前年1年間）」"
+            "（bonus）の合計（人生モデルの計算のしかた。表に年収の欄はない。×12 も計算）。一般労働者（短時間労働者を除く）。"
+            "19歳以下の大学・大学院卒など、該当者のいない組み合わせは行がない。"
+        ),
+    }
+
+
+# 雇用形態別 第1表（雇用形態、学歴、年齢階級別。企業規模の4つの区分の列がある）。雇用形態ごとに別のファイル
+EMPLOYMENT_FILES = {
+    "regular": ("000040421141", "正社員・正職員計"),
+    "non_regular": ("000040421142", "正社員・正職員以外計"),
+}
+EMPLOYMENT_TITLES = {"regular": "正社員・正職員", "non_regular": "正社員・正職員以外"}
+FIRM_SIZE_LABELS = {
+    "企業規模計(10人以上)": "all",
+    "1,000人以上": "large",
+    "100~999人": "medium",
+    "10~99人": "small",
+}
+FIRM_SIZE_TITLES = {
+    "all": "企業規模計（10人以上）",
+    "large": "1,000人以上",
+    "medium": "100〜999人",
+    "small": "10〜99人",
+}
+# 企業規模の区分の列のかたまりの中の位置：+4 きまって支給する現金給与額、+6 年間賞与、+7 労働者数（十人）
+MONTHLY_OFFSET, BONUS_OFFSET, WORKERS_OFFSET = 4, 6, 7
+
+
+def _employment_sheet(
+    employment: str,
+) -> tuple[Any, list[tuple[Any, ...]], int, dict[str, int]]:
+    """雇用形態のファイルを取り、（取得の記録、行、区分の列、企業規模ごとの列のかたまりの始まり）を返す。"""
+    stat_id, label = EMPLOYMENT_FILES[employment]
+    url = f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={stat_id}&fileKind=4"
+    got = download(url, SOURCE_ID, f"chingin_r07_koyoukeitai_01_{employment}.xlsx")
+    book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
+    rows = [tuple(row) for row in book[SHEET].iter_rows(values_only=True)]
+
+    head = _key("".join(str(c) for row in rows[:9] for c in row if c))
+    for phrase in ("令和7年賃金構造基本統計調査", "雇用形態別第1表", "民営事業所", label, "産業計"):
+        if _key(phrase) not in head:
+            raise ValueError(f"{employment}: 表の見出しに「{phrase}」が見つかりません")
+
+    size_row = next(row for row in rows if any(_key(c) == "企業規模計(10人以上)" for c in row if c))
+    starts: dict[str, int] = {}
+    for col, cell in enumerate(size_row):
+        if cell is not None and _key(cell) in FIRM_SIZE_LABELS:
+            starts[FIRM_SIZE_LABELS[_key(cell)]] = col
+    # 区分（男女計・学歴計、年齢階級）の見出しは、企業規模計の列のかたまりのすぐ左の列
+    label_col = starts.get("all", 0) - 1
+    if label_col < 0 or set(starts) != set(FIRM_SIZE_TITLES):
+        raise ValueError(f"{employment}: 企業規模の列がそろっていません: {starts}")
+    units = next(row for row in rows if any(_key(c) == "千円" for c in row if c))
+    for size, start in starts.items():
+        if _key(units[start + MONTHLY_OFFSET]) != "千円" or _key(units[start + WORKERS_OFFSET]) != "十人":
+            raise ValueError(f"{employment}/{size}: 列の単位が想定と違います")
+    return got, rows, label_col, starts
+
+
+def _age_rows(rows: list[tuple[Any, ...]], label_col: int) -> dict[str, tuple[Any, ...]]:
+    """男女計・学歴計の区分の年齢階級の行（最初の「男女計学歴計」の次から、次の区分の見出しまで）。"""
+    out: dict[str, tuple[Any, ...]] = {}
+    inside = False
+    for row in rows:
+        label = row[label_col] if len(row) > label_col else None
+        if not isinstance(label, str):
+            continue
+        key = _key(label)
+        if key == "男女計学歴計":
+            inside = True
+            continue
+        if inside:
+            if key not in AGE_LABELS:
+                break
+            out[AGE_LABELS[key]] = row
+    if set(out) != set(AGE_TITLES):
+        raise ValueError(f"年齢階級の行がそろっていません: {sorted(out)}")
+    return out
+
+
+def _employment_table() -> dict[str, Any]:
+    earnings_rows: list[dict[str, Any]] = []
+    sources: list[dict[str, str]] = []
+    for employment in EMPLOYMENT_FILES:
+        got, rows, label_col, starts = _employment_sheet(employment)
+        for age, row in _age_rows(rows, label_col).items():
+            for size, start in starts.items():
+                monthly, bonus = row[start + MONTHLY_OFFSET], row[start + BONUS_OFFSET]
+                if not isinstance(monthly, (int, float)) or not isinstance(bonus, (int, float)):
+                    continue  # 「-」（該当者なし）
+                for component, value in (("scheduled", float(monthly) * 12), ("bonus", float(bonus))):
+                    earnings_rows.append(
+                        {
+                            "dims": {
+                                "employment": employment,
+                                "firm_size": size,
+                                "age": age,
+                                "component": component,
+                            },
+                            "value": round_value(value, 1),
+                        }
+                    )
+        sources.append(
+            source_ref(
+                SOURCE_ID,
+                got,
+                f"令和7年 一般労働者 雇用形態別 第1表 雇用形態、年齢階級別きまって支給する現金給与額、"
+                f"所定内給与額及び年間賞与その他特別給与額（{EMPLOYMENT_FILES[employment][1]}、産業計、民営事業所、"
+                f"statInfId={EMPLOYMENT_FILES[employment][0]}）の男女計・学歴計",
+            )
+        )
+    return {
+        "id": "jp.annual_earnings_by_age_employment_firm_size",
+        "place": "JP",
+        "title": "年齢・雇用形態・企業規模別の年収（一般労働者、男女計・学歴計）",
+        "unit": "千円/年",
+        "year": SURVEY_YEAR,
+        "kind": "fact",
+        "dimensions": {
+            "employment": {"title": "雇用形態", "values": EMPLOYMENT_TITLES},
+            "firm_size": {"title": "企業規模", "values": FIRM_SIZE_TITLES},
+            "age": {"title": "年齢階級", "values": AGE_TITLES},
+            "component": {"title": "内訳", "values": COMPONENT_TITLES},
+        },
+        "rows": earnings_rows,
+        "sources": sources,
+        "note": (
+            "年収の組み合わせ方は jp.annual_earnings_by_age_education と同じ（6月分のきまって支給する現金給与額×12 と、"
+            "前年1年間の賞与）。一般労働者（短時間労働者を除く）なので、正社員・正職員以外にはパートタイムの人は入らない。"
+            "該当者のいない組み合わせは行がない。"
+        ),
+    }
