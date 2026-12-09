@@ -1,8 +1,20 @@
-import { ENGINE_VERSION, runSimulation, type YearRecord } from "@toki/engine";
+import {
+  createInitialState,
+  ENGINE_VERSION,
+  runSimulation,
+  type GameState,
+  type SimulationContext,
+  type YearRecord,
+} from "@toki/engine";
 import { MVP_LIMITS, type EventCard, type InitialConditions, type TurnChoice } from "@toki/schema";
 import { useMemo, useState } from "react";
 import { loadSources, loadWorldData } from "./data/worldData";
-import { setAllocation, setEventResponse } from "./game/choices";
+import {
+  setAllocation,
+  setEventResponse,
+  setHousePurchase,
+  setJobApplication,
+} from "./game/choices";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
 import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
@@ -10,6 +22,8 @@ import { StatusPanel } from "./views/dashboard/StatusPanel";
 import { YearLogList } from "./views/timeline/YearLogList";
 import { AllocationEditor } from "./views/turn/AllocationEditor";
 import { EventPanel } from "./views/turn/EventPanel";
+import { HousePurchasePanel } from "./views/zoom/HousePurchasePanel";
+import { JobPanel } from "./views/zoom/JobPanel";
 
 const WORLD = loadWorldData();
 const SOURCES = loadSources();
@@ -72,7 +86,7 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（P4：人生モデル。画面は最小限）。舞台：兵庫県宝塚市。史実モード・未来は標準シナリオ。エンジン版{" "}
+        開発中（P5：住宅購入・就職のズームイン。画面は最小限）。舞台：兵庫県宝塚市。史実モード・未来は標準シナリオ。エンジン版{" "}
         {ENGINE_VERSION}
       </p>
       <div className="controls">
@@ -127,6 +141,19 @@ export function App() {
   const record = records.find((r) => r.year === year) ?? records[records.length - 1];
   if (record === undefined) return <main className="app">{header}</main>;
   const protagonist = record.state.protagonist;
+  // ズームインの見積もりは、その年の初めの状態（前の年を処理し終えた状態）で行う
+  const startState: GameState =
+    records.find((r) => r.year === record.year - 1)?.state ??
+    createInitialState(initialConditions(birthYear));
+  const ctx: SimulationContext = {
+    initial: initialConditions(birthYear),
+    seed,
+    data: WORLD,
+    lifeEventRules: [],
+  };
+  const choice = choices.find((c) => c.year === record.year);
+  const working = protagonist.stage === "working";
+  const canSearchJob = working || protagonist.stage === "unemployed";
 
   return (
     <main className="app">
@@ -174,6 +201,38 @@ export function App() {
               setChoices(setEventResponse(choices, record.year, eventId, optionId));
             }}
           />
+          {canSearchJob && (
+            <JobPanel
+              ctx={ctx}
+              state={startState}
+              year={record.year}
+              chosen={choice?.jobApplication}
+              result={protagonist.jobApplication}
+              canChoose={canSearchJob}
+              onApply={(application) => {
+                setChoices(setJobApplication(choices, record.year, application));
+              }}
+              onCancel={() => {
+                setChoices(setJobApplication(choices, record.year, undefined));
+              }}
+            />
+          )}
+          {working && (
+            <HousePurchasePanel
+              key={record.year}
+              ctx={ctx}
+              state={startState}
+              year={record.year}
+              chosen={choice?.housePurchase}
+              canChoose={startState.protagonist.home === null}
+              onBuy={(purchase) => {
+                setChoices(setHousePurchase(choices, record.year, purchase));
+              }}
+              onCancel={() => {
+                setChoices(setHousePurchase(choices, record.year, undefined));
+              }}
+            />
+          )}
           {record.log.allocation !== null && (
             <AllocationEditor
               allocation={record.log.allocation}

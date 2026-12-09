@@ -4,6 +4,7 @@ import {
   EventCardSchema,
   IndicatorSeriesSchema,
   InstitutionRuleTableSchema,
+  PlaceSeriesTableSchema,
   SourceRegistrySchema,
   type SourceRecord,
 } from "@toki/schema";
@@ -29,6 +30,11 @@ const tableFiles = import.meta.glob<unknown>("../../../../data/**/tables/*.json"
   eager: true,
   import: "default",
 });
+// 市区町村の地価（約1.9MB）を含む。いまは起動時に読み込む（読み込みを遅らせるのは P6 の画面づくりで考える）
+const placeTableFiles = import.meta.glob<unknown>("../../../../data/**/place_tables/*.json", {
+  eager: true,
+  import: "default",
+});
 const sourcesFile = import.meta.glob<unknown>("../../../../data/sources.json", {
   eager: true,
   import: "default",
@@ -42,7 +48,7 @@ function sortedValues(files: Record<string, unknown>): unknown[] {
 }
 
 /** データの版（セーブデータと照合する）。P7 でセーブを作るときに、データの中身から決める形に変える。 */
-export const DATA_VERSION = "repo-data-p4";
+export const DATA_VERSION = "repo-data-p5";
 
 export function loadWorldData(): WorldData {
   return {
@@ -51,6 +57,7 @@ export function loadWorldData(): WorldData {
     eventCards: sortedValues(eventFiles).map((file) => EventCardSchema.parse(file)),
     rules: sortedValues(ruleFiles).map((file) => InstitutionRuleTableSchema.parse(file)),
     tables: sortedValues(tableFiles).map((file) => CrossSectionTableSchema.parse(file)),
+    placeTables: sortedValues(placeTableFiles).map((file) => PlaceSeriesTableSchema.parse(file)),
   };
 }
 

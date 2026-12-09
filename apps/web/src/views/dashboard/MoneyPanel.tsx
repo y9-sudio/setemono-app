@@ -17,9 +17,24 @@ export function MoneyPanel({ money }: { readonly money: YearMoney | null }) {
     ["給与（額面）", <MoneyCell key="g" item={money.gross} />],
     ["　給与所得控除", <MoneyCell key="e" item={money.employmentIncomeDeduction} />],
     ["　基礎控除", <MoneyCell key="b" item={money.basicDeduction} />],
-    ["所得税", <MoneyCell key="it" item={money.incomeTax} sign="−" />],
+    [
+      "住宅ローン控除（控除額）",
+      <span key="hd">
+        <MoneyCell item={money.housingLoanDeduction} />
+        {money.housingLoanDeduction.status === "ok" &&
+          `（所得税から ${yen(money.housingLoanTaxCredit)} を引いた）`}
+      </span>,
+    ],
+    ["所得税（控除の後）", <MoneyCell key="it" item={money.incomeTax} sign="−" />],
     ["復興特別所得税", <MoneyCell key="rs" item={money.reconstructionSurtax} sign="−" />],
-    ["住民税（前の年の所得から）", <MoneyCell key="rt" item={money.residentTax} sign="−" />],
+    [
+      "住民税（前の年の所得から）",
+      <span key="rt">
+        <MoneyCell item={money.residentTax} sign="−" />
+        {money.housingLoanResidentCredit > 0 &&
+          `（住宅ローン控除の繰り越し ${yen(money.housingLoanResidentCredit)} を引いた）`}
+      </span>,
+    ],
     ["厚生年金保険料", <MoneyCell key="wp" item={money.welfarePension} sign="−" />],
     ["健康保険料", <MoneyCell key="hi" item={money.healthInsurance} sign="−" />],
     ["雇用保険料", <MoneyCell key="ei" item={money.employmentInsurance} sign="−" />],
@@ -57,6 +72,18 @@ export function MoneyPanel({ money }: { readonly money: YearMoney | null }) {
               <MoneyCell item={money.livingCost} sign="−" />
             </td>
           </tr>
+          {money.loanRepayment.status !== "not_applicable" && (
+            <tr>
+              <th>
+                住宅ローンの返済
+                {money.loanRate !== null && `（金利 ${money.loanRate.value.toFixed(3)}%）`}
+              </th>
+              <td>
+                <MoneyCell item={money.loanRepayment} sign="−" />
+                {money.loanInterest > 0 && `（うち利息 ${yen(money.loanInterest)}）`}
+              </td>
+            </tr>
+          )}
           {money.extraCost > 0 && (
             <tr>
               <th>治療費</th>

@@ -3,6 +3,8 @@ import {
   LIFE_CATEGORIES,
   type Allocation,
   type CategoryShares,
+  type HousePurchase,
+  type JobApplication,
   type TurnChoice,
 } from "@toki/schema";
 
@@ -11,18 +13,31 @@ import {
  *
  * ある年の選択を変えると、その後の年に起きる節目が変わりうる。起きなくなった節目への回答が
  * 残るとエンジンが例外にするので、変えた年より後の節目への回答は消す（配分は残す）。
+ * ズームインの決定（住宅購入・就職の応募）も、前の年が変わると貯金や段階が変わって選べなくなりうるので、
+ * 変えた年より後のものは消す（P5）。
  */
 
 function normalize(choices: readonly TurnChoice[]): TurnChoice[] {
   return choices
-    .filter((choice) => choice.allocation !== undefined || (choice.eventResponses ?? []).length > 0)
+    .filter(
+      (choice) =>
+        choice.allocation !== undefined ||
+        (choice.eventResponses ?? []).length > 0 ||
+        choice.housePurchase !== undefined ||
+        choice.jobApplication !== undefined,
+    )
     .toSorted((a, b) => a.year - b.year);
 }
 
 function dropLaterResponses(choices: readonly TurnChoice[], year: number): TurnChoice[] {
   return choices.map((choice) => {
-    if (choice.year <= year || choice.eventResponses === undefined) return choice;
-    const { eventResponses: _dropped, ...rest } = choice;
+    if (choice.year <= year) return choice;
+    const {
+      eventResponses: _responses,
+      housePurchase: _house,
+      jobApplication: _job,
+      ...rest
+    } = choice;
     return rest;
   });
 }
@@ -75,4 +90,28 @@ export function isCompleteAllocation(allocation: Allocation): boolean {
     sharesTotal(allocation.money) === ALLOCATION_TOTAL &&
     sharesTotal(allocation.stamina) === ALLOCATION_TOTAL
   );
+}
+
+/** その年の住宅購入を記録する（undefined なら取り消す）。 */
+export function setHousePurchase(
+  choices: readonly TurnChoice[],
+  year: number,
+  purchase: HousePurchase | undefined,
+): TurnChoice[] {
+  return update(choices, year, (current) => {
+    const { housePurchase: _old, ...rest } = current;
+    return purchase === undefined ? rest : { ...rest, housePurchase: purchase };
+  });
+}
+
+/** その年の就職の応募を記録する（undefined なら取り消す）。 */
+export function setJobApplication(
+  choices: readonly TurnChoice[],
+  year: number,
+  application: JobApplication | undefined,
+): TurnChoice[] {
+  return update(choices, year, (current) => {
+    const { jobApplication: _old, ...rest } = current;
+    return application === undefined ? rest : { ...rest, jobApplication: application };
+  });
 }

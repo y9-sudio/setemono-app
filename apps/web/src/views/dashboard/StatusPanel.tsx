@@ -6,6 +6,7 @@ import {
   POSITION_LABELS_JA,
   type ProtagonistState,
 } from "@toki/engine";
+import { EMPLOYMENT_TYPE_LABELS_JA, FIRM_SIZE_LABELS_JA } from "@toki/schema";
 import { GameRuleBadge } from "./badges";
 import { yen } from "./format";
 
@@ -48,6 +49,22 @@ export function StatusPanel({
         <dd className={p.savings < 0 ? "negative" : ""}>{yen(p.savings)}</dd>
         <dt>住宅資金</dt>
         <dd>{yen(p.housingFund)}</dd>
+        <dt>勤め先</dt>
+        <dd>
+          {p.job === null
+            ? "統計の平均の働き方"
+            : `${FIRM_SIZE_LABELS_JA[p.job.firmSize]}・${EMPLOYMENT_TYPE_LABELS_JA[p.job.employment]}`}
+        </dd>
+        {p.home !== null && (
+          <>
+            <dt>持ち家</dt>
+            <dd>
+              {p.home.purchaseYear}年に{p.home.price.placeName}で{yen(p.home.price.total)}で購入
+            </dd>
+            <dt>ローンの残高</dt>
+            <dd>{p.loan === null ? "返し終わった" : yen(p.loan.balance)}</dd>
+          </>
+        )}
       </dl>
       <h3>
         能力 <GameRuleBadge />

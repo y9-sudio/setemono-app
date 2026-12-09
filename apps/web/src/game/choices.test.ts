@@ -1,6 +1,13 @@
 import { DEFAULT_ALLOCATIONS } from "@toki/engine";
 import { describe, expect, it } from "vitest";
-import { isCompleteAllocation, setAllocation, setEventResponse } from "./choices";
+import type { HousePurchase } from "@toki/schema";
+import {
+  isCompleteAllocation,
+  setAllocation,
+  setEventResponse,
+  setHousePurchase,
+  setJobApplication,
+} from "./choices";
 
 const allocation = DEFAULT_ALLOCATIONS.working;
 
@@ -20,6 +27,27 @@ describe("選択の履歴の書き換え", () => {
       year: 2005,
       allocation,
     });
+  });
+
+  it("ズームインの決定（住宅購入・就職の応募）を記録し、前の年を変えると後の年の決定は消す", () => {
+    const house: HousePurchase = {
+      place: "JP-28214",
+      landArea: 150,
+      floorArea: 100,
+      structure: "wood",
+      houseType: "general",
+      downPayment: 5_000_000,
+      loanProduct: "public_fixed",
+      loanYears: 35,
+    };
+    let choices = setJobApplication([], 2008, { firmSize: "small", employment: "regular" });
+    choices = setHousePurchase(choices, 2010, house);
+    expect(choices.map((choice) => choice.year)).toStrictEqual([2008, 2010]);
+    expect(choices[1]?.housePurchase).toBe(house);
+    choices = setAllocation(choices, 2009, allocation);
+    expect(choices.find((choice) => choice.year === 2010)).toBeUndefined();
+    expect(choices[0]?.jobApplication).toStrictEqual({ firmSize: "small", employment: "regular" });
+    expect(setJobApplication(choices, 2008, undefined).map((c) => c.year)).toStrictEqual([2009]);
   });
 
   it("既定に戻すと記録を消し、何もない年は残さない", () => {

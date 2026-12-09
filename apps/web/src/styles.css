@@ -257,3 +257,50 @@ td {
   margin: 0;
   padding-left: 1.2rem;
 }
+
+/* ズームイン（P5：住宅購入・就職） */
+.zoom {
+  border-color: #2563eb;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.4rem 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.compare tr.selected {
+  background: #eff6ff;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+button.link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.positive {
+  color: #15803d;
+}
