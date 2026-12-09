@@ -126,6 +126,9 @@ const P5_LOAN_INDICATORS = [
   "jp.short_term_prime_rate",
 ] as const;
 
+/** P5 の就職のズームインで使う指標（scripts/toki_data/fetch_jp_job_openings.py）。 */
+const P5_JOB_INDICATORS = ["jp.job_openings_ratio"] as const;
+
 /** P5 の場所ごとの時系列の表（scripts/build_place_tables.py）。 */
 const P5_PLACE_TABLES = [
   "jp.residential_land_price_by_municipality",
@@ -148,10 +151,16 @@ const P4_RULES = [
   "jp.welfare_pension_insurance",
   "jp-28.health_insurance",
   "jp.old_age_pension",
+  // P5：住宅ローン控除（居住年別）
+  "jp.housing_loan_deduction",
 ] as const;
 
 /** P4 の断面の表（scripts/build_tables.py）。 */
-const P4_TABLES = ["jp.annual_earnings_by_age_education"] as const;
+const P4_TABLES = [
+  "jp.annual_earnings_by_age_education",
+  // P5：就職のズームイン（雇用形態・企業規模別の年収）
+  "jp.annual_earnings_by_age_employment_firm_size",
+] as const;
 
 const APPROVED_INDICATORS = [
   ...P1_INDICATORS,
@@ -160,6 +169,7 @@ const APPROVED_INDICATORS = [
   ...P3_REGION_INDICATORS,
   ...P4_LIFE_INDICATORS,
   ...P5_LOAN_INDICATORS,
+  ...P5_JOB_INDICATORS,
 ];
 
 function readJson(file: string): unknown {

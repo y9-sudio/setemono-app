@@ -96,7 +96,15 @@ export {
   type SocialInsurance,
 } from "./rules/payroll";
 export { lifeCourse, type LifeCourse } from "./life/course";
-export { indicatorAt, LIFE_INDICATORS, livingCostBase, type LivingCostBase } from "./life/economy";
+export {
+  extendPoints,
+  indicatorAt,
+  LIFE_INDICATORS,
+  livingCostBase,
+  placeSeriesAt,
+  placeTableById,
+  type LivingCostBase,
+} from "./life/economy";
 export {
   councilWinProbability,
   effort,
@@ -134,3 +142,42 @@ export {
 } from "./life/types";
 export { householdSize, rulesOf } from "./life/update";
 export { averageEarnings, EARNINGS_TABLE_ID, skillFactor } from "./life/wages";
+export {
+  BUILDING_COST_TABLE_IDS,
+  housePrice,
+  LAND_PRICE_TABLE_ID,
+  LOAN_RATE_IDS,
+  loanRate,
+  loanYear,
+  monthlyPaymentOf,
+  prefectureOf,
+  purchaseHouse,
+  quoteHousePurchase,
+  type HomeLoan,
+  type HousePrice,
+  type HouseQuote,
+  type LoanRate,
+  type LoanYearResult,
+  type OwnedHome,
+  type PurchaseResult,
+} from "./life/housing";
+export {
+  EMPLOYMENT_EARNINGS_TABLE_ID,
+  hiringProbability,
+  JOB_OPENINGS_RATIO_ID,
+  jobPayFactor,
+  openingsRatioAt,
+  resolveJobApplication,
+  type JobApplicationResult,
+  type JobPosition,
+  type PayFactor,
+} from "./life/jobs";
+export { fixedRateSchedule, monthlyPayment, repayYear, type LoanSchedule } from "./life/loan";
+export {
+  deductionForYear,
+  HOUSING_LOAN_DEDUCTION_RULE_ID,
+  planDeduction,
+  type DeductionPlan,
+  type DeductionPlanInput,
+  type YearDeduction,
+} from "./rules/housing-loan-deduction";
