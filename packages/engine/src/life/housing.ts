@@ -288,9 +288,7 @@ export function purchaseHouse(
 ): PurchaseResult {
   const quote = quoteHousePurchase(ctx, state, year, purchase);
   if (quote.problems.length > 0 || quote.price === null) {
-    throw new SimulationInputError(
-      `${year}年の住宅購入はできません：${quote.problems.join("、")}`,
-    );
+    throw new SimulationInputError(`${year}年の住宅購入はできません：${quote.problems.join("、")}`);
   }
   const prev = state.protagonist;
   const fromFund = Math.min(prev.housingFund, purchase.downPayment);

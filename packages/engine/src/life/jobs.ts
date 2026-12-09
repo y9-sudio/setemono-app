@@ -94,8 +94,7 @@ export function hiringProbability(
 ): number {
   const j = LIFE_PARAMS.jobs;
   const base = j.baseChance[application.employment][application.firmSize];
-  const p =
-    base + j.openingsWeight * (openingsRatio - 1) + (j.skillWeight * (workSkill - 50)) / 50;
+  const p = base + j.openingsWeight * (openingsRatio - 1) + (j.skillWeight * (workSkill - 50)) / 50;
   return Math.min(j.maxChance, Math.max(j.minChance, p));
 }
 

@@ -4,7 +4,11 @@
  */
 
 /** 毎月の返済額（元利均等）。金利0%なら元金 ÷ 回数。 */
-export function monthlyPayment(principal: number, annualRatePercent: number, months: number): number {
+export function monthlyPayment(
+  principal: number,
+  annualRatePercent: number,
+  months: number,
+): number {
   if (principal <= 0 || months <= 0) return 0;
   const r = annualRatePercent / 100 / 12;
   if (r === 0) return principal / months;
@@ -25,8 +29,13 @@ export interface LoanYear {
  * 金利はその年のあいだ変わらないとする（変動金利の見直しは年1回。ゲームの簡略化）。
  * 毎月の返済額は、その年の初めの残高・残りの回数・金利から計算し直す。
  */
-export function repayYear(balance: number, annualRatePercent: number, monthsLeft: number): LoanYear {
-  if (balance <= 0 || monthsLeft <= 0) return { payment: 0, interest: 0, principal: 0, endBalance: 0 };
+export function repayYear(
+  balance: number,
+  annualRatePercent: number,
+  monthsLeft: number,
+): LoanYear {
+  if (balance <= 0 || monthsLeft <= 0)
+    return { payment: 0, interest: 0, principal: 0, endBalance: 0 };
   const months = Math.min(12, monthsLeft);
   const r = annualRatePercent / 100 / 12;
   const monthly = monthlyPayment(balance, annualRatePercent, monthsLeft);

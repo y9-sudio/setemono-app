@@ -151,7 +151,9 @@ describe("住宅ローン控除の控除額（出典の制度から手で計算�
     expect(deductionForYear(rules, plan(1993), 3, 2500 * MAN, 0).item.amount).toBe(225_000);
     // 残高の上限は3,000万円（最大30万円）
     expect(deductionForYear(rules, plan(1993), 2, 4000 * MAN, 0).item.amount).toBe(300_000);
-    expect(deductionForYear(rules, plan(1993), 7, 2500 * MAN, 0).reason).toBe("控除の期間が終わった");
+    expect(deductionForYear(rules, plan(1993), 7, 2500 * MAN, 0).reason).toBe(
+      "控除の期間が終わった",
+    );
   });
 
   it("1997年：1〜3年目は 残高×0.5%＋20万円（2,000万円超）、4〜6年目は ×0.5%＋10万円", () => {
@@ -195,8 +197,9 @@ describe("住宅ローン控除の控除額（出典の制度から手で計算�
     expect(plan(2024, { houseType: "zeh", age: 45, hasYoungChild: true }).balanceCap).toBe(
       4500 * MAN,
     );
-    expect(deductionForYear(rules, plan(2024, { houseType: "zeh" }), 1, 3000 * MAN, 0).item.amount)
-      .toBe(210_000);
+    expect(
+      deductionForYear(rules, plan(2024, { houseType: "zeh" }), 1, 3000 * MAN, 0).item.amount,
+    ).toBe(210_000);
   });
 
   it("所得の要件・床面積の要件", () => {

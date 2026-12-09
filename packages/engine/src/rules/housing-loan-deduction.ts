@@ -100,8 +100,7 @@ export function planDeduction(
     ...(reason === undefined ? {} : { reason }),
     years: numberParam(rule, "deduction_years"),
     balanceCap,
-    certifiedPhase:
-      input.houseType === "certified" && rule.params.phase_1_certified !== undefined,
+    certifiedPhase: input.houseType === "certified" && rule.params.phase_1_certified !== undefined,
     publicLoan: input.publicLoan,
     priceExcludingTax:
       taxRate === undefined
