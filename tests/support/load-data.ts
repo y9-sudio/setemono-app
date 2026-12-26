@@ -34,7 +34,7 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28214": "jp-hanshin",
 };
 
-type DataKind = "indicators" | "events" | "rules" | "tables" | "place_tables";
+type DataKind = "indicators" | "events" | "rules" | "tables" | "place_tables" | "geo";
 
 /** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス。 */
 function nestedJsonFiles(kind: DataKind): string[] {
@@ -151,4 +151,9 @@ export function loadPlaceTables(): PlaceSeriesTable[] {
 /** ID の場所の部分から、制度（rules）・断面の表（tables）などを置くフォルダ（data/ からの相対）を返す。 */
 export function expectedDataDir(id: string, kind: "rules" | "tables" | "place_tables"): string {
   return path.join(path.dirname(expectedIndicatorDir(id)), kind);
+}
+
+/** 地図の形のデータ（data/countries/<国>/geo/、P6）のパスを、決まった順で返す。 */
+export function geoFiles(): string[] {
+  return nestedJsonFiles("geo").sort();
 }

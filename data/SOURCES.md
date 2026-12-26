@@ -50,10 +50,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-nta-tax-answer` | 国税庁 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.basic_deduction`、`jp.employment_income_deduction`、`jp.income_tax`、`jp.reconstruction_surtax` |
 | `jp-nta-housing-loan-deduction` | 国税庁 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
 | `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction`、`jp.resident_tax`、`jp.resident_tax_basic_deduction` |
-| `jp-mic-local-government-codes` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality` |
+| `jp-mic-local-government-codes` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.municipal_boundaries`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality` |
 | `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.employment_insurance`、`jp.welfare_pension_insurance` |
 | `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.old_age_pension`、`jp.welfare_pension_insurance` |
 | `jp-kyoukaikenpo-website` | 全国健康保険協会（協会けんぽ） | 全国健康保険協会ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp-28.health_insurance` |
+| `jp-mlit-ksj-administrative-areas` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「オープンデータ（CC_BY_4.0）」） | 確認済み | 可 | `jp.municipal_boundaries` |
+| `jp-mlit-ksj-did` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「1995年（平成7年）以降：商用可」） | 確認済み | 可 | `jp.did_1995`、`jp.did_2000`、`jp.did_2005`、`jp.did_2010`、`jp.did_2015`、`jp.did_2020` |
+| `jp-gsi-tiles` | 国土地理院 | 国土地理院コンテンツ利用規約（地理院タイル一覧の「地理院タイルのご利用について」） | 確認済み | 不可 | `jp.gsi_basemap` |
 
 ## 情報源の詳細
 
@@ -659,7 +662,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：総務省ウェブサイトの資料を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/municipal_codes.py`）、APIキー：不要
-- 使うデータ：`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality`
+- 使うデータ：`jp.municipal_boundaries`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality`
 - 利用条件メモ：「著作権について」で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている（jp-mic-local-tax と同じページ、2026-12-09 確認）。市区町村コードと名前の対応だけに使う。
 
 ### `jp-mhlw-website`
@@ -704,6 +707,50 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
 - 使うデータ：`jp-28.health_insurance`
 - 利用条件メモ：利用条件のページを見つけられていない（公的機関だが政府ではないので、政府標準利用規約は当てはまらない）。ゲームでは兵庫支部の料率の数値を計算に使うだけで、ページの文章は載せない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-mlit-ksj-administrative-areas`
+
+- 機関名：国土交通省
+- 資料名：国土数値情報（行政区域データ）2025年（令和7年1月1日時点）都府県別（N03-20250101_<都道府県コード>：関東・関西・九州の都府県）
+- URL：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「オープンデータ（CC_BY_4.0）」）（https://nlftp.mlit.go.jp/ksj/other/agreement_01.html）
+- 規約の確認：確認済み（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国土数値情報（行政区域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_geo.py`）、APIキー：不要
+- 使うデータ：`jp.municipal_boundaries`
+- 利用条件メモ：利用規約はCC BY 4.0と互換で、商用利用・複製・再配布・加工ができる（出典と加工の表示が必要）。地図の表示用に線を間引いて使う。編集・加工した情報を国が作成したかのように公表してはいけない。
+
+### `jp-mlit-ksj-did`
+
+- 機関名：国土交通省
+- 資料名：国土数値情報（人口集中地区データ）1995〜2020年 都府県別（A16-<年>_<都道府県コード>：関東・関西・九州の都府県）
+- URL：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「1995年（平成7年）以降：商用可」）（https://nlftp.mlit.go.jp/ksj/other/agreement_01.html）
+- 規約の確認：確認済み（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「国土数値情報（人口集中地区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_geo.py`）、APIキー：不要
+- 使うデータ：`jp.did_1995`、`jp.did_2000`、`jp.did_2005`、`jp.did_2010`、`jp.did_2015`、`jp.did_2020`
+- 利用条件メモ：1995年以降のデータだけを使う。1990年以前は「非商用」（旧利用約款準拠版。写しの再配布ができない）なので使わない（data/TODO.md）。地図の表示用に線を間引いて使う。
+
+### `jp-gsi-tiles`
+
+- 機関名：国土地理院
+- 資料名：地理院タイル（淡色地図、標高タイル DEM10B PNG形式）
+- URL：https://maps.gsi.go.jp/development/ichiran.html
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：国土地理院コンテンツ利用規約（地理院タイル一覧の「地理院タイルのご利用について」）（https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html）
+- 規約の確認：確認済み（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：API（`scripts/toki_data/fetch_jp_ksj_geo.py`）、APIキー：不要
+- 使うデータ：`jp.gsi_basemap`
+- 利用条件メモ：ウェブサイトやアプリでリアルタイムに読み込んで使う場合は、出典（「国土地理院」または「地理院タイル」等）と地理院タイル一覧ページへのリンクを書けば申請は要らない。淡色地図のズームレベル5〜8（小縮尺地図）を使うときは、GEBCO・海上保安庁・VMAP0 の出所も合わせて明示する（文面は data/countries/jp/geo/basemap.json）。タイルはリポジトリに置かない（画面がその場で読み込む。確認用の見本のタイルだけ data/raw/ に保存する）。
 
 ## ゲーム内クレジット
 
@@ -781,6 +828,11 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 厚生労働省ウェブサイトの資料を加工して作成
 - 出典：日本年金機構ホームページ
 - 出典：全国健康保険協会（協会けんぽ）ホームページ
+- 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html）
+  - 「国土数値情報（行政区域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html）を加工して作成
+- 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html）
+  - 「国土数値情報（人口集中地区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html）を加工して作成
+- 地理院タイル（https://maps.gsi.go.jp/development/ichiran.html）
 
 ## 規約の確認待ち
 

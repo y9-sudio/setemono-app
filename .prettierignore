@@ -11,3 +11,5 @@ data/spillover/VERIFICATION.md
 # データ取得スクリプト用の Python 環境と生データ
 .venv
 data/raw
+# scripts/build_geo.py が生成する地図の形（地物を1行ずつに書く。整形すると数百万行になる）
+data/countries/*/geo

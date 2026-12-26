@@ -1,0 +1,37 @@
+{
+  "id": "jp.gsi_basemap",
+  "title": "背景地図（地理院タイル：淡色地図、標高タイル）",
+  "kind": "fact",
+  "referenceDate": "2026-12-26",
+  "sources": [
+    {
+      "sourceId": "jp-gsi-tiles",
+      "accessedOn": "2026-12-26",
+      "locator": "pale（見本：{z}/{x}/{y} = 10/897/403）"
+    },
+    {
+      "sourceId": "jp-gsi-tiles",
+      "accessedOn": "2026-12-26",
+      "locator": "dem_png（見本：{z}/{x}/{y} = 10/897/403）"
+    }
+  ],
+  "note": "画面がその場で国土地理院のサーバーから読み込む（リポジトリには置かない）。地図は今の姿で、過去の年を表示しても背景は今の地図のまま。標高タイルは地形の起伏（3D）に使う。",
+  "tiles": {
+    "pale": {
+      "url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+      "minZoom": 5,
+      "maxZoom": 18,
+      "tileSize": 256
+    },
+    "dem": {
+      "url": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "minZoom": 1,
+      "maxZoom": 14,
+      "tileSize": 256,
+      "encoding": "gsi_dem_png"
+    }
+  },
+  "attribution": "地理院タイル",
+  "attributionUrl": "https://maps.gsi.go.jp/development/ichiran.html",
+  "smallScaleAttribution": "The bathymetric contours are derived from those contained within the GEBCO Digital Atlas, published by the BODC on behalf of IOC and IHO (2003) (https://www.gebco.net) 海上保安庁許可第292502号（水路業務法第25条に基づく類似刊行物） Shoreline data is derived from: United States. National Imagery and Mapping Agency. \"Vector Map Level 0 (VMAP0).\" Bethesda, MD: Denver, CO: The Agency; USGS Information Services, 1997."
+}
