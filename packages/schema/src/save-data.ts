@@ -347,3 +347,25 @@ export const SaveDataSchema = z
     });
   });
 export type SaveData = z.infer<typeof SaveDataSchema>;
+
+/**
+ * セーブの枠（P7）。画面（IndexedDB）に保存する1件。中身はセーブデータ（初期条件＋シード＋選択の履歴）で、
+ * 「ここで分岐」で作った分岐は、もとのセーブ（parentId）と分かれた年（branchYear）を持つ。
+ */
+export const SaveSlotSchema = z
+  .strictObject({
+    id: z.string().regex(/^[A-Za-z0-9-]{1,64}$/),
+    name: NonEmptyStringSchema.max(80),
+    /** 保存した日時（ISO 8601） */
+    savedAt: z.iso.datetime(),
+    parentId: z
+      .string()
+      .regex(/^[A-Za-z0-9-]{1,64}$/)
+      .optional(),
+    branchYear: YearSchema.optional(),
+    save: SaveDataSchema,
+  })
+  .refine((slot) => (slot.parentId === undefined) === (slot.branchYear === undefined), {
+    error: "parentId と branchYear は両方書くか、両方省略してください",
+  });
+export type SaveSlot = z.infer<typeof SaveSlotSchema>;
