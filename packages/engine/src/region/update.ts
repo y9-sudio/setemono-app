@@ -1,6 +1,7 @@
 import type { IndicatorSeries } from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
+import { worldTrackOf } from "../scenario/track";
 
 /**
  * 地域・市町村の指標のうち、舞台（state.region.place）にあてはまるものか。
@@ -38,7 +39,7 @@ function valueAt(series: IndicatorSeries, year: number): IndicatorValue | undefi
 /**
  * 手順3：地域・街区の更新。史実データ＋主人公の影響（ずれ度として記録。D8）。
  *
- * いまは史実データの値を読むだけ（P3）。主人公の影響と、史実からのずれ度（deviation）の計算は、
+ * 過去は史実データの値を読む（P3）。未来は地域別の将来推計（P7）。主人公の影響と、史実からのずれ度（deviation）の計算は、
  * 立場と影響力を持つ人生モデル（P4）と、改変世界モード（P7）で足す。それまで deviation は 0 のまま。
  * データのない年の指標は入れない（推測で埋めない。ルール1）。
  */
@@ -48,6 +49,12 @@ export function updateRegion(state: GameState, year: number, ctx: SimulationCont
     if (!appliesToRegion(series.place, state.region.place)) continue;
     const value = valueAt(series, year);
     if (value !== undefined) indicators[series.id] = value;
+  }
+  // 未来：地域別の将来推計（P7。実績のない年だけ。推計のない年は埋めない）
+  const future =
+    state.region.place === ctx.initial.homePlace ? worldTrackOf(ctx).region.get(year) : undefined;
+  for (const [id, value] of Object.entries(future ?? {})) {
+    indicators[id] ??= value;
   }
   return { ...state, region: { ...state.region, indicators } };
 }

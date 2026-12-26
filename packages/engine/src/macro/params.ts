@@ -47,6 +47,8 @@ export interface JpParams extends CountryParams {
   readonly catchUpSpeed: number;
   /** 追いつきの上限：日本の生産性がアメリカの何倍まで近づくか（0〜1） */
   readonly catchUpCeiling: number;
+  /** 未来シナリオで日本の生産性の伸びに足す幅（%ポイント/年。P7）。史実の当てはめでは使わない（省略＝0） */
+  readonly extraProductivityGrowth?: number;
 }
 
 export interface MacroParams {

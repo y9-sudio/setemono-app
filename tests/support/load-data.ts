@@ -2,17 +2,26 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { WorldData } from "@toki/engine";
 import {
+  BranchPointListSchema,
   CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
   InstitutionRuleTableSchema,
   PlaceSeriesTableSchema,
+  ProjectionSeriesSchema,
+  ScenarioDefinitionSchema,
+  SpilloverRuleSchema,
+  type BranchPoint,
   type CrossSectionTable,
   type EventCard,
   type IndicatorSeries,
   type InstitutionRuleTable,
   type PlaceSeriesTable,
+  type ProjectionSeries,
+  type ScenarioDefinition,
+  type SpilloverRule,
 } from "@toki/schema";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -34,7 +43,8 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28214": "jp-hanshin",
 };
 
-type DataKind = "indicators" | "events" | "rules" | "tables" | "place_tables" | "geo";
+type DataKind =
+  "indicators" | "events" | "rules" | "tables" | "place_tables" | "geo" | "projections";
 
 /** data/countries/<国>/<kind>/ と data/regions/<地域>/<kind>/ の JSON のパス。 */
 function nestedJsonFiles(kind: DataKind): string[] {
@@ -156,4 +166,54 @@ export function expectedDataDir(id: string, kind: "rules" | "tables" | "place_ta
 /** 地図の形のデータ（data/countries/<国>/geo/、P6）のパスを、決まった順で返す。 */
 export function geoFiles(): string[] {
   return nestedJsonFiles("geo").sort();
+}
+
+/** 公式の将来推計（data/countries/<国>/projections/、data/regions/<地域>/projections/、P7）のパス。 */
+export function projectionFiles(): string[] {
+  return nestedJsonFiles("projections").sort();
+}
+
+export function loadProjections(): ProjectionSeries[] {
+  return projectionFiles().map((file) =>
+    ProjectionSeriesSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+  );
+}
+
+/** 未来シナリオ（data/scenarios/<楽観・標準・悲観>.json、P7）。 */
+export function loadScenarios(): ScenarioDefinition[] {
+  return jsonFiles(path.join(DATA, "scenarios"))
+    .filter((file) => path.basename(file) !== "branch_points.json")
+    .sort()
+    .map((file) =>
+      ScenarioDefinitionSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+    );
+}
+
+/** 改変世界モードの分岐点（data/scenarios/branch_points.json、P7）。 */
+export function loadBranchPoints(): BranchPoint[] {
+  const file = path.join(DATA, "scenarios", "branch_points.json");
+  return BranchPointListSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown)
+    .branchPoints;
+}
+
+export function loadSpilloverRules(): SpilloverRule[] {
+  return spilloverFiles().map((file) =>
+    SpilloverRuleSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown),
+  );
+}
+
+/** ゲームと同じ data/ 一式（画面の loadWorldData と同じ中身）。 */
+export function loadAllWorldData(version = "repo-data-test"): WorldData {
+  return {
+    version,
+    eventCards: loadEventCards(),
+    indicators: loadIndicators(),
+    rules: loadRules(),
+    tables: loadTables(),
+    placeTables: loadPlaceTables(),
+    projections: loadProjections(),
+    scenarios: loadScenarios(),
+    branchPoints: loadBranchPoints(),
+    spilloverRules: loadSpilloverRules(),
+  };
 }

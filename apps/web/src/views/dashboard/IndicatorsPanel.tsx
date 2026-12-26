@@ -23,8 +23,7 @@ function IndicatorTable({
       <h3>{title}</h3>
       {ids.length === 0 ? (
         <p className="small muted">
-          この年の値はありません（データの期間の外です。未来の国・地域の指標は P7
-          の未来シナリオで計算します）。
+          この年の値はありません（実績・公式推計・シナリオの計算のどれもない年です。推測では埋めません）。
         </p>
       ) : (
         <table className="compare">

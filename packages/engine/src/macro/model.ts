@@ -216,7 +216,8 @@ export function stepMacro(
   const usProductivityGrowth = params.US.trendProductivityGrowth;
   const jpProductivityGrowth =
     params.US.trendProductivityGrowth +
-    params.JP.catchUpSpeed * 100 * (Math.log(params.JP.catchUpCeiling) - productivityGap);
+    params.JP.catchUpSpeed * 100 * (Math.log(params.JP.catchUpCeiling) - productivityGap) +
+    (params.JP.extraProductivityGrowth ?? 0);
 
   const common = { prevInputs: state.inputs, inputs, shocks, limits };
   const us = stepCountry({

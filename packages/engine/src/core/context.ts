@@ -1,10 +1,14 @@
 import type {
+  BranchPoint,
   CrossSectionTable,
   EventCard,
   IndicatorSeries,
   InitialConditions,
   InstitutionRuleTable,
   PlaceSeriesTable,
+  ProjectionSeries,
+  ScenarioDefinition,
+  SpilloverRule,
 } from "@toki/schema";
 import type { GameState } from "./state";
 
@@ -36,6 +40,14 @@ export interface WorldData {
   readonly tables?: readonly CrossSectionTable[];
   /** 場所ごとの時系列の表（市区町村の地価・都道府県の建築単価など。P5）。省略時は空 */
   readonly placeTables?: readonly PlaceSeriesTable[];
+  /** 公式の将来推計（人口など。P7）。省略時は空（未来の人口は値なし） */
+  readonly projections?: readonly ProjectionSeries[];
+  /** 未来シナリオ（楽観・標準・悲観。P7）。省略時は未来の国の経済を計算しない */
+  readonly scenarios?: readonly ScenarioDefinition[];
+  /** 改変世界モードの分岐点（P7）。省略時は空 */
+  readonly branchPoints?: readonly BranchPoint[];
+  /** アメリカ → 日本の波及ルール（P2 で検証、P7 で計算に使う）。省略時は空 */
+  readonly spilloverRules?: readonly SpilloverRule[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */

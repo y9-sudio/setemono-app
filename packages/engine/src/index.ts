@@ -181,3 +181,24 @@ export {
   type DeductionPlanInput,
   type YearDeduction,
 } from "./rules/housing-loan-deduction";
+export {
+  buildWorldTrack,
+  worldTrackOf,
+  type LayerName,
+  type LayerValues,
+  type WorldTrack,
+} from "./scenario/track";
+export {
+  changeStartYear,
+  COUNTERFACTUAL_POLICY_RESPONSE,
+  futureParams,
+  macroDataEndYear,
+  macroStateAt,
+  type WeightedChange,
+} from "./scenario/macroPaths";
+export {
+  effectiveSpillover,
+  spilloverValues,
+  usCounterpart,
+  type EffectiveSpillover,
+} from "./spillover/rules";

@@ -1,11 +1,15 @@
 import type { WorldData } from "@toki/engine";
 import {
+  BranchPointListSchema,
   CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
   InstitutionRuleTableSchema,
   PlaceSeriesTableSchema,
+  ProjectionSeriesSchema,
+  ScenarioDefinitionSchema,
   SourceRegistrySchema,
+  SpilloverRuleSchema,
   type SourceRecord,
 } from "@toki/schema";
 
@@ -35,6 +39,22 @@ const placeTableFiles = import.meta.glob<unknown>("../../../../data/**/place_tab
   eager: true,
   import: "default",
 });
+const projectionFiles = import.meta.glob<unknown>("../../../../data/**/projections/*.json", {
+  eager: true,
+  import: "default",
+});
+const scenarioFiles = import.meta.glob<unknown>(
+  ["../../../../data/scenarios/*.json", "!../../../../data/scenarios/branch_points.json"],
+  { eager: true, import: "default" },
+);
+const branchPointFile = import.meta.glob<unknown>("../../../../data/scenarios/branch_points.json", {
+  eager: true,
+  import: "default",
+});
+const spilloverFiles = import.meta.glob<unknown>("../../../../data/spillover/*.json", {
+  eager: true,
+  import: "default",
+});
 const sourcesFile = import.meta.glob<unknown>("../../../../data/sources.json", {
   eager: true,
   import: "default",
@@ -47,8 +67,8 @@ function sortedValues(files: Record<string, unknown>): unknown[] {
     .map((key) => files[key]);
 }
 
-/** データの版（セーブデータと照合する）。P7 でセーブを作るときに、データの中身から決める形に変える。 */
-export const DATA_VERSION = "repo-data-p5";
+/** データの版（セーブデータと照合する）。データを作り直したら上げる（セーブの再計算の結果が変わりうるため）。 */
+export const DATA_VERSION = "repo-data-p7";
 
 export function loadWorldData(): WorldData {
   return {
@@ -58,6 +78,12 @@ export function loadWorldData(): WorldData {
     rules: sortedValues(ruleFiles).map((file) => InstitutionRuleTableSchema.parse(file)),
     tables: sortedValues(tableFiles).map((file) => CrossSectionTableSchema.parse(file)),
     placeTables: sortedValues(placeTableFiles).map((file) => PlaceSeriesTableSchema.parse(file)),
+    projections: sortedValues(projectionFiles).map((file) => ProjectionSeriesSchema.parse(file)),
+    scenarios: sortedValues(scenarioFiles).map((file) => ScenarioDefinitionSchema.parse(file)),
+    branchPoints: sortedValues(branchPointFile).flatMap(
+      (file) => BranchPointListSchema.parse(file).branchPoints,
+    ),
+    spilloverRules: sortedValues(spilloverFiles).map((file) => SpilloverRuleSchema.parse(file)),
   };
 }
 

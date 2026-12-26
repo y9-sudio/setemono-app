@@ -40,8 +40,9 @@ export function runTurn(
     throw new SimulationInputError(`${year}年のターンに ${choice.year}年の選択が渡されました`);
   }
 
-  // 1. 世界・国レベルの更新
-  let state = updateWorldAndCountries(previous, year, ctx);
+  // 1. 世界・国レベルの更新。ここで状態の年を進める（手順4〜7は、その年の世界・国の値を状態から読む。
+  //    改変世界・未来シナリオの値が主人公の暮らしに届くように。P7）
+  let state = { ...updateWorldAndCountries(previous, year, ctx), year };
   // 2. アメリカ → 日本の波及
   state = applySpillover(state, year, ctx);
   // 3. 地域・街区の更新
@@ -56,7 +57,7 @@ export function runTurn(
     ...(choice?.housePurchase === undefined ? {} : { housePurchase: choice.housePurchase }),
     ...(choice?.jobApplication === undefined ? {} : { jobApplication: choice.jobApplication }),
   };
-  state = { ...updateProtagonist(state, year, course, allocation, events, ctx, zoom), year };
+  state = updateProtagonist(state, year, course, allocation, events, ctx, zoom);
   // 7. 多数派との比較を計算し、年次ログに記録
   const comparisons = compareWithMajority(state, year, ctx);
 

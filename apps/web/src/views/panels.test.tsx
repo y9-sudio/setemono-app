@@ -85,7 +85,7 @@ describe("画面の各欄（P6）", () => {
     expect(html).not.toContain("世界金融危機");
   });
 
-  it("指標：史実の年は街・日本・アメリカの値に種類の札を付け、データのない未来の年はそう書く", () => {
+  it("指標：史実の年は街・日本・アメリカの値に種類の札を付け、未来の年は公式推計とシナリオの札を付ける", () => {
     const past = at(2000).state;
     const html = renderToString(
       <IndicatorsPanel
@@ -112,6 +112,8 @@ describe("画面の各欄（P6）", () => {
         meta={META}
       />,
     );
-    expect(futureHtml).toContain("P7 の未来シナリオで計算します");
+    expect(futureHtml).toContain("公式推計");
+    expect(futureHtml).toContain("シナリオ");
+    expect(futureHtml).not.toContain("badge-fact");
   });
 });
