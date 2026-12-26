@@ -163,6 +163,7 @@ export function HousePurchasePanel({
   canChoose,
   onBuy,
   onCancel,
+  suggestedPlace,
 }: {
   readonly ctx: SimulationContext;
   /** その年の初めの状態（前の年を処理し終えた状態） */
@@ -174,10 +175,12 @@ export function HousePurchasePanel({
   readonly canChoose: boolean;
   readonly onBuy: (purchase: HousePurchase) => void;
   readonly onCancel: () => void;
+  /** 地図で選んだ市区町村（最初に選んでおく場所） */
+  readonly suggestedPlace?: string | undefined;
 }) {
   const p = state.protagonist;
   const funds = p.housingFund + Math.max(0, p.savings);
-  const [place, setPlace] = useState(chosen?.place ?? ctx.initial.homePlace);
+  const [place, setPlace] = useState(chosen?.place ?? suggestedPlace ?? ctx.initial.homePlace);
   const [landArea, setLandArea] = useState(chosen?.landArea ?? 150);
   const [floorArea, setFloorArea] = useState(chosen?.floorArea ?? 100);
   const [structure, setStructure] = useState<HouseStructure>(chosen?.structure ?? "wood");

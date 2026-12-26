@@ -4,14 +4,27 @@ import { App } from "./App";
 import { loadSources, loadWorldData } from "./data/worldData";
 
 describe("App", () => {
-  it("実データでエンジンを回し、15歳の年の主人公と、ゲームの決まり・出典を表示する", () => {
+  it("実データでエンジンを回し、地図と、15歳の年の主人公・ゲームの決まり・各欄のタブを表示する", () => {
     const html = renderToString(<App />);
     expect(html).toContain("時の街（仮称）");
     expect(html).toContain("1995<!-- -->年");
     expect(html).toContain("高校生");
     expect(html).toContain("資源の配分");
     expect(html).toContain("ゲームの決まり");
-    expect(html).toContain("データの出典");
+    // 地図ビュー（サーバーでの描画では枠と凡例だけ。地図そのものはブラウザで描く）
+    expect(html).toContain('aria-label="地図"');
+    expect(html).toContain("人口集中地区：<!-- -->1995<!-- -->年の国勢調査");
+    for (const tab of [
+      "お金",
+      "ズームイン",
+      "年表",
+      "事実カード",
+      "海外ニュース",
+      "指標",
+      "決まり・出典",
+    ]) {
+      expect(html).toContain(`>${tab}</button>`);
+    }
     expect(html).not.toContain("計算できませんでした");
   });
 });

@@ -1,0 +1,67 @@
+import type { EventCard, SourceRecord } from "@toki/schema";
+import { KindBadge } from "../dashboard/badges";
+
+/**
+ * 事実カード（D7の②、P6）。その年までの出来事のカードを、新しい順に出典つきで並べる。その年のものを上に目立たせる。
+ */
+
+const LAYER_LABELS: Readonly<Record<EventCard["layer"], string>> = {
+  world: "世界",
+  country: "国",
+  region: "地域",
+  local: "市町村・街区",
+};
+
+export function FactCardsPanel({
+  cards,
+  year,
+  sources,
+}: {
+  readonly cards: readonly EventCard[];
+  readonly year: number;
+  readonly sources: ReadonlyMap<string, SourceRecord>;
+}) {
+  const shown = cards
+    .filter((card) => Number(card.date.slice(0, 4)) <= year)
+    .toSorted((a, b) => b.date.localeCompare(a.date));
+  return (
+    <section className="panel">
+      <h2>事実カード（{year}年まで）</h2>
+      {shown.length === 0 && (
+        <p className="small muted">この年までの出来事のカードはありません。</p>
+      )}
+      {shown.map((card) => {
+        const current = Number(card.date.slice(0, 4)) === year;
+        return (
+          <article key={card.id} className={`fact-card${current ? " current" : ""}`}>
+            <h3>
+              {card.title} <KindBadge kind={card.kind} />
+            </h3>
+            <p className="small muted">
+              {card.date}・{LAYER_LABELS[card.layer]}（{card.place}）{current && "・この年の出来事"}
+            </p>
+            <p className="small">{card.summary}</p>
+            <ul className="small sources">
+              {card.sources.map((ref) => {
+                const record = sources.get(ref.sourceId);
+                return (
+                  <li key={`${ref.sourceId}-${ref.locator ?? ""}`}>
+                    出典：
+                    {record === undefined ? (
+                      ref.sourceId
+                    ) : (
+                      <a href={record.url} target="_blank" rel="noreferrer">
+                        {record.publisher}「{record.title}」
+                      </a>
+                    )}
+                    {ref.locator !== undefined && `（${ref.locator}）`}・{ref.accessedOn}取得
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
