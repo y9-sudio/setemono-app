@@ -103,6 +103,14 @@ const P3_REGION_INDICATORS = [
   "jp-28214.retail_sales",
   "jp-28214.general_account_revenue",
   "jp-28214.general_account_expenditure",
+  "jp-28214.main_households_detached",
+  "jp-28214.main_households_row",
+  "jp-28214.main_households_apartment_1_2f",
+  "jp-28214.main_households_apartment_3_5f",
+  "jp-28214.main_households_apartment_6_10f",
+  "jp-28214.main_households_apartment_11f_plus",
+  "jp-28214.earthquake_houses_destroyed",
+  "jp-28214.earthquake_houses_half_destroyed",
 ] as const;
 
 /**

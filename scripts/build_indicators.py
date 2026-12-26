@@ -35,6 +35,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_loan_rates,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
+    fetch_jp_municipal_housing,
     fetch_jp_takarazuka,
     fetch_oecd,
     fetch_us_bls,
@@ -76,6 +77,8 @@ MODULES = {
     "jp_loan_rates": fetch_jp_loan_rates,
     # P5：就職のズームイン（求人の多さ）
     "jp_job_openings": fetch_jp_job_openings,
+    # 第2段階：街並みビュー（住宅の建て方・震災の住宅の被害）
+    "jp_municipal_housing": fetch_jp_municipal_housing,
 }
 
 

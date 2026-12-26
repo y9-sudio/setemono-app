@@ -24,7 +24,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 | `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate`、`us-jp.university_enrollment` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -41,7 +41,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
-| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage` |
+| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
 | `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size` |
 | `jp-mhlw-employment-referrals` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.job_openings_ratio` |
@@ -268,18 +268,18 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-stat-census`
 
 - 機関名：総務省統計局
-- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村）
+- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
-- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
+- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
-- 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。
+- 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。
 
 ### `oecd-data-explorer`
 
@@ -532,7 +532,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`
+- 使うデータ：`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`
 - 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
 ### `jp-stat-family-income-expenditure-survey`

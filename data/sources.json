@@ -304,7 +304,7 @@
     {
       "id": "jp-stat-census",
       "publisher": "総務省統計局",
-      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村）",
+      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）",
       "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200521",
       "license": {
         "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
@@ -322,7 +322,7 @@
         "script": "scripts/toki_data/fetch_jp_estat_society.py",
         "keyRequired": false
       },
-      "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。"
+      "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。"
     },
     {
       "id": "oecd-data-explorer",

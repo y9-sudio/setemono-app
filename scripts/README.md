@@ -59,6 +59,7 @@ python3 scripts/build_sources_md.py                    # data/sources.json か�
 .venv/bin/python scripts/build_indicators.py --only jp_esri_gdp  # 日本の実質GDP（内閣府の国民経済計算を伸び率でつなぐ。P2）
 .venv/bin/python scripts/build_indicators.py --only jp_takarazuka jp_census_municipal jp_ksj_land_price jp_cao_municipal  # 宝塚市の指標（P3。data/regions/jp-hanshin/）
 .venv/bin/python scripts/build_indicators.py --only jp_household_survey  # 家計調査の消費支出・世帯人員（P4。人生モデルの生活費）
+.venv/bin/python scripts/build_indicators.py --only jp_municipal_housing  # 宝塚市の住宅の建て方・震災の住宅の被害（第2段階。街並みビュー）
 .venv/bin/python scripts/build_tables.py               # 年齢・学歴別の年収の断面の表（賃金構造基本統計調査。P4。data/countries/jp/tables/）
 .venv/bin/python scripts/build_institutions.py         # 年度別の制度（税・社会保険。P4。data/countries/jp/rules/ と data/regions/jp-hanshin/rules/）。出典の本文で値を確かめる
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
@@ -79,19 +80,20 @@ pnpm test                                              # できたデータが�
 
 ## ファイル
 
-| ファイル                              | 取得元                                              | 作る指標                                                                                                                                                |
-| ------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `toki_data/fetch_worldbank.py`        | 世界銀行 WDI（API）                                 | 日米の総人口・合計特殊出生率・実質GDP、日本のCPI・高齢化率・円ドル相場。P2 で日米の高齢化率・生産年齢人口の割合・インターネット利用率・携帯電話の契約数 |
-| `toki_data/fetch_jp_estat.py`         | e-Stat（労働力調査、毎月勤労統計調査）              | 日本の完全失業率・名目賃金指数                                                                                                                          |
-| `toki_data/fetch_jp_boj.py`           | 日本銀行 時系列統計 API                             | 基準割引率および基準貸付利率（旧・公定歩合）                                                                                                            |
-| `toki_data/fetch_jp_mof_jgb.py`       | 財務省 国債金利情報                                 | 10年国債利回り                                                                                                                                          |
-| `toki_data/fetch_jp_mlit.py`          | 国土交通省（地価公示、建築着工統計）                | 住宅地の平均価格・新設住宅着工戸数                                                                                                                      |
-| `toki_data/fetch_us_frb_h15.py`       | FRB H.15                                            | FF金利・10年国債利回り                                                                                                                                  |
-| `toki_data/fetch_us_bls.py`           | BLS API                                             | アメリカの失業率・CPI（CPI-U）                                                                                                                          |
-| `toki_data/fetch_us_fhfa.py`          | FHFA House Price Index                              | アメリカの住宅価格指数                                                                                                                                  |
-| `toki_data/fetch_oecd.py`             | OECD Data Explorer（SDMX API）                      | 日米の女性の労働力率・サービス業と工業で働く人の割合（P2）                                                                                              |
-| `toki_data/fetch_jp_estat_society.py` | e-Stat（学校基本調査、国勢調査）                    | 日本の大学・短期大学への進学率・一人暮らし世帯の割合（P2）                                                                                              |
-| `toki_data/fetch_us_nces.py`          | NCES Digest of Education Statistics                 | アメリカの大学進学率（P2）                                                                                                                              |
-| `toki_data/fetch_us_census.py`        | Census Bureau（HH-4、四半期のEC統計）               | アメリカの一人暮らし世帯の割合・EC化率（P2）                                                                                                            |
-| `toki_data/spillover.py`              | （計算のみ）                                        | 波及ルールの遅れの推定（`build_spillover.py` が使う）                                                                                                   |
-| `toki_data/fetch_projections.py`      | 社人研（全国・地域別の将来推計人口）、国連 WPP 2024 | 日本の総人口・高齢化率・生産年齢人口の割合・合計特殊出生率（高位・中位・低位）、宝塚市の人口と年齢3区分の割合（中位）、アメリカの同じ指標（中位）。P7   |
+| ファイル                                  | 取得元                                                 | 作る指標                                                                                                                                                |
+| ----------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `toki_data/fetch_worldbank.py`            | 世界銀行 WDI（API）                                    | 日米の総人口・合計特殊出生率・実質GDP、日本のCPI・高齢化率・円ドル相場。P2 で日米の高齢化率・生産年齢人口の割合・インターネット利用率・携帯電話の契約数 |
+| `toki_data/fetch_jp_estat.py`             | e-Stat（労働力調査、毎月勤労統計調査）                 | 日本の完全失業率・名目賃金指数                                                                                                                          |
+| `toki_data/fetch_jp_boj.py`               | 日本銀行 時系列統計 API                                | 基準割引率および基準貸付利率（旧・公定歩合）                                                                                                            |
+| `toki_data/fetch_jp_mof_jgb.py`           | 財務省 国債金利情報                                    | 10年国債利回り                                                                                                                                          |
+| `toki_data/fetch_jp_mlit.py`              | 国土交通省（地価公示、建築着工統計）                   | 住宅地の平均価格・新設住宅着工戸数                                                                                                                      |
+| `toki_data/fetch_us_frb_h15.py`           | FRB H.15                                               | FF金利・10年国債利回り                                                                                                                                  |
+| `toki_data/fetch_us_bls.py`               | BLS API                                                | アメリカの失業率・CPI（CPI-U）                                                                                                                          |
+| `toki_data/fetch_us_fhfa.py`              | FHFA House Price Index                                 | アメリカの住宅価格指数                                                                                                                                  |
+| `toki_data/fetch_oecd.py`                 | OECD Data Explorer（SDMX API）                         | 日米の女性の労働力率・サービス業と工業で働く人の割合（P2）                                                                                              |
+| `toki_data/fetch_jp_estat_society.py`     | e-Stat（学校基本調査、国勢調査）                       | 日本の大学・短期大学への進学率・一人暮らし世帯の割合（P2）                                                                                              |
+| `toki_data/fetch_us_nces.py`              | NCES Digest of Education Statistics                    | アメリカの大学進学率（P2）                                                                                                                              |
+| `toki_data/fetch_us_census.py`            | Census Bureau（HH-4、四半期のEC統計）                  | アメリカの一人暮らし世帯の割合・EC化率（P2）                                                                                                            |
+| `toki_data/spillover.py`                  | （計算のみ）                                           | 波及ルールの遅れの推定（`build_spillover.py` が使う）                                                                                                   |
+| `toki_data/fetch_projections.py`          | 社人研（全国・地域別の将来推計人口）、国連 WPP 2024    | 日本の総人口・高齢化率・生産年齢人口の割合・合計特殊出生率（高位・中位・低位）、宝塚市の人口と年齢3区分の割合（中位）、アメリカの同じ指標（中位）。P7   |
+| `toki_data/fetch_jp_municipal_housing.py` | e-Stat（国勢調査 2000〜2025年）、内閣府 災害対応資料集 | 宝塚市の住宅の建て方別の主世帯数、阪神・淡路大震災の全壊・半壊の棟数（第2段階：街並みビュー）                                                           |
