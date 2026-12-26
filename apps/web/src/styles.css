@@ -696,3 +696,72 @@ button.link {
   pointer-events: none;
   white-space: nowrap;
 }
+
+/* 第2段階：街並みビュー */
+.view-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: #1f2933;
+  color: #fff;
+}
+
+.town-wrap {
+  background: #dbe9f3;
+}
+
+.town-wrap canvas {
+  touch-action: none;
+}
+
+/* 上下をぼかして、近くから撮ったミニチュアの写真のように見せる */
+.town-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24%;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+}
+
+.town-blur-top {
+  top: 0;
+  mask-image: linear-gradient(#000, transparent);
+}
+
+.town-blur-bottom {
+  bottom: 0;
+  mask-image: linear-gradient(transparent, #000);
+}
+
+.town-rows {
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.town-rows li {
+  padding: 0.25rem 0;
+  border-top: 1px solid #e4e7eb;
+}
+
+.town-key {
+  margin-right: 0.6rem;
+}
+
+.town-wrap .map-panel {
+  z-index: 10;
+  max-width: 15rem;
+}
+
+.town-events {
+  right: 0.6rem;
+  bottom: 0.6rem;
+}
+
+.town-events p {
+  margin: 0.2rem 0;
+}

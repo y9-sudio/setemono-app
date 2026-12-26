@@ -1,5 +1,5 @@
 import { runSimulation, type YearRecord } from "@toki/engine";
-import type { IndicatorSeries, SourceRecord } from "@toki/schema";
+import type { IndicatorSeries, InitialConditions, SourceRecord } from "@toki/schema";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { loadSpilloverRules } from "../data/geoData";
@@ -10,6 +10,7 @@ import { OverseasNewsPanel } from "./news/OverseasNewsPanel";
 import { usCounterpart } from "./news/spillover";
 import { FactCardsPanel } from "./timeline/FactCardsPanel";
 import { ComparePanel } from "./compare/ComparePanel";
+import { TownView } from "./town/TownView";
 import { WorldSettingsPanel } from "./world/WorldSettingsPanel";
 
 const WORLD = loadWorldData();
@@ -17,16 +18,17 @@ const SOURCES = loadSources();
 const META: ReadonlyMap<string, IndicatorSeries> = new Map(
   (WORLD.indicators ?? []).map((series) => [series.id, series]),
 );
+const INITIAL: InitialConditions = {
+  mode: "historical",
+  futureScenario: "standard",
+  birthYear: 1980,
+  homePlace: "JP-28214",
+  startYear: 1960,
+  endYear: 2060,
+};
 const records = runSimulation(
   {
-    initial: {
-      mode: "historical",
-      futureScenario: "standard",
-      birthYear: 1980,
-      homePlace: "JP-28214",
-      startYear: 1960,
-      endYear: 2060,
-    },
+    initial: INITIAL,
     seed: 1,
     choices: [],
   },
@@ -202,5 +204,37 @@ describe("世界の設定と分岐の比較（P7）", () => {
     // 改変・シナリオの区間は破線
     expect(html).toContain('stroke-dasharray="5 4"');
     expect(html).toContain("（分岐）");
+  });
+});
+
+describe("街並みビュー（第2段階）", () => {
+  const render = (year: number) =>
+    renderToString(
+      <TownView
+        ctx={{ initial: INITIAL, seed: 1, data: WORLD, lifeEventRules: [] }}
+        records={records}
+        year={year}
+        protagonist={at(year).state.protagonist}
+        cards={WORLD.eventCards}
+        meta={META}
+        placeName="宝塚市"
+        lastYear={2060}
+        onYear={() => undefined}
+      />,
+    );
+
+  it("模型ごとの元の値と種類、実際の街の再現ではないことを出す（ルール2）", () => {
+    const html = render(1995);
+    expect(html).toContain("実際の街路や建物の場所ではありません");
+    expect(html).toContain("71,363世帯");
+    expect(html).toContain("全壊 3,559棟、半壊 9,313棟");
+    expect(html).toContain("阪神・淡路大震災の宝塚市の被害");
+    expect(html).toContain("データなし");
+  });
+
+  it("未来の年は、公式推計・延長とシナリオの札を出す", () => {
+    expect(render(2050)).toContain("badge-projection");
+    expect(render(2050)).toContain("badge-scenario");
+    expect(render(2060)).toContain("badge-extrapolation");
   });
 });

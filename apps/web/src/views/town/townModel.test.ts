@@ -1,0 +1,156 @@
+import { LAND_PRICE_TABLE_ID, placeSeriesAt, runSimulation } from "@toki/engine";
+import type { InitialConditions } from "@toki/schema";
+import { describe, expect, it } from "vitest";
+import { loadWorldData } from "../../data/worldData";
+import { townItems } from "./townItems";
+import { TOWN_LAYOUT } from "./townLayout";
+import {
+  apportion,
+  buildTown,
+  HOME_TYPES,
+  householdsAt,
+  TOWN_SCALE,
+  type TownModel,
+} from "./townModel";
+
+const WORLD = loadWorldData();
+const initial: InitialConditions = {
+  mode: "historical",
+  futureScenario: "standard",
+  birthYear: 1980,
+  homePlace: "JP-28214",
+  startYear: 1960,
+  endYear: 2060,
+};
+const records = runSimulation({ initial, seed: 1, choices: [] }, WORLD);
+const cpi = WORLD.indicators?.find((series) => series.id === "jp.cpi");
+
+function town(year: number): TownModel {
+  const record = records.find((r) => r.year === year);
+  if (record === undefined) throw new Error(`${String(year)}年の記録がありません`);
+  return buildTown({
+    records,
+    year,
+    homePlace: initial.homePlace,
+    cpi,
+    landPrice:
+      placeSeriesAt(
+        { initial, seed: 1, data: WORLD, lifeEventRules: [] },
+        LAND_PRICE_TABLE_ID,
+        initial.homePlace,
+        year,
+        "growth",
+      ) ?? null,
+    protagonist: record.state.protagonist,
+  });
+}
+const row = (model: TownModel, id: string) => model.rows.find((r) => r.id === id);
+const countType = (model: TownModel, type: string) =>
+  model.homes.filter((home) => home.type === type).length;
+
+describe("apportion（整数に分ける）", () => {
+  it("合計を保ち、割合に比例させる", () => {
+    expect(apportion(10, [1, 1, 1])).toEqual([4, 3, 3]);
+    expect(apportion(7, [50, 30, 20])).toEqual([4, 2, 1]);
+    expect(apportion(5, [0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe("模型の街（第2段階）", () => {
+  it("住まいの数は宝塚市の世帯数の史実の値から決まる", () => {
+    expect(town(1960).homes).toHaveLength(Math.round(18_348 / TOWN_SCALE.householdsPerHome));
+    expect(town(2025).homes).toHaveLength(Math.round(94_579 / TOWN_SCALE.householdsPerHome));
+    expect(row(town(1975), "homes")?.basis).toMatchObject({ year: 1975, kind: "fact" });
+  });
+
+  it("2000年より前は住まいの種類がわからないと示し、推測で種類を決めない（ルール1）", () => {
+    const before = town(1999);
+    expect(before.homes.every((home) => home.type === "unknown")).toBe(true);
+    expect(row(before, "home-types")?.value).toBeNull();
+  });
+
+  it("2000年からは、国勢調査の建て方の割合どおりに種類を分ける", () => {
+    const model = town(2020);
+    // 2020年：主世帯 一戸建 45,191 ／ 6区分の合計 93,544
+    expect(countType(model, "detached") / model.homes.length).toBeCloseTo(45_191 / 93_544, 2);
+    expect(HOME_TYPES.reduce((sum, type) => sum + countType(model, type.id), 0)).toBe(
+      model.homes.length,
+    );
+    expect(row(town(2023), "home-types")?.basis?.year).toBe(2020);
+  });
+
+  it("データが始まる前・途切れた後を区別する（店：1974〜2007年）", () => {
+    expect(town(1973).shops).toBe(0);
+    expect(row(town(1973), "shops")?.value).toBeNull();
+    expect(town(2007).shopsLook).toBe("fact");
+    expect(town(2020).shops).toBe(town(2007).shops);
+    expect(town(2020).shopsLook).toBe("stale");
+    expect(row(town(2020), "shops")?.basis?.year).toBe(2007);
+  });
+
+  it("金額は2020年の物価に直して比べる（1974年の名目367億円をそのまま使わない）", () => {
+    const value = row(town(1974), "shops")?.basis?.value ?? 0;
+    expect(value).toBeGreaterThan(70_000_000_000);
+    expect(value).toBeLessThan(85_000_000_000);
+  });
+
+  it("震災の印は1995年だけに出し、世帯数の模型は減らさない", () => {
+    const model = town(1995);
+    expect(model.destroyedLots).toHaveLength(Math.round(3_559 / 200));
+    expect(model.homes.filter((home) => home.damage !== null)).toHaveLength(
+      Math.round(9_313 / 200),
+    );
+    const households = householdsAt(records, "jp-28214", 1995)?.value ?? 0;
+    expect(model.homes).toHaveLength(Math.round(households / TOWN_SCALE.householdsPerHome));
+    for (const year of [1994, 1996]) {
+      expect(town(year).destroyedLots).toHaveLength(0);
+      expect(row(town(year), "damage")).toBeUndefined();
+    }
+  });
+
+  it("未来の世帯数は人口の推計から出した仮定（scenario）で、減った分は空き区画になる", () => {
+    expect(row(town(2026), "homes")?.basis).toMatchObject({ year: 2025, kind: "fact" });
+    const future = town(2050);
+    expect(row(future, "homes")?.basis?.kind).toBe("scenario");
+    expect(row(future, "people")?.basis?.kind).toBe("projection");
+    expect(future.homesLook).toBe("future");
+    expect(future.homes.length).toBeLessThan(town(2025).homes.length);
+    expect(future.vacantLots.length).toBeGreaterThan(0);
+    expect(row(town(2060), "people")?.basis?.kind).toBe("extrapolation");
+  });
+
+  it("人は年齢の割合で分け、1980年より前は年齢を決めない", () => {
+    expect(new Set(town(1970).figures)).toEqual(new Set(["unknown"]));
+    const model = town(2020);
+    const elderly = model.figures.filter((age) => age === "elderly").length;
+    expect(elderly / model.figures.length).toBeCloseTo(0.286, 2);
+  });
+
+  it("どの年も区画が足り、2つの模型が同じ区画に重ならない", () => {
+    for (const { year } of records) {
+      const model = town(year);
+      const households = householdsAt(records, "jp-28214", year)?.value ?? 0;
+      expect(model.homes, String(year)).toHaveLength(
+        Math.round(households / TOWN_SCALE.householdsPerHome),
+      );
+      const slots = [
+        ...model.homes.map((home) => home.slot),
+        ...model.vacantLots,
+        ...model.destroyedLots,
+      ];
+      expect(new Set(slots).size, String(year)).toBe(slots.length);
+      expect(model.shops).toBeLessThan(TOWN_LAYOUT.shops.length);
+      expect(model.figures.length).toBeLessThan(TOWN_LAYOUT.people.length);
+    }
+  });
+
+  it("同じ記録・同じ年なら同じ街になる（ルール3）", () => {
+    expect(town(2005)).toEqual(town(2005));
+    expect(townItems(town(2005), "#fff")).toEqual(townItems(town(2005), "#fff"));
+  });
+
+  it("主人公の家は、生まれる前は置かない", () => {
+    expect(town(1970).protagonistHome).toBe("none");
+    expect(town(1990).protagonistHome).toBe("here");
+  });
+});

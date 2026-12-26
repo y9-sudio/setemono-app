@@ -39,6 +39,7 @@ import { MoneyPanel } from "./views/dashboard/MoneyPanel";
 import { StatusPanel } from "./views/dashboard/StatusPanel";
 import { MapView } from "./views/map/MapView";
 import { OverseasNewsPanel } from "./views/news/OverseasNewsPanel";
+import { TownView } from "./views/town/TownView";
 import { FactCardsPanel } from "./views/timeline/FactCardsPanel";
 import { YearLogList } from "./views/timeline/YearLogList";
 import { AllocationEditor } from "./views/turn/AllocationEditor";
@@ -133,6 +134,7 @@ export function App() {
   const [year, setYear] = useState(firstPlayableYear(DEFAULT_BIRTH_YEAR));
   const [tab, setTab] = useState<TabId>("life");
   const [view, setView] = useState<"play" | "compare">("play");
+  const [scene, setScene] = useState<"map" | "town">("map");
   const [suggestedPlace, setSuggestedPlace] = useState<string | undefined>(undefined);
   const [slots, setSlots] = useState<SaveSlot[]>([]);
   const [currentSlotId, setCurrentSlotId] = useState<string | null>(null);
@@ -269,7 +271,7 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（P7：未来シナリオ・改変世界・分岐の比較）。舞台：兵庫県宝塚市。
+        開発中（第2段階：街並みビュー）。舞台：兵庫県宝塚市。
         {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
@@ -315,7 +317,7 @@ export function App() {
             setView(view === "compare" ? "play" : "compare");
           }}
         >
-          {view === "compare" ? "地図に戻る" : "分岐の比較"}
+          {view === "compare" ? "ゲームに戻る" : "分岐の比較"}
         </button>
       </div>
     </header>
@@ -536,6 +538,25 @@ export function App() {
     <main className="app app-map">
       {header}
       <nav className="year-nav">
+        <span className="view-switch">
+          {(
+            [
+              ["map", "地図"],
+              ["town", "街並み"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={scene === id}
+              onClick={() => {
+                setScene(id);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </span>
         <button
           type="button"
           disabled={year <= MVP_LIMITS.startYear}
@@ -573,17 +594,31 @@ export function App() {
       </nav>
 
       <div className="layout">
-        <MapView
-          ctx={ctx}
-          basemap={BASEMAP}
-          year={record.year}
-          protagonist={protagonist}
-          cards={WORLD.eventCards}
-          onEstimateHouse={(place) => {
-            setSuggestedPlace(place);
-            setTab("zoom");
-          }}
-        />
+        {scene === "town" ? (
+          <TownView
+            ctx={ctx}
+            records={records}
+            year={record.year}
+            protagonist={protagonist}
+            cards={WORLD.eventCards}
+            meta={INDICATOR_META}
+            placeName={HOME_PLACE_NAME}
+            lastYear={MVP_LIMITS.endYearMax}
+            onYear={setYear}
+          />
+        ) : (
+          <MapView
+            ctx={ctx}
+            basemap={BASEMAP}
+            year={record.year}
+            protagonist={protagonist}
+            cards={WORLD.eventCards}
+            onEstimateHouse={(place) => {
+              setSuggestedPlace(place);
+              setTab("zoom");
+            }}
+          />
+        )}
         <aside className="side">
           <div className="tabs" role="tablist">
             {(Object.keys(TABS) as TabId[]).map((id) => (
