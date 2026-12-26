@@ -8,3 +8,4 @@ export * from "./cross-section";
 export * from "./place-series";
 export * from "./save-data";
 export * from "./geo-layer";
+export * from "./projection";

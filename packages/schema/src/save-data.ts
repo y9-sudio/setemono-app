@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { NonEmptyStringSchema, PlaceCodeSchema, SlugSchema, YearSchema } from "./common";
+import { FutureScenarioSchema, InputEditSchema } from "./projection";
 import { addDuplicateIssues } from "./refinements";
 
 // ---------------------------------------------------------------------------
@@ -227,9 +228,45 @@ export type TurnChoice = z.infer<typeof TurnChoiceSchema>;
 export const GameModeSchema = z.enum(["historical", "counterfactual"]);
 export type GameMode = z.infer<typeof GameModeSchema>;
 
-/** 未来シナリオ（D4）：楽観・標準・悲観。 */
-export const FutureScenarioSchema = z.enum(["optimistic", "standard", "pessimistic"]);
-export type FutureScenario = z.infer<typeof FutureScenarioSchema>;
+/**
+ * 改変世界と架空波及の設定（P7。D12）。初期条件の一部としてセーブデータに入る。
+ * - branchPoints・inputEdits：改変世界モード（mode = "counterfactual"）のときだけ書ける
+ * - spillover：波及ルールの遅れと強さを自分で決める（架空波及シミュレーション。未来の年だけに効く）
+ */
+export const SpilloverSettingSchema = z.strictObject({
+  /** 波及ルールの ID（data/spillover/） */
+  id: z.string().regex(/^[a-z]{2}-[a-z]{2}\.[a-z0-9_]+$/),
+  enabled: z.boolean(),
+  /** 遅れ（年）。負の値は日本が先行（アメリカから日本へは届かない） */
+  lagYears: z.int().min(-50).max(50),
+  strength: z.number().min(0).max(1),
+});
+export type SpilloverSetting = z.infer<typeof SpilloverSettingSchema>;
+
+export const WorldSettingsSchema = z
+  .strictObject({
+    branchPoints: z
+      .array(z.strictObject({ id: SlugSchema, strength: z.number().min(0).max(1) }))
+      .optional(),
+    inputEdits: z.array(InputEditSchema).optional(),
+    /** 省略時は検証済みの波及ルールを、データの遅れと強さのまま使う */
+    spillover: z.array(SpilloverSettingSchema).optional(),
+  })
+  .superRefine((world, ctx) => {
+    addDuplicateIssues(
+      (world.branchPoints ?? []).map((point) => point.id),
+      ["branchPoints"],
+      "同じ分岐点が重複しています",
+      ctx,
+    );
+    addDuplicateIssues(
+      (world.spillover ?? []).map((rule) => rule.id),
+      ["spillover"],
+      "同じ波及ルールの設定が重複しています",
+      ctx,
+    );
+  });
+export type WorldSettings = z.infer<typeof WorldSettingsSchema>;
 
 export const InitialConditionsSchema = z
   .strictObject({
@@ -244,10 +281,30 @@ export const InitialConditionsSchema = z
     startYear: YearSchema,
     /** シミュレーションを終える年（この年の年ターンまで処理する） */
     endYear: YearSchema.max(DESIGN_LIMITS.simulationYearMax),
+    /** 改変世界・架空波及の設定（P7）。省略時は史実どおり・検証済みの波及ルール */
+    world: WorldSettingsSchema.optional(),
   })
   .refine((initial) => initial.startYear <= initial.endYear, {
     error: "startYear は endYear 以前にしてください",
     path: ["startYear"],
+  })
+  .superRefine((initial, ctx) => {
+    const changes =
+      (initial.world?.branchPoints ?? []).length + (initial.world?.inputEdits ?? []).length;
+    if (initial.mode === "historical" && changes > 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["world"],
+        message: "分岐点・入力の書き換えは改変世界モード（counterfactual）のときだけ使えます",
+      });
+    }
+    if (initial.mode === "counterfactual" && changes === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["world"],
+        message: "改変世界モードでは分岐点か入力の書き換えを1つ以上選んでください",
+      });
+    }
   });
 export type InitialConditions = z.infer<typeof InitialConditionsSchema>;
 
