@@ -11,12 +11,21 @@ import {
   type EventCard,
   type IndicatorSeries,
   type InitialConditions,
+  type SaveSlot,
   type SourceRecord,
-  type TurnChoice,
 } from "@toki/schema";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { loadBasemap, loadSpilloverRules } from "./data/geoData";
-import { loadSources, loadWorldData } from "./data/worldData";
+import { DATA_VERSION, loadSources, loadWorldData } from "./data/worldData";
+import { deleteSlot, listSlots, putSlot, storeAvailable } from "./game/saveStore";
+import {
+  branchChoices,
+  describeSession,
+  newSlot,
+  sessionOf,
+  slotCompatibility,
+  type Session,
+} from "./game/session";
 import {
   setAllocation,
   setEventResponse,
@@ -36,6 +45,9 @@ import { AllocationEditor } from "./views/turn/AllocationEditor";
 import { EventPanel } from "./views/turn/EventPanel";
 import { HousePurchasePanel } from "./views/zoom/HousePurchasePanel";
 import { JobPanel } from "./views/zoom/JobPanel";
+import { ComparePanel, type CompareCandidate, type Resolved } from "./views/compare/ComparePanel";
+import { SavesPanel } from "./views/saves/SavesPanel";
+import { WorldSettingsPanel } from "./views/world/WorldSettingsPanel";
 
 const WORLD = loadWorldData();
 const SOURCES = loadSources();
@@ -63,6 +75,8 @@ function initialConditions(birthYear: number): InitialConditions {
   };
 }
 
+const CURRENT_ID = "current";
+
 /** 最初に表示する年（資源を配分できる15歳の年）。 */
 function firstPlayableYear(birthYear: number): number {
   return birthYear + 15;
@@ -72,15 +86,18 @@ type Simulated =
   | { readonly records: YearRecord[]; readonly error: null }
   | { readonly records: null; readonly error: string };
 
-function simulate(birthYear: number, seed: number, choices: readonly TurnChoice[]): Simulated {
+function simulate(session: Session): Simulated {
   try {
-    return {
-      records: runSimulation({ initial: initialConditions(birthYear), seed, choices }, WORLD),
-      error: null,
-    };
+    return { records: runSimulation(session, WORLD), error: null };
   } catch (error) {
     return { records: null, error: error instanceof Error ? error.message : String(error) };
   }
+}
+
+function newId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 const BIRTH_YEARS = Array.from(
@@ -96,36 +113,165 @@ const TABS = {
   cards: "事実カード",
   news: "海外ニュース",
   indicators: "指標",
+  world: "世界",
+  saves: "セーブ",
   info: "決まり・出典",
 } as const;
 type TabId = keyof typeof TABS;
 
 export function App() {
-  const [birthYear, setBirthYear] = useState(DEFAULT_BIRTH_YEAR);
-  const [seed, setSeed] = useState(1);
-  const [choices, setChoices] = useState<TurnChoice[]>([]);
+  const [session, setSession] = useState<Session>({
+    initial: initialConditions(DEFAULT_BIRTH_YEAR),
+    seed: 1,
+    choices: [],
+  });
+  const { initial, seed, choices } = session;
+  const birthYear = initial.birthYear;
+  const setChoices = (next: Session["choices"]) => {
+    setSession({ ...session, choices: next });
+  };
   const [year, setYear] = useState(firstPlayableYear(DEFAULT_BIRTH_YEAR));
   const [tab, setTab] = useState<TabId>("life");
+  const [view, setView] = useState<"play" | "compare">("play");
   const [suggestedPlace, setSuggestedPlace] = useState<string | undefined>(undefined);
-  const simulated = useMemo(() => simulate(birthYear, seed, choices), [birthYear, seed, choices]);
+  const [slots, setSlots] = useState<SaveSlot[]>([]);
+  const [currentSlotId, setCurrentSlotId] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<string | null>(null);
+  const [compareWith, setCompareWith] = useState<{ a?: string; b?: string }>({});
+  const simulated = useMemo(() => simulate(session), [session]);
   const ctx: SimulationContext = useMemo(
-    () => ({ initial: initialConditions(birthYear), seed, data: WORLD, lifeEventRules: [] }),
-    [birthYear, seed],
+    () => ({ initial, seed, data: WORLD, lifeEventRules: [] }),
+    [initial, seed],
   );
+  const available = storeAvailable();
+  const slotRecords = useRef(new Map<string, Resolved>());
+
+  const reloadSlots = async () => {
+    const loaded = await listSlots();
+    setSlots(loaded.slots);
+    if (loaded.unreadable > 0) {
+      setSaveStatus(
+        `形の合わないセーブが ${String(loaded.unreadable)} 件あり、一覧に出していません。`,
+      );
+    }
+  };
+  useEffect(() => {
+    if (!available) return;
+    let cancelled = false;
+    listSlots().then(
+      (loaded) => {
+        if (cancelled) return;
+        setSlots(loaded.slots);
+        if (loaded.unreadable > 0) {
+          setSaveStatus(
+            `形の合わないセーブが ${String(loaded.unreadable)} 件あり、一覧に出していません。`,
+          );
+        }
+      },
+      (error: unknown) => {
+        if (!cancelled) setSaveStatus(`セーブを読めませんでした：${String(error)}`);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [available]);
 
   const restart = (nextBirthYear: number, nextSeed: number) => {
-    setBirthYear(nextBirthYear);
-    setSeed(nextSeed);
-    setChoices([]);
+    setSession({
+      initial: { ...initial, birthYear: nextBirthYear },
+      seed: nextSeed,
+      choices: [],
+    });
+    setCurrentSlotId(null);
     setYear(firstPlayableYear(nextBirthYear));
   };
+
+  const store = async (slot: SaveSlot, message: string) => {
+    try {
+      await putSlot(slot);
+      slotRecords.current.delete(slot.id);
+      await reloadSlots();
+      setSaveStatus(message);
+    } catch (error) {
+      setSaveStatus(`セーブできませんでした：${String(error)}`);
+    }
+  };
+  const now = () => new Date().toISOString();
+  const saveAs = async (name: string): Promise<SaveSlot> => {
+    const slot = newSlot(session, { id: newId(), name, savedAt: now(), dataVersion: DATA_VERSION });
+    await store(slot, `「${name}」をセーブしました。`);
+    setCurrentSlotId(slot.id);
+    return slot;
+  };
+  const overwrite = async () => {
+    const current = slots.find((slot) => slot.id === currentSlotId);
+    if (current === undefined) return;
+    const { parentId, branchYear } = current;
+    const slot = newSlot(session, {
+      id: current.id,
+      name: current.name,
+      savedAt: now(),
+      dataVersion: DATA_VERSION,
+      ...(parentId === undefined || branchYear === undefined
+        ? {}
+        : { parent: { id: parentId, branchYear } }),
+    });
+    await store(slot, `「${current.name}」に上書きしました。`);
+  };
+  const branchHere = async (name: string) => {
+    const parent =
+      slots.find((slot) => slot.id === currentSlotId) ??
+      (await saveAs(`${String(year)}年までのゲーム`));
+    if (currentSlotId !== null) await overwrite();
+    const branched: Session = { ...session, choices: branchChoices(choices, year) };
+    const slot = newSlot(branched, {
+      id: newId(),
+      name,
+      savedAt: now(),
+      dataVersion: DATA_VERSION,
+      parent: { id: parent.id, branchYear: year },
+    });
+    await store(
+      slot,
+      `「${parent.name}」から${String(year)}年で分岐した「${name}」を作り、そちらを遊んでいます。`,
+    );
+    setSession(branched);
+    setCurrentSlotId(slot.id);
+  };
+  const resolveCandidate = (id: string): Resolved => {
+    if (id === CURRENT_ID) return simulated;
+    const cached = slotRecords.current.get(id);
+    if (cached !== undefined) return cached;
+    const slot = slots.find((s) => s.id === id);
+    const problem =
+      slot === undefined ? "セーブが見つかりません" : slotCompatibility(slot, DATA_VERSION);
+    const resolved: Resolved =
+      slot === undefined || problem !== null
+        ? { records: null, error: problem ?? "セーブが見つかりません" }
+        : simulate(sessionOf(slot));
+    slotRecords.current.set(id, resolved);
+    return resolved;
+  };
+  const candidates: CompareCandidate[] = [
+    { id: CURRENT_ID, label: "いま遊んでいるゲーム", detail: describeSession(initial) },
+    ...slots.map((slot) => ({
+      id: slot.id,
+      label:
+        slot.branchYear === undefined
+          ? slot.name
+          : `${slot.name}（${String(slot.branchYear)}年で分岐）`,
+      detail: describeSession(slot.save.initial),
+    })),
+  ];
 
   const header = (
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（P6：地図ビュー）。舞台：兵庫県宝塚市。史実モード・未来は標準シナリオ。エンジン版{" "}
-        {ENGINE_VERSION}
+        開発中（P7：未来シナリオ・改変世界・分岐の比較）。舞台：兵庫県宝塚市。
+        {describeSession(initial)}
+        。エンジン版 {ENGINE_VERSION}
       </p>
       <div className="controls">
         <label>
@@ -162,6 +308,15 @@ export function App() {
         >
           最初からやり直す
         </button>
+        <button
+          type="button"
+          className={view === "compare" ? "selected" : ""}
+          onClick={() => {
+            setView(view === "compare" ? "play" : "compare");
+          }}
+        >
+          {view === "compare" ? "地図に戻る" : "分岐の比較"}
+        </button>
       </div>
     </header>
   );
@@ -183,7 +338,7 @@ export function App() {
   const previousState: GameState | undefined = records.find(
     (r) => r.year === record.year - 1,
   )?.state;
-  const startState: GameState = previousState ?? createInitialState(initialConditions(birthYear));
+  const startState: GameState = previousState ?? createInitialState(initial);
   const choice = choices.find((c) => c.year === record.year);
   const working = protagonist.stage === "working";
   const canSearchJob = working || protagonist.stage === "unemployed";
@@ -290,6 +445,68 @@ export function App() {
         meta={INDICATOR_META}
       />
     ),
+    world: (
+      <WorldSettingsPanel
+        initial={initial}
+        scenarios={WORLD.scenarios ?? []}
+        branchPoints={WORLD.branchPoints ?? []}
+        spilloverRules={WORLD.spilloverRules ?? []}
+        cards={CARDS}
+        onApply={(next) => {
+          const result = simulate({ ...session, initial: next });
+          if (result.error !== null) return result.error;
+          setSession({ ...session, initial: next });
+          return null;
+        }}
+      />
+    ),
+    saves: (
+      <SavesPanel
+        slots={slots}
+        currentSlotId={currentSlotId}
+        year={record.year}
+        available={available}
+        status={saveStatus}
+        compatibility={(slot) => slotCompatibility(slot, DATA_VERSION)}
+        onSave={() => {
+          void overwrite();
+        }}
+        onSaveAs={(name) => {
+          void saveAs(name);
+        }}
+        onBranch={(name) => {
+          void branchHere(name);
+        }}
+        onLoad={(slot) => {
+          const loaded = sessionOf(slot);
+          setSession(loaded);
+          setCurrentSlotId(slot.id);
+          setYear(slot.branchYear ?? firstPlayableYear(loaded.initial.birthYear));
+          setSaveStatus(`「${slot.name}」を読み込みました。`);
+        }}
+        onDelete={(slot) => {
+          if (
+            !window.confirm(`セーブ「${slot.name}」を削除します。元に戻せません。よろしいですか？`)
+          ) {
+            return;
+          }
+          deleteSlot(slot.id)
+            .then(async () => {
+              slotRecords.current.delete(slot.id);
+              if (slot.id === currentSlotId) setCurrentSlotId(null);
+              await reloadSlots();
+              setSaveStatus(`「${slot.name}」を削除しました。`);
+            })
+            .catch((error: unknown) => {
+              setSaveStatus(`削除できませんでした：${String(error)}`);
+            });
+        }}
+        onCompare={(slot) => {
+          setCompareWith({ a: slot.parentId ?? CURRENT_ID, b: slot.id });
+          setView("compare");
+        }}
+      />
+    ),
     info: (
       <>
         <RulesPanel />
@@ -297,6 +514,23 @@ export function App() {
       </>
     ),
   };
+
+  if (view === "compare") {
+    return (
+      <main className="app">
+        {header}
+        <ComparePanel
+          key={`${compareWith.a ?? ""}-${compareWith.b ?? ""}`}
+          candidates={candidates}
+          initialA={compareWith.a}
+          initialB={compareWith.b}
+          meta={INDICATOR_META}
+          homePlace={HOME_PLACE}
+          resolve={resolveCandidate}
+        />
+      </main>
+    );
+  }
 
   return (
     <main className="app app-map">

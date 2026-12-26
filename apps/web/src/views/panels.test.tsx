@@ -9,6 +9,8 @@ import { CreditsPanel } from "./dashboard/InfoPanels";
 import { OverseasNewsPanel } from "./news/OverseasNewsPanel";
 import { usCounterpart } from "./news/spillover";
 import { FactCardsPanel } from "./timeline/FactCardsPanel";
+import { ComparePanel } from "./compare/ComparePanel";
+import { WorldSettingsPanel } from "./world/WorldSettingsPanel";
 
 const WORLD = loadWorldData();
 const SOURCES = loadSources();
@@ -115,5 +117,90 @@ describe("画面の各欄（P6）", () => {
     expect(futureHtml).toContain("公式推計");
     expect(futureHtml).toContain("シナリオ");
     expect(futureHtml).not.toContain("badge-fact");
+  });
+});
+
+describe("世界の設定と分岐の比較（P7）", () => {
+  const cards = new Map(WORLD.eventCards.map((card) => [card.id, card]));
+
+  it("未来シナリオ3本・モード・架空波及の欄を出す。改変世界モードでは分岐点と入力の書き換えも出す", () => {
+    const props = {
+      scenarios: WORLD.scenarios ?? [],
+      branchPoints: WORLD.branchPoints ?? [],
+      spilloverRules: WORLD.spilloverRules ?? [],
+      cards,
+      onApply: () => null,
+    };
+    const base = {
+      mode: "historical",
+      futureScenario: "standard",
+      birthYear: 1980,
+      homePlace: "JP-28214",
+      startYear: 1960,
+      endYear: 2060,
+    } as const;
+    const html = renderToString(<WorldSettingsPanel initial={base} {...props} />);
+    for (const text of [
+      "楽観",
+      "標準",
+      "悲観",
+      "史実モード",
+      "改変世界モード",
+      "架空波及シミュレーション",
+    ]) {
+      expect(html).toContain(text);
+    }
+    expect(html).not.toContain("プラザ合意がない");
+    const cf = renderToString(
+      <WorldSettingsPanel
+        initial={{
+          ...base,
+          mode: "counterfactual",
+          world: { branchPoints: [{ id: "no-plaza-accord", strength: 0.5 }] },
+        }}
+        {...props}
+      />,
+    );
+    expect(cf).toContain("プラザ合意がない");
+    expect(cf).toContain("強さ <!-- -->50<!-- -->%");
+    expect(cf).toContain("入力の書き換え");
+  });
+
+  it("2つの計算を並べ、分かれた年と表を出す", () => {
+    const plaza = runSimulation(
+      {
+        initial: {
+          mode: "counterfactual",
+          futureScenario: "standard",
+          birthYear: 1980,
+          homePlace: "JP-28214",
+          startYear: 1960,
+          endYear: 2060,
+          world: { branchPoints: [{ id: "no-plaza-accord", strength: 1 }] },
+        },
+        seed: 1,
+        choices: [],
+      },
+      WORLD,
+    );
+    const html = renderToString(
+      <ComparePanel
+        candidates={[
+          { id: "a", label: "史実", detail: "史実モード" },
+          { id: "b", label: "プラザ合意なし", detail: "改変世界モード" },
+        ]}
+        initialA="a"
+        initialB="b"
+        meta={META}
+        homePlace="JP-28214"
+        resolve={(id) => ({ records: id === "a" ? records : plaza, error: null })}
+      />,
+    );
+    expect(html).toContain("1986<!-- -->年に分岐");
+    expect(html).toContain("主人公の貯金");
+    expect(html).toContain("円ドル相場");
+    // 改変・シナリオの区間は破線
+    expect(html).toContain('stroke-dasharray="5 4"');
+    expect(html).toContain("（分岐）");
   });
 });

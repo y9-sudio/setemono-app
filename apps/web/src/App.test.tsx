@@ -21,6 +21,8 @@ describe("App", () => {
       "事実カード",
       "海外ニュース",
       "指標",
+      "世界",
+      "セーブ",
       "決まり・出典",
     ]) {
       expect(html).toContain(`>${tab}</button>`);

@@ -546,3 +546,153 @@ button.link {
   color: #15803d;
   font-weight: bold;
 }
+
+/* P7：世界の設定・セーブ・分岐の比較 */
+.scenario-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.scenario {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+}
+
+.scenario details ul,
+.branch-points {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+}
+
+.branch-points {
+  padding-left: 0;
+  list-style: none;
+}
+
+.branch-points li {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+}
+
+.branch-points p {
+  margin: 0.15rem 0;
+}
+
+.branch-points input[type="range"] {
+  width: 10rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.spillover-settings input[type="number"] {
+  width: 3.5rem;
+}
+
+.spillover-settings input[type="range"] {
+  width: 6rem;
+  vertical-align: middle;
+}
+
+.save-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.save-list li {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+}
+
+.save-list li.selected {
+  border-color: #2563eb;
+}
+
+.compare-view .controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch-line {
+  display: inline-block;
+  width: 1.2rem;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.compare-chart {
+  margin: 0;
+}
+
+.compare-chart figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chart-wrap {
+  position: relative;
+}
+
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.chart-grid {
+  stroke: #e4e7eb;
+  stroke-width: 1;
+}
+
+.chart-axis {
+  fill: #7b8794;
+  font-size: 11px;
+}
+
+.chart-label {
+  fill: #1f2933;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chart-divergence {
+  stroke: #52606d;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.chart-crosshair {
+  stroke: #9aa5b1;
+  stroke-width: 1;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e4e7eb;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
