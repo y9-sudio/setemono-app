@@ -1021,6 +1021,72 @@
         "script": "scripts/toki_data/fetch_jp_ksj_geo.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-ipss-population-projection-2023",
+      "publisher": "国立社会保障・人口問題研究所",
+      "title": "日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値）",
+      "url": "https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）",
+        "url": "https://www.ipss.go.jp/site-ad/link/anlink.html",
+        "checkedOn": "2026-12-26",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "redistribution": "allowed",
+        "attribution": "出典：「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）",
+        "modificationNotice": "「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）を加工して作成",
+        "note": "「当ホームページで公開している情報は…権利表記の記載がない限り公共データ利用規約（第1.0版）に準拠した利用条件の下で利用できる」と書かれている（2026-12-26 確認）。加工して使うときは加工したことを書き、国が作成したかのように見せない。高齢化率・生産年齢人口の割合は、表の人口（千人）から計算した。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_projections.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ipss-regional-projection-2023",
+      "publisher": "国立社会保障・人口問題研究所",
+      "title": "日本の地域別将来推計人口（令和5年推計）推計結果（市区町村別、男女・年齢5歳階級別）",
+      "url": "https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）",
+        "url": "https://www.ipss.go.jp/site-ad/link/anlink.html",
+        "checkedOn": "2026-12-26",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "redistribution": "allowed",
+        "attribution": "出典：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）",
+        "modificationNotice": "「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成",
+        "note": "利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055・2060年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_projections.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "un-wpp-2024",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部）",
+      "title": "World Population Prospects 2024（Demographic Indicators、Population by 5-year age groups：Medium variant の CSV）",
+      "url": "https://population.un.org/wpp/",
+      "license": {
+        "name": "Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO）",
+        "url": "http://creativecommons.org/licenses/by/3.0/igo/",
+        "checkedOn": "2026-12-26",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024（CC BY 3.0 IGO）",
+        "modificationNotice": "World Population Prospects 2024（国連経済社会局人口部）をもとに加工して作成",
+        "redistribution": "unknown",
+        "note": "WPP 2024 の方法論の報告書（WPP2024_Methodology.pdf）と結果の要約に「made available under a Creative Commons license (CC BY 3.0 IGO)」と書かれている（2026-12-26 確認）。データのダウンロードのページそのものは画面がスクリプトで作られていて本文を読めなかったので needs_review にする。生データ（data/raw/）はリポジトリに置かない。割合は年齢5歳階級別の人口から計算した。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_projections.py",
+        "keyRequired": false
+      }
     }
   ]
 }

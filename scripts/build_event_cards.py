@@ -70,6 +70,46 @@ CARDS: tuple[Card, ...] = (
             ),
         ),
     ),
+    # P7：改変世界モードの分岐点にひも付ける出来事
+    Card(
+        id="jp-1985-plaza-accord",
+        date="1985-09-22",
+        layer="country",
+        place="JP",
+        title="プラザ合意と急速な円高",
+        summary=(
+            "1985年9月22日、日米英独仏の5か国の蔵相・中央銀行総裁会議（G5）が、協調してドル高を直すことで"
+            "合意した。協調介入をきっかけに円は急に高くなり、1ドル242円ほどだった円相場は、9月末に210円台、"
+            "翌1986年の春には180円前後になった。"
+        ),
+        evidence=(
+            Evidence(
+                CAO_REPORT,
+                "https://www5.cao.go.jp/keizai3/keizaiwp/wp-je86/wp-je86-00102.html",
+                "昭和61年 年次経済報告（経済企画庁）第1章第2節「2. ドル高修正の進展」",
+                ("5か国蔵相・中央銀行総裁会議(G5)の合意", "242円程度", "210円台"),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1989-discount-rate-hikes",
+        date="1989-05",
+        layer="country",
+        place="JP",
+        title="バブル期の公定歩合の引き上げ",
+        summary=(
+            "1989年5月、日本銀行は物価の上昇を防ぐため、およそ9年ぶりに公定歩合を引き上げた。"
+            "その後も10月・12月、1990年3月と引き上げが続き、1年足らずで4回の引き上げになった。"
+        ),
+        evidence=(
+            Evidence(
+                CAO_REPORT,
+                "https://www5.cao.go.jp/keizai3/keizaiwp/wp-je90/wp-je90-00104.html",
+                "平成2年 年次経済報告（経済企画庁）第1章第4節「4. 金融自由化と最近の金融政策」",
+                ("9年振りに公定歩合が引き上げ", "4次に亘り引き上げ"),
+            ),
+        ),
+    ),
     Card(
         id="world-2008-global-financial-crisis",
         date="2008",

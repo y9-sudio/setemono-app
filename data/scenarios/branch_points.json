@@ -1,0 +1,94 @@
+{
+  "kind": "counterfactual",
+  "note": "改変世界モードの分岐点。出来事そのものは出典つきの事実カード（eventCardId）で、「起きなかったら」「違っていたら」の変え方はゲームの仮定（counterfactual）。分岐した年から先は、日本とアメリカの国の指標を、史実の値にマクロモデルで計算した差（改変した計算 − 史実の入力の計算）を足して求める。",
+  "branchPoints": [
+    {
+      "id": "no-first-oil-shock",
+      "eventCardId": "jp-1973-oil-crisis",
+      "title": "第一次石油危機が起きない",
+      "summary": "1973年から1974年にかけての原油の値上がり（約4倍）が起きなかったことにする。1974年以降の原油価格は、実際の値をその値上がりの分だけ割り引いた値になる。1974年の日本の物価の急騰（モデルの出来事のずれ）も外す。",
+      "year": 1974,
+      "kind": "counterfactual",
+      "changes": [
+        {
+          "kind": "remove_jump",
+          "input": "oil_price",
+          "from": 1973,
+          "to": 1974
+        },
+        {
+          "kind": "remove_shocks",
+          "eventCardIds": ["jp-1973-oil-crisis"]
+        }
+      ]
+    },
+    {
+      "id": "no-plaza-accord",
+      "eventCardId": "jp-1985-plaza-accord",
+      "title": "プラザ合意がない（円高が進まない）",
+      "summary": "1985年のプラザ合意のあとの円高（1985年の平均の約239円から1988年の約128円へ）が起きなかったことにする。1986〜1988年は1985年の水準のまま、それより後は実際の値をその円高の分だけ円安にした値になる。",
+      "year": 1986,
+      "kind": "counterfactual",
+      "changes": [
+        {
+          "kind": "remove_jump",
+          "input": "usd_jpy",
+          "from": 1985,
+          "to": 1988
+        }
+      ]
+    },
+    {
+      "id": "earlier-bubble-tightening",
+      "eventCardId": "jp-1989-discount-rate-hikes",
+      "title": "バブル期の利上げが1年早い",
+      "summary": "1989〜1990年の公定歩合の引き上げを1年早める。1988年の末に4.25%（実際は1989年の末の水準）、1989年の末に6.0%（実際は1990年の末の水準）にする。",
+      "year": 1988,
+      "kind": "counterfactual",
+      "changes": [
+        {
+          "kind": "set_level",
+          "input": "jp_policy_rate",
+          "from": 1988,
+          "to": 1988,
+          "value": 4.25
+        },
+        {
+          "kind": "set_level",
+          "input": "jp_policy_rate",
+          "from": 1989,
+          "to": 1989,
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "id": "no-global-financial-crisis",
+      "eventCardId": "world-2008-global-financial-crisis",
+      "title": "世界金融危機が起きない",
+      "summary": "2009年の日本とアメリカの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
+      "year": 2009,
+      "kind": "counterfactual",
+      "changes": [
+        {
+          "kind": "remove_shocks",
+          "eventCardIds": ["world-2008-global-financial-crisis"]
+        }
+      ]
+    },
+    {
+      "id": "no-covid-19",
+      "eventCardId": "world-2020-covid-19-pandemic",
+      "title": "新型コロナウイルス感染症が広がらない",
+      "summary": "2020年の日本とアメリカの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
+      "year": 2020,
+      "kind": "counterfactual",
+      "changes": [
+        {
+          "kind": "remove_shocks",
+          "eventCardIds": ["world-2020-covid-19-pandemic"]
+        }
+      ]
+    }
+  ]
+}

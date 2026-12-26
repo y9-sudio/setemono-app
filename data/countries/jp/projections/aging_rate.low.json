@@ -1,0 +1,276 @@
+{
+  "baseIndicator": "jp.aging_rate",
+  "variant": "low",
+  "series": {
+    "id": "jp.aging_rate.proj_low",
+    "place": "JP",
+    "title": "日本の高齢化率（将来推計・出生低位・死亡中位）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2021,
+        "value": 28.875,
+        "kind": "projection"
+      },
+      {
+        "year": 2022,
+        "value": 29.053,
+        "kind": "projection"
+      },
+      {
+        "year": 2023,
+        "value": 29.272,
+        "kind": "projection"
+      },
+      {
+        "year": 2024,
+        "value": 29.52,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 29.735,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 29.934,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 30.147,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 30.393,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 30.663,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 31.014,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 31.097,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 31.493,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 31.891,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 32.324,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 32.781,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 33.289,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 33.847,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 34.441,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 35.01,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 35.495,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 35.925,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 36.295,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 36.637,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 36.939,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 37.219,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 37.452,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 37.69,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 37.942,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 38.193,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 38.415,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 38.604,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 38.791,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 38.959,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 39.102,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 39.235,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 39.354,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 39.49,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 39.625,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 39.799,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 39.989,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 40.173,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 40.367,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 40.575,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 40.777,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 40.997,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 41.206,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 41.406,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 41.589,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 41.789,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 41.965,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-population-projection-2023",
+        "accessedOn": "2026-12-26",
+        "locator": "表3-1 総数，年齢3区分別総人口及び年齢構造係数：出生低位・死亡中位推計"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の令和5年推計（出生低位・死亡中位）。各年10月1日現在、外国人を含む総人口。2021年以降が推計（2020年は国勢調査の実績で、ここには入れない）。割合は表の人口（千人）から計算した。"
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "baseIndicator": "jp.total_fertility_rate",
+  "variant": "low",
+  "series": {
+    "id": "jp.total_fertility_rate.proj_low",
+    "place": "JP",
+    "title": "日本の合計特殊出生率（将来推計・出生低位・死亡中位）",
+    "unit": "人（女性1人あたり）",
+    "period": "calendar_year",
+    "aggregation": "annual_flow",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2021,
+        "value": 1.1665,
+        "kind": "projection"
+      },
+      {
+        "year": 2022,
+        "value": 1.1136,
+        "kind": "projection"
+      },
+      {
+        "year": 2023,
+        "value": 1.0891,
+        "kind": "projection"
+      },
+      {
+        "year": 2024,
+        "value": 1.1206,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 1.1165,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 1.1137,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 1.1158,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 1.1193,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 1.1216,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 1.1228,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 1.1233,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 1.1227,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 1.1205,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 1.1181,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 1.1154,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 1.1127,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 1.1103,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 1.1085,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 1.1073,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 1.1067,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 1.1067,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 1.107,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 1.1076,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 1.1085,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 1.1097,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 1.111,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 1.1124,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 1.114,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 1.1155,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 1.1169,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 1.1181,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 1.119,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 1.1198,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 1.1203,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 1.1207,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 1.1211,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 1.1213,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 1.1214,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 1.1215,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 1.1216,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 1.1218,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 1.122,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 1.1222,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 1.1226,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 1.123,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 1.1235,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 1.1241,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 1.1247,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 1.1253,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 1.1259,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-population-projection-2023",
+        "accessedOn": "2026-12-26",
+        "locator": "表1 合計特殊出生率の推移：出生中位・高位・低位（死亡中位）推計"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の令和5年推計（出生低位・死亡中位）。日本における外国人女性の出生を含む率。"
+  }
+}

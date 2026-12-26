@@ -1,0 +1,261 @@
+{
+  "baseIndicator": "us.population",
+  "variant": "medium",
+  "series": {
+    "id": "us.population.proj_medium",
+    "place": "US",
+    "title": "アメリカの総人口（将来推計・中位）",
+    "unit": "人",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "07-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2024,
+        "value": 345426571,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 347275808,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 349035494,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 350728355,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 352404085,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 354050268,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 355649881,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 357222715,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 358769974,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 360294008,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 361801811,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 363284716,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 364731660,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 366152370,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 367551455,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 368906818,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 370209316,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 371469478,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 372704772,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 373900677,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 375029246,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 376106472,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 377131727,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 378117767,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 379063744,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 379966906,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 380846910,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 381708396,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 382543753,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 383359332,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 384145920,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 384894297,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 385642341,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 386425226,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 387253705,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 388093058,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 388918394,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 389765294,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 390647521,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 391545618,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 392444228,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 393352609,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 394294350,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 395267226,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 396248286,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 397237405,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 398218088,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "un-wpp-2024",
+        "accessedOn": "2026-12-26",
+        "locator": "WPP2024_Demographic_Indicators_Medium.csv.gz（Location: United States of America、Variant: Medium、TPopulation1July）"
+      }
+    ],
+    "note": "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。"
+  }
+}

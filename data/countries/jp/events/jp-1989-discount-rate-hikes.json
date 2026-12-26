@@ -1,0 +1,18 @@
+{
+  "id": "jp-1989-discount-rate-hikes",
+  "date": "1989-05",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "バブル期の公定歩合の引き上げ",
+  "summary": "1989年5月、日本銀行は物価の上昇を防ぐため、およそ9年ぶりに公定歩合を引き上げた。その後も10月・12月、1990年3月と引き上げが続き、1年足らずで4回の引き上げになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-26",
+      "locator": "平成2年 年次経済報告（経済企画庁）第1章第4節「4. 金融自由化と最近の金融政策」（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je90/wp-je90-00104.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-1985-plaza-accord",
+  "date": "1985-09-22",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "プラザ合意と急速な円高",
+  "summary": "1985年9月22日、日米英独仏の5か国の蔵相・中央銀行総裁会議（G5）が、協調してドル高を直すことで合意した。協調介入をきっかけに円は急に高くなり、1ドル242円ほどだった円相場は、9月末に210円台、翌1986年の春には180円前後になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-26",
+      "locator": "昭和61年 年次経済報告（経済企画庁）第1章第2節「2. ドル高修正の進展」（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je86/wp-je86-00102.html）"
+    }
+  ],
+  "status": "ok"
+}

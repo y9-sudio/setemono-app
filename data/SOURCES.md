@@ -34,7 +34,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-esri-sna-quarterly` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-2015-retroactive` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-1998-68sna` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
-| `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
+| `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
 | `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
@@ -57,6 +57,9 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mlit-ksj-administrative-areas` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「オープンデータ（CC_BY_4.0）」） | 確認済み | 可 | `jp.municipal_boundaries` |
 | `jp-mlit-ksj-did` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「1995年（平成7年）以降：商用可」） | 確認済み | 可 | `jp.did_1995`、`jp.did_2000`、`jp.did_2005`、`jp.did_2010`、`jp.did_2015`、`jp.did_2020` |
 | `jp-gsi-tiles` | 国土地理院 | 国土地理院コンテンツ利用規約（地理院タイル一覧の「地理院タイルのご利用について」） | 確認済み | 不可 | `jp.gsi_basemap` |
+| `jp-ipss-population-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json` |
+| `jp-ipss-regional-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json` |
+| `un-wpp-2024` | United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部） | Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO） | 要確認 | 不明（置かない） | `countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json` |
 
 ## 情報源の詳細
 
@@ -417,14 +420,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：内閣府（旧・経済企画庁）
 - 資料名：年次経済報告（経済白書）・年次経済財政報告（経済財政白書）
 - URL：https://www5.cao.go.jp/keizai3/keizaiwp/index.html
-- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
 - 規約の確認：確認済み（2026-12-05）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-1973-oil-crisis`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
+- 使うデータ：`jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
 - 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。
 - 備考：事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。
 
@@ -752,6 +755,51 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp.gsi_basemap`
 - 利用条件メモ：ウェブサイトやアプリでリアルタイムに読み込んで使う場合は、出典（「国土地理院」または「地理院タイル」等）と地理院タイル一覧ページへのリンクを書けば申請は要らない。淡色地図のズームレベル5〜8（小縮尺地図）を使うときは、GEBCO・海上保安庁・VMAP0 の出所も合わせて明示する（文面は data/countries/jp/geo/basemap.json）。タイルはリポジトリに置かない（画面がその場で読み込む。確認用の見本のタイルだけ data/raw/ に保存する）。
 
+### `jp-ipss-population-projection-2023`
+
+- 機関名：国立社会保障・人口問題研究所
+- 資料名：日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値）
+- URL：https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）（https://www.ipss.go.jp/site-ad/link/anlink.html）
+- 規約の確認：確認済み（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
+- 使うデータ：`countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json`
+- 利用条件メモ：「当ホームページで公開している情報は…権利表記の記載がない限り公共データ利用規約（第1.0版）に準拠した利用条件の下で利用できる」と書かれている（2026-12-26 確認）。加工して使うときは加工したことを書き、国が作成したかのように見せない。高齢化率・生産年齢人口の割合は、表の人口（千人）から計算した。
+
+### `jp-ipss-regional-projection-2023`
+
+- 機関名：国立社会保障・人口問題研究所
+- 資料名：日本の地域別将来推計人口（令和5年推計）推計結果（市区町村別、男女・年齢5歳階級別）
+- URL：https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）（https://www.ipss.go.jp/site-ad/link/anlink.html）
+- 規約の確認：確認済み（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
+- 使うデータ：`regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json`
+- 利用条件メモ：利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055・2060年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。
+
+### `un-wpp-2024`
+
+- 機関名：United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部）
+- 資料名：World Population Prospects 2024（Demographic Indicators、Population by 5-year age groups：Medium variant の CSV）
+- URL：https://population.un.org/wpp/
+- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- ライセンス：Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO）（http://creativecommons.org/licenses/by/3.0/igo/）
+- 規約の確認：要確認（2026-12-26）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：World Population Prospects 2024（国連経済社会局人口部）をもとに加工して作成
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
+- 使うデータ：`countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json`
+- 利用条件メモ：WPP 2024 の方法論の報告書（WPP2024_Methodology.pdf）と結果の要約に「made available under a Creative Commons license (CC BY 3.0 IGO)」と書かれている（2026-12-26 確認）。データのダウンロードのページそのものは画面がスクリプトで作られていて本文を読めなかったので needs_review にする。生データ（data/raw/）はリポジトリに置かない。割合は年齢5歳階級別の人口から計算した。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -833,6 +881,12 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html）
   - 「国土数値情報（人口集中地区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html）を加工して作成
 - 地理院タイル（https://maps.gsi.go.jp/development/ichiran.html）
+- 出典：「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）
+  - 「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）を加工して作成
+- 出典：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）
+  - 「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成
+- United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024（CC BY 3.0 IGO）
+  - World Population Prospects 2024（国連経済社会局人口部）をもとに加工して作成
 
 ## 規約の確認待ち
 
@@ -849,3 +903,4 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `jp-ndma-website`：https://www.bousai.go.jp/notice.html
 - `jp-nenkin-website`：https://www.nenkin.go.jp/
 - `jp-kyoukaikenpo-website`：https://www.kyoukaikenpo.or.jp/
+- `un-wpp-2024`：http://creativecommons.org/licenses/by/3.0/igo/
