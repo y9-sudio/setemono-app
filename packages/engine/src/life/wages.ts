@@ -4,6 +4,7 @@ import type { GameState } from "../core/state";
 import type { Pay } from "../rules/payroll";
 import { indicatorAt, LIFE_INDICATORS } from "./economy";
 import { LIFE_PARAMS } from "./params";
+import type { EducationLevel } from "./types";
 
 /**
  * 年齢・学歴別の年収。2025年の賃金構造基本統計調査の断面（千円/年）に、
@@ -13,7 +14,12 @@ import { LIFE_PARAMS } from "./params";
 export const EARNINGS_TABLE_ID = "jp.annual_earnings_by_age_education";
 
 /** 賃金の表の学歴（"all" は学歴計）。 */
-export type WageEducation = "all" | "high_school" | "university";
+export type WageEducation = "all" | "junior_high" | "high_school" | "university";
+
+/** 主人公の学歴を、賃金の表の学歴に対応させる。 */
+export function wageEducationOf(education: EducationLevel): WageEducation {
+  return education === "none" ? "high_school" : education;
+}
 
 export function ageBand(age: number): string {
   if (age < 20) return "15_19";

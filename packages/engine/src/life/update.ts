@@ -57,7 +57,7 @@ import {
   resolveJobApplication,
   type JobPosition,
 } from "./jobs";
-import { averageEarnings, skillFactor } from "./wages";
+import { averageEarnings, skillFactor, wageEducationOf } from "./wages";
 
 export { rulesOf };
 
@@ -171,8 +171,7 @@ function computeMoney(
     payShare =
       (course.stage === "unemployed" ? LIFE_PARAMS.wages.jobLossPayShare : 1) *
       (illness === "rest" ? LIFE_PARAMS.wages.illnessRestPayShare : 1);
-    const education = course.education === "university" ? "university" : "high_school";
-    const average = averageEarnings(ctx, education, age, year, state);
+    const average = averageEarnings(ctx, wageEducationOf(course.education), age, year, state);
     const jobFactor = jobPayFactor(ctx, job, age);
     if (average === undefined || jobFactor === undefined) {
       gross = noDataItem(
@@ -247,7 +246,7 @@ function computeMoney(
   const wageIndex = indicatorAt(ctx, LIFE_INDICATORS.wageIndex, year, "growth", state);
   const pension =
     course.stage === "retired"
-      ? pensionBenefit(rules, year, prev.pension, wageIndex)
+      ? pensionBenefit(rules, year, prev.pension, wageIndex, prev.birthYear)
       : { basic: NOT_APPLICABLE, earningsRelated: NOT_APPLICABLE };
 
   // 配偶者の収入（ゲームの決まり）
@@ -310,11 +309,7 @@ function computeMoney(
           ),
           status: "ok",
           kind: base.kind,
-          basis: [
-            LIFE_INDICATORS.householdConsumption,
-            LIFE_INDICATORS.householdSize,
-            LIFE_INDICATORS.cpi,
-          ],
+          basis: base.basis,
         };
   const extraCost =
     illness === "treat" && base !== undefined
@@ -567,8 +562,16 @@ function updatePensionRecord(
   wageIndex: number | undefined,
 ): PensionRecord {
   const s = LIFE_PARAMS.stages;
+  // 国民年金の保険料の納付は1961年4月から（それより前の年は数えない）
+  const monthsThisYear =
+    year < s.basicPensionStartYear
+      ? 0
+      : year === s.basicPensionStartYear
+        ? s.basicPensionStartYearMonths
+        : 12;
   const basicMonths =
-    prev.basicMonths + (age >= s.basicPensionFromAge && age < s.basicPensionUntilAge ? 12 : 0);
+    prev.basicMonths +
+    (age >= s.basicPensionFromAge && age < s.basicPensionUntilAge ? monthsThisYear : 0);
   if (totalPay(pay) <= 0 || wageIndex === undefined || wageIndex <= 0)
     return { ...prev, basicMonths };
   const months = Math.round(12 * Math.min(1, payShare));

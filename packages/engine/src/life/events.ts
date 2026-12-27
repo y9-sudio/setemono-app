@@ -4,6 +4,13 @@ import type { GameState } from "../core/state";
 import { indicatorAt, LIFE_INDICATORS } from "./economy";
 import { deathProbability } from "./mortality";
 import { LIFE_PARAMS } from "./params";
+import {
+  drawHighSchool,
+  drawUniversity,
+  isHighSchoolChoiceYear,
+  playFromYearOf,
+  schoolNamesIn,
+} from "./schools";
 
 /**
  * 人生の節目（割り込みイベント）の規則（手順4）。起きる確率はゲームの決まり（params.ts）で、
@@ -12,6 +19,7 @@ import { LIFE_PARAMS } from "./params";
  */
 
 export const LIFE_EVENT_IDS = {
+  highSchool: "life-high-school",
   careerPath: "life-career-path",
   marriage: "life-marriage",
   childBirth: "life-child-birth",
@@ -27,6 +35,10 @@ export const LIFE_EVENT_IDS = {
 export const LIFE_EVENT_LABELS_JA: Readonly<
   Record<string, { title: string; options: Readonly<Record<string, string>> }>
 > = {
+  [LIFE_EVENT_IDS.highSchool]: {
+    title: "進路を決める（15歳）",
+    options: { high_school: "高校などに進む", work: "就職する" },
+  },
   [LIFE_EVENT_IDS.careerPath]: {
     title: "進路を決める（18歳）",
     options: { university: "大学を受験する", work: "就職する" },
@@ -63,6 +75,19 @@ export const LIFE_EVENT_LABELS_JA: Readonly<
   [LIFE_EVENT_IDS.death]: { title: "この年の終わりに、人生の幕を閉じる", options: {} },
 };
 
+/** 節目の選択肢の文字。旧い学校制度の時代の進路は、その時代の言い方にする（P11）。 */
+export function eventOptionLabel(eventId: string, optionId: string, year: number): string {
+  if (schoolNamesIn(year).oldSystem) {
+    if (eventId === LIFE_EVENT_IDS.highSchool && optionId === "high_school") {
+      return "中等学校（旧制）に進む";
+    }
+    if (eventId === LIFE_EVENT_IDS.careerPath && optionId === "university") {
+      return "高等教育（旧制の専門学校・大学など）を受験する";
+    }
+  }
+  return LIFE_EVENT_LABELS_JA[eventId]?.options[optionId] ?? optionId;
+}
+
 function ageIn(state: GameState, year: number): number {
   return year - state.protagonist.birthYear;
 }
@@ -98,6 +123,20 @@ function isCivicAge(state: GameState, year: number): boolean {
   return age >= LIFE_PARAMS.events.civicMinAge && age <= LIFE_PARAMS.events.civicMaxAge;
 }
 
+/** 15歳の進路（P11）。高校進学率が9割に届かない時代だけ。回答がなければ、その時代の進学の割合で決まる。 */
+const highSchool: LifeEventRule = {
+  id: LIFE_EVENT_IDS.highSchool,
+  optionIds: ["high_school", "work"],
+  probability: (state, year, ctx) =>
+    ageIn(state, year) === LIFE_PARAMS.stages.highSchoolAge &&
+    state.protagonist.path === "undecided" &&
+    isHighSchoolChoiceYear(ctx, year)
+      ? 1
+      : 0,
+  defaultOption: (state, year, ctx) =>
+    drawHighSchool(ctx, state.protagonist.birthYear, year) ? "high_school" : "work",
+};
+
 const careerPath: LifeEventRule = {
   id: LIFE_EVENT_IDS.careerPath,
   optionIds: ["university", "work"],
@@ -105,10 +144,14 @@ const careerPath: LifeEventRule = {
     ageIn(state, year) === LIFE_PARAMS.stages.decisionAge && state.protagonist.path === "undecided"
       ? 1
       : 0,
-  defaultOption: (state) =>
-    state.protagonist.abilities.study >= LIFE_PARAMS.events.universityDefaultStudy
-      ? "university"
-      : "work",
+  defaultOption: (state, year, ctx) => {
+    // 始まりの年より前は、同じ年代に生まれた人が実際に進んだ割合で決める（P11）
+    const goes =
+      year < playFromYearOf(ctx.initial)
+        ? drawUniversity(ctx, state.protagonist.birthYear, year)
+        : state.protagonist.abilities.study >= LIFE_PARAMS.events.universityDefaultStudy;
+    return goes ? "university" : "work";
+  },
 };
 
 const marriage: LifeEventRule = {
@@ -185,6 +228,7 @@ const councilElection: LifeEventRule = {
   id: LIFE_EVENT_IDS.councilElection,
   optionIds: ["run", "not_run"],
   probability: (state, year) =>
+    year >= LIFE_PARAMS.events.cityElectionsFrom &&
     state.protagonist.position === "neighborhood_officer" &&
     isCivicAge(state, year) &&
     state.protagonist.abilities.influence >= LIFE_PARAMS.events.councilElectionInfluence
@@ -244,6 +288,7 @@ function whileAlive(rule: LifeEventRule): LifeEventRule {
 
 /** 人生モデルの節目の規則（標準）。 */
 export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
+  highSchool,
   careerPath,
   marriage,
   childBirth,

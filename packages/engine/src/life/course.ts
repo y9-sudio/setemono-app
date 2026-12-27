@@ -3,6 +3,7 @@ import type { FiredEvent } from "../core/interrupts";
 import { Rng } from "../core/rng";
 import { LIFE_EVENT_IDS, universityPassProbability } from "./events";
 import { LIFE_PARAMS } from "./params";
+import { playFromYearOf } from "./schools";
 import type { CareerPath, EducationLevel, LifeStage, ProtagonistState } from "./types";
 
 /** その年の年齢・段階・進路・学歴。 */
@@ -57,6 +58,14 @@ export function lifeCourse(
   if (age < s.highSchoolAge) {
     return { age, stage: "child", path: prev.path, education: "none", failedUniversity: false };
   }
+  const lostJob = firedEvent(events, LIFE_EVENT_IDS.jobLoss) !== undefined;
+  // 15歳で就職した人（P11）。18歳の進路は選ばず、中学卒のまま働く
+  const leavesSchool = firedEvent(events, LIFE_EVENT_IDS.highSchool)?.appliedOption === "work";
+  if (leavesSchool || prev.education === "junior_high") {
+    const stage =
+      age >= s.retirementAge ? "retired" : lostJob ? ("unemployed" as const) : ("working" as const);
+    return { age, stage, path: "work", education: "junior_high", failedUniversity: false };
+  }
   if (age < s.decisionAge) {
     return {
       age,
@@ -73,12 +82,15 @@ export function lifeCourse(
     // 進路の節目が出ていない（シミュレーションが18歳より後から始まった、など）ときは就職とする
     const career = firedEvent(events, LIFE_EVENT_IDS.careerPath);
     if (career?.appliedOption === "university") {
-      const passed = outcomeChance(
-        ctx,
-        year,
-        LIFE_EVENT_IDS.careerPath,
-        universityPassProbability(prev.abilities.study),
-      );
+      // 始まりの年より前の進学は、実際に進んだ人の割合で決めたので、合格の判定はしない
+      const passed =
+        year < playFromYearOf(ctx.initial) ||
+        outcomeChance(
+          ctx,
+          year,
+          LIFE_EVENT_IDS.careerPath,
+          universityPassProbability(prev.abilities.study),
+        );
       path = passed ? "university" : "work";
       failedUniversity = !passed;
     } else {
@@ -94,6 +106,5 @@ export function lifeCourse(
   if (age >= s.retirementAge) {
     return { age, stage: "retired", path, education, failedUniversity };
   }
-  const lostJob = firedEvent(events, LIFE_EVENT_IDS.jobLoss) !== undefined;
   return { age, stage: lostJob ? "unemployed" : "working", path, education, failedUniversity };
 }

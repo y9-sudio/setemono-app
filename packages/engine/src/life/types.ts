@@ -25,14 +25,15 @@ export const LIFE_STAGE_LABELS_JA: Readonly<Record<LifeStage, string>> = {
   deceased: "亡くなった後",
 };
 
-/** 18歳で選んだ進路。 */
+/** 15歳・18歳で選んだ進路（15歳で働き始めた人も work）。 */
 export type CareerPath = "undecided" | "university" | "work";
 
 /** 最後に卒業した学校（賃金の表の学歴に対応する）。 */
-export type EducationLevel = "none" | "high_school" | "university";
+export type EducationLevel = "none" | "junior_high" | "high_school" | "university";
 
 export const EDUCATION_LABELS_JA: Readonly<Record<EducationLevel, string>> = {
   none: "在学中",
+  junior_high: "中学卒",
   high_school: "高校卒",
   university: "大学卒",
 };

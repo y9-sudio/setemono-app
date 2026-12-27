@@ -36,6 +36,7 @@ describe("livingCostBase", () => {
     expect(livingCostBase(ctx, 2010)).toStrictEqual({
       perEquivalentAdult: (300_000 / 2) * 12,
       kind: "fact",
+      basis: ["jp.household_consumption", "jp.household_size"],
     });
   });
 
