@@ -47,7 +47,7 @@ describe("決定論", () => {
     const first = run();
     const second = run();
 
-    expect(first).toHaveLength(2060 - 1960 + 1);
+    expect(first).toHaveLength(2100 - 1960 + 1);
     expect(second).toStrictEqual(first);
     // 書き出したときにも1バイトも違わないこと（セーブ・比較画面での使い方を想定）
     expect(JSON.stringify(second)).toBe(JSON.stringify(first));

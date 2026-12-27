@@ -10,6 +10,7 @@ import {
   IndicatorSeriesSchema,
   InfluenceLimitsSchema,
   InstitutionRuleTableSchema,
+  MortalityTableSchema,
   PlaceSeriesTableSchema,
   ProjectionSeriesSchema,
   ScenarioDefinitionSchema,
@@ -20,6 +21,7 @@ import {
   type IndicatorSeries,
   type InfluenceLimits,
   type InstitutionRuleTable,
+  type MortalityTable,
   type PlaceSeriesTable,
   type ProjectionSeries,
   type ScenarioDefinition,
@@ -204,6 +206,12 @@ export function loadSpilloverRules(): SpilloverRule[] {
   );
 }
 
+/** 年齢別の死亡率（data/countries/jp/mortality.json）。 */
+export function loadMortality(): MortalityTable[] {
+  const file = path.join(DATA, "countries", "jp", "mortality.json");
+  return [MortalityTableSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown)];
+}
+
 /** 主人公が街を動かせる範囲の上限（data/regions/<地域>/influence_limits.json、D8）。 */
 export function loadInfluenceLimits(): InfluenceLimits[] {
   const file = path.join(DATA, "regions", "jp-hanshin", "influence_limits.json");
@@ -224,5 +232,6 @@ export function loadAllWorldData(version = "repo-data-test"): WorldData {
     branchPoints: loadBranchPoints(),
     spilloverRules: loadSpilloverRules(),
     influenceLimits: loadInfluenceLimits(),
+    mortality: loadMortality(),
   };
 }

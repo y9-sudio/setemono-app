@@ -5,7 +5,14 @@ import type { JobApplicationResult, JobPosition } from "./jobs";
 
 /** 人生の段階。 */
 export type LifeStage =
-  "unborn" | "child" | "high_school" | "university" | "working" | "unemployed" | "retired";
+  | "unborn"
+  | "child"
+  | "high_school"
+  | "university"
+  | "working"
+  | "unemployed"
+  | "retired"
+  | "deceased";
 
 export const LIFE_STAGE_LABELS_JA: Readonly<Record<LifeStage, string>> = {
   unborn: "生まれる前",
@@ -15,6 +22,7 @@ export const LIFE_STAGE_LABELS_JA: Readonly<Record<LifeStage, string>> = {
   working: "働いている",
   unemployed: "失業中",
   retired: "引退",
+  deceased: "亡くなった後",
 };
 
 /** 18歳で選んだ進路。 */
@@ -131,8 +139,10 @@ export interface ProtagonistState {
   readonly birthYear: number;
   /** その年に実際に使った資源配分。null は配分しない年（生まれる前・子ども） */
   readonly allocation: Allocation | null;
-  /** その年の年齢（年末の満年齢。生まれた年は0歳）。生まれる前は null */
+  /** その年の年齢（年末の満年齢。生まれた年は0歳）。生まれる前と、亡くなった次の年からは null */
   readonly age: number | null;
+  /** 亡くなった年（その年の暮らしを終えたあとに亡くなる）。生きている間は null */
+  readonly deathYear: number | null;
   readonly stage: LifeStage;
   readonly path: CareerPath;
   readonly education: EducationLevel;

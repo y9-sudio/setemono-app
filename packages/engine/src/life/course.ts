@@ -40,6 +40,10 @@ export function lifeCourse(
   ctx: SimulationContext,
 ): LifeCourse {
   const age = year - prev.birthYear;
+  if (prev.deathYear !== null) {
+    const { path, education } = prev;
+    return { age: null, stage: "deceased", path, education, failedUniversity: false };
+  }
   const s = LIFE_PARAMS.stages;
   if (age < 0) {
     return {

@@ -1,6 +1,6 @@
 /**
- * 実データで人生モデル（P4）を回す。P4 の完了条件：1960〜2000年生まれの主人公で2060年まで通しで遊べる。
- * - 1960・1980・2000年生まれで、1960〜2060年を最後まで計算できる（例外が出ない）
+ * 実データで人生モデル（P4）を回す。P4 の完了条件：1960〜2000年生まれの主人公で2100年まで通しで遊べる。
+ * - 1960・1980・2000年生まれで、1960〜2100年を最後まで計算できる（例外が出ない）
  * - 同じ入力なら全年が一致する（ルール3）
  * - 数値が有限で、能力は 0〜100、段階の順序がおかしくない
  * - 2025年の制度で計算した所得税・社会保険料が、出典の制度から手で計算した値と一致する
@@ -11,19 +11,12 @@ import {
   runSimulation,
   socialInsurance,
   type SimulationInput,
-  type WorldData,
   type YearRecord,
 } from "@toki/engine";
 import { describe, expect, it } from "vitest";
-import { loadEventCards, loadIndicators, loadRules, loadTables } from "../support/load-data";
+import { loadAllWorldData } from "../support/load-data";
 
-const data: WorldData = {
-  version: "life-test",
-  eventCards: loadEventCards(),
-  indicators: loadIndicators(),
-  rules: loadRules(),
-  tables: loadTables(),
-};
+const data = loadAllWorldData();
 
 function input(birthYear: number, seed = 1): SimulationInput {
   return {
@@ -33,14 +26,22 @@ function input(birthYear: number, seed = 1): SimulationInput {
       birthYear,
       homePlace: "JP-28214",
       startYear: 1960,
-      endYear: 2060,
+      endYear: 2100,
     },
     seed,
     choices: [],
   };
 }
 
-const STAGE_ORDER = ["unborn", "child", "high_school", "university", "working", "retired"];
+const STAGE_ORDER = [
+  "unborn",
+  "child",
+  "high_school",
+  "university",
+  "working",
+  "retired",
+  "deceased",
+];
 
 function stageRank(stage: string): number {
   return STAGE_ORDER.indexOf(stage === "unemployed" ? "working" : stage);
@@ -58,12 +59,15 @@ function finiteNumbers(value: unknown, path: string, out: string[]): void {
   }
 }
 
-describe.each([1960, 1980, 2000])("%i年生まれの主人公で2060年まで通しで計算する", (birthYear) => {
+describe.each([1960, 1980, 2000])("%i年生まれの主人公で2100年まで通しで計算する", (birthYear) => {
   const records: YearRecord[] = runSimulation(input(birthYear), data);
 
-  it("1960〜2060年の全年を計算でき、同じ入力なら完全に一致する", () => {
-    expect(records).toHaveLength(101);
-    expect(records.at(-1)?.state.protagonist.age).toBe(2060 - birthYear);
+  it("1960〜2100年の全年を計算でき、同じ入力なら完全に一致する", () => {
+    expect(records).toHaveLength(141);
+    const last = records.at(-1)?.state.protagonist;
+    expect(last?.deathYear === null ? last.age : last?.stage).toBe(
+      last?.deathYear === null ? 2100 - birthYear : "deceased",
+    );
     expect(JSON.stringify(runSimulation(input(birthYear), data))).toBe(JSON.stringify(records));
   });
 

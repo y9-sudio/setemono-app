@@ -68,7 +68,7 @@ export const fixtureInput: SimulationInput = {
     birthYear: 1970,
     homePlace: "JP-28214",
     startYear: 1960,
-    endYear: 2060,
+    endYear: 2100,
   },
   seed: 20_261_204,
   choices: [
