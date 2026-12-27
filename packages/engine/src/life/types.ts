@@ -1,4 +1,4 @@
-import type { Allocation, LifeCategory } from "@toki/schema";
+import type { Allocation, LifeCategory, TownAction } from "@toki/schema";
 import type { MoneyItem, Pay, PensionRecord, PreviousYearIncome } from "../rules/payroll";
 import type { HomeLoan, LoanRate, OwnedHome } from "./housing";
 import type { JobApplicationResult, JobPosition } from "./jobs";
@@ -29,14 +29,30 @@ export const EDUCATION_LABELS_JA: Readonly<Record<EducationLevel, string>> = {
   university: "大学卒",
 };
 
-/** 地域での立場（D8。経営者・開発業者の道は P5 以降）。 */
-export type Position = "resident" | "neighborhood_officer" | "city_councilor";
+/** 地域での立場（D8）。商売の立場（BusinessType）とは別に持ち、両方あることもある。 */
+export type Position = "resident" | "neighborhood_officer" | "city_councilor" | "mayor";
 
 export const POSITION_LABELS_JA: Readonly<Record<Position, string>> = {
   resident: "住民",
   neighborhood_officer: "自治会の役員",
   city_councilor: "市議会議員",
+  mayor: "市長",
 };
+
+/** 商売の立場（D8）。商店主 → 経営者 → 開発業者と進む。 */
+export type BusinessType = "shop_owner" | "executive" | "developer";
+
+export const BUSINESS_LABELS_JA: Readonly<Record<BusinessType, string>> = {
+  shop_owner: "商店主",
+  executive: "経営者",
+  developer: "開発業者",
+};
+
+export interface Business {
+  readonly type: BusinessType;
+  /** この立場になった年 */
+  readonly since: number;
+}
 
 /** 住まい（own：住宅購入のズームインで家を買った。P5）。 */
 export type HousingStatus = "with_parents" | "rent" | "own";
@@ -124,6 +140,12 @@ export interface ProtagonistState {
   readonly family: Family;
   readonly housing: HousingStatus;
   readonly position: Position;
+  /** 市長になった年（市長でなければ null）。4年ごとの選挙の年を数える */
+  readonly mayorSince: number | null;
+  /** 商売の立場。していなければ null */
+  readonly business: Business | null;
+  /** 街への働きかけ（D8）。選んだ年から毎年続く */
+  readonly townAction: TownAction;
   /** 貯金（円。負なら借金） */
   readonly savings: number;
   /** 住宅資金（円。住まいに配分したお金。住宅購入の頭金に使う） */

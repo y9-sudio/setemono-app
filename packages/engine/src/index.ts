@@ -4,6 +4,7 @@ export {
   createUnbornProtagonist,
   isBorn,
   type GameState,
+  type IndicatorValue,
   type IndicatorValues,
   type LayerState,
   type ProtagonistState,
@@ -108,6 +109,7 @@ export {
 export {
   councilWinProbability,
   effort,
+  mayorWinProbability,
   LIFE_EVENT_IDS,
   LIFE_EVENT_LABELS_JA,
   LIFE_EVENT_RULES,
@@ -125,12 +127,16 @@ export {
   type AllocationSource,
   type YearAllocation,
 } from "./life/turn";
+export { nextBusinessMove, quoteBusinessMove, type BusinessQuote } from "./life/business";
 export {
+  BUSINESS_LABELS_JA,
   EDUCATION_LABELS_JA,
   HOUSING_LABELS_JA,
   LIFE_STAGE_LABELS_JA,
   POSITION_LABELS_JA,
   type Abilities,
+  type Business,
+  type BusinessType,
   type CareerPath,
   type CategoryAmounts,
   type EducationLevel,
@@ -145,6 +151,7 @@ export { averageEarnings, EARNINGS_TABLE_ID, skillFactor } from "./life/wages";
 export {
   BUILDING_COST_TABLE_IDS,
   housePrice,
+  landPriceAt,
   LAND_PRICE_TABLE_ID,
   LOAN_RATE_IDS,
   loanRate,
@@ -202,3 +209,24 @@ export {
   usCounterpart,
   type EffectiveSpillover,
 } from "./spillover/rules";
+export {
+  canTakeTownAction,
+  influencedIndicator,
+  influenceLimitsOf,
+  livesInTown,
+  NO_OFFSETS,
+  offsetsInYear,
+  roleStrengths,
+  shiftByPercent,
+  shiftByPoints,
+  strengthFor,
+  yearlyPush,
+  type InfluenceOffsets,
+  type RoleStrength,
+} from "./region/influence";
+export {
+  INFLUENCE_PARAMS,
+  INFLUENCE_RULE_EXPLANATIONS,
+  TOWN_ACTION_LABELS_JA,
+  type Role,
+} from "./region/params";

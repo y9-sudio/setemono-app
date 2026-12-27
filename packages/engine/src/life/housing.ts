@@ -12,6 +12,7 @@ import { fixedRateSchedule, monthlyPayment, repayYear } from "./loan";
 import { LIFE_PARAMS } from "./params";
 import type { ProtagonistState } from "./types";
 import { rulesOf } from "./rules-index";
+import { offsetsInYear, shiftByPercent } from "../region/influence";
 
 /**
  * 住宅購入のズームイン（P5）。新築の一戸建てを、土地と建物に分けて買う。
@@ -49,17 +50,33 @@ export interface HousePrice {
   readonly kind: DataKind;
 }
 
+/**
+ * ある年の市区町村の住宅地の平均価格（円/m²）。舞台の市は、主人公の影響による地価のずれ（D8）を反映する。
+ * state はその年の状態か、前の年を終えた状態（ほかの年なら、ずれは分からないので反映しない）。
+ */
+export function landPriceAt(
+  ctx: SimulationContext,
+  place: string,
+  year: number,
+  state?: GameState,
+): IndicatorValue | undefined {
+  const price = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, place, year, "growth");
+  if (price === undefined || state === undefined || place !== state.region.place) return price;
+  return shiftByPercent(price, offsetsInYear(ctx, state, year)?.land_price ?? 0);
+}
+
 /** 住宅の値段。データがない年・場所は、足りないデータの ID を返す。 */
 export function housePrice(
   ctx: SimulationContext,
   year: number,
   purchase: HousePurchase,
+  state?: GameState,
 ): HousePrice | { readonly missing: readonly string[] } {
   const landTable = placeTableById(ctx, LAND_PRICE_TABLE_ID);
   const buildingId = BUILDING_COST_TABLE_IDS[purchase.structure];
   const buildingTable = placeTableById(ctx, buildingId);
   const prefecture = prefectureOf(purchase.place);
-  const landPerM2 = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, purchase.place, year, "growth");
+  const landPerM2 = landPriceAt(ctx, purchase.place, year, state);
   const buildingPerM2 = placeSeriesAt(ctx, buildingId, prefecture, year, "growth");
   const missing = [
     ...(landPerM2 === undefined ? [`${LAND_PRICE_TABLE_ID}:${purchase.place}`] : []),
@@ -184,7 +201,7 @@ export function quoteHousePurchase(
   const prev = state.protagonist;
   const buyer = buyerInfo(prev, year);
   const problems: string[] = [];
-  const priced = housePrice(ctx, year, purchase);
+  const priced = housePrice(ctx, year, purchase, state);
   const price = "missing" in priced ? null : priced;
   const missing = "missing" in priced ? [...priced.missing] : [];
   if (price === null) problems.push("この年・この場所の住宅の値段のデータがない");

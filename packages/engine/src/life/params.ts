@@ -76,7 +76,12 @@ export const LIFE_PARAMS = {
     influenceFullEffort: 0.4,
     influenceSpeed: 0.15,
     /** 立場があると、地域での影響力の目標が上がる */
-    influencePositionBonus: { resident: 0, neighborhood_officer: 10, city_councilor: 25 },
+    influencePositionBonus: {
+      resident: 0,
+      neighborhood_officer: 10,
+      city_councilor: 25,
+      mayor: 40,
+    },
     /** 1年あたりの能力の変化の上限（点。ルール5の考え方で、急な変化を起こさない。病気などの出来事は別） */
     maxAnnualChange: 15,
     minHealth: 5,
@@ -141,6 +146,15 @@ export const LIFE_PARAMS = {
     councilElectionProbability: 0.25,
     councilWinOffset: 40,
     councilWinRange: 60,
+    /** 市長選：市議会議員で影響力がこの点以上。当選の確率 ＝ (影響力 - offset) / range */
+    mayorElectionInfluence: 65,
+    mayorElectionProbability: 0.25,
+    mayorWinOffset: 50,
+    mayorWinRange: 100,
+    /** 市長の任期と再選（現職は当選しやすい） */
+    mayorTermYears: 4,
+    mayorReelectionOffset: 40,
+    mayorReelectionRange: 80,
     civicMinAge: 25,
     civicMaxAge: 74,
   },
@@ -210,7 +224,7 @@ export const LIFE_RULE_EXPLANATIONS: readonly ExplainedRule[] = [
   {
     label: "人生の節目の起きやすさ",
     reason:
-      "結婚・子ども・病気・地域の役・選挙の確率はゲームの設定。失業だけはその年の完全失業率（統計）をもとに、仕事の力で上下させる。",
+      "結婚・子ども・病気・地域の役・選挙（市議会・市長）の確率はゲームの設定。失業だけはその年の完全失業率（統計）をもとに、仕事の力で上下させる。",
   },
   {
     label: "未来の標準シナリオ",

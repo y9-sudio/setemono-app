@@ -18,6 +18,8 @@ export const LIFE_EVENT_IDS = {
   illness: "life-illness",
   neighborhoodRole: "life-neighborhood-role",
   councilElection: "life-council-election",
+  mayorElection: "life-mayor-election",
+  mayorReelection: "life-mayor-reelection",
 } as const;
 
 export const LIFE_EVENT_LABELS_JA: Readonly<
@@ -35,7 +37,7 @@ export const LIFE_EVENT_LABELS_JA: Readonly<
     title: "子どもを持つか考える",
     options: { have: "子どもを持つ", wait: "今は持たない" },
   },
-  [LIFE_EVENT_IDS.jobLoss]: { title: "失業", options: {} },
+  [LIFE_EVENT_IDS.jobLoss]: { title: "失業（商売をしている人は廃業）", options: {} },
   [LIFE_EVENT_IDS.illness]: {
     title: "病気",
     options: { treat: "治療する（お金がかかる）", rest: "仕事を休んで養生する（収入が減る）" },
@@ -47,6 +49,14 @@ export const LIFE_EVENT_LABELS_JA: Readonly<
   [LIFE_EVENT_IDS.councilElection]: {
     title: "市議会議員選挙に出ないかと誘われる",
     options: { run: "立候補する", not_run: "立候補しない" },
+  },
+  [LIFE_EVENT_IDS.mayorElection]: {
+    title: "市長選挙に出ないかと誘われる",
+    options: { run: "立候補する", not_run: "立候補しない" },
+  },
+  [LIFE_EVENT_IDS.mayorReelection]: {
+    title: "市長の任期が終わる",
+    options: { run: "もう一度立候補する", retire: "市長をやめる" },
   },
 };
 
@@ -180,6 +190,40 @@ const councilElection: LifeEventRule = {
   defaultOption: () => "not_run",
 };
 
+const mayorElection: LifeEventRule = {
+  id: LIFE_EVENT_IDS.mayorElection,
+  optionIds: ["run", "not_run"],
+  probability: (state, year) => {
+    const { position, home, abilities } = state.protagonist;
+    const livesHere = home === null || home.purchase.place === state.region.place;
+    return position === "city_councilor" &&
+      livesHere &&
+      isCivicAge(state, year) &&
+      abilities.influence >= LIFE_PARAMS.events.mayorElectionInfluence
+      ? LIFE_PARAMS.events.mayorElectionProbability
+      : 0;
+  },
+  defaultOption: () => "not_run",
+};
+
+/** 市長の任期が終わる年か（当選した年から4年ごと）。 */
+export function isMayorTermEnd(mayorSince: number | null, year: number): boolean {
+  if (mayorSince === null || year <= mayorSince) return false;
+  return (year - mayorSince) % LIFE_PARAMS.events.mayorTermYears === 0;
+}
+
+const mayorReelection: LifeEventRule = {
+  id: LIFE_EVENT_IDS.mayorReelection,
+  optionIds: ["run", "retire"],
+  probability: (state, year) =>
+    state.protagonist.position === "mayor" &&
+    isCivicAge(state, year) &&
+    isMayorTermEnd(state.protagonist.mayorSince, year)
+      ? 1
+      : 0,
+  defaultOption: () => "run",
+};
+
 /** 人生モデルの節目の規則（標準）。 */
 export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
   careerPath,
@@ -189,6 +233,8 @@ export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
   illness,
   neighborhoodRole,
   councilElection,
+  mayorElection,
+  mayorReelection,
 ];
 
 /** 大学に合格する確率（学力から。ゲームの決まり）。 */
@@ -201,4 +247,12 @@ export function universityPassProbability(study: number): number {
 export function councilWinProbability(influence: number): number {
   const { councilWinOffset, councilWinRange } = LIFE_PARAMS.events;
   return clamp01((influence - councilWinOffset) / councilWinRange);
+}
+
+/** 市長選挙に当選する確率（影響力から。ゲームの決まり）。現職の再選は当選しやすい。 */
+export function mayorWinProbability(influence: number, incumbent: boolean): number {
+  const e = LIFE_PARAMS.events;
+  return incumbent
+    ? clamp01((influence - e.mayorReelectionOffset) / e.mayorReelectionRange)
+    : clamp01((influence - e.mayorWinOffset) / e.mayorWinRange);
 }

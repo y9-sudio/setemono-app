@@ -2,6 +2,7 @@ import type { DataKind, InitialConditions } from "@toki/schema";
 import { EMPTY_PENSION_RECORD } from "../rules/payroll";
 import { LIFE_PARAMS } from "../life/params";
 import type { ProtagonistState } from "../life/types";
+import { NO_OFFSETS, type InfluenceOffsets } from "../region/influence";
 
 export type { ProtagonistState } from "../life/types";
 
@@ -25,8 +26,12 @@ export interface LayerState {
 /** 地域・街区の状態。 */
 export interface RegionState extends LayerState {
   readonly place: string;
-  /** 史実からのずれ度（D8）。主人公の影響で史実から離れた分。P0 では常に 0 */
+  /** 史実からのずれ度（D8）。0 ＝ 史実（推計）のまま、100 ＝ 動かせる上限いっぱい */
   readonly deviation: number;
+  /** 指標ごとのずれ（人口・小売・地価は %、年齢の割合はポイント） */
+  readonly offsets: InfluenceOffsets;
+  /** 主人公の影響で変わった指標の、もとの値（史実・推計） */
+  readonly base: IndicatorValues;
 }
 
 /**
@@ -48,7 +53,13 @@ export function createInitialState(initial: InitialConditions): GameState {
     year: initial.startYear - 1,
     world: { indicators: {} },
     countries: { JP: { indicators: {} }, US: { indicators: {} } },
-    region: { place: initial.homePlace, indicators: {}, deviation: 0 },
+    region: {
+      place: initial.homePlace,
+      indicators: {},
+      deviation: 0,
+      offsets: NO_OFFSETS,
+      base: {},
+    },
     protagonist: createUnbornProtagonist(initial.birthYear),
   };
 }
@@ -66,6 +77,9 @@ export function createUnbornProtagonist(birthYear: number): ProtagonistState {
     family: { married: false, marriedYear: null, childBirthYears: [] },
     housing: "with_parents",
     position: "resident",
+    mayorSince: null,
+    business: null,
+    townAction: "none",
     savings: 0,
     housingFund: 0,
     home: null,

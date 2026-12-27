@@ -102,23 +102,24 @@ describe("年ターンの資源配分（takeYearTurn）", () => {
   it("15歳になるまでは配分できない", () => {
     const course = lifeCourse(state.protagonist, 1984, [], ctx);
     expect(() =>
-      takeYearTurn(state, 1984, { year: 1984, allocation: testAllocation() }, course),
+      takeYearTurn(state, 1984, { year: 1984, allocation: testAllocation() }, course, ctx),
     ).toThrow(SimulationInputError);
   });
 
   it("回答があればそれを使い、なければ段階ごとの既定の配分を使う", () => {
     const course = lifeCourse(state.protagonist, 1985, [], ctx);
     const allocation = testAllocation("learning");
-    expect(takeYearTurn(state, 1985, { year: 1985, allocation }, course)).toStrictEqual({
+    expect(takeYearTurn(state, 1985, { year: 1985, allocation }, course, ctx)).toStrictEqual({
       allocation,
       source: "player",
     });
-    expect(takeYearTurn(state, 1985, undefined, course)).toStrictEqual({
+    expect(takeYearTurn(state, 1985, undefined, course, ctx)).toStrictEqual({
       allocation: DEFAULT_ALLOCATIONS.student,
       source: "default",
     });
     expect(
-      takeYearTurn(state, 1980, undefined, lifeCourse(state.protagonist, 1980, [], ctx)).source,
+      takeYearTurn(state, 1980, undefined, lifeCourse(state.protagonist, 1980, [], ctx), ctx)
+        .source,
     ).toBe("none");
   });
 });

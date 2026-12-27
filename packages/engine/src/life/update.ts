@@ -1,11 +1,13 @@
 import {
   LIFE_CATEGORIES,
   type Allocation,
+  type BusinessMove,
   type HousePurchase,
   type JobApplication,
   type LifeCategory,
+  type TownAction,
 } from "@toki/schema";
-import type { SimulationContext } from "../core/context";
+import { SimulationInputError, type SimulationContext } from "../core/context";
 import type { FiredEvent } from "../core/interrupts";
 import type { GameState } from "../core/state";
 import { ruleForYear, numberParam } from "../rules/lookup";
@@ -28,10 +30,19 @@ import {
 } from "../rules/payroll";
 import { firedEvent, outcomeChance, type LifeCourse } from "./course";
 import { indicatorAt, LIFE_INDICATORS, livingCostBase, type LivingCostBase } from "./economy";
-import { councilWinProbability, effort, LIFE_EVENT_IDS } from "./events";
+import { canTakeTownAction } from "../region/influence";
+import { quoteBusinessMove } from "./business";
+import {
+  councilWinProbability,
+  effort,
+  isMayorTermEnd,
+  LIFE_EVENT_IDS,
+  mayorWinProbability,
+} from "./events";
 import { LIFE_PARAMS } from "./params";
 import type {
   Abilities,
+  Business,
   CategoryAmounts,
   Family,
   HousingStatus,
@@ -484,6 +495,7 @@ function updatePosition(
   ctx: SimulationContext,
   influence: number,
   events: readonly FiredEvent[],
+  mayorSince: number | null,
 ): Position {
   if (prev === "resident" && option(events, LIFE_EVENT_IDS.neighborhoodRole) === "accept") {
     return "neighborhood_officer";
@@ -497,7 +509,52 @@ function updatePosition(
     );
     return won ? "city_councilor" : prev;
   }
+  if (prev === "city_councilor" && option(events, LIFE_EVENT_IDS.mayorElection) === "run") {
+    const chance = mayorWinProbability(influence, false);
+    return outcomeChance(ctx, year, LIFE_EVENT_IDS.mayorElection, chance) ? "mayor" : prev;
+  }
+  if (prev === "mayor" && isMayorTermEnd(mayorSince, year)) {
+    // 任期の終わり。立候補して当選すれば続く。やめる・負ける・年齢の上限を過ぎると住民に戻る
+    const runs = option(events, LIFE_EVENT_IDS.mayorReelection) === "run";
+    const chance = mayorWinProbability(influence, true);
+    return runs && outcomeChance(ctx, year, LIFE_EVENT_IDS.mayorReelection, chance)
+      ? prev
+      : "resident";
+  }
   return prev;
+}
+
+/** 商売の立場と、その年に払った費用。失業の節目が来た・就職した・引退した年は廃業する。 */
+function updateBusiness(
+  state: GameState,
+  year: number,
+  ctx: SimulationContext,
+  course: LifeCourse,
+  move: BusinessMove | undefined,
+  hired: boolean,
+): { readonly business: Business | null; readonly cost: number } {
+  const kept = course.stage === "working" && !hired ? state.protagonist.business : null;
+  if (move === undefined) return { business: kept, cost: 0 };
+  const quote = quoteBusinessMove(ctx, state, year, move, course.stage);
+  if (quote.problems.length > 0) {
+    throw new SimulationInputError(
+      `${year}年の商売の動きはできません：${quote.problems.join("、")}`,
+    );
+  }
+  return {
+    business: quote.type === null ? null : { type: quote.type, since: year },
+    cost: quote.cost ?? 0,
+  };
+}
+
+/** その年の街への働きかけ。選び直さなければ続き、立場が変わってできなくなったらやめる。 */
+function updateTownAction(
+  prev: ProtagonistState,
+  chosen: TownAction | undefined,
+  place: string,
+): TownAction {
+  const action = chosen ?? prev.townAction;
+  return canTakeTownAction(prev, action, place) ? action : "none";
 }
 
 /** 年金の加入記録を1年分足す。 */
@@ -535,6 +592,8 @@ function updatePensionRecord(
 export interface ZoomInChoices {
   readonly housePurchase?: HousePurchase;
   readonly jobApplication?: JobApplication;
+  readonly townAction?: TownAction;
+  readonly businessMove?: BusinessMove;
 }
 
 /**
@@ -570,6 +629,17 @@ export function updateProtagonist(
         );
   if (jobApplication?.hired === true) job = { ...jobApplication.application, since: year };
 
+  // 商売の道（D8）：費用は貯金から出す。商売をしている間は、勤め先のない「統計の平均の年収」とする
+  const { business, cost: businessCost } = updateBusiness(
+    state,
+    year,
+    ctx,
+    course,
+    zoom.businessMove,
+    jobApplication?.hired === true,
+  );
+  if (business !== null) job = null;
+
   // 住宅購入のズームイン：その年の初めに買い、その年から住んで返す
   const bought =
     zoom.housePurchase === undefined
@@ -578,7 +648,7 @@ export function updateProtagonist(
   const home = bought?.home ?? prev.home;
   const startLoan = bought === undefined ? prev.loan : bought.loan;
   const startFund = bought?.housingFund ?? prev.housingFund;
-  const startSavings = bought?.savings ?? prev.savings;
+  const startSavings = (bought?.savings ?? prev.savings) - businessCost;
 
   const family = updateFamily(prev.family, year, events);
   const housing = updateHousing(prev.housing, course, family, allocation, home);
@@ -610,7 +680,15 @@ export function updateProtagonist(
     prev.position,
     events,
   );
-  const position = updatePosition(prev.position, year, ctx, abilities.influence, events);
+  const position = updatePosition(
+    prev.position,
+    year,
+    ctx,
+    abilities.influence,
+    events,
+    prev.mayorSince,
+  );
+  const mayorSince = position === "mayor" ? (prev.mayorSince ?? year) : null;
   const wageIndex = indicatorAt(ctx, LIFE_INDICATORS.wageIndex, year, "growth", state)?.value;
   const pension = updatePensionRecord(
     prev.pension,
@@ -633,6 +711,9 @@ export function updateProtagonist(
     family,
     housing,
     position,
+    mayorSince,
+    business,
+    townAction: updateTownAction(prev, zoom.townAction, ctx.initial.homePlace),
     savings: startSavings + (money?.spending.finance ?? 0) + Math.min(0, surplus),
     housingFund: startFund + (money?.spending.housing ?? 0),
     home,

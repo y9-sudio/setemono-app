@@ -3,6 +3,7 @@ import type {
   CrossSectionTable,
   EventCard,
   IndicatorSeries,
+  InfluenceLimits,
   InitialConditions,
   InstitutionRuleTable,
   PlaceSeriesTable,
@@ -48,6 +49,8 @@ export interface WorldData {
   readonly branchPoints?: readonly BranchPoint[];
   /** アメリカ → 日本の波及ルール（P2 で検証、P7 で計算に使う）。省略時は空 */
   readonly spilloverRules?: readonly SpilloverRule[];
+  /** 主人公が街を動かせる範囲の上限（D8）。舞台のデータがなければ、街は動かない */
+  readonly influenceLimits?: readonly InfluenceLimits[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */

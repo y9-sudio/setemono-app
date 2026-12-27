@@ -2,6 +2,7 @@ import type { IndicatorSeries } from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
 import { worldTrackOf } from "../scenario/track";
+import { applyInfluence, deviationOf, influenceLimitsOf, stepInfluence } from "./influence";
 
 /**
  * 地域・市町村の指標のうち、舞台（state.region.place）にあてはまるものか。
@@ -39,8 +40,8 @@ function valueAt(series: IndicatorSeries, year: number): IndicatorValue | undefi
 /**
  * 手順3：地域・街区の更新。史実データ＋主人公の影響（ずれ度として記録。D8）。
  *
- * 過去は史実データの値を読む（P3）。未来は地域別の将来推計（P7）。主人公の影響と、史実からのずれ度（deviation）の計算は、
- * 立場と影響力を持つ人生モデル（P4）と、改変世界モード（P7）で足す。それまで deviation は 0 のまま。
+ * 過去は史実データの値を読む（P3）。未来は地域別の将来推計（P7）。そのうえに、前の年の主人公の働きかけによる
+ * ずれ（influence.ts）をかける。state の主人公は前の年を終えた状態なので、働きかけは翌年の街に表れる。
  * データのない年の指標は入れない（推測で埋めない。ルール1）。
  */
 export function updateRegion(state: GameState, year: number, ctx: SimulationContext): GameState {
@@ -56,5 +57,10 @@ export function updateRegion(state: GameState, year: number, ctx: SimulationCont
   for (const [id, value] of Object.entries(future ?? {})) {
     indicators[id] ??= value;
   }
-  return { ...state, region: { ...state.region, indicators } };
+  const limits = influenceLimitsOf(ctx);
+  const previous = state.region.offsets;
+  const offsets = stepInfluence(previous, state.protagonist, limits);
+  const influenced = applyInfluence(indicators, state.region.place, offsets, previous);
+  const deviation = deviationOf(offsets, limits);
+  return { ...state, region: { ...state.region, ...influenced, offsets, deviation } };
 }

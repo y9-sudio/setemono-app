@@ -1,8 +1,9 @@
 import type { Allocation, TurnChoice } from "@toki/schema";
-import { SimulationInputError } from "../core/context";
+import { SimulationInputError, type SimulationContext } from "../core/context";
 import type { GameState } from "../core/state";
 import type { LifeCourse } from "./course";
 import { DEFAULT_ALLOCATIONS, LIFE_PARAMS } from "./params";
+import { canTakeTownAction } from "../region/influence";
 import type { LifeStage } from "./types";
 
 /** その年の配分がどこから来たか。player：選択の履歴 / default：既定の配分 / none：配分しない年 */
@@ -41,6 +42,7 @@ export function takeYearTurn(
   year: number,
   choice: TurnChoice | undefined,
   course: LifeCourse,
+  ctx: SimulationContext,
 ): YearAllocation {
   const allocation = choice?.allocation;
   const age = year - state.protagonist.birthYear;
@@ -52,6 +54,16 @@ export function takeYearTurn(
     );
   }
   validateZoomIn(year, choice, course);
+  const townAction = choice?.townAction;
+  if (
+    townAction !== undefined &&
+    (age < LIFE_PARAMS.stages.allocationAge ||
+      !canTakeTownAction(state.protagonist, townAction, ctx.initial.homePlace))
+  ) {
+    throw new SimulationInputError(
+      `${year}年の主人公の立場では、街への働きかけ ${townAction} は選べません`,
+    );
+  }
   if (allocation !== undefined) return { allocation, source: "player" };
   const fallback = defaultAllocation(course.stage);
   return fallback === null

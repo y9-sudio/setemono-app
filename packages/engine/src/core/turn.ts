@@ -51,11 +51,13 @@ export function runTurn(
   const events = resolveInterrupts(state, year, ctx, choice);
   // 5. 主人公の年ターン（資源配分とズームイン）。段階（年齢・進路・失業）はその年の節目から決まる
   const course = lifeCourse(state.protagonist, year, events, ctx);
-  const { allocation, source } = takeYearTurn(state, year, choice, course);
+  const { allocation, source } = takeYearTurn(state, year, choice, course, ctx);
   // 6. 主人公の状態を更新
   const zoom = {
     ...(choice?.housePurchase === undefined ? {} : { housePurchase: choice.housePurchase }),
     ...(choice?.jobApplication === undefined ? {} : { jobApplication: choice.jobApplication }),
+    ...(choice?.townAction === undefined ? {} : { townAction: choice.townAction }),
+    ...(choice?.businessMove === undefined ? {} : { businessMove: choice.businessMove }),
   };
   state = updateProtagonist(state, year, course, allocation, events, ctx, zoom);
   // 7. 多数派との比較を計算し、年次ログに記録
