@@ -1025,7 +1025,7 @@
     {
       "id": "jp-ipss-population-projection-2023",
       "publisher": "国立社会保障・人口問題研究所",
-      "title": "日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値）",
+      "title": "日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値、将来生命表、長期参考推計）",
       "url": "https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）",
@@ -1041,6 +1041,29 @@
       "retrieval": {
         "method": "file_download",
         "script": "scripts/toki_data/fetch_projections.py",
+        "keyRequired": false
+      },
+      "note": "推計の本体は2070年まで。2071〜2120年の長期参考推計は「出生率、出生性比、生残率、国際人口移動率は2071年以降一定とした」（結果の概要 p.12）機械的な延長なので、ゲームでは extrapolation として扱う（2026-12-27 確認）。将来生命表（表7）は主人公の寿命の判定に使う。"
+    },
+    {
+      "id": "jp-ipss-mortality-database",
+      "publisher": "国立社会保障・人口問題研究所",
+      "title": "日本版死亡データベース（全国の男女別の生命表、1歳×1年、ver.005_003）",
+      "url": "https://www.ipss.go.jp/p-toukei/JMD/index.asp",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）",
+        "url": "https://www.ipss.go.jp/site-ad/link/anlink.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "redistribution": "allowed",
+        "attribution": "出典：国立社会保障・人口問題研究所「日本版死亡データベース」（https://www.ipss.go.jp/p-toukei/JMD/index.asp）",
+        "modificationNotice": "国立社会保障・人口問題研究所「日本版死亡データベース」（https://www.ipss.go.jp/p-toukei/JMD/index.asp）を加工して作成",
+        "note": "日本版死亡データベースの「利用許諾条件」に、だれでも無料で使え、著作権は「サイトのご利用にあたって」（PDL1.0）に従い、研究の成果には引用を明記することと書かれている（https://www.ipss.go.jp/p-toukei/JMD/agreement.html、2026-12-27 確認）。クレジットにはダウンロードした日も書く。公式の生命表（厚生労働省）とは作り方が違うので、値は同じにならない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_mortality.py",
         "keyRequired": false
       }
     },
@@ -1058,7 +1081,7 @@
         "redistribution": "allowed",
         "attribution": "出典：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）",
         "modificationNotice": "「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成",
-        "note": "利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055・2060年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。"
+        "note": "利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055〜2100年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。"
       },
       "retrieval": {
         "method": "file_download",

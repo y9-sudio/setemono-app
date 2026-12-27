@@ -3,13 +3,18 @@
 | 出典 | 内容 | 使う値 |
 | --- | --- | --- |
 | 国立社会保障・人口問題研究所「日本の将来推計人口（令和5年推計）」 | 日本の総人口（外国人を含む）、年齢3区分、合計特殊出生率。2021〜2070年の毎年 | 出生中位・高位・低位（いずれも死亡中位） |
+| 同「長期参考推計」 | 同じ項目（出生率を除く）。2071〜2120年 | 2100年まで。同じ3本 |
 | 同「日本の地域別将来推計人口（令和5年推計）」 | 市区町村の男女5歳階級別人口。2020〜2050年の5年ごと | 宝塚市（出生中位・死亡中位の1本だけ） |
 | 国連「World Population Prospects 2024」 | アメリカの総人口（7月1日）、年齢5歳階級別人口、合計特殊出生率。2024〜2100年 | 中位推計（Medium）だけ |
 
 - 推計の値は種類を `projection` にする（ルール2）。値は推計のまま使い、実績とのつなぎ目で水準を合わせない
   （推計の値を書き換えないため。つなぎ目の差は画面の注で示す）。
+- 日本の2071年以降は、社人研が仮定を2070年の値で一定にして機械的に延ばした「長期参考推計」なので、種類を
+  `extrapolation` にする（公表している推計の本体は2070年まで）。合計特殊出生率は、その仮定どおり2070年の値で一定とする。
 - 地域別推計は2050年まで。2055・2060年は、2045〜2050年の5年間の変化（人口は伸び率、割合は差）が
-  続くとして延ばし、種類を `extrapolation` にする（CLAUDE.md 7章）。間の年（2026〜2029年など）は埋めない。
+  続くとして延ばし、種類を `extrapolation` にする（CLAUDE.md 7章）。2065年からは、同じ5年の変化を50年も
+  続けると根拠が薄くなるので、全国の推計（出生中位）の5年ごとの変化に合わせて動かす（人口は比、割合は差）。
+  間の年（2026〜2029年など）は埋めない。
 - 国連の高位・低位の年齢別のファイルは 230MB あり、取り込まない。アメリカは3本のシナリオで中位推計を共通に使う
   （packages/engine/src/scenario/DESIGN.md）。
 """
@@ -43,7 +48,8 @@ WPP_AGE = "WPP2024_PopulationByAge5GroupSex_Medium.csv.gz"
 VARIANTS = {"medium": ("1-1", "中位"), "high": ("2-1", "高位"), "low": ("3-1", "低位")}
 VARIANT_LABELS = {"medium": "出生中位・死亡中位", "high": "出生高位・死亡中位", "low": "出生低位・死亡中位"}
 
-LAST_YEAR = 2070  # 書き出す最後の年（ゲームの上限は D4 で2100年、MVP は2060年）
+LAST_YEAR = 2100  # 書き出す最後の年（ゲームの上限。D4）
+IPSS_MAIN_LAST_YEAR = 2070  # 社人研の推計の本体の最後の年。これより後は長期参考推計（2071〜2120年）
 
 
 @dataclass
@@ -118,26 +124,43 @@ def _projection(
 # ---------------------------------------------------------------------------
 
 
-def _national_population(variant: str) -> tuple[Downloaded, dict[int, tuple[float, ...]]]:
-    table, label = VARIANTS[variant]
-    downloaded = download(
-        f"{IPSS_NATIONAL_BASE}{table}.xlsx",
-        IPSS_NATIONAL,
-        f"{table}.xlsx",
-        validate=lambda body: _expect(body, ("年齢3区分", f"出生{label}(死亡中位)")),
-    )
+def _three_age_groups(body: bytes, first: int, last: int) -> dict[int, tuple[float, ...]]:
+    """総数・0〜14歳・15〜64歳・65歳以上（千人）の表を、年ごとに読む。"""
     rows: dict[int, tuple[float, ...]] = {}
-    for row in _xlsx_rows(downloaded.body):
+    for row in _xlsx_rows(body):
         cells = [cell for cell in row if cell is not None]
         # 「令和 2」などの和暦の列の次に西暦、総数・0〜14歳・15〜64歳・65歳以上（千人）
-        if len(cells) >= 6 and isinstance(cells[1], int) and 2020 <= cells[1] <= LAST_YEAR:
+        if len(cells) >= 6 and isinstance(cells[1], int) and first <= cells[1] <= last:
             total, young, working, old = (float(value) for value in cells[2:6])
             if abs(young + working + old - total) > 1:
                 raise ValueError(f"{cells[1]}年の年齢3区分の合計が総数と合いません")
             rows[cells[1]] = (total, young, working, old)
-    if len(rows) != LAST_YEAR - 2020 + 1:
-        raise ValueError(f"出生{label}の表の年がそろっていません（{len(rows)}年分）")
-    return downloaded, rows
+    if sorted(rows) != list(range(first, last + 1)):
+        raise ValueError(f"{first}〜{last}年の表の年がそろっていません（{len(rows)}年分）")
+    return rows
+
+
+def _national_population(
+    variant: str,
+) -> tuple[Downloaded, Downloaded, dict[int, tuple[float, ...]]]:
+    """推計の本体（2020〜2070年）と、長期参考推計（2071年〜）。"""
+    table, label = VARIANTS[variant]
+    words = ("年齢3区分", f"出生{label}(死亡中位)")
+    main = download(
+        f"{IPSS_NATIONAL_BASE}{table}.xlsx",
+        IPSS_NATIONAL,
+        f"{table}.xlsx",
+        validate=lambda body: _expect(body, words),
+    )
+    reference = download(
+        f"{IPSS_NATIONAL_BASE}s{table}.xlsx",
+        IPSS_NATIONAL,
+        f"s{table}.xlsx",
+        validate=lambda body: _expect(body, words),
+    )
+    rows = _three_age_groups(main.body, 2020, IPSS_MAIN_LAST_YEAR)
+    rows |= _three_age_groups(reference.body, IPSS_MAIN_LAST_YEAR + 1, LAST_YEAR)
+    return main, reference, rows
 
 
 def _national_tfr() -> tuple[Downloaded, dict[str, dict[int, float]]]:
@@ -150,11 +173,19 @@ def _national_tfr() -> tuple[Downloaded, dict[str, dict[int, float]]]:
     out: dict[str, dict[int, float]] = {"medium": {}, "high": {}, "low": {}}
     for row in _xlsx_rows(downloaded.body):
         cells = [cell for cell in row if cell is not None]
-        if len(cells) >= 5 and isinstance(cells[1], int) and 2021 <= cells[1] <= LAST_YEAR:
+        if len(cells) >= 5 and isinstance(cells[1], int) and 2021 <= cells[1] <= IPSS_MAIN_LAST_YEAR:
             out["medium"][cells[1]] = float(cells[2])
             out["high"][cells[1]] = float(cells[3])
             out["low"][cells[1]] = float(cells[4])
+    # 長期参考推計は2071年以降の出生率を2070年の値で一定とする仮定
+    for values in out.values():
+        for year in range(IPSS_MAIN_LAST_YEAR + 1, LAST_YEAR + 1):
+            values[year] = values[IPSS_MAIN_LAST_YEAR]
     return downloaded, out
+
+
+def _national_kinds(years: list[int]) -> dict[int, str]:
+    return {year: "projection" if year <= IPSS_MAIN_LAST_YEAR else "extrapolation" for year in years}
 
 
 def build_japan() -> list[ProjectionSeries]:
@@ -162,16 +193,20 @@ def build_japan() -> list[ProjectionSeries]:
     tfr_file, tfr = _national_tfr()
     out: list[ProjectionSeries] = []
     for variant in VARIANTS:
-        downloaded, rows = _national_population(variant)
+        downloaded, reference, rows = _national_population(variant)
         table = VARIANTS[variant][0]
         label = VARIANT_LABELS[variant]
         locator = f"表{table} 総数，年齢3区分別総人口及び年齢構造係数：{label}推計"
-        ref = [source_ref(IPSS_NATIONAL, downloaded, locator)]
+        ref = [
+            source_ref(IPSS_NATIONAL, downloaded, locator),
+            source_ref(IPSS_NATIONAL, reference, f"参考{locator}（長期参考推計、2071〜2100年）"),
+        ]
         years = [year for year in rows if year >= 2021]
-        kinds = {year: "projection" for year in years}
+        kinds = _national_kinds(years)
         note = (
             f"国立社会保障・人口問題研究所の令和5年推計（{label}）。各年10月1日現在、外国人を含む総人口。"
             "2021年以降が推計（2020年は国勢調査の実績で、ここには入れない）。"
+            "2071年以降は、仮定を2070年の値で一定にして延ばした長期参考推計（extrapolation）。"
         )
         out.append(
             _projection(
@@ -205,9 +240,10 @@ def build_japan() -> list[ProjectionSeries]:
                 f"日本の合計特殊出生率（将来推計・{label}）", "人（女性1人あたり）",
                 "annual_flow", None,
                 {year: round_value(tfr[variant][year], 4) for year in tfr_years},
-                {year: "projection" for year in tfr_years},
+                _national_kinds(tfr_years),
                 [source_ref(IPSS_NATIONAL, tfr_file, "表1 合計特殊出生率の推移：出生中位・高位・低位（死亡中位）推計")],
-                f"国立社会保障・人口問題研究所の令和5年推計（{label}）。日本における外国人女性の出生を含む率。",
+                f"国立社会保障・人口問題研究所の令和5年推計（{label}）。日本における外国人女性の出生を含む率。"
+                "2071年以降は、長期参考推計の仮定のとおり2070年の値で一定（extrapolation）。",
             )
         )
     return out
@@ -219,7 +255,9 @@ def build_japan() -> list[ProjectionSeries]:
 
 REGIONAL_PLACES = {"JP-28214": "宝塚市"}
 REGIONAL_YEARS = (2025, 2030, 2035, 2040, 2045, 2050)
-EXTRAPOLATED_YEARS = (2055, 2060)
+TREND_YEARS = (2055, 2060)  # 2045〜2050年の変化が続くとして延ばす年
+NATIONAL_YEARS = tuple(range(2065, LAST_YEAR + 1, 5))  # 全国の推計の変化に合わせて延ばす年
+EXTRAPOLATED_YEARS = (*TREND_YEARS, *NATIONAL_YEARS)
 
 
 def _regional_sheet(body: bytes, code: str) -> dict[int, tuple[float, float, float, float]]:
@@ -266,6 +304,11 @@ def build_regions() -> list[ProjectionSeries]:
         "28.xlsx",
         validate=lambda body: _expect(body, ("将来の男女5歳階級別推計人口",)),
     )
+    national = _national_population("medium")[2]
+
+    def national_share(column: int, year: int) -> float:
+        return national[year][column] / national[year][0] * 100
+
     for place, name in REGIONAL_PLACES.items():
         code = place.removeprefix("JP-")
         rows = _regional_sheet(downloaded.body, code)
@@ -275,13 +318,15 @@ def build_regions() -> list[ProjectionSeries]:
         }
         note = (
             "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。"
-            "2050年までの5年ごとの推計。2055・2060年は推計の期間外で、2045〜2050年の変化が続くとして延ばした値"
-            "（extrapolation）。"
+            "2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の"
+            "変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。"
         )
         population = {year: rows[year][0] for year in REGIONAL_YEARS}
         growth = population[2050] / population[2045]
         population[2055] = round(population[2050] * growth)
         population[2060] = round(population[2055] * growth)
+        for year in NATIONAL_YEARS:
+            population[year] = round(population[year - 5] * national[year][0] / national[year - 5][0])
         out.append(
             _projection(
                 f"{place.lower()}.population", "medium", place, f"{name}の人口（将来推計）", "人",
@@ -300,11 +345,14 @@ def build_regions() -> list[ProjectionSeries]:
             step = values[2050] - values[2045]
             values[2055] = round_value(values[2050] + step, 2)
             values[2060] = round_value(values[2055] + step, 2)
+            for year in NATIONAL_YEARS:
+                change = national_share(column, year) - national_share(column, year - 5)
+                values[year] = round_value(values[year - 5] + change, 2)
             out.append(
                 _projection(
                     f"{place.lower()}.{key}", "medium", place, title, "%",
                     "point_in_time", "10-01", values, kinds, ref,
-                    note + "割合は推計人口から計算した（延ばした年は割合の差が続くとした）。",
+                    note + "割合は推計人口から計算した（延ばした年は割合の差を足した）。",
                 )
             )
     return out

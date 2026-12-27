@@ -24,7 +24,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 | `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate`、`us-jp.university_enrollment` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -38,8 +38,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
 | `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
-| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
-| `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.retail_sales` |
+| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
+| `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
 | `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
@@ -57,7 +57,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mlit-ksj-administrative-areas` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「オープンデータ（CC_BY_4.0）」） | 確認済み | 可 | `jp.municipal_boundaries` |
 | `jp-mlit-ksj-did` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「1995年（平成7年）以降：商用可」） | 確認済み | 可 | `jp.did_1995`、`jp.did_2000`、`jp.did_2005`、`jp.did_2010`、`jp.did_2015`、`jp.did_2020` |
 | `jp-gsi-tiles` | 国土地理院 | 国土地理院コンテンツ利用規約（地理院タイル一覧の「地理院タイルのご利用について」） | 確認済み | 不可 | `jp.gsi_basemap` |
-| `jp-ipss-population-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json` |
+| `jp-ipss-population-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json`、`jp.mortality` |
+| `jp-ipss-mortality-database` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `jp.mortality` |
 | `jp-ipss-regional-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json` |
 | `un-wpp-2024` | United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部） | Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO） | 要確認 | 不明（置かない） | `countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json` |
 
@@ -277,7 +278,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
+- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 - 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。
 
@@ -489,7 +490,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_land_price.py`）、APIキー：不要
-- 使うデータ：`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality`
+- 使うデータ：`jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality`
 - 利用条件メモ：データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。 P5 で関東・関西・九州の都府県のファイルを追加（2026-12-09、同じ利用許諾条件のページ）。
 
 ### `jp-cao-municipal-economy-data`
@@ -504,7 +505,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_cao_municipal.py`）、APIキー：不要
-- 使うデータ：`jp-28214.retail_sales`
+- 使うデータ：`jp-28214.influence_limits`、`jp-28214.retail_sales`
 - 利用条件メモ：内閣府ホームページの掲載情報には、権利表記のない限り公共データ利用規約（第1.0版）が適用される（jp-esri-sna-1998-68sna と同じ規約、2026-12-05 確認）。e-Gov データポータルの登録では CC BY。元の統計は経済産業省の商業統計調査。
 
 ### `jp-takarazuka-press-release`
@@ -758,17 +759,33 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-ipss-population-projection-2023`
 
 - 機関名：国立社会保障・人口問題研究所
-- 資料名：日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値）
+- 資料名：日本の将来推計人口（令和5年推計）結果表（総人口・年齢3区分、合計特殊出生率の仮定値、将来生命表、長期参考推計）
 - URL：https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp
-- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）（https://www.ipss.go.jp/site-ad/link/anlink.html）
 - 規約の確認：確認済み（2026-12-26）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
-- 使うデータ：`countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json`
+- 使うデータ：`countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json`、`jp.mortality`
 - 利用条件メモ：「当ホームページで公開している情報は…権利表記の記載がない限り公共データ利用規約（第1.0版）に準拠した利用条件の下で利用できる」と書かれている（2026-12-26 確認）。加工して使うときは加工したことを書き、国が作成したかのように見せない。高齢化率・生産年齢人口の割合は、表の人口（千人）から計算した。
+- 備考：推計の本体は2070年まで。2071〜2120年の長期参考推計は「出生率、出生性比、生残率、国際人口移動率は2071年以降一定とした」（結果の概要 p.12）機械的な延長なので、ゲームでは extrapolation として扱う（2026-12-27 確認）。将来生命表（表7）は主人公の寿命の判定に使う。
+
+### `jp-ipss-mortality-database`
+
+- 機関名：国立社会保障・人口問題研究所
+- 資料名：日本版死亡データベース（全国の男女別の生命表、1歳×1年、ver.005_003）
+- URL：https://www.ipss.go.jp/p-toukei/JMD/index.asp
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」）（https://www.ipss.go.jp/site-ad/link/anlink.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：国立社会保障・人口問題研究所「日本版死亡データベース」（https://www.ipss.go.jp/p-toukei/JMD/index.asp）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mortality.py`）、APIキー：不要
+- 使うデータ：`jp.mortality`
+- 利用条件メモ：日本版死亡データベースの「利用許諾条件」に、だれでも無料で使え、著作権は「サイトのご利用にあたって」（PDL1.0）に従い、研究の成果には引用を明記することと書かれている（https://www.ipss.go.jp/p-toukei/JMD/agreement.html、2026-12-27 確認）。クレジットにはダウンロードした日も書く。公式の生命表（厚生労働省）とは作り方が違うので、値は同じにならない。
 
 ### `jp-ipss-regional-projection-2023`
 
@@ -783,7 +800,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
 - 使うデータ：`regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json`
-- 利用条件メモ：利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055・2060年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。
+- 利用条件メモ：利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055〜2100年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。
 
 ### `un-wpp-2024`
 
@@ -883,6 +900,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 地理院タイル（https://maps.gsi.go.jp/development/ichiran.html）
 - 出典：「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）
   - 「日本の将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp_zenkoku2023.asp）を加工して作成
+- 出典：国立社会保障・人口問題研究所「日本版死亡データベース」（https://www.ipss.go.jp/p-toukei/JMD/index.asp）
+  - 国立社会保障・人口問題研究所「日本版死亡データベース」（https://www.ipss.go.jp/p-toukei/JMD/index.asp）を加工して作成
 - 出典：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）
   - 「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成
 - United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024（CC BY 3.0 IGO）

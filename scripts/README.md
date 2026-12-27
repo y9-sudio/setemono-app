@@ -65,6 +65,7 @@ python3 scripts/build_sources_md.py                    # data/sources.json か�
 .venv/bin/python scripts/build_institutions.py         # 年度別の制度（税・社会保険。P4。data/countries/jp/rules/ と data/regions/jp-hanshin/rules/）。出典の本文で値を確かめる
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
 .venv/bin/python scripts/build_projections.py        # 公式の将来推計（社人研の全国・地域別、国連 WPP 2024）を data/*/projections/ に書き出す（P7）
+.venv/bin/python scripts/build_mortality.py          # 年齢別の死亡率（日本版死亡データベースと社人研の将来生命表）を data/countries/jp/mortality.json に書き出す（P10）
 .venv/bin/python scripts/build_scenarios.py          # 未来シナリオ3本と改変世界の分岐点を data/scenarios/ に書き出す（P7。ゲームの仮定）
 .venv/bin/python -m unittest discover -s scripts/tests # 遅れの推定のテスト
 pnpm test                                              # できたデータがスキーマを通るか確かめる
@@ -99,3 +100,4 @@ pnpm test                                              # できたデータが�
 | `toki_data/fetch_projections.py`          | 社人研（全国・地域別の将来推計人口）、国連 WPP 2024    | 日本の総人口・高齢化率・生産年齢人口の割合・合計特殊出生率（高位・中位・低位）、宝塚市の人口と年齢3区分の割合（中位）、アメリカの同じ指標（中位）。P7   |
 | `toki_data/fetch_jp_municipal_housing.py` | e-Stat（国勢調査 2000〜2025年）、内閣府 災害対応資料集 | 宝塚市の住宅の建て方別の主世帯数、阪神・淡路大震災の全壊・半壊の棟数（第2段階：街並みビュー）                                                           |
 | `build_influence_limits.py`               | 取得済みの国勢調査・商業統計・地価のデータ             | 阪神間の市どうしの伸び方の差から、主人公が街を動かせる範囲の上限（D8）                                                                                  |
+| `toki_data/fetch_jp_mortality.py`         | 日本版死亡データベース、社人研の将来生命表             | 主人公の寿命の判定に使う、65〜104歳の死亡率（1985〜2100年）                                                                                             |

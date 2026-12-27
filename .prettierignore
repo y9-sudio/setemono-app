@@ -13,3 +13,5 @@ data/spillover/VERIFICATION.md
 data/raw
 # scripts/build_geo.py が生成する地図の形（地物を1行ずつに書く。整形すると数百万行になる）
 data/countries/*/geo
+# scripts/build_mortality.py が生成する年齢別の死亡率（1年を1行に書く）
+data/countries/*/mortality.json
