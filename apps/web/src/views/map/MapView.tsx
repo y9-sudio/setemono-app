@@ -360,6 +360,8 @@ export function MapView({
   const selectedState = states.find((state) => state.code === selected);
   const hasScenario = states.some((state) => state.kind === "scenario");
   const hasFact = states.some((state) => state.kind === "fact");
+  // 主人公の影響（D8）で史実から動いた過去の地価。色は金額で塗るので、史実でないことを凡例に書く
+  const altered = states.filter((state) => state.kind === "counterfactual");
   const stops = hasScenario ? SCENARIO_COLOR_STOPS : PRICE_COLOR_STOPS;
 
   return (
@@ -398,7 +400,8 @@ export function MapView({
           </label>
         ))}
         <p className="small">
-          住宅地の平均価格（円/m²） {hasFact && <KindBadge kind="fact" />}
+          住宅地の平均価格（円/m²） {hasFact && <KindBadge kind="fact" />}{" "}
+          {altered.length > 0 && <KindBadge kind="counterfactual" />}{" "}
           {hasScenario && <KindBadge kind="scenario" />}
         </p>
         <ul className="color-stops">
@@ -413,6 +416,15 @@ export function MapView({
             データなし
           </li>
         </ul>
+        {altered.length > 0 && (
+          <p className="small warn">
+            {altered
+              .map((a) => boundaries?.features.find((f) => f.properties.code === a.code))
+              .map((f) => f?.properties.name ?? "")
+              .join("・")}
+            は、主人公の影響で史実から変わった値で塗っています。
+          </p>
+        )}
         {!hasFact && !hasScenario && (
           <p className="small warn">地価のデータは1983年から（それより前は灰色）。</p>
         )}
