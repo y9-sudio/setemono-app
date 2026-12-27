@@ -1,4 +1,4 @@
-import { LIFE_RULE_EXPLANATIONS } from "@toki/engine";
+import { INFLUENCE_RULE_EXPLANATIONS, LIFE_RULE_EXPLANATIONS } from "@toki/engine";
 import type { SourceRecord } from "@toki/schema";
 
 /** ゲームの決まり（出典のない設定値。2026-12-06 承認：事実とは別に表示する）。 */
@@ -10,7 +10,7 @@ export function RulesPanel() {
         次のことは統計の事実ではなく、ゲームの設定です。お金の数字（賃金・税・社会保険料・物価）は出典つきの統計と制度から計算しています。
       </p>
       <dl className="rules">
-        {LIFE_RULE_EXPLANATIONS.map((rule) => (
+        {[...LIFE_RULE_EXPLANATIONS, ...INFLUENCE_RULE_EXPLANATIONS].map((rule) => (
           <div key={rule.label}>
             <dt>{rule.label}</dt>
             <dd>{rule.reason}</dd>

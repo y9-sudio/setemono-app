@@ -9,6 +9,7 @@ import { CreditsPanel } from "./dashboard/InfoPanels";
 import { OverseasNewsPanel } from "./news/OverseasNewsPanel";
 import { usCounterpart } from "./news/spillover";
 import { FactCardsPanel } from "./timeline/FactCardsPanel";
+import { InfluencePanel } from "./influence/InfluencePanel";
 import { ComparePanel } from "./compare/ComparePanel";
 import { TownView } from "./town/TownView";
 import { WorldSettingsPanel } from "./world/WorldSettingsPanel";
@@ -96,6 +97,7 @@ describe("画面の各欄（P6）", () => {
         year={2000}
         placeName="宝塚市"
         region={past.region.indicators}
+        regionBase={past.region.base}
         japan={past.countries.JP.indicators}
         us={past.countries.US.indicators}
         world={past.world.indicators}
@@ -110,6 +112,7 @@ describe("画面の各欄（P6）", () => {
         year={2045}
         placeName="宝塚市"
         region={future.region.indicators}
+        regionBase={future.region.base}
         japan={future.countries.JP.indicators}
         us={future.countries.US.indicators}
         world={future.world.indicators}
@@ -236,5 +239,57 @@ describe("街並みビュー（第2段階）", () => {
     expect(render(2050)).toContain("badge-projection");
     expect(render(2050)).toContain("badge-scenario");
     expect(render(2060)).toContain("badge-extrapolation");
+  });
+});
+
+describe("街への影響（D8）", () => {
+  const acted = runSimulation(
+    { initial: INITIAL, seed: 1, choices: [{ year: 2000, townAction: "greenery" }] },
+    WORLD,
+  );
+  const of = (year: number): YearRecord => {
+    const record = acted.find((r) => r.year === year);
+    if (record === undefined) throw new Error(`${String(year)}年の記録がありません`);
+    return record;
+  };
+  const ctx = { initial: INITIAL, seed: 1, data: WORLD, lifeEventRules: [] };
+
+  it("ずれ度・上限のもとになった市・ゲームの決まりを出し、できない働きかけは押せない", () => {
+    const html = renderToString(
+      <InfluencePanel
+        ctx={ctx}
+        start={of(2019).state}
+        record={of(2020)}
+        records={acted}
+        choice={undefined}
+        placeName="宝塚市"
+        onAction={() => undefined}
+        onBusiness={() => null}
+      />,
+    );
+    expect(html).toContain("史実からのずれ度");
+    expect(html).toContain("川西市");
+    expect(html).toContain("badge-game");
+    expect(html).toContain("できる立場：");
+    expect(html).toContain("統計の平均の年収のまま");
+  });
+
+  it("主人公の影響で変わった指標は、影響がないときの値も並べる", () => {
+    const { region, countries, world } = of(2020).state;
+    expect(Object.keys(region.base).length).toBeGreaterThan(0);
+    const html = renderToString(
+      <IndicatorsPanel
+        year={2020}
+        placeName="宝塚市"
+        region={region.indicators}
+        regionBase={region.base}
+        japan={countries.JP.indicators}
+        us={countries.US.indicators}
+        world={world.indicators}
+        meta={META}
+      />,
+    );
+    expect(html).toContain("主人公の影響がなければ");
+    expect(html).toContain("badge-counterfactual");
   });
 });

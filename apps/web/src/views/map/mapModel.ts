@@ -1,6 +1,8 @@
 import {
   LAND_PRICE_TABLE_ID,
+  landPriceAt,
   placeSeriesAt,
+  type GameState,
   type ProtagonistState,
   type SimulationContext,
 } from "@toki/engine";
@@ -56,16 +58,21 @@ export interface LandPriceState {
   readonly color: string;
 }
 
-/** その年の市区町村ごとの地価（データがない年・市区町村は value: null）。 */
+/**
+ * その年の市区町村ごとの地価（データがない年・市区町村は value: null）。state（その年の状態）を渡すと、
+ * 舞台の市に主人公の影響（D8）を反映する。色の系統（史実か未来か）は、もとの値の種類で決める。
+ */
 export function landPriceStates(
   ctx: SimulationContext,
   boundaries: GeoLayer,
   year: number,
+  state?: GameState,
 ): LandPriceState[] {
   return boundaries.features.map((feature) => {
     const code = feature.properties.code;
-    const point = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year, "growth");
-    if (point === undefined) {
+    const original = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year, "growth");
+    const point = landPriceAt(ctx, code, year, state);
+    if (point === undefined || original === undefined) {
       return { code, value: null, kind: null, height: 0, color: NO_DATA_COLOR };
     }
     return {
@@ -73,7 +80,7 @@ export function landPriceStates(
       value: point.value,
       kind: point.kind,
       height: heightOf(point.value),
-      color: colorOf(point.value, point.kind),
+      color: colorOf(point.value, original.kind),
     };
   });
 }

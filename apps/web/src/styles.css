@@ -765,3 +765,40 @@ button.link {
 .town-events p {
   margin: 0.2rem 0;
 }
+
+/* 街への影響（D8） */
+.influence {
+  color: #0b7a45;
+}
+
+.influence-table meter {
+  display: block;
+  width: 100%;
+}
+
+.town-actions {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.town-actions li {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+}
+
+.town-actions button.selected {
+  background: #0b7a45;
+  color: #fff;
+}
+
+.influence-table td {
+  white-space: nowrap;
+}
+
+.influence-table td.small {
+  white-space: normal;
+}

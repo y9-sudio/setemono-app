@@ -1,6 +1,12 @@
 import { Rng } from "@toki/engine";
 import type { Item } from "./Instances";
-import { BUILDING_PALETTES, FIGURE_COLORS, SHEET_BLUE, UNKNOWN_ROOF } from "./townColors";
+import {
+  BUILDING_PALETTES,
+  FIGURE_COLORS,
+  INFLUENCE_PALETTE,
+  SHEET_BLUE,
+  UNKNOWN_ROOF,
+} from "./townColors";
 import { BLOCK_DEPTH, BLOCK_WIDTH, LOT, TOWN_DEPTH, TOWN_LAYOUT, TOWN_WIDTH } from "./townLayout";
 import type { TownModel } from "./townModel";
 
@@ -24,7 +30,6 @@ export function townItems(town: TownModel, sidewalk: string): TownItems {
   const boxes: Item[] = [];
   const roofs: Item[] = [];
   const flats: Item[] = [];
-  const palette = BUILDING_PALETTES[town.homesLook];
 
   for (const block of TOWN_LAYOUT.blocks) {
     flats.push({
@@ -43,11 +48,12 @@ export function townItems(town: TownModel, sidewalk: string): TownItems {
   for (const home of town.homes) {
     const { x, z, flip, variation } = home.slot;
     const front = flip === 0 ? 1 : -1;
+    const palette = home.added ? INFLUENCE_PALETTE : BUILDING_PALETTES[town.homesLook];
     const wall = pick(palette.walls, variation);
     const roof =
       home.damage !== null
         ? SHEET_BLUE
-        : home.type === "unknown" && town.homesLook === "fact"
+        : home.type === "unknown" && town.homesLook === "fact" && !home.added
           ? UNKNOWN_ROOF
           : pick(palette.roofs, (variation * 7) % 1);
     if (home.floors === 1) {
@@ -109,8 +115,9 @@ export function townItems(town: TownModel, sidewalk: string): TownItems {
   }
 
   // 商店街：平たい屋根と、道の側に張り出した日よけ
-  const shopPalette = BUILDING_PALETTES[town.shopsLook];
   TOWN_LAYOUT.shops.slice(0, town.shops).forEach((lot, index) => {
+    const added = index >= town.shops - town.addedShops;
+    const shopPalette = added ? INFLUENCE_PALETTE : BUILDING_PALETTES[town.shopsLook];
     const front = lot.flip === 0 ? 1 : -1;
     boxes.push({
       position: [lot.x, y, lot.z],
@@ -126,7 +133,7 @@ export function townItems(town: TownModel, sidewalk: string): TownItems {
       position: [lot.x, y + 0.3, lot.z + front * 0.45],
       scale: [0.96, 0.05, 0.22],
       color: pick(
-        town.shopsLook === "fact"
+        town.shopsLook === "fact" && !added
           ? ["#e2574c", "#f0a830", "#3c9d74", "#3d7ec2"]
           : shopPalette.roofs,
         (index * 0.61) % 1,

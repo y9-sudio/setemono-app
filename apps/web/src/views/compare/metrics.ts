@@ -64,6 +64,12 @@ export function compareMetrics(
       },
     },
     indicator(regionPopulation, "region"),
+    {
+      id: "region.deviation",
+      title: "街の史実からのずれ度",
+      unit: "点",
+      value: (record) => ({ value: record.state.region.deviation }),
+    },
     ...COUNTRY_IDS.map((id) => indicator(id, "JP")),
   ];
 }

@@ -1,4 +1,4 @@
-import type { ProtagonistState, SimulationContext } from "@toki/engine";
+import type { GameState, ProtagonistState, SimulationContext } from "@toki/engine";
 import type { Basemap, EventCard, GeoLayer } from "@toki/schema";
 import type { FeatureCollection } from "geojson";
 import type * as MapLibre from "maplibre-gl";
@@ -168,6 +168,7 @@ export function MapView({
   ctx,
   basemap,
   year,
+  state,
   protagonist,
   cards,
   onEstimateHouse,
@@ -175,6 +176,8 @@ export function MapView({
   readonly ctx: SimulationContext;
   readonly basemap: Basemap;
   readonly year: number;
+  /** その年の状態（主人公の影響で変わった地価を出すため） */
+  readonly state: GameState;
   readonly protagonist: ProtagonistState;
   readonly cards: readonly EventCard[];
   /** 選んだ市区町村で家の見積もりをする（ズームインの欄へ移る） */
@@ -287,8 +290,8 @@ export function MapView({
   }, [basemap, boundaries]);
 
   const states = useMemo(
-    () => (boundaries === null ? [] : landPriceStates(ctx, boundaries, year)),
-    [ctx, boundaries, year],
+    () => (boundaries === null ? [] : landPriceStates(ctx, boundaries, year, state)),
+    [ctx, boundaries, year, state],
   );
 
   // その年の地価（高さ・色）

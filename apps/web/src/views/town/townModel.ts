@@ -1,4 +1,10 @@
-import type { IndicatorValues, ProtagonistState, YearRecord } from "@toki/engine";
+import {
+  influencedIndicator,
+  shiftByPercent,
+  type IndicatorValue,
+  type ProtagonistState,
+  type YearRecord,
+} from "@toki/engine";
 import type { DataKind, IndicatorSeries } from "@toki/schema";
 import { TOWN_LAYOUT, type HomeSlot, type TownLayout } from "./townLayout";
 
@@ -6,8 +12,6 @@ import { TOWN_LAYOUT, type HomeSlot, type TownLayout } from "./townLayout";
  * 統計の値から、模型の街（どの区画に何を置くか）を組み立てる純粋な関数。3D のライブラリには依存しない。
  * 模型の数・種類・階数は統計の値で決まり、置く場所は飾りの決まり（townLayout.ts）。設計は DESIGN.md。
  */
-
-type IndicatorValue = IndicatorValues[string];
 
 /** 表示の決まり：模型1つが表す数 */
 export const TOWN_SCALE = {
@@ -41,7 +45,10 @@ export interface Basis {
   /** 値の年（表示している年より前のことがある） */
   readonly year: number;
   readonly kind: DataKind;
+  /** もとの値の種類と年から決めた見た目（主人公の影響で増えた分は別の色にする） */
   readonly look: Look;
+  /** 主人公の影響で変わったときの、もとの値（史実・推計）。変わっていなければ null（D8） */
+  readonly original: number | null;
 }
 
 export interface HomeModel {
@@ -49,6 +56,8 @@ export interface HomeModel {
   readonly type: HomeTypeId | "unknown";
   readonly floors: number;
   readonly damage: "half_destroyed" | null;
+  /** 主人公の影響で増えた住まいか（D8） */
+  readonly added: boolean;
 }
 
 export type FigureAge = "child" | "working" | "elderly" | "unknown";
@@ -61,6 +70,8 @@ export interface TownRow {
   /** 元の値の表示。値がなければ null（「データなし」と出す） */
   readonly value: string | null;
   readonly basis: Basis | null;
+  /** 主人公の影響（例：「+3.2%（影響がなければ 84,457世帯）」）。なければ null */
+  readonly influence: string | null;
   readonly note: string | null;
 }
 
@@ -73,6 +84,8 @@ export interface TownModel {
   readonly figures: readonly FigureAge[];
   readonly peopleLook: Look;
   readonly shops: number;
+  /** そのうち、主人公の影響で増えた店の数 */
+  readonly addedShops: number;
   readonly shopsLook: Look;
   readonly hallFloors: number;
   readonly hallLook: Look;
@@ -89,20 +102,47 @@ function lookOf(kind: DataKind, valueYear: number, year: number): Look {
   return year - valueYear > STALE_AFTER_YEARS ? "stale" : "fact";
 }
 
-/** その年までで一番新しい、舞台の市の指標の値（記録の state.region から読む）。 */
+/** その年までで一番新しい、舞台の市の指標のもとの値（主人公の影響を入れる前）。 */
+function latestOriginal(records: readonly YearRecord[], id: string, year: number): Basis | null {
+  let found: Basis | null = null;
+  for (const record of records) {
+    if (record.year > year) continue;
+    const value = record.state.region.base[id] ?? record.state.region.indicators[id];
+    if (value === undefined || (found !== null && record.year < found.year)) continue;
+    found = {
+      ...value,
+      year: record.year,
+      look: lookOf(value.kind, record.year, year),
+      original: null,
+    };
+  }
+  return found;
+}
+
+/** もとの値に主人公の影響をかけた値にする。変わらなければそのまま。 */
+function withInfluence(basis: Basis, shifted: IndicatorValue): Basis {
+  return shifted.value === basis.value
+    ? basis
+    : { ...basis, value: shifted.value, kind: shifted.kind, original: basis.value };
+}
+
+/**
+ * その年までで一番新しい、舞台の市の指標の値（記録の state.region から読む）。
+ * 値が古い年のままでも、主人公の影響は表示している年のものをかける。
+ */
 export function latestRegionValue(
   records: readonly YearRecord[],
   id: string,
   year: number,
 ): Basis | null {
-  let found: Basis | null = null;
-  for (const record of records) {
-    if (record.year > year) continue;
-    const value = record.state.region.indicators[id];
-    if (value === undefined || (found !== null && record.year < found.year)) continue;
-    found = { ...value, year: record.year, look: lookOf(value.kind, record.year, year) };
-  }
-  return found;
+  const basis = latestOriginal(records, id, year);
+  const offsets = records.find((record) => record.year === year)?.state.region.offsets;
+  if (basis === null || offsets === undefined) return basis;
+  const name = id.slice(id.indexOf(".") + 1);
+  return withInfluence(
+    basis,
+    influencedIndicator(name, { value: basis.value, kind: basis.kind }, offsets),
+  );
 }
 
 /** 合計が total になるように、重みに比例した整数に分ける（最大剰余法。同点は並び順）。 */
@@ -128,24 +168,40 @@ export function householdsAt(
   prefix: string,
   year: number,
 ): Basis | null {
-  const households = latestRegionValue(records, `${prefix}.households`, year);
-  const population = latestRegionValue(records, `${prefix}.population`, year);
+  const latest = latestRegionValue(records, `${prefix}.households`, year);
+  const households = latestOriginal(records, `${prefix}.households`, year);
+  const population = latestOriginal(records, `${prefix}.population`, year);
   if (households === null || population === null || population.year <= households.year) {
-    return households;
+    return latest;
   }
-  const base = latestRegionValue(records, `${prefix}.population`, households.year);
-  if (base?.year !== households.year) return households;
+  const base = latestOriginal(records, `${prefix}.population`, households.year);
+  if (base?.year !== households.year) return latest;
   const kind = population.kind === "counterfactual" ? "counterfactual" : "scenario";
-  return {
+  const estimate: Basis = {
     value: Math.round((population.value * households.value) / base.value),
     year: population.year,
     kind,
     look: lookOf(kind, population.year, year),
+    original: null,
   };
+  const offset = records.find((record) => record.year === year)?.state.region.offsets.population;
+  return withInfluence(estimate, shiftByPercent(estimate, offset ?? 0));
 }
 
-function homeCount(basis: Basis | null): number {
-  return basis === null ? 0 : Math.round(basis.value / TOWN_SCALE.householdsPerHome);
+function homeCount(households: number | undefined): number {
+  return Math.round((households ?? 0) / TOWN_SCALE.householdsPerHome);
+}
+
+/** 主人公の影響がないときの値（変わっていなければ今の値）。 */
+function originalOf(basis: Basis | null): number | undefined {
+  return basis?.original ?? basis?.value;
+}
+
+/** 主人公の影響の表示（例：「+3.2%（影響がなければ 84,457世帯）」）。 */
+function influenceText(basis: Basis | null, format: (value: number) => string): string | null {
+  if (basis?.original === null || basis === null || basis.original <= 0) return null;
+  const percent = (100 * basis.value) / basis.original - 100;
+  return `${percent >= 0 ? "+" : "−"}${Math.abs(percent).toFixed(1)}%（影響がなければ ${format(basis.original)}）`;
 }
 
 /** 名目の金額を2020年の物価に直す（消費者物価指数の史実の値で割る）。 */
@@ -155,7 +211,7 @@ function toRealPrice(basis: Basis | null, cpi: IndicatorSeries | undefined): Bas
   const base = at(REAL_PRICE_YEAR);
   const own = at(basis.year);
   if (base === undefined || own === undefined) return null;
-  return { ...basis, value: (basis.value * base) / own };
+  return scaled(basis, base / own);
 }
 
 const number = (value: number) => Math.round(value).toLocaleString("ja-JP");
@@ -169,6 +225,8 @@ export interface TownInput {
   /** 消費者物価指数（jp.cpi の史実の時系列） */
   readonly cpi: IndicatorSeries | undefined;
   readonly landPrice: IndicatorValue | null;
+  /** 主人公の影響がないときの地価。省略時は landPrice と同じ */
+  readonly originalLandPrice?: IndicatorValue | null;
   readonly protagonist: ProtagonistState;
 }
 
@@ -180,10 +238,14 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
 
   // 住まい
   const households = householdsAt(records, prefix, year);
-  const count = Math.min(homeCount(households), layout.homes.length);
+  const count = Math.min(homeCount(households?.value), layout.homes.length);
+  const originalCount = Math.min(homeCount(originalOf(households)), layout.homes.length);
   const peak = records
     .filter((record) => record.year <= year)
-    .reduce((max, r) => Math.max(max, homeCount(householdsAt(records, prefix, r.year))), count);
+    .reduce(
+      (max, r) => Math.max(max, homeCount(householdsAt(records, prefix, r.year)?.value)),
+      Math.max(count, originalCount),
+    );
   const damageAt = (name: string) => {
     const basis = latest(`earthquake_houses_${name}`);
     return basis?.year === year ? basis : null;
@@ -212,6 +274,8 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
         known.map((basis) => basis.value),
       )
     : [];
+  // 主人公の影響で増えた分は、外側の区画に置く
+  const addedSet = new Set(occupied.slice(Math.min(occupied.length, originalCount)));
   const typeQueue = HOME_TYPES.flatMap((type, index) =>
     Array.from({ length: typeCounts[index] ?? 0 }, () => type),
   );
@@ -224,6 +288,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
         type: type?.id ?? "unknown",
         floors: type?.floors ?? 1,
         damage: halfSet.has(slot) ? "half_destroyed" : null,
+        added: addedSet.has(slot),
       };
     });
   const vacantLots = layout.homes.slice(used.length, Math.max(used.length, peak));
@@ -234,6 +299,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     models: `${number(count)}軒（1軒＝${number(TOWN_SCALE.householdsPerHome)}世帯）`,
     value: households === null ? null : `${number(households.value)}世帯`,
     basis: households,
+    influence: influenceText(households, (value) => `${number(value)}世帯`),
     note:
       households?.kind === "scenario"
         ? "世帯数の推計はないので、人口の推計を最後の実績の1世帯あたり人数で割った値（仮定）"
@@ -247,7 +313,9 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
       ? HOME_TYPES.map((type, i) => `${type.label} ${String(typeCounts[i] ?? 0)}`).join("、")
       : "種類のわからない灰色の屋根の家",
     value: hasMix ? "国勢調査の建て方別の主世帯数の割合" : null,
-    basis: mixBasis,
+    // 割合は主人公の影響で変わらない（どの建て方も同じ割合で動く）ので、もとの種類で示す
+    basis: hasMix ? latestOriginal(records, `${prefix}.main_households_detached`, year) : null,
+    influence: null,
     note: hasMix
       ? year > (mixBasis?.year ?? year) + STALE_AFTER_YEARS
         ? "種類の割合は最後の国勢調査のまま変わらないと仮定"
@@ -259,8 +327,9 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
       id: "vacant",
       label: "空き区画",
       models: `${number(vacantLots.length)}区画`,
-      value: "世帯が一番多かった年より減った分（空き家の統計ではない）",
+      value: "世帯が一番多かったときより減った分（空き家の統計ではない）",
       basis: null,
+      influence: null,
       note: null,
     });
   }
@@ -271,6 +340,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
       models: `ブルーシートの区画 ${String(destroyedLots.length)}、屋根のブルーシート ${String(halfSet.size)}（1つ＝${number(TOWN_SCALE.damagedHousesPerMark)}棟）`,
       value: `全壊 ${number(destroyed.value)}棟、半壊 ${number(half.value)}棟`,
       basis: destroyed,
+      influence: null,
       note: "被害のあった場所は表していない。棟の数で、世帯の数とは違う",
     });
   }
@@ -304,6 +374,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     models: `${number(figureCount)}人（1人＝${number(TOWN_SCALE.peoplePerFigure)}人）`,
     value: population === null ? null : `${number(population.value)}人`,
     basis: population,
+    influence: influenceText(population, (value) => `${number(value)}人`),
     note: null,
   });
   rows.push({
@@ -316,21 +387,26 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
       ? `15歳未満 ${child.value.toFixed(1)}%、15〜64歳 ${working.value.toFixed(1)}%、65歳以上 ${elderly.value.toFixed(1)}%`
       : null,
     basis: elderly ?? null,
+    influence:
+      agesKnown && (child.original !== null || elderly.original !== null)
+        ? `影響がなければ 15歳未満 ${(originalOf(child) ?? 0).toFixed(1)}%、65歳以上 ${(originalOf(elderly) ?? 0).toFixed(1)}%`
+        : null,
     note: agesKnown ? null : "年齢別のデータは1980年から",
   });
 
   // 店（元の単位は百万円）と市役所（千円）
   const sales = toRealPrice(scaled(latest("retail_sales"), 1_000_000), cpi);
-  const shops =
-    sales === null
-      ? 0
-      : Math.min(Math.round(sales.value / TOWN_SCALE.salesPerShop), layout.shops.length);
+  const shopCount = (yen: number | undefined) =>
+    Math.min(Math.round((yen ?? 0) / TOWN_SCALE.salesPerShop), layout.shops.length);
+  const shops = shopCount(sales?.value);
+  const addedShops = Math.max(0, shops - shopCount(originalOf(sales)));
   rows.push({
     id: "shops",
     label: "商店街の店",
     models: `${String(shops)}軒（1軒＝年間${number(TOWN_SCALE.salesPerShop / 100_000_000)}億円の販売額）`,
     value: sales === null ? null : oku(sales.value),
     basis: sales,
+    influence: influenceText(sales, oku),
     note:
       sales === null
         ? "小売業のデータは1974年から（店がなかったのではない）"
@@ -352,15 +428,26 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
         : `${String(hallFloors)}階（1階＝年間${number(TOWN_SCALE.spendingPerHallFloor / 100_000_000)}億円の歳出）`,
     value: spending === null ? null : `一般会計の歳出 ${oku(spending.value)}`,
     basis: spending,
+    influence: null,
     note: spending === null ? "市の財政のデータは1979年度から" : null,
   });
+  const originalLand = input.originalLandPrice ?? landPrice;
+  const landBasis: Basis | null =
+    landPrice === null || originalLand === null
+      ? null
+      : {
+          ...landPrice,
+          year,
+          look: lookOf(originalLand.kind, year, year),
+          original: originalLand.value === landPrice.value ? null : originalLand.value,
+        };
   rows.push({
     id: "land-price",
     label: "歩道の色（地価）",
     models: "地図と同じ色分け",
     value: landPrice === null ? null : `住宅地の平均 ${number(landPrice.value)}円/m²`,
-    basis:
-      landPrice === null ? null : { ...landPrice, year, look: lookOf(landPrice.kind, year, year) },
+    basis: landBasis,
+    influence: influenceText(landBasis, (value) => `${number(value)}円/m²`),
     note: landPrice === null ? "地価のデータは1983年から（それより前は灰色）" : null,
   });
 
@@ -374,6 +461,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     figures,
     peopleLook: population?.look ?? "stale",
     shops,
+    addedShops,
     shopsLook: sales?.look ?? "stale",
     hallFloors,
     hallLook: spending?.look ?? "stale",
@@ -386,7 +474,13 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
 }
 
 function scaled(basis: Basis | null, factor: number): Basis | null {
-  return basis === null ? null : { ...basis, value: basis.value * factor };
+  return basis === null
+    ? null
+    : {
+        ...basis,
+        value: basis.value * factor,
+        original: basis.original === null ? null : basis.original * factor,
+      };
 }
 
 /** 年齢ごとの人数を、街の中で偏らないように混ぜて並べる（いつも同じ並び）。 */

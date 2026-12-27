@@ -11,10 +11,13 @@ import { formatIndicator } from "./format";
 function IndicatorTable({
   title,
   values,
+  base = {},
   meta,
 }: {
   readonly title: string;
   readonly values: IndicatorValues;
+  /** 主人公の影響で変わった指標の、もとの値（D8） */
+  readonly base?: IndicatorValues;
   readonly meta: ReadonlyMap<string, IndicatorSeries>;
 }) {
   const ids = Object.keys(values).sort();
@@ -32,12 +35,23 @@ function IndicatorTable({
               const value = values[id];
               const series = meta.get(id);
               if (value === undefined) return null;
+              const original = base[id];
               return (
                 <tr key={id}>
                   <th title={series?.note}>{series?.title ?? id}</th>
                   <td>
                     {formatIndicator(value.value, series?.unit ?? "")}{" "}
                     <KindBadge kind={value.kind} />
+                    {original !== undefined && (
+                      <span className="small muted">
+                        <br />
+                        主人公の影響がなければ {formatIndicator(
+                          original.value,
+                          series?.unit ?? "",
+                        )}{" "}
+                        <KindBadge kind={original.kind} />
+                      </span>
+                    )}
                   </td>
                 </tr>
               );
@@ -53,6 +67,7 @@ export function IndicatorsPanel({
   year,
   placeName,
   region,
+  regionBase,
   japan,
   us,
   world,
@@ -61,6 +76,7 @@ export function IndicatorsPanel({
   readonly year: number;
   readonly placeName: string;
   readonly region: IndicatorValues;
+  readonly regionBase: IndicatorValues;
   readonly japan: IndicatorValues;
   readonly us: IndicatorValues;
   readonly world: IndicatorValues;
@@ -69,7 +85,7 @@ export function IndicatorsPanel({
   return (
     <section className="panel">
       <h2>{year}年の指標</h2>
-      <IndicatorTable title={`街（${placeName}）`} values={region} meta={meta} />
+      <IndicatorTable title={`街（${placeName}）`} values={region} base={regionBase} meta={meta} />
       <IndicatorTable title="日本" values={japan} meta={meta} />
       <IndicatorTable title="アメリカ" values={us} meta={meta} />
       <IndicatorTable title="世界" values={world} meta={meta} />

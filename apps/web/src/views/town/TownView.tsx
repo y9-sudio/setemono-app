@@ -1,5 +1,5 @@
 import type { ProtagonistState, SimulationContext, YearRecord } from "@toki/engine";
-import { LAND_PRICE_TABLE_ID, placeSeriesAt } from "@toki/engine";
+import { LAND_PRICE_TABLE_ID, landPriceAt, placeSeriesAt } from "@toki/engine";
 import type { EventCard, IndicatorSeries } from "@toki/schema";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { KindBadge } from "../dashboard/badges";
@@ -33,6 +33,7 @@ function LegendRow({ row, year }: { readonly row: TownRow; readonly year: number
             )}
           </>
         )}
+        {row.influence !== null && <span className="influence"> 主人公の影響 {row.influence}</span>}
         {row.note !== null && <span className="warn"> {row.note}</span>}
       </span>
     </li>
@@ -61,20 +62,29 @@ export function TownView({
   readonly onYear: (year: number) => void;
 }) {
   const homePlace = ctx.initial.homePlace;
-  const town = useMemo(
-    () =>
-      buildTown({
+  const { town, sidewalk } = useMemo(() => {
+    const state = records.find((record) => record.year === year)?.state;
+    const landPrice = landPriceAt(ctx, homePlace, year, state) ?? null;
+    const originalLandPrice =
+      placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, homePlace, year, "growth") ?? null;
+    return {
+      town: buildTown({
         records,
         year,
         homePlace,
         cpi: meta.get("jp.cpi"),
-        landPrice: placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, homePlace, year, "growth") ?? null,
+        landPrice,
+        originalLandPrice,
         protagonist,
       }),
-    [ctx, records, year, homePlace, meta, protagonist],
-  );
-  const sidewalk =
-    town.landPrice === null ? NO_DATA_COLOR : colorOf(town.landPrice.value, town.landPrice.kind);
+      // 色の系統（史実か未来か）は、もとの値の種類で決める
+      sidewalk:
+        landPrice === null || originalLandPrice === null
+          ? NO_DATA_COLOR
+          : colorOf(landPrice.value, originalLandPrice.kind),
+    };
+  }, [ctx, records, year, homePlace, meta, protagonist]);
+  const added = town.addedShops > 0 || town.homes.some((home) => home.added);
 
   const [playing, setPlaying] = useState(false);
   const running = playing && year < lastYear;
@@ -145,7 +155,11 @@ export function TownView({
           ))}
         </p>
         <p className="small muted">
-          建物の色 {looks.map((look) => LOOK_LABELS[look]).join("、")}
+          建物の色{" "}
+          {[
+            ...looks.map((look) => LOOK_LABELS[look]),
+            ...(added ? ["緑：主人公の影響で増えた分"] : []),
+          ].join("、")}
           。置く場所・屋根の色・山・川・木は飾り。
         </p>
       </details>

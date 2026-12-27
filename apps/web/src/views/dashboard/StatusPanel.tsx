@@ -1,4 +1,5 @@
 import {
+  BUSINESS_LABELS_JA,
   EDUCATION_LABELS_JA,
   HOUSING_LABELS_JA,
   householdSize,
@@ -44,7 +45,11 @@ export function StatusPanel({
           {children > 0 && `、子ども${children}人`}（世帯 {householdSize(p.family, year)}人）
         </dd>
         <dt>立場</dt>
-        <dd>{POSITION_LABELS_JA[p.position]}</dd>
+        <dd>
+          {POSITION_LABELS_JA[p.position]}
+          {p.business !== null &&
+            `・${BUSINESS_LABELS_JA[p.business.type]}（${String(p.business.since)}年から）`}
+        </dd>
         <dt>貯金</dt>
         <dd className={p.savings < 0 ? "negative" : ""}>{yen(p.savings)}</dd>
         <dt>住宅資金</dt>

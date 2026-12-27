@@ -4,9 +4,11 @@ import type { HousePurchase } from "@toki/schema";
 import {
   isCompleteAllocation,
   setAllocation,
+  setBusinessMove,
   setEventResponse,
   setHousePurchase,
   setJobApplication,
+  setTownAction,
 } from "./choices";
 
 const allocation = DEFAULT_ALLOCATIONS.working;
@@ -48,6 +50,21 @@ describe("選択の履歴の書き換え", () => {
     expect(choices.find((choice) => choice.year === 2010)).toBeUndefined();
     expect(choices[0]?.jobApplication).toStrictEqual({ firmSize: "small", employment: "regular" });
     expect(setJobApplication(choices, 2008, undefined).map((c) => c.year)).toStrictEqual([2009]);
+  });
+
+  it("街への働きかけと商売の動き（D8）を記録し、前の年を変えると後の年のものは消す", () => {
+    let choices = setTownAction([], 2005, "children");
+    choices = setBusinessMove(choices, 2008, "open_shop");
+    expect(choices).toStrictEqual([
+      { year: 2005, townAction: "children" },
+      { year: 2008, businessMove: "open_shop" },
+    ]);
+    expect(setTownAction(choices, 2005, "elderly")).toStrictEqual([
+      { year: 2005, townAction: "elderly" },
+    ]);
+    expect(setBusinessMove(choices, 2008, undefined)).toStrictEqual([
+      { year: 2005, townAction: "children" },
+    ]);
   });
 
   it("既定に戻すと記録を消し、何もない年は残さない", () => {

@@ -30,6 +30,13 @@ export const BUILDING_PALETTES: Readonly<Record<Look, BuildingPalette>> = {
   },
 };
 
+/** 主人公の影響で増えた住まい・店（D8）。史実・未来・改変世界のどの色とも違う緑 */
+export const INFLUENCE_PALETTE: BuildingPalette = {
+  walls: ["#d8f7e6", "#c4f0d9"],
+  roofs: ["#12b76a", "#0f9d5c"],
+  windows: "#5cc795",
+};
+
 /** 種類のわからない住まいの屋根 */
 export const UNKNOWN_ROOF = "#8f979e";
 

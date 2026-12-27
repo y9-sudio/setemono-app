@@ -4,6 +4,7 @@ import {
   CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
+  InfluenceLimitsSchema,
   InstitutionRuleTableSchema,
   PlaceSeriesTableSchema,
   ProjectionSeriesSchema,
@@ -55,6 +56,10 @@ const spilloverFiles = import.meta.glob<unknown>("../../../../data/spillover/*.j
   eager: true,
   import: "default",
 });
+const influenceFiles = import.meta.glob<unknown>("../../../../data/**/influence_limits.json", {
+  eager: true,
+  import: "default",
+});
 const sourcesFile = import.meta.glob<unknown>("../../../../data/sources.json", {
   eager: true,
   import: "default",
@@ -68,7 +73,7 @@ function sortedValues(files: Record<string, unknown>): unknown[] {
 }
 
 /** データの版（セーブデータと照合する）。データを作り直したら上げる（セーブの再計算の結果が変わりうるため）。 */
-export const DATA_VERSION = "repo-data-p7";
+export const DATA_VERSION = "repo-data-d8";
 
 export function loadWorldData(): WorldData {
   return {
@@ -84,6 +89,7 @@ export function loadWorldData(): WorldData {
       (file) => BranchPointListSchema.parse(file).branchPoints,
     ),
     spilloverRules: sortedValues(spilloverFiles).map((file) => SpilloverRuleSchema.parse(file)),
+    influenceLimits: sortedValues(influenceFiles).map((file) => InfluenceLimitsSchema.parse(file)),
   };
 }
 

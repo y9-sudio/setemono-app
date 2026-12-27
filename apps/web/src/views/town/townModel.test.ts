@@ -1,4 +1,4 @@
-import { LAND_PRICE_TABLE_ID, placeSeriesAt, runSimulation } from "@toki/engine";
+import { LAND_PRICE_TABLE_ID, placeSeriesAt, runSimulation, type YearRecord } from "@toki/engine";
 import type { InitialConditions } from "@toki/schema";
 import { describe, expect, it } from "vitest";
 import { loadWorldData } from "../../data/worldData";
@@ -25,9 +25,14 @@ const initial: InitialConditions = {
 const records = runSimulation({ initial, seed: 1, choices: [] }, WORLD);
 const cpi = WORLD.indicators?.find((series) => series.id === "jp.cpi");
 
-function town(year: number): TownModel {
+function recordOf(year: number): YearRecord {
   const record = records.find((r) => r.year === year);
   if (record === undefined) throw new Error(`${String(year)}年の記録がありません`);
+  return record;
+}
+
+function town(year: number): TownModel {
+  const record = recordOf(year);
   return buildTown({
     records,
     year,
@@ -152,5 +157,58 @@ describe("模型の街（第2段階）", () => {
   it("主人公の家は、生まれる前は置かない", () => {
     expect(town(1970).protagonistHome).toBe("none");
     expect(town(1990).protagonistHome).toBe("here");
+  });
+});
+
+describe("主人公の影響（D8）", () => {
+  /** 記録に、ずれだけを書き足したもの（模型の数え方を確かめるための架空のずれ） */
+  const shifted = (population: number, retail_sales: number): YearRecord[] =>
+    records.map((record) => ({
+      ...record,
+      state: {
+        ...record.state,
+        region: {
+          ...record.state.region,
+          offsets: { ...record.state.region.offsets, population, retail_sales },
+        },
+      },
+    }));
+  const build = (source: readonly YearRecord[], year: number): TownModel =>
+    buildTown({
+      records: source,
+      year,
+      homePlace: initial.homePlace,
+      cpi,
+      landPrice: null,
+      protagonist: recordOf(year).state.protagonist,
+    });
+
+  it("増えた分の住まいと店だけに印を付け、街全体の見た目は変えない", () => {
+    const base = build(records, 2020);
+    const model = build(shifted(10, 60), 2020);
+    expect(model.homes.length).toBeCloseTo(base.homes.length * 1.1, -1);
+    expect(model.homes.filter((home) => home.added)).toHaveLength(
+      model.homes.length - base.homes.length,
+    );
+    expect(model.homesLook).toBe(base.homesLook);
+    // 小売の値は2007年で途切れているが、主人公の影響は表示している年のものをかける
+    expect(model.shops).toBeGreaterThan(base.shops);
+    expect(model.addedShops).toBe(model.shops - base.shops);
+    expect(row(model, "homes")?.influence).toContain("+10.0%");
+    expect(row(model, "homes")?.basis?.kind).toBe("counterfactual");
+    expect(row(base, "homes")?.influence).toBeNull();
+  });
+
+  it("未来の世帯数にも、影響を1回だけかける", () => {
+    const base = householdsAt(records, "jp-28214", 2050)?.value ?? 0;
+    const value = householdsAt(shifted(10, 0), "jp-28214", 2050)?.value ?? 0;
+    expect(value / base).toBeCloseTo(1.1, 4);
+  });
+
+  it("減ったときは、増えた印を付けない", () => {
+    const model = build(shifted(-5, -20), 2020);
+    expect(model.addedShops).toBe(0);
+    expect(model.homes.some((home) => home.added)).toBe(false);
+    expect(row(model, "homes")?.influence).toContain("−5.0%");
   });
 });

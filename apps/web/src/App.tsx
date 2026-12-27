@@ -28,15 +28,18 @@ import {
 } from "./game/session";
 import {
   setAllocation,
+  setBusinessMove,
   setEventResponse,
   setHousePurchase,
   setJobApplication,
+  setTownAction,
 } from "./game/choices";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
 import { IndicatorsPanel } from "./views/dashboard/IndicatorsPanel";
 import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
 import { StatusPanel } from "./views/dashboard/StatusPanel";
+import { InfluencePanel } from "./views/influence/InfluencePanel";
 import { MapView } from "./views/map/MapView";
 import { OverseasNewsPanel } from "./views/news/OverseasNewsPanel";
 import { TownView } from "./views/town/TownView";
@@ -110,6 +113,7 @@ const TABS = {
   life: "主人公",
   money: "お金",
   zoom: "ズームイン",
+  influence: "街への影響",
   timeline: "年表",
   cards: "事実カード",
   news: "海外ニュース",
@@ -271,7 +275,7 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第2段階：街並みビュー）。舞台：兵庫県宝塚市。
+        開発中（第2段階：街並みビューと街への影響）。舞台：兵庫県宝塚市。
         {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
@@ -393,7 +397,7 @@ export function App() {
             year={record.year}
             chosen={choice?.jobApplication}
             result={protagonist.jobApplication}
-            canChoose={canSearchJob}
+            canChoose={choice?.businessMove === undefined}
             onApply={(application) => {
               setChoices(setJobApplication(choices, record.year, application));
             }}
@@ -409,7 +413,7 @@ export function App() {
             state={startState}
             year={record.year}
             chosen={choice?.housePurchase}
-            canChoose={startState.protagonist.home === null}
+            canChoose={startState.protagonist.home === null && choice?.businessMove === undefined}
             suggestedPlace={suggestedPlace}
             onBuy={(purchase) => {
               setChoices(setHousePurchase(choices, record.year, purchase));
@@ -420,6 +424,27 @@ export function App() {
           />
         )}
       </>
+    ),
+    influence: (
+      <InfluencePanel
+        key={record.year}
+        ctx={ctx}
+        start={startState}
+        record={record}
+        records={records}
+        choice={choice}
+        placeName={HOME_PLACE_NAME}
+        onAction={(action) => {
+          setChoices(setTownAction(choices, record.year, action));
+        }}
+        onBusiness={(move) => {
+          const next = setBusinessMove(choices, record.year, move);
+          const result = simulate({ ...session, choices: next });
+          if (result.error !== null) return result.error;
+          setChoices(next);
+          return null;
+        }}
+      />
     ),
     timeline: (
       <YearLogList records={records} cards={CARDS} selectedYear={record.year} onSelect={setYear} />
@@ -441,6 +466,7 @@ export function App() {
         year={record.year}
         placeName={HOME_PLACE_NAME}
         region={record.state.region.indicators}
+        regionBase={record.state.region.base}
         japan={record.state.countries.JP.indicators}
         us={record.state.countries.US.indicators}
         world={record.state.world.indicators}
@@ -611,6 +637,7 @@ export function App() {
             ctx={ctx}
             basemap={BASEMAP}
             year={record.year}
+            state={record.state}
             protagonist={protagonist}
             cards={WORLD.eventCards}
             onEstimateHouse={(place) => {

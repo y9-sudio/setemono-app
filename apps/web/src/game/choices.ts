@@ -2,9 +2,11 @@ import {
   ALLOCATION_TOTAL,
   LIFE_CATEGORIES,
   type Allocation,
+  type BusinessMove,
   type CategoryShares,
   type HousePurchase,
   type JobApplication,
+  type TownAction,
   type TurnChoice,
 } from "@toki/schema";
 
@@ -14,7 +16,7 @@ import {
  * ある年の選択を変えると、その後の年に起きる節目が変わりうる。起きなくなった節目への回答が
  * 残るとエンジンが例外にするので、変えた年より後の節目への回答は消す（配分は残す）。
  * ズームインの決定（住宅購入・就職の応募）も、前の年が変わると貯金や段階が変わって選べなくなりうるので、
- * 変えた年より後のものは消す（P5）。
+ * 変えた年より後のものは消す（P5）。街への働きかけと商売の動き（D8）も、立場や貯金が変わりうるので同じ。
  */
 
 function normalize(choices: readonly TurnChoice[]): TurnChoice[] {
@@ -24,7 +26,9 @@ function normalize(choices: readonly TurnChoice[]): TurnChoice[] {
         choice.allocation !== undefined ||
         (choice.eventResponses ?? []).length > 0 ||
         choice.housePurchase !== undefined ||
-        choice.jobApplication !== undefined,
+        choice.jobApplication !== undefined ||
+        choice.townAction !== undefined ||
+        choice.businessMove !== undefined,
     )
     .toSorted((a, b) => a.year - b.year);
 }
@@ -36,6 +40,8 @@ function dropLaterResponses(choices: readonly TurnChoice[], year: number): TurnC
       eventResponses: _responses,
       housePurchase: _house,
       jobApplication: _job,
+      townAction: _action,
+      businessMove: _move,
       ...rest
     } = choice;
     return rest;
@@ -113,5 +119,29 @@ export function setJobApplication(
   return update(choices, year, (current) => {
     const { jobApplication: _old, ...rest } = current;
     return application === undefined ? rest : { ...rest, jobApplication: application };
+  });
+}
+
+/** その年からの街への働きかけを記録する（undefined なら取り消して、前の年からの働きかけを続ける）。 */
+export function setTownAction(
+  choices: readonly TurnChoice[],
+  year: number,
+  action: TownAction | undefined,
+): TurnChoice[] {
+  return update(choices, year, (current) => {
+    const { townAction: _old, ...rest } = current;
+    return action === undefined ? rest : { ...rest, townAction: action };
+  });
+}
+
+/** その年の商売の動きを記録する（undefined なら取り消す）。 */
+export function setBusinessMove(
+  choices: readonly TurnChoice[],
+  year: number,
+  move: BusinessMove | undefined,
+): TurnChoice[] {
+  return update(choices, year, (current) => {
+    const { businessMove: _old, ...rest } = current;
+    return move === undefined ? rest : { ...rest, businessMove: move };
   });
 }
