@@ -20,7 +20,7 @@ const initial: InitialConditions = {
   birthYear: 1980,
   homePlace: "JP-28214",
   startYear: 1960,
-  endYear: 2060,
+  endYear: 2100,
 };
 const records = runSimulation({ initial, seed: 1, choices: [] }, WORLD);
 const cpi = WORLD.indicators?.find((series) => series.id === "jp.cpi");
@@ -44,7 +44,6 @@ function town(year: number): TownModel {
         LAND_PRICE_TABLE_ID,
         initial.homePlace,
         year,
-        "growth",
       ) ?? null,
     protagonist: record.state.protagonist,
   });

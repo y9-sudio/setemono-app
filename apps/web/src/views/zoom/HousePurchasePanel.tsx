@@ -50,7 +50,7 @@ function placesOf(ctx: SimulationContext, year: number): Place[] {
   const table = placeTableById(ctx, LAND_PRICE_TABLE_ID);
   if (table === undefined) return [];
   return Object.entries(table.places)
-    .filter(([code]) => placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year, "growth") !== undefined)
+    .filter(([code]) => placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year) !== undefined)
     .map(([code, entry]) => ({ code, name: entry.name, parent: entry.parent }))
     .toSorted((a, b) => a.code.localeCompare(b.code));
 }
@@ -453,7 +453,7 @@ export function HousePurchasePanel({
             setCompareYear(Number(e.target.value));
           }}
         >
-          {Array.from({ length: 2060 - 1988 + 1 }, (_, i) => 1988 + i).map((y) => (
+          {Array.from({ length: ctx.initial.endYear - 1988 + 1 }, (_, i) => 1988 + i).map((y) => (
             <option key={y} value={y}>
               {y}
             </option>

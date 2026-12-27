@@ -1,6 +1,7 @@
 import type { DataKind, IndicatorSeries, PlaceSeriesTable, SeriesPoint } from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
+import { worldTrackOf } from "../scenario/track";
 import { LIFE_PARAMS } from "./params";
 
 /**
@@ -105,8 +106,46 @@ export function placeTableById(ctx: SimulationContext, id: string): PlaceSeriesT
   return index.get(id);
 }
 
+/** その年の消費者物価指数。未来はシナリオ（改変世界モードでは改変した計算）の値。 */
+function cpiInYear(ctx: SimulationContext, year: number): IndicatorValue | undefined {
+  const { cpi } = LIFE_INDICATORS;
+  return worldTrackOf(ctx).layers.get(year)?.JP[cpi] ?? indicatorAt(ctx, cpi, year, "growth");
+}
+
 /**
- * 場所ごとの時系列の表の、ある場所・ある年の値。データの最後の年より後は indicatorAt と同じ決まりで延ばす。
+ * 場所ごとの値段（地価・建築単価）の、データの最後の年より後の値（種類は scenario。2026-12-27 承認）。
+ * 直近 trendYears 年の平均の伸びを priceTrendFadeYears 年かけて弱め、その分を物価上昇率に置きかえる。
+ * その後は物価と同じ率で動く。直近の急な値上がりや値下がりが、何十年も続くことはないと考えるため（ルール5）。
+ */
+function extendPrice(
+  ctx: SimulationContext,
+  points: readonly SeriesPoint[],
+  year: number,
+): IndicatorValue | undefined {
+  const facts = factPoints(points);
+  const last = facts.at(-1);
+  if (last === undefined || year <= last.year) return undefined;
+  const { trendYears, priceTrendFadeYears } = LIFE_PARAMS.scenario;
+  const first = facts.find((point) => point.year >= last.year - trendYears);
+  if (first === undefined || first.year === last.year) return undefined;
+  if (first.value <= 0 || last.value <= 0) return undefined;
+  const trend = Math.log(last.value / first.value) / (last.year - first.year);
+  let growth = 0;
+  let kind: DataKind = "scenario";
+  let before = cpiInYear(ctx, last.year);
+  for (let y = last.year + 1; y <= year; y += 1) {
+    const now = cpiInYear(ctx, y);
+    if (before === undefined || now === undefined) return undefined;
+    const weight = Math.max(0, 1 - (y - last.year) / priceTrendFadeYears);
+    growth += weight * trend + (1 - weight) * Math.log(now.value / before.value);
+    if (now.kind === "counterfactual") kind = "counterfactual";
+    before = now;
+  }
+  return { value: last.value * Math.exp(growth), kind };
+}
+
+/**
+ * 場所ごとの時系列の表の、ある場所・ある年の値。データの最後の年より後は extendPrice の決まりで延ばす。
  * 表や場所がない、データの最初の年より前、途中の欠けの年は undefined（推測しない）。
  */
 export function placeSeriesAt(
@@ -114,13 +153,12 @@ export function placeSeriesAt(
   tableId: string,
   place: string,
   year: number,
-  method: ExtendMethod,
 ): IndicatorValue | undefined {
   const entry = placeTableById(ctx, tableId)?.places[place];
   if (entry === undefined) return undefined;
   const point = entry.points.find((candidate) => candidate.year === year);
   if (point !== undefined) return { value: point.value, kind: point.kind };
-  return extendPoints(entry.points, year, method);
+  return extendPrice(ctx, entry.points, year);
 }
 
 /** 指標の画面用の名前（データにある title）。 */

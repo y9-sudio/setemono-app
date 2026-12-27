@@ -44,7 +44,7 @@ const initial: InitialConditions = {
   birthYear: 1960,
   homePlace: "JP-28214",
   startYear: 1960,
-  endYear: 2060,
+  endYear: 2100,
 };
 const ctx: SimulationContext = { initial, seed: 1, data, lifeEventRules: [] };
 

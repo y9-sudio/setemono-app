@@ -28,7 +28,7 @@ const ctx: SimulationContext = {
     birthYear: 1980,
     homePlace: "JP-28214",
     startYear: 1960,
-    endYear: 2060,
+    endYear: 2100,
   },
   seed: 1,
   data: WORLD,

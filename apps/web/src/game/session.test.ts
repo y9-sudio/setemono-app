@@ -18,7 +18,7 @@ const initial: InitialConditions = {
   birthYear: 1980,
   homePlace: "JP-28214",
   startYear: 1960,
-  endYear: 2060,
+  endYear: 2100,
 };
 const allocation = {
   time: { housing: 10, learning: 20, work: 40, family: 10, finance: 5, health: 10, community: 5 },

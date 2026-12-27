@@ -262,6 +262,156 @@
         "year": 2070,
         "value": 38.705,
         "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 38.761,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2072,
+        "value": 38.838,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2073,
+        "value": 38.938,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2074,
+        "value": 39.033,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 39.14,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2076,
+        "value": 39.258,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2077,
+        "value": 39.368,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2078,
+        "value": 39.494,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2079,
+        "value": 39.612,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 39.752,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2081,
+        "value": 39.881,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2082,
+        "value": 39.977,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2083,
+        "value": 40.058,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2084,
+        "value": 40.095,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 40.099,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2086,
+        "value": 40.115,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2087,
+        "value": 40.084,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2088,
+        "value": 40.018,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2089,
+        "value": 39.971,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 39.934,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2091,
+        "value": 39.9,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2092,
+        "value": 39.873,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2093,
+        "value": 39.856,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2094,
+        "value": 39.85,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 39.854,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2096,
+        "value": 39.865,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2097,
+        "value": 39.883,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2098,
+        "value": 39.906,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2099,
+        "value": 39.932,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 39.96,
+        "kind": "extrapolation"
       }
     ],
     "sources": [
@@ -269,8 +419,13 @@
         "sourceId": "jp-ipss-population-projection-2023",
         "accessedOn": "2026-12-26",
         "locator": "表1-1 総数，年齢3区分別総人口及び年齢構造係数：出生中位・死亡中位推計"
+      },
+      {
+        "sourceId": "jp-ipss-population-projection-2023",
+        "accessedOn": "2026-12-27",
+        "locator": "参考表1-1 総数，年齢3区分別総人口及び年齢構造係数：出生中位・死亡中位推計（長期参考推計、2071〜2100年）"
       }
     ],
-    "note": "国立社会保障・人口問題研究所の令和5年推計（出生中位・死亡中位）。各年10月1日現在、外国人を含む総人口。2021年以降が推計（2020年は国勢調査の実績で、ここには入れない）。割合は表の人口（千人）から計算した。"
+    "note": "国立社会保障・人口問題研究所の令和5年推計（出生中位・死亡中位）。各年10月1日現在、外国人を含む総人口。2021年以降が推計（2020年は国勢調査の実績で、ここには入れない）。2071年以降は、仮定を2070年の値で一定にして延ばした長期参考推計（extrapolation）。割合は表の人口（千人）から計算した。"
   }
 }

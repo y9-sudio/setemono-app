@@ -14,11 +14,12 @@ export interface YearAllocation {
   readonly source: AllocationSource;
 }
 
-/** 段階ごとの既定の配分。配分しない段階（生まれる前・子ども）は null。 */
+/** 段階ごとの既定の配分。配分しない段階（生まれる前・子ども・亡くなった後）は null。 */
 export function defaultAllocation(stage: LifeStage): Allocation | null {
   switch (stage) {
     case "unborn":
     case "child":
+    case "deceased":
       return null;
     case "high_school":
     case "university":
@@ -44,6 +45,16 @@ export function takeYearTurn(
   course: LifeCourse,
   ctx: SimulationContext,
 ): YearAllocation {
+  if (course.stage === "deceased") {
+    // 配分は、前の年の選択を変えて寿命が延びたり縮んだりしても残しておけるように、使わないだけにする
+    const { year: _year, allocation: _allocation, ...decisions } = choice ?? { year };
+    if (Object.values(decisions).some((value) => value !== undefined)) {
+      throw new SimulationInputError(
+        `主人公は${state.protagonist.deathYear}年に亡くなっているので、${year}年の選択はできません`,
+      );
+    }
+    return { allocation: null, source: "none" };
+  }
   const allocation = choice?.allocation;
   const age = year - state.protagonist.birthYear;
   if (allocation !== undefined && age < LIFE_PARAMS.stages.allocationAge) {

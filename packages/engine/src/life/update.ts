@@ -588,6 +588,27 @@ function updatePensionRecord(
   };
 }
 
+/**
+ * 亡くなった次の年からの主人公。立場・商売・働きかけは終わり、街のずれは史実（推計）に少しずつ戻る
+ * （region/influence.ts）。家族・住まい・残したお金は、人生のまとめのためにそのまま残す。
+ */
+function afterDeath(prev: ProtagonistState): ProtagonistState {
+  return {
+    ...prev,
+    age: null,
+    stage: "deceased",
+    allocation: null,
+    position: "resident",
+    mayorSince: null,
+    business: null,
+    townAction: "none",
+    job: null,
+    jobApplication: null,
+    incomeRecord: null,
+    money: null,
+  };
+}
+
 /** その年のズームインで決めたこと（選択の履歴から）。 */
 export interface ZoomInChoices {
   readonly housePurchase?: HousePurchase;
@@ -612,6 +633,9 @@ export function updateProtagonist(
   const prev = state.protagonist;
   if (course.stage === "unborn") {
     return { ...state, protagonist: { ...prev, allocation: null } };
+  }
+  if (course.stage === "deceased") {
+    return { ...state, protagonist: afterDeath(prev) };
   }
 
   // 就職のズームイン：失業したら勤め先はなくなり、応募して採用されたらその年から新しい勤め先
@@ -704,6 +728,7 @@ export function updateProtagonist(
     ...prev,
     allocation,
     age: course.age,
+    deathYear: firedEvent(events, LIFE_EVENT_IDS.death) === undefined ? null : year,
     stage: course.stage,
     path: course.path,
     education: course.education,

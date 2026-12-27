@@ -2,6 +2,7 @@ import type { Allocation, LifeCategory } from "@toki/schema";
 import type { LifeEventRule } from "../core/context";
 import type { GameState } from "../core/state";
 import { indicatorAt, LIFE_INDICATORS } from "./economy";
+import { deathProbability } from "./mortality";
 import { LIFE_PARAMS } from "./params";
 
 /**
@@ -20,6 +21,7 @@ export const LIFE_EVENT_IDS = {
   councilElection: "life-council-election",
   mayorElection: "life-mayor-election",
   mayorReelection: "life-mayor-reelection",
+  death: "life-death",
 } as const;
 
 export const LIFE_EVENT_LABELS_JA: Readonly<
@@ -58,6 +60,7 @@ export const LIFE_EVENT_LABELS_JA: Readonly<
     title: "市長の任期が終わる",
     options: { run: "もう一度立候補する", retire: "市長をやめる" },
   },
+  [LIFE_EVENT_IDS.death]: { title: "この年の終わりに、人生の幕を閉じる", options: {} },
 };
 
 function ageIn(state: GameState, year: number): number {
@@ -224,6 +227,21 @@ const mayorReelection: LifeEventRule = {
   defaultOption: () => "run",
 };
 
+/** 寿命：65歳から、その年・その年齢の実際の死亡率をもとに判定する（mortality.ts）。選択肢はない。 */
+const death: LifeEventRule = {
+  id: LIFE_EVENT_IDS.death,
+  probability: deathProbability,
+};
+
+/** 亡くなった後は、どの節目も起きない。 */
+function whileAlive(rule: LifeEventRule): LifeEventRule {
+  return {
+    ...rule,
+    probability: (state, year, ctx) =>
+      state.protagonist.deathYear === null ? rule.probability(state, year, ctx) : 0,
+  };
+}
+
 /** 人生モデルの節目の規則（標準）。 */
 export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
   careerPath,
@@ -235,7 +253,8 @@ export const LIFE_EVENT_RULES: readonly LifeEventRule[] = [
   councilElection,
   mayorElection,
   mayorReelection,
-];
+  death,
+].map(whileAlive);
 
 /** 大学に合格する確率（学力から。ゲームの決まり）。 */
 export function universityPassProbability(study: number): number {

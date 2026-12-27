@@ -40,6 +40,7 @@ import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
 import { StatusPanel } from "./views/dashboard/StatusPanel";
 import { InfluencePanel } from "./views/influence/InfluencePanel";
+import { LifeSummaryPanel } from "./views/summary/LifeSummaryPanel";
 import { MapView } from "./views/map/MapView";
 import { OverseasNewsPanel } from "./views/news/OverseasNewsPanel";
 import { TownView } from "./views/town/TownView";
@@ -275,7 +276,7 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第2段階：街並みビューと街への影響）。舞台：兵庫県宝塚市。
+        開発中（第3段階：2100年までの延長）。舞台：兵庫県宝塚市。
         {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
@@ -356,6 +357,15 @@ export function App() {
     life: (
       <>
         <StatusPanel protagonist={protagonist} year={record.year} />
+        {protagonist.deathYear !== null && (
+          <LifeSummaryPanel
+            ctx={ctx}
+            records={records}
+            year={record.year}
+            placeName={HOME_PLACE_NAME}
+            onYear={setYear}
+          />
+        )}
         <EventPanel
           events={record.log.events}
           cards={CARDS}
@@ -594,6 +604,8 @@ export function App() {
         </button>
         <strong>
           {record.year}年{protagonist.age !== null && `（主人公 ${String(protagonist.age)}歳）`}
+          {protagonist.stage === "deceased" &&
+            `（主人公が亡くなって${String(record.year - (protagonist.deathYear ?? record.year))}年）`}
         </strong>
         <input
           type="range"

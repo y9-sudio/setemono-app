@@ -65,8 +65,7 @@ export function TownView({
   const { town, sidewalk } = useMemo(() => {
     const state = records.find((record) => record.year === year)?.state;
     const landPrice = landPriceAt(ctx, homePlace, year, state) ?? null;
-    const originalLandPrice =
-      placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, homePlace, year, "growth") ?? null;
+    const originalLandPrice = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, homePlace, year) ?? null;
     return {
       town: buildTown({
         records,

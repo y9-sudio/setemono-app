@@ -60,7 +60,7 @@ export function landPriceAt(
   year: number,
   state?: GameState,
 ): IndicatorValue | undefined {
-  const price = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, place, year, "growth");
+  const price = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, place, year);
   if (price === undefined || state === undefined || place !== state.region.place) return price;
   return shiftByPercent(price, offsetsInYear(ctx, state, year)?.land_price ?? 0);
 }
@@ -77,7 +77,7 @@ export function housePrice(
   const buildingTable = placeTableById(ctx, buildingId);
   const prefecture = prefectureOf(purchase.place);
   const landPerM2 = landPriceAt(ctx, purchase.place, year, state);
-  const buildingPerM2 = placeSeriesAt(ctx, buildingId, prefecture, year, "growth");
+  const buildingPerM2 = placeSeriesAt(ctx, buildingId, prefecture, year);
   const missing = [
     ...(landPerM2 === undefined ? [`${LAND_PRICE_TABLE_ID}:${purchase.place}`] : []),
     ...(buildingPerM2 === undefined ? [`${buildingId}:${prefecture}`] : []),

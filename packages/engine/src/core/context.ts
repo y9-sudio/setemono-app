@@ -6,6 +6,7 @@ import type {
   InfluenceLimits,
   InitialConditions,
   InstitutionRuleTable,
+  MortalityTable,
   PlaceSeriesTable,
   ProjectionSeries,
   ScenarioDefinition,
@@ -51,6 +52,8 @@ export interface WorldData {
   readonly spilloverRules?: readonly SpilloverRule[];
   /** 主人公が街を動かせる範囲の上限（D8）。舞台のデータがなければ、街は動かない */
   readonly influenceLimits?: readonly InfluenceLimits[];
+  /** 年齢別の死亡率（主人公の寿命の判定）。省略時は寿命の判定をしない */
+  readonly mortality?: readonly MortalityTable[];
 }
 
 /** 1回のシミュレーションを通して変わらない条件。 */

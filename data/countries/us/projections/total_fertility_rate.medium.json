@@ -246,6 +246,156 @@
         "year": 2070,
         "value": 1.6434,
         "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 1.6415,
+        "kind": "projection"
+      },
+      {
+        "year": 2072,
+        "value": 1.642,
+        "kind": "projection"
+      },
+      {
+        "year": 2073,
+        "value": 1.6399,
+        "kind": "projection"
+      },
+      {
+        "year": 2074,
+        "value": 1.641,
+        "kind": "projection"
+      },
+      {
+        "year": 2075,
+        "value": 1.642,
+        "kind": "projection"
+      },
+      {
+        "year": 2076,
+        "value": 1.6427,
+        "kind": "projection"
+      },
+      {
+        "year": 2077,
+        "value": 1.6444,
+        "kind": "projection"
+      },
+      {
+        "year": 2078,
+        "value": 1.646,
+        "kind": "projection"
+      },
+      {
+        "year": 2079,
+        "value": 1.6456,
+        "kind": "projection"
+      },
+      {
+        "year": 2080,
+        "value": 1.6452,
+        "kind": "projection"
+      },
+      {
+        "year": 2081,
+        "value": 1.6447,
+        "kind": "projection"
+      },
+      {
+        "year": 2082,
+        "value": 1.6446,
+        "kind": "projection"
+      },
+      {
+        "year": 2083,
+        "value": 1.6448,
+        "kind": "projection"
+      },
+      {
+        "year": 2084,
+        "value": 1.6449,
+        "kind": "projection"
+      },
+      {
+        "year": 2085,
+        "value": 1.6459,
+        "kind": "projection"
+      },
+      {
+        "year": 2086,
+        "value": 1.647,
+        "kind": "projection"
+      },
+      {
+        "year": 2087,
+        "value": 1.6469,
+        "kind": "projection"
+      },
+      {
+        "year": 2088,
+        "value": 1.6472,
+        "kind": "projection"
+      },
+      {
+        "year": 2089,
+        "value": 1.6491,
+        "kind": "projection"
+      },
+      {
+        "year": 2090,
+        "value": 1.6503,
+        "kind": "projection"
+      },
+      {
+        "year": 2091,
+        "value": 1.6486,
+        "kind": "projection"
+      },
+      {
+        "year": 2092,
+        "value": 1.6499,
+        "kind": "projection"
+      },
+      {
+        "year": 2093,
+        "value": 1.6492,
+        "kind": "projection"
+      },
+      {
+        "year": 2094,
+        "value": 1.6488,
+        "kind": "projection"
+      },
+      {
+        "year": 2095,
+        "value": 1.6499,
+        "kind": "projection"
+      },
+      {
+        "year": 2096,
+        "value": 1.6492,
+        "kind": "projection"
+      },
+      {
+        "year": 2097,
+        "value": 1.651,
+        "kind": "projection"
+      },
+      {
+        "year": 2098,
+        "value": 1.6487,
+        "kind": "projection"
+      },
+      {
+        "year": 2099,
+        "value": 1.6494,
+        "kind": "projection"
+      },
+      {
+        "year": 2100,
+        "value": 1.6469,
+        "kind": "projection"
       }
     ],
     "sources": [

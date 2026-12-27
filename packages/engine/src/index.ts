@@ -127,6 +127,15 @@ export {
   type AllocationSource,
   type YearAllocation,
 } from "./life/turn";
+export {
+  deathProbability,
+  healthMortalityFactor,
+  mortalityRate,
+  mortalityTableOf,
+  survivalComparison,
+  typicalHealth,
+  type SurvivalComparison,
+} from "./life/mortality";
 export { nextBusinessMove, quoteBusinessMove, type BusinessQuote } from "./life/business";
 export {
   BUSINESS_LABELS_JA,

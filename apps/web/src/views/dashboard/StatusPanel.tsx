@@ -27,6 +27,13 @@ export function StatusPanel({
   readonly year: number;
 }) {
   const p = protagonist;
+  if (p.deathYear !== null && p.age === null) {
+    return (
+      <p className="panel">
+        主人公は{p.deathYear}年に亡くなりました。街と世界は、このあとも続きます。
+      </p>
+    );
+  }
   if (p.age === null) return <p>まだ生まれていません。</p>;
   const children = p.family.childBirthYears.length;
   return (

@@ -70,6 +70,7 @@ export function createUnbornProtagonist(birthYear: number): ProtagonistState {
     birthYear,
     allocation: null,
     age: null,
+    deathYear: null,
     stage: "unborn",
     path: "undecided",
     education: "none",

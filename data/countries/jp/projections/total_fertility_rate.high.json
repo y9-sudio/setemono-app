@@ -261,6 +261,156 @@
         "year": 2070,
         "value": 1.6362,
         "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2072,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2073,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2074,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2076,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2077,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2078,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2079,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2081,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2082,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2083,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2084,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2086,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2087,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2088,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2089,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2091,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2092,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2093,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2094,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2096,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2097,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2098,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2099,
+        "value": 1.6362,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 1.6362,
+        "kind": "extrapolation"
       }
     ],
     "sources": [
@@ -270,6 +420,6 @@
         "locator": "表1 合計特殊出生率の推移：出生中位・高位・低位（死亡中位）推計"
       }
     ],
-    "note": "国立社会保障・人口問題研究所の令和5年推計（出生高位・死亡中位）。日本における外国人女性の出生を含む率。"
+    "note": "国立社会保障・人口問題研究所の令和5年推計（出生高位・死亡中位）。日本における外国人女性の出生を含む率。2071年以降は、長期参考推計の仮定のとおり2070年の値で一定（extrapolation）。"
   }
 }

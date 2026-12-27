@@ -187,7 +187,11 @@ export function InfluencePanel({
           街への働きかけ <GameRuleBadge />
         </h2>
         {!canAct ? (
-          <p className="small muted">働きかけられるのは15歳からです。</p>
+          <p className="small muted">
+            {now.stage === "deceased"
+              ? `主人公は${String(now.deathYear)}年に亡くなったので、もう働きかけられません。ずれは少しずつ史実・推計に戻ります。`
+              : "働きかけられるのは15歳からです。"}
+          </p>
         ) : (
           <>
             <p className="small">

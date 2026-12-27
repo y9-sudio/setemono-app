@@ -31,7 +31,7 @@ function initial(overrides: Partial<InitialConditions> = {}): InitialConditions 
     birthYear: 1980,
     homePlace: "JP-28214",
     startYear: 1960,
-    endYear: 2060,
+    endYear: 2100,
     ...overrides,
   };
 }
@@ -118,7 +118,7 @@ describe("史実モード：過去は史実のまま、未来は推計とシナ�
   it("未来の失業率・物価・金利は、ありえない範囲に出ない（ルール5）", () => {
     for (const scenario of ["optimistic", "standard", "pessimistic"] as const) {
       const t = track({ futureScenario: scenario });
-      for (let year = 2026; year <= 2060; year += 1) {
+      for (let year = 2026; year <= 2100; year += 1) {
         const unemployment = jp(t, year, "jp.unemployment_rate")?.value ?? Number.NaN;
         expect(unemployment).toBeGreaterThanOrEqual(RATE_LIMITS.unemployment.min);
         expect(unemployment).toBeLessThanOrEqual(RATE_LIMITS.unemployment.max);
@@ -212,7 +212,7 @@ describe("改変世界モード", () => {
     const inflation = (t: ReturnType<typeof track>, year: number) =>
       100 * Math.log((jp(t, year, "jp.cpi")?.value ?? 0) / (jp(t, year - 1, "jp.cpi")?.value ?? 1));
     expect(inflation(oil, 1974)).toBeLessThan(inflation(standard, 1974) - 5);
-    for (let year = 1974; year <= 2060; year += 1) {
+    for (let year = 1974; year <= 2100; year += 1) {
       expect(Math.abs(inflation(oil, year)), String(year)).toBeLessThan(25);
       const unemployment = jp(oil, year, "jp.unemployment_rate")?.value ?? Number.NaN;
       expect(unemployment).toBeLessThanOrEqual(RATE_LIMITS.unemployment.max);
@@ -228,11 +228,11 @@ describe("改変世界モード", () => {
     expect(jp(edited, 1991, "jp.basic_discount_rate")?.kind).toBe("counterfactual");
   });
 
-  it("どの分岐点も、2060年まで計算できる", () => {
+  it("どの分岐点も、2100年まで計算できる", () => {
     for (const point of data.branchPoints ?? []) {
       const t = counterfactual({ branchPoints: [{ id: point.id, strength: 1 }] });
       expect(t.branchYear, point.id).toBe(point.year);
-      expect(Number.isFinite(jp(t, 2060, "jp.real_gdp")?.value), point.id).toBe(true);
+      expect(Number.isFinite(jp(t, 2100, "jp.real_gdp")?.value), point.id).toBe(true);
     }
   });
 });
