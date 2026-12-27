@@ -78,7 +78,7 @@ function sortedValues(files: Record<string, unknown>): unknown[] {
 }
 
 /** データの版（セーブデータと照合する）。データを作り直したら上げる（セーブの再計算の結果が変わりうるため）。 */
-export const DATA_VERSION = "repo-data-2100";
+export const DATA_VERSION = "repo-data-1920-2100";
 
 export function loadWorldData(): WorldData {
   return {

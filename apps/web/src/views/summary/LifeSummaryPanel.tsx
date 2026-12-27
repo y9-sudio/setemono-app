@@ -11,7 +11,7 @@ import { lifetimeComparisons, milestones } from "./lifeSummary";
 /** 物価の実績がある最後の年 */
 const PRICE_BASE_YEAR = 2025;
 
-/** 人生のまとめ（P10）：亡くなった年から先の年に出す。街と世界は、このあとも最後の年まで見られる。 */
+/** 人生のまとめ（P10）：亡くなった年から先の年と、最後の年まで生きた人の最後の年に出す（P11）。街と世界は、このあとも最後の年まで見られる。 */
 export function LifeSummaryPanel({
   ctx,
   records,
@@ -26,7 +26,8 @@ export function LifeSummaryPanel({
   readonly onYear: (year: number) => void;
 }) {
   const deathYear = records.at(-1)?.state.protagonist.deathYear ?? null;
-  const last = records.find((record) => record.year === deathYear);
+  const living = deathYear === null;
+  const last = living ? records.at(-1) : records.find((record) => record.year === deathYear);
   const current = records.find((record) => record.year === year);
   const finalYear = records.at(-1)?.year;
   if (last === undefined || current === undefined || finalYear === undefined) return null;
@@ -46,7 +47,7 @@ export function LifeSummaryPanel({
   return (
     <section className="panel life-summary">
       <h2>
-        人生のまとめ（{birthYear}〜{last.year}年、{age}歳）
+        {living ? "ここまでの人生のまとめ" : "人生のまとめ"}（{birthYear}〜{last.year}年、{age}歳）
       </h2>
       <div className="options">
         <button
@@ -79,7 +80,7 @@ export function LifeSummaryPanel({
           </tr>
         </thead>
         <tbody>
-          {survival !== undefined && (
+          {!living && survival !== undefined && (
             <tr>
               <th>寿命</th>
               <td>{age}歳</td>
@@ -133,7 +134,8 @@ export function LifeSummaryPanel({
             `${placeName}は、史実（未来は推計）のままでした。`
           ) : (
             <>
-              ずれ度は{peak.year}年の{peak.state.region.deviation.toFixed(1)}点が最大。亡くなった
+              ずれ度は{peak.year}年の{peak.state.region.deviation.toFixed(1)}点が最大。
+              {living ? "最後の" : "亡くなった"}
               {last.year}年は{last.state.region.deviation.toFixed(1)}点
               {year > last.year &&
                 `、${String(year)}年は${current.state.region.deviation.toFixed(1)}点（少しずつ史実・推計に戻る）`}

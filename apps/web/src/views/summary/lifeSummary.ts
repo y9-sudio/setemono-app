@@ -1,8 +1,9 @@
 import {
   BUSINESS_LABELS_JA,
-  EDUCATION_LABELS_JA,
+  educationLabelFor,
   LIFE_EVENT_IDS,
   POSITION_LABELS_JA,
+  schoolNamesIn,
   type MajorityComparison,
   type ProtagonistState,
   type YearRecord,
@@ -21,10 +22,12 @@ export interface Milestone {
 function changes(before: ProtagonistState | undefined, now: ProtagonistState): string[] {
   const out: string[] = [];
   if (before?.stage !== now.stage) {
-    if (now.stage === "university") out.push("大学に入る");
+    if (now.stage === "university" && now.age !== null) {
+      out.push(`${schoolNamesIn(now.birthYear + now.age).higher}に入る`);
+    }
     if (now.stage === "working" && before?.stage === "unemployed") out.push("仕事に戻る");
     else if (now.stage === "working")
-      out.push(`働き始める（${EDUCATION_LABELS_JA[now.education]}）`);
+      out.push(`働き始める（${educationLabelFor(now.education, now.birthYear)}）`);
     if (now.stage === "unemployed") out.push("仕事を失う");
     if (now.stage === "retired") out.push("引退する");
   }
@@ -93,6 +96,12 @@ export interface LifetimeComparison {
   readonly kind: DataKind;
 }
 
+/** 進学した人の割合。年ごとの進学率がない時代は、同じ年代に生まれた人の学歴の割合（P11）。 */
+function shareText({ basis, majority }: MajorityComparison): string {
+  const label = basis.startsWith("その年の") ? "同じ年の進学率" : "同じ年代に生まれた人の割合";
+  return `${label} ${majority.toFixed(1)}%`;
+}
+
 /** 毎年の「多数派との比較」を、一生ぶんにまとめる。 */
 export function lifetimeComparisons(records: readonly YearRecord[]): LifetimeComparison[] {
   const all = records.flatMap((record) => record.log.comparisons);
@@ -100,12 +109,21 @@ export function lifetimeComparisons(records: readonly YearRecord[]): LifetimeCom
     all.filter((comparison) => comparison.metric.startsWith(prefix));
   const out: LifetimeComparison[] = [];
 
+  const atFifteen = of("15歳で進学")[0];
+  if (atFifteen !== undefined) {
+    out.push({
+      metric: "15歳で進学したか",
+      protagonist: atFifteen.protagonist === 100 ? "はい" : "いいえ",
+      majority: shareText(atFifteen),
+      kind: atFifteen.majorityKind,
+    });
+  }
   const university = of("大学進学")[0];
   if (university !== undefined) {
     out.push({
       metric: "大学に進んだか",
       protagonist: university.protagonist === 100 ? "はい" : "いいえ",
-      majority: `同じ年の進学率 ${university.majority.toFixed(1)}%`,
+      majority: shareText(university),
       kind: university.majorityKind,
     });
   }

@@ -1,6 +1,7 @@
 import {
   createInitialState,
   ENGINE_VERSION,
+  playFromYearOf,
   runSimulation,
   type GameState,
   type SimulationContext,
@@ -34,7 +35,9 @@ import {
   setJobApplication,
   setTownAction,
 } from "./game/choices";
+import { firstShownYear, startOptions, withBirthYear } from "./game/start";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
+import { EraNotice, LockedNotice } from "./views/dashboard/EraNotice";
 import { IndicatorsPanel } from "./views/dashboard/IndicatorsPanel";
 import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
@@ -82,11 +85,6 @@ function initialConditions(birthYear: number): InitialConditions {
 
 const CURRENT_ID = "current";
 
-/** 最初に表示する年（資源を配分できる15歳の年）。 */
-function firstPlayableYear(birthYear: number): number {
-  return birthYear + 15;
-}
-
 type Simulated =
   | { readonly records: YearRecord[]; readonly error: null }
   | { readonly records: null; readonly error: string };
@@ -133,10 +131,12 @@ export function App() {
   });
   const { initial, seed, choices } = session;
   const birthYear = initial.birthYear;
+  const playFromYear = playFromYearOf(initial);
+  const starts = startOptions(birthYear);
   const setChoices = (next: Session["choices"]) => {
     setSession({ ...session, choices: next });
   };
-  const [year, setYear] = useState(firstPlayableYear(DEFAULT_BIRTH_YEAR));
+  const [year, setYear] = useState(firstShownYear(initialConditions(DEFAULT_BIRTH_YEAR)));
   const [tab, setTab] = useState<TabId>("life");
   const [view, setView] = useState<"play" | "compare">("play");
   const [scene, setScene] = useState<"map" | "town">("map");
@@ -184,14 +184,10 @@ export function App() {
     };
   }, [available]);
 
-  const restart = (nextBirthYear: number, nextSeed: number) => {
-    setSession({
-      initial: { ...initial, birthYear: nextBirthYear },
-      seed: nextSeed,
-      choices: [],
-    });
+  const restart = (nextInitial: InitialConditions, nextSeed: number) => {
+    setSession({ initial: nextInitial, seed: nextSeed, choices: [] });
     setCurrentSlotId(null);
-    setYear(firstPlayableYear(nextBirthYear));
+    setYear(firstShownYear(nextInitial));
   };
 
   const store = async (slot: SaveSlot, message: string) => {
@@ -276,7 +272,7 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第3段階：2100年までの延長）。舞台：兵庫県宝塚市。
+        開発中（第3段階：生年を1920〜2030年に拡大）。舞台：兵庫県宝塚市。
         {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
@@ -286,7 +282,7 @@ export function App() {
           <select
             value={birthYear}
             onChange={(e) => {
-              restart(Number(e.target.value), seed);
+              restart(withBirthYear(initial, Number(e.target.value)), seed);
             }}
           >
             {BIRTH_YEARS.map((y) => (
@@ -296,6 +292,23 @@ export function App() {
             ))}
           </select>
         </label>
+        {starts.length > 1 && (
+          <label>
+            始まりの年
+            <select
+              value={playFromYear}
+              onChange={(e) => {
+                restart(withBirthYear(initial, birthYear, Number(e.target.value)), seed);
+              }}
+            >
+              {starts.map((start) => (
+                <option key={start.year} value={start.year}>
+                  {start.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           シード
           <input
@@ -303,14 +316,14 @@ export function App() {
             min={0}
             value={seed}
             onChange={(e) => {
-              restart(birthYear, Math.max(0, Math.floor(Number(e.target.value))));
+              restart(initial, Math.max(0, Math.floor(Number(e.target.value))));
             }}
           />
         </label>
         <button
           type="button"
           onClick={() => {
-            restart(birthYear, seed);
+            restart(initial, seed);
           }}
         >
           最初からやり直す
@@ -347,17 +360,22 @@ export function App() {
   )?.state;
   const startState: GameState = previousState ?? createInitialState(initial);
   const choice = choices.find((c) => c.year === record.year);
+  // 始まりの年より前は、統計から自動で決めた年なので見るだけにする（P11）
+  const locked = record.year < playFromYear;
+  const lockedNotice = locked && <LockedNotice playFromYear={playFromYear} onYear={setYear} />;
   const working = protagonist.stage === "working";
   const canSearchJob = working || protagonist.stage === "unemployed";
   const pendingEvents = record.log.events.filter(
-    (event) => event.appliedOption !== null && event.response === null,
+    (event) => !locked && event.appliedOption !== null && event.response === null,
   ).length;
 
   const panels: Record<TabId, React.ReactNode> = {
     life: (
       <>
+        {lockedNotice}
         <StatusPanel protagonist={protagonist} year={record.year} />
-        {protagonist.deathYear !== null && (
+        <EraNotice protagonist={protagonist} year={record.year} />
+        {(protagonist.deathYear !== null || record.year === initial.endYear) && (
           <LifeSummaryPanel
             ctx={ctx}
             records={records}
@@ -368,12 +386,14 @@ export function App() {
         )}
         <EventPanel
           events={record.log.events}
+          year={record.year}
           cards={CARDS}
+          locked={locked}
           onRespond={(eventId, optionId) => {
             setChoices(setEventResponse(choices, record.year, eventId, optionId));
           }}
         />
-        {record.log.allocation !== null && (
+        {record.log.allocation !== null && !locked && (
           <AllocationEditor
             allocation={record.log.allocation}
             isPlayerChoice={record.log.allocationSource === "player"}
@@ -393,7 +413,9 @@ export function App() {
         <ComparisonPanel comparisons={record.log.comparisons} />
       </>
     ),
-    zoom: (
+    zoom: locked ? (
+      lockedNotice
+    ) : (
       <>
         {!canSearchJob && (
           <p className="panel small muted">
@@ -435,7 +457,9 @@ export function App() {
         )}
       </>
     ),
-    influence: (
+    influence: locked ? (
+      lockedNotice
+    ) : (
       <InfluencePanel
         key={record.year}
         ctx={ctx}
@@ -519,7 +543,7 @@ export function App() {
           const loaded = sessionOf(slot);
           setSession(loaded);
           setCurrentSlotId(slot.id);
-          setYear(slot.branchYear ?? firstPlayableYear(loaded.initial.birthYear));
+          setYear(slot.branchYear ?? firstShownYear(loaded.initial));
           setSaveStatus(`「${slot.name}」を読み込みました。`);
         }}
         onDelete={(slot) => {
@@ -595,7 +619,7 @@ export function App() {
         </span>
         <button
           type="button"
-          disabled={year <= MVP_LIMITS.startYear}
+          disabled={year <= initial.startYear}
           onClick={() => {
             setYear(year - 1);
           }}
@@ -610,7 +634,7 @@ export function App() {
         <input
           type="range"
           aria-label="年"
-          min={MVP_LIMITS.startYear}
+          min={initial.startYear}
           max={MVP_LIMITS.endYearMax}
           value={record.year}
           onChange={(e) => {
@@ -627,7 +651,7 @@ export function App() {
           次の年へ →
         </button>
         <span className="small muted">
-          {MVP_LIMITS.startYear}〜{MVP_LIMITS.endYearMax}年の{records.length}年を計算済み
+          {initial.startYear}〜{MVP_LIMITS.endYearMax}年の{records.length}年を計算済み
         </span>
       </nav>
 

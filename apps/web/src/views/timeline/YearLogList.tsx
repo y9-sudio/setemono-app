@@ -1,4 +1,9 @@
-import { LIFE_EVENT_LABELS_JA, LIFE_STAGE_LABELS_JA, type YearRecord } from "@toki/engine";
+import {
+  eventOptionLabel,
+  LIFE_EVENT_LABELS_JA,
+  stageLabelIn,
+  type YearRecord,
+} from "@toki/engine";
 import type { EventCard } from "@toki/schema";
 
 /** 年表：節目や出来事のあった年の一覧。クリックでその年を表示する。 */
@@ -28,7 +33,7 @@ export function YearLogList({
             >
               {record.year}年
               {record.state.protagonist.age !== null &&
-                `（${record.state.protagonist.age}歳・${LIFE_STAGE_LABELS_JA[record.state.protagonist.stage]}）`}
+                `（${record.state.protagonist.age}歳・${stageLabelIn(record.state.protagonist.stage, record.year)}）`}
             </button>
             ：
             {record.log.events
@@ -38,7 +43,7 @@ export function YearLogList({
                 const option =
                   event.appliedOption === null
                     ? ""
-                    : `→${label?.options[event.appliedOption] ?? event.appliedOption}`;
+                    : `→${eventOptionLabel(event.id, event.appliedOption, record.year)}`;
                 return `${label?.title ?? event.id}${option}`;
               })
               .join("、")}
