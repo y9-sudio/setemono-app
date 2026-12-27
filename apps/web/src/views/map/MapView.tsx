@@ -360,9 +360,12 @@ export function MapView({
   const selectedState = states.find((state) => state.code === selected);
   const hasScenario = states.some((state) => state.kind === "scenario");
   const hasFact = states.some((state) => state.kind === "fact");
-  // 主人公の影響（D8）で史実から動いた過去の地価。色は金額で塗るので、史実でないことを凡例に書く
-  const altered = states.filter((state) => state.kind === "counterfactual");
-  const stops = hasScenario ? SCENARIO_COLOR_STOPS : PRICE_COLOR_STOPS;
+  // 改変世界の値（主人公の影響で動いた過去の地価、改変した物価で延ばした未来の地価）
+  const hasCounterfactual = states.some((state) => state.kind === "counterfactual");
+  // 主人公の影響（D8）で動いた地価。色は金額で塗るので、もとの値でないことを凡例に書く
+  const altered = states.filter((state) => state.altered);
+  const extended = states.some((state) => state.extended);
+  const stops = extended ? SCENARIO_COLOR_STOPS : PRICE_COLOR_STOPS;
 
   return (
     <section className="map-wrap" aria-label="地図">
@@ -401,7 +404,7 @@ export function MapView({
         ))}
         <p className="small">
           住宅地の平均価格（円/m²） {hasFact && <KindBadge kind="fact" />}{" "}
-          {altered.length > 0 && <KindBadge kind="counterfactual" />}{" "}
+          {hasCounterfactual && <KindBadge kind="counterfactual" />}{" "}
           {hasScenario && <KindBadge kind="scenario" />}
         </p>
         <ul className="color-stops">
@@ -422,15 +425,15 @@ export function MapView({
               .map((a) => boundaries?.features.find((f) => f.properties.code === a.code))
               .map((f) => f?.properties.name ?? "")
               .join("・")}
-            は、主人公の影響で史実から変わった値で塗っています。
+            は、主人公の影響で{extended ? "もとのシナリオ" : "史実"}から変わった値で塗っています。
           </p>
         )}
-        {!hasFact && !hasScenario && (
+        {!hasFact && !extended && (
           <p className="small warn">地価のデータは1983年から（それより前は灰色）。</p>
         )}
-        {hasScenario && (
+        {extended && (
           <p className="small warn">
-            2026年以降の地価はシナリオ（直近10年の伸びが続くと仮定して延ばした値）。紫で表示。
+            2026年以降の地価は仮定で延ばした値（直近10年の伸びを20年かけて弱め、その後は物価と同じ率で動く）。紫で表示。
           </p>
         )}
         <p className="small">

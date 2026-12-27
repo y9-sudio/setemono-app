@@ -6,6 +6,7 @@ import {
   IndicatorSeriesSchema,
   InfluenceLimitsSchema,
   InstitutionRuleTableSchema,
+  MortalityTableSchema,
   PlaceSeriesTableSchema,
   ProjectionSeriesSchema,
   ScenarioDefinitionSchema,
@@ -60,6 +61,10 @@ const influenceFiles = import.meta.glob<unknown>("../../../../data/**/influence_
   eager: true,
   import: "default",
 });
+const mortalityFiles = import.meta.glob<unknown>("../../../../data/countries/*/mortality.json", {
+  eager: true,
+  import: "default",
+});
 const sourcesFile = import.meta.glob<unknown>("../../../../data/sources.json", {
   eager: true,
   import: "default",
@@ -73,7 +78,7 @@ function sortedValues(files: Record<string, unknown>): unknown[] {
 }
 
 /** データの版（セーブデータと照合する）。データを作り直したら上げる（セーブの再計算の結果が変わりうるため）。 */
-export const DATA_VERSION = "repo-data-d8";
+export const DATA_VERSION = "repo-data-2100";
 
 export function loadWorldData(): WorldData {
   return {
@@ -90,6 +95,7 @@ export function loadWorldData(): WorldData {
     ),
     spilloverRules: sortedValues(spilloverFiles).map((file) => SpilloverRuleSchema.parse(file)),
     influenceLimits: sortedValues(influenceFiles).map((file) => InfluenceLimitsSchema.parse(file)),
+    mortality: sortedValues(mortalityFiles).map((file) => MortalityTableSchema.parse(file)),
   };
 }
 

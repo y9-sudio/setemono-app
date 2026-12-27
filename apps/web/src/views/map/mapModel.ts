@@ -54,6 +54,10 @@ export interface LandPriceState {
   readonly code: string;
   readonly value: number | null;
   readonly kind: DataKind | null;
+  /** 主人公の影響（D8）で、もとの値から変わっているか */
+  readonly altered: boolean;
+  /** データの最後の年より後に、仮定で延ばした値か */
+  readonly extended: boolean;
   readonly height: number;
   readonly color: string;
 }
@@ -70,15 +74,25 @@ export function landPriceStates(
 ): LandPriceState[] {
   return boundaries.features.map((feature) => {
     const code = feature.properties.code;
-    const original = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year, "growth");
+    const original = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, code, year);
     const point = landPriceAt(ctx, code, year, state);
     if (point === undefined || original === undefined) {
-      return { code, value: null, kind: null, height: 0, color: NO_DATA_COLOR };
+      return {
+        code,
+        value: null,
+        kind: null,
+        altered: false,
+        extended: false,
+        height: 0,
+        color: NO_DATA_COLOR,
+      };
     }
     return {
       code,
       value: point.value,
       kind: point.kind,
+      altered: point.value !== original.value,
+      extended: original.kind !== "fact",
       height: heightOf(point.value),
       color: colorOf(point.value, original.kind),
     };
@@ -170,7 +184,7 @@ export function homeMarker(
   protagonist: ProtagonistState,
   homePlace: string,
 ): MapMarker | null {
-  if (protagonist.stage === "unborn") return null;
+  if (protagonist.stage === "unborn" || protagonist.stage === "deceased") return null;
   const place = protagonist.home?.purchase.place ?? homePlace;
   const position = positionOf(boundaries, place);
   if (position === null) return null;

@@ -467,7 +467,11 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     hallLook: spending?.look ?? "stale",
     landPrice,
     protagonistHome:
-      protagonist.stage === "unborn" ? "none" : place === homePlace ? "here" : "elsewhere",
+      protagonist.stage === "unborn" || protagonist.stage === "deceased"
+        ? "none"
+        : place === homePlace
+          ? "here"
+          : "elsewhere",
     protagonistOwns: protagonist.home !== null,
     rows,
   };

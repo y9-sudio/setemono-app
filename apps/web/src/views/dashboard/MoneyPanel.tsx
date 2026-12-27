@@ -9,7 +9,9 @@ export function MoneyPanel({ money }: { readonly money: YearMoney | null }) {
     return (
       <section className="panel">
         <h2>お金</h2>
-        <p className="muted">この年はお金の出入りを計算しません（子ども・学生の間は親が負担）。</p>
+        <p className="muted">
+          この年はお金の出入りを計算しません（子ども・学生の間は親が負担。亡くなった後はない）。
+        </p>
       </section>
     );
   }

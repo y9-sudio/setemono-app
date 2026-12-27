@@ -25,7 +25,7 @@ const INITIAL: InitialConditions = {
   birthYear: 1980,
   homePlace: "JP-28214",
   startYear: 1960,
-  endYear: 2060,
+  endYear: 2100,
 };
 const records = runSimulation(
   {
@@ -142,7 +142,7 @@ describe("世界の設定と分岐の比較（P7）", () => {
       birthYear: 1980,
       homePlace: "JP-28214",
       startYear: 1960,
-      endYear: 2060,
+      endYear: 2100,
     } as const;
     const html = renderToString(<WorldSettingsPanel initial={base} {...props} />);
     for (const text of [
@@ -180,7 +180,7 @@ describe("世界の設定と分岐の比較（P7）", () => {
           birthYear: 1980,
           homePlace: "JP-28214",
           startYear: 1960,
-          endYear: 2060,
+          endYear: 2100,
           world: { branchPoints: [{ id: "no-plaza-accord", strength: 1 }] },
         },
         seed: 1,
@@ -221,7 +221,7 @@ describe("街並みビュー（第2段階）", () => {
         cards={WORLD.eventCards}
         meta={META}
         placeName="宝塚市"
-        lastYear={2060}
+        lastYear={2100}
         onYear={() => undefined}
       />,
     );
