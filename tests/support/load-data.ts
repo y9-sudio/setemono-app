@@ -8,6 +8,7 @@ import {
   CrossSectionTableSchema,
   EventCardSchema,
   IndicatorSeriesSchema,
+  InfluenceLimitsSchema,
   InstitutionRuleTableSchema,
   PlaceSeriesTableSchema,
   ProjectionSeriesSchema,
@@ -17,6 +18,7 @@ import {
   type CrossSectionTable,
   type EventCard,
   type IndicatorSeries,
+  type InfluenceLimits,
   type InstitutionRuleTable,
   type PlaceSeriesTable,
   type ProjectionSeries,
@@ -202,6 +204,12 @@ export function loadSpilloverRules(): SpilloverRule[] {
   );
 }
 
+/** 主人公が街を動かせる範囲の上限（data/regions/<地域>/influence_limits.json、D8）。 */
+export function loadInfluenceLimits(): InfluenceLimits[] {
+  const file = path.join(DATA, "regions", "jp-hanshin", "influence_limits.json");
+  return [InfluenceLimitsSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown)];
+}
+
 /** ゲームと同じ data/ 一式（画面の loadWorldData と同じ中身）。 */
 export function loadAllWorldData(version = "repo-data-test"): WorldData {
   return {
@@ -215,5 +223,6 @@ export function loadAllWorldData(version = "repo-data-test"): WorldData {
     scenarios: loadScenarios(),
     branchPoints: loadBranchPoints(),
     spilloverRules: loadSpilloverRules(),
+    influenceLimits: loadInfluenceLimits(),
   };
 }

@@ -187,6 +187,27 @@ export const JobApplicationSchema = z.strictObject({
 });
 export type JobApplication = z.infer<typeof JobApplicationSchema>;
 
+// ---------------------------------------------------------------------------
+// 街への働きかけと商売（D8）
+// ---------------------------------------------------------------------------
+
+/** 街への働きかけ。選んだ年から、変えるかやめる（none）まで毎年続く。 */
+export const TOWN_ACTIONS = [
+  "none",
+  "children",
+  "commerce",
+  "housing",
+  "greenery",
+  "elderly",
+] as const;
+export const TownActionSchema = z.enum(TOWN_ACTIONS);
+export type TownAction = z.infer<typeof TownActionSchema>;
+
+/** 商売の動き（商店主 → 経営者 → 開発業者と進むか、やめる）。 */
+export const BUSINESS_MOVES = ["open_shop", "expand", "develop", "close"] as const;
+export const BusinessMoveSchema = z.enum(BUSINESS_MOVES);
+export type BusinessMove = z.infer<typeof BusinessMoveSchema>;
+
 /** ある年に主人公が行った選択。何も記録がない年は「何もしない（既定の行動）」。 */
 export const TurnChoiceSchema = z
   .strictObject({
@@ -197,18 +218,34 @@ export const TurnChoiceSchema = z
     housePurchase: HousePurchaseSchema.optional(),
     /** 就職のズームイン（P5） */
     jobApplication: JobApplicationSchema.optional(),
+    /** 街への働きかけ（D8）。変えた年だけ記録する */
+    townAction: TownActionSchema.optional(),
+    /** 商売の動き（D8） */
+    businessMove: BusinessMoveSchema.optional(),
   })
   .superRefine((choice, ctx) => {
     if (
       choice.allocation === undefined &&
       (choice.eventResponses ?? []).length === 0 &&
       choice.housePurchase === undefined &&
-      choice.jobApplication === undefined
+      choice.jobApplication === undefined &&
+      choice.townAction === undefined &&
+      choice.businessMove === undefined
     ) {
       ctx.addIssue({
         code: "custom",
         message:
-          "allocation・eventResponses・housePurchase・jobApplication のどれかが必要です（何もしない年は記録しない）",
+          "allocation・eventResponses・housePurchase・jobApplication・townAction・businessMove のどれかが必要です（何もしない年は記録しない）",
+      });
+    }
+    if (
+      choice.businessMove !== undefined &&
+      (choice.housePurchase !== undefined || choice.jobApplication !== undefined)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["businessMove"],
+        message: "商売の動きは、住宅購入や就職の応募と同じ年には選べません",
       });
     }
     addDuplicateIssues(

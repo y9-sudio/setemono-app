@@ -371,3 +371,28 @@ describe("SaveDataSchema", () => {
     expect(issuePaths(SaveDataSchema, save)).toContain("initial.startYear");
   });
 });
+
+describe("街への働きかけと商売の動き（D8）", () => {
+  it("働きかけだけ・商売の動きだけの年も記録できる", () => {
+    const save = testSaveData({
+      choices: [
+        { year: 2000, townAction: "children" },
+        { year: 2001, businessMove: "open_shop" },
+      ],
+    });
+    expect(issuePaths(SaveDataSchema, save)).toStrictEqual([]);
+  });
+
+  it("商売の動きと就職の応募は、同じ年に選べない", () => {
+    const save = testSaveData({
+      choices: [
+        {
+          year: 2000,
+          businessMove: "open_shop",
+          jobApplication: { firmSize: "small", employment: "regular" },
+        },
+      ],
+    });
+    expect(issuePaths(SaveDataSchema, save).length).toBeGreaterThan(0);
+  });
+});
