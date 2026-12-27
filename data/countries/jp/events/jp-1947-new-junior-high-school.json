@@ -1,0 +1,23 @@
+{
+  "id": "jp-1947-new-junior-high-school",
+  "date": "1947-04",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "新制中学校の始まり（義務教育9年）",
+  "summary": "学校の仕組みが6・3・3・4制に変わり、1947年4月から小学校6年と中学校3年の9年間が義務教育になった。翌年からは新制の高等学校も始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mext-school-system-history",
+      "accessedOn": "2026-12-27",
+      "locator": "学制百年史 新制中学校（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317744.htm）"
+    },
+    {
+      "sourceId": "jp-mext-school-system-history",
+      "accessedOn": "2026-12-27",
+      "locator": "学制百年史 義務教育（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317739.htm）"
+    }
+  ],
+  "status": "ok"
+}

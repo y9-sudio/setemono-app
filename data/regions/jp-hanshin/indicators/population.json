@@ -11,6 +11,31 @@
   },
   "points": [
     {
+      "year": 1955,
+      "value": 55084.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 57118.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 58798.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 60612.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 63157.0,
+      "kind": "fact"
+    },
+    {
       "year": 1960,
       "value": 66491.0,
       "kind": "fact"

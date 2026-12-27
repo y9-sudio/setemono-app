@@ -75,7 +75,8 @@ describe("史実モード：過去は史実のまま、未来は推計とシナ�
   it("史実の点はすべてデータの値のまま（D8：過去の世界・国レベルは固定）", () => {
     for (const series of data.indicators ?? []) {
       if (series.place.includes("-")) continue;
-      for (const point of series.points.filter((p) => p.kind === "fact")) {
+      // このトラックは1960年から。前史の点（P11）は計算の期間の外
+      for (const point of series.points.filter((p) => p.kind === "fact" && p.year >= 1960)) {
         const layer = series.place === "WORLD" ? "world" : (series.place as "JP" | "US");
         expect(
           standard.layers.get(point.year)?.[layer][series.id],

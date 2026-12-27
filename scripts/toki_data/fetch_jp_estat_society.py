@@ -1,6 +1,6 @@
 """e-Stat のファイルから、日本の社会の指標を作る（P2：波及ルールの検証用）。
 
-- 大学・短期大学への進学率：学校基本調査（文部科学省）の年次統計「進学率（昭和23年～）」
+- 高等学校等・大学・短期大学への進学率：学校基本調査（文部科学省）の年次統計「進学率（昭和23年～）」
 - 一人暮らし世帯（単独世帯）の割合：国勢調査（総務省統計局）。1960〜1990年は平成17年国勢調査の
   時系列表（第55表）、1995〜2020年は国勢調査 時系列データ（世帯の家族類型3、新分類区分）
 
@@ -14,7 +14,7 @@ import io
 import openpyxl
 import xlrd
 
-from .common import Series, download, make_points, round_value, source_ref
+from .common import Downloaded, Series, download, make_points, round_value, source_ref
 
 SCHOOL_SOURCE_ID = "jp-mext-school-basic-survey"
 SCHOOL_URL = "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031852304&fileKind=0"
@@ -26,15 +26,20 @@ CENSUS_NEW_URL = "https://www.e-stat.go.jp/stat-search/file-download?statInfId=0
 ENROLLMENT_HEADER = "大学(学部)・短期大学(本科)への進学率(過年度高卒者等を含む)"
 
 
-def _university_enrollment() -> Series:
+HIGH_SCHOOL_HEADER = "高等学校等への進学率"
+HIGH_SCHOOL_SUBHEADER = "通信制課程（本科）への進学者を除く"
+
+
+def _school_column(header: str, subheader: str) -> tuple[Downloaded, dict[int, float]]:
+    """進学率の表の、ある列（男女計）の年ごとの値。"""
     got = download(SCHOOL_URL, SCHOOL_SOURCE_ID, "nen004.xlsx")
     sheet = openpyxl.load_workbook(io.BytesIO(got.body), data_only=True).worksheets[0]
     rows = list(sheet.iter_rows(values_only=True))
-    # 見出しは3段（2〜4行目）。「計・計」の列を探す
+    # 見出しは3段（2〜4行目）。3段目が「計」（男女計）の列を探す
     column = next(
         j
-        for j, header in enumerate(rows[2])
-        if header == ENROLLMENT_HEADER and rows[3][j] == "計" and rows[4][j] == "計"
+        for j, cell in enumerate(rows[2])
+        if cell == header and rows[3][j] == subheader and rows[4][j] == "計"
     )
     values: dict[int, float] = {}
     for row in rows[5:]:
@@ -46,7 +51,42 @@ def _university_enrollment() -> Series:
             value = float(value)
         if isinstance(value, (int, float)):
             values[int(year)] = round_value(float(value), 1)
-    points, missing = make_points(values)
+    return got, values
+
+
+def _high_school_enrollment() -> Series:
+    got, values = _school_column(HIGH_SCHOOL_HEADER, HIGH_SCHOOL_SUBHEADER)
+    # この表の値は1950年から（P11：15歳で進路を選ぶ時代の主人公のため）
+    points, missing = make_points(values, year_from=1950)
+    return Series(
+        id="jp.high_school_enrollment_rate",
+        place="JP",
+        title="高等学校等への進学率",
+        unit="%",
+        period="fiscal_year",
+        aggregation="point_in_time",
+        reference_date="05-01",
+        price_basis={"kind": "not_applicable"},
+        points=points,
+        sources=[
+            source_ref(
+                SCHOOL_SOURCE_ID,
+                got,
+                f"年次統計 総括表4「進学率（昭和23年～）」の「{HIGH_SCHOOL_HEADER}（{HIGH_SCHOOL_SUBHEADER}）計」",
+            )
+        ],
+        note=(
+            "その年の3月に中学校などを卒業した人のうち、高等学校・高等専門学校などに進んだ人の割合（男女計）。"
+            "通信制課程への進学者は除く。1951〜1966年度は盲学校・聾学校・養護学校の卒業者を含まない（表の注による）。"
+        ),
+        missing_years=missing,
+    )
+
+
+def _university_enrollment() -> Series:
+    got, values = _school_column(ENROLLMENT_HEADER, "計")
+    # この表の値は1954年から
+    points, missing = make_points(values, year_from=1954)
     return Series(
         id="jp.university_enrollment_rate",
         place="JP",
@@ -123,4 +163,4 @@ def _one_person_households() -> Series:
 
 
 def build() -> list[Series]:
-    return [_university_enrollment(), _one_person_households()]
+    return [_high_school_enrollment(), _university_enrollment(), _one_person_households()]

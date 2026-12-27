@@ -1,0 +1,222 @@
+{
+  "id": "jp.population_before_1960",
+  "place": "JP",
+  "title": "日本の人口（1959年まで、人口推計）",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1920,
+      "value": 55963000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1921,
+      "value": 56666000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1922,
+      "value": 57390000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1923,
+      "value": 58119000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1924,
+      "value": 58876000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1925,
+      "value": 59737000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1926,
+      "value": 60741000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1927,
+      "value": 61659000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1928,
+      "value": 62595000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1929,
+      "value": 63461000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1930,
+      "value": 64450000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1931,
+      "value": 65457000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1932,
+      "value": 66434000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1933,
+      "value": 67432000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1934,
+      "value": 68309000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1935,
+      "value": 69254000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1936,
+      "value": 70114000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1937,
+      "value": 70630000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1938,
+      "value": 71013000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1939,
+      "value": 71380000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1940,
+      "value": 71933000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1941,
+      "value": 72218000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1942,
+      "value": 72880000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1943,
+      "value": 73903000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1944,
+      "value": 74433000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1945,
+      "value": 72147000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1946,
+      "value": 75750000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1947,
+      "value": 78101000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1948,
+      "value": 80002000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1949,
+      "value": 81773000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 83200000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 84541000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 85808000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 86981000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 88239000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 89276000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 90172000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 90928000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 91767000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 92641000.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-population-estimates",
+      "accessedOn": "2026-12-27",
+      "locator": "我が国の推計人口（大正9年～平成12年）第1表 男女別人口（総人口）"
+    }
+  ],
+  "note": "各年10月1日現在（1945年は11月1日現在）の総人口。もとの単位は千人。国勢調査のない年は推計。1945年からは沖縄県を含まない。1960年からは世界銀行の系列（jp.population）を使う。"
+}

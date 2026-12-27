@@ -1,0 +1,18 @@
+{
+  "id": "jp-1956-postwar-is-over",
+  "date": "1956",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "「もはや戦後ではない」",
+  "summary": "1956年の経済白書は、戦後の復興による成長が終わり、これからは近代化で伸びていくという意味で「もはや戦後ではない」と書いた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-27",
+      "locator": "昭和31年度 年次経済報告 結語（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-010501.html）"
+    }
+  ],
+  "status": "ok"
+}

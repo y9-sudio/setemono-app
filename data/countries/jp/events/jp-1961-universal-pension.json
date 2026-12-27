@@ -1,0 +1,18 @@
+{
+  "id": "jp-1961-universal-pension",
+  "date": "1961-04-01",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "国民年金の保険料の納付が始まる（国民皆年金）",
+  "summary": "自営業や農業の人なども入る国民年金の保険料の納付が1961年4月に始まり、すべての国民が公的年金に入る「国民皆年金」が実現した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mhlw-website",
+      "accessedOn": "2026-12-27",
+      "locator": "日本の公的年金の歩み（国民皆年金）（https://www.mhlw.go.jp/stf/nenkin_shikumi_04.html）"
+    }
+  ],
+  "status": "ok"
+}

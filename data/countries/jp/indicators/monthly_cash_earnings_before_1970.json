@@ -1,0 +1,141 @@
+{
+  "id": "jp.monthly_cash_earnings_before_1970",
+  "place": "JP",
+  "title": "月間現金給与総額（事業所規模30人以上、サービス業を含まない、1970年まで）",
+  "unit": "円/月",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1947,
+      "value": 1950.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1948,
+      "value": 5342.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1949,
+      "value": 8810.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 9224.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 12200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 14103.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 16336.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 17497.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 18343.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 19987.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 21324.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 21161.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 22608.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 24375.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 26626.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 29458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 32727.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 35774.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 39360.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 43925.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 48714.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 55405.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 64333.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 74436.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-jilpt-long-term-labour-statistics",
+      "accessedOn": "2026-12-27",
+      "locator": "早わかり グラフでみる長期労働統計「表 現金給与総額、きまって支給する給与」（厚生労働省「毎月勤労統計調査」）"
+    }
+  ],
+  "note": "常用労働者1人平均。1970年からの名目賃金指数（jp.nominal_wage_index）とは、1970年の値が合うようにつないで使う。調査の範囲が違うので、つないだ値は推計として扱う。"
+}

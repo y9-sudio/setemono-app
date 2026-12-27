@@ -1,6 +1,7 @@
 """断面の表（ある1年の、分け方ごとの値）を data/countries/<国>/tables/ に書き出す（P4）。
 
-形は packages/schema の CrossSectionTableSchema。いまは賃金構造基本統計調査の年齢・学歴別の年収だけ。
+形は packages/schema の CrossSectionTableSchema。賃金構造基本統計調査の年収（P4・P5）と、
+国勢調査の年齢別の最終学歴（P11）。
 
 使い方（リポジトリのルートで）:
     .venv/bin/python scripts/build_tables.py
@@ -16,9 +17,9 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from toki_data import common, fetch_jp_wage_structure  # noqa: E402
+from toki_data import common, fetch_jp_census_education, fetch_jp_wage_structure  # noqa: E402
 
-MODULES = [fetch_jp_wage_structure]
+MODULES = [fetch_jp_wage_structure, fetch_jp_census_education]
 
 
 def main() -> int:

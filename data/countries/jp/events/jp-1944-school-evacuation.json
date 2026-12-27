@@ -1,0 +1,18 @@
+{
+  "id": "jp-1944-school-evacuation",
+  "date": "1944",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "学童疎開と学徒動員",
+  "summary": "戦局が悪くなり、国民学校の子どもを地方へ移すことになった（学童疎開）。親せきなどを頼れない子どもは、集団で移った。生徒や学生は工場などで働き（学徒動員）、終戦のときには340万人をこえていたといわれる。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mext-school-system-history",
+      "accessedOn": "2026-12-27",
+      "locator": "学制百年史 学徒動員・学童疎開（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317693.htm）"
+    }
+  ],
+  "status": "ok"
+}

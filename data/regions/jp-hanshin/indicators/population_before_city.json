@@ -1,0 +1,47 @@
+{
+  "id": "jp-28214.population_before_city",
+  "place": "JP-28214",
+  "title": "宝塚市になる前の町村の人口（合計）",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1920,
+      "value": 18044.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1925,
+      "value": 20923.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1930,
+      "value": 24477.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1935,
+      "value": 28458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 51895.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-takarazuka-statistical-book",
+      "accessedOn": "2026-12-05",
+      "locator": "表3-7 年齢別人口（総数）"
+    }
+  ],
+  "note": "のちに宝塚市になる町村の国勢調査の人口の合計（1920・1925・1930・1935・1950年）。あとで伊丹市へ分かれた地域を含むので、今の市の区域より広い。1940年はこの表にない。"
+}

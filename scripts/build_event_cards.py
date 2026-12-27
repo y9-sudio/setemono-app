@@ -282,6 +282,276 @@ CARDS: tuple[Card, ...] = (
             ),
         ),
     ),
+    # ---- 1960年より前（P11：1920〜1959年生まれの主人公のための前史）と国民皆年金 ----
+    Card(
+        id="jp-1923-great-kanto-earthquake",
+        date="1923-09-01",
+        layer="country",
+        place="JP",
+        title="関東大震災",
+        summary=(
+            "大正12年9月1日、マグニチュード7.9の地震が南関東を襲い、火災が広がって東京や横浜を中心に約10万5,000人が亡くなったり行方が分からなくなったりした。"
+        ),
+        evidence=(
+            Evidence(
+                NDMA_WEBSITE,
+                "https://www.bousai.go.jp/kaigirep/hakusho/r05/honbun/t1_1s_01_00.html",
+                "令和5年版 防災白書 特集1 第1章第1節",
+                ("10万5,000人", "マグニチュード7.9", "大正12年(1923年)9月1日",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1930-showa-depression",
+        date="1930",
+        layer="country",
+        place="JP",
+        title="昭和恐慌",
+        summary=(
+            "金本位制への復帰（金解禁）と世界恐慌の影響が重なり、1930年と1931年に、消費者物価がそれぞれ前の年より10％以上下がった。"
+        ),
+        evidence=(
+            Evidence(
+                CAO_REPORT,
+                "https://www5.cao.go.jp/j-j/wp/wp-je01/wp-je01-00102.html",
+                "平成13年度 年次経済財政報告 第1章第2節（過去のデフレの説明）",
+                ("金解禁と世界恐慌の影響を受けて、それぞれ前年比10%以上の下落",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1937-sino-japanese-war",
+        date="1937-07-07",
+        layer="country",
+        place="JP",
+        title="盧溝橋事件（日中戦争の始まり）",
+        summary=(
+            "1937年7月7日に盧溝橋事件が起き、日中戦争の始まりになった。"
+            "ここから、暮らしや教育が少しずつ戦時の体制に変わっていく。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-jacar-weekly-report",
+                "https://jacar.go.jp/shuhou/nenpyo.html",
+                "年表 1937年",
+                ("盧溝橋事件(日中戦争の発端)",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1938-national-mobilization-law",
+        date="1938-04-01",
+        layer="country",
+        place="JP",
+        title="国家総動員法の公布",
+        summary=(
+            "戦争のために必要なとき、政府が人や物を広く統制できるようにする法律が公布された。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-national-archives-ayumi",
+                "https://www.archives.go.jp/ayumi/kobetsu/s13_1938_03.html",
+                "国家総動員法が制定される",
+                ("昭和13年(1938)4月1日", "政府が広範な統制を行えるよう定めました",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1941-pacific-war",
+        date="1941-12-08",
+        layer="country",
+        place="JP",
+        title="太平洋戦争の開戦",
+        summary=(
+            "1941年12月8日、太平洋戦争が始まった。"
+            "1937年からの日中戦争に続く戦争は、1945年8月まで続く。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndl-constitution-chronology",
+                "https://www.ndl.go.jp/constitution/etc/history01.html",
+                "年表 1941年12月8日",
+                ("12月8日太平洋戦争開始",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1943-student-mobilization",
+        date="1943-10",
+        layer="country",
+        place="JP",
+        title="学生の徴兵猶予の停止（学徒出陣）",
+        summary=(
+            "学生に認められていた、徴兵を先に延ばす仕組み（徴兵猶予）が、理工科系と教員養成の学生を除いて止められ、多くの学生が戦争に行くことになった。"
+            "文科系の大学や専門学校は整理・統合された。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-mext-school-system-history",
+                "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317703.htm",
+                "学制百年史 戦時下の学生・生徒",
+                ("昭和十八年十月", "一般学生の徴兵猶予を停止し", "学徒の全面的な出陣"),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1944-school-evacuation",
+        date="1944",
+        layer="country",
+        place="JP",
+        title="学童疎開と学徒動員",
+        summary=(
+            "戦局が悪くなり、国民学校の子どもを地方へ移すことになった（学童疎開）。"
+            "親せきなどを頼れない子どもは、集団で移った。"
+            "生徒や学生は工場などで働き（学徒動員）、終戦のときには340万人をこえていたといわれる。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-mext-school-system-history",
+                "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317693.htm",
+                "学制百年史 学徒動員・学童疎開",
+                ("学童疎開昭和十九年", "縁故先への疎開をまず勧奨し", "動員学徒の数は三四○万人をこえた"),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28-1945-hanshin-air-raids",
+        date="1945-08-05",
+        layer="region",
+        place="JP-28",
+        title="阪神間の空襲",
+        summary=(
+            "1945年5月から8月にかけて、西宮など阪神間の町がくり返し空襲を受けた。"
+            "7月24日の空襲は、川西航空機の宝塚工場をねらったものだった。"
+            "8月5日の夜からの空襲で、西宮の南部の市街地はほとんど焼けた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-mic-war-damage",
+                "https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html",
+                "1. 空襲の状況（第1回〜第5回）",
+                ("昭和20(1945)年5月11日", "爆撃目標が川西航空機宝塚工場にあった", "市の南部市街地はほとんど全滅"),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1945-end-of-war",
+        date="1945-08-15",
+        layer="country",
+        place="JP",
+        title="終戦",
+        summary=(
+            "1945年8月15日、戦争の終わりを伝える天皇の言葉（終戦の詔書）がラジオで放送された。"
+            "このあと日本は連合国の占領のもとで、制度を大きく変えていく。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndl-constitution-chronology",
+                "https://www.ndl.go.jp/constitution/etc/history01.html",
+                "年表 1945年8月15日",
+                ("8月15日正午、終戦の詔書を放送",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1946-new-yen",
+        date="1946-02-17",
+        layer="country",
+        place="JP",
+        title="預金の封鎖と新円への切り替え",
+        summary=(
+            "終戦後の激しい物価の上昇をおさえるため、銀行の預金が引き出せなくなり、手持ちのお札は預けて新しいお札（新円）に替えることになった。"
+            "引き出せる額も決められた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-national-archives-ayumi",
+                "https://www.archives.go.jp/ayumi/kobetsu/s21_1946_02.html",
+                "金融緊急措置令が公布される",
+                ("金融機関の預貯金を封鎖し", "新円の引き出しも制限し",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1947-new-junior-high-school",
+        date="1947-04",
+        layer="country",
+        place="JP",
+        title="新制中学校の始まり（義務教育9年）",
+        summary=(
+            "学校の仕組みが6・3・3・4制に変わり、1947年4月から小学校6年と中学校3年の9年間が義務教育になった。"
+            "翌年からは新制の高等学校も始まった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-mext-school-system-history",
+                "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317744.htm",
+                "学制百年史 新制中学校",
+                ("新制中学校は昭和二十二年四月から発足した", "九か年の義務教育制度が確立"),
+            ),
+            Evidence(
+                "jp-mext-school-system-history",
+                "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317739.htm",
+                "学制百年史 義務教育",
+                ("三年制の中学校を含めて義務教育を九年に延長し",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1950-korean-war-boom",
+        date="1950",
+        layer="country",
+        place="JP",
+        title="朝鮮戦争の特需",
+        summary=(
+            "1950年に始まった朝鮮戦争で、戦争に関わる注文（特需）と輸出が増え、日本の生産と物価が上がった。"
+            "景気が上向くきっかけになった。"
+        ),
+        evidence=(
+            Evidence(
+                CAO_REPORT,
+                "https://www5.cao.go.jp/keizai3/keizaiwp/wp-je51/wp-je51-010102.html",
+                "昭和26年度 年次経済報告（経済の動き）",
+                ("朝鮮動乱を契機として",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1956-postwar-is-over",
+        date="1956",
+        layer="country",
+        place="JP",
+        title="「もはや戦後ではない」",
+        summary=(
+            "1956年の経済白書は、戦後の復興による成長が終わり、これからは近代化で伸びていくという意味で「もはや戦後ではない」と書いた。"
+        ),
+        evidence=(
+            Evidence(
+                CAO_REPORT,
+                "https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-010501.html",
+                "昭和31年度 年次経済報告 結語",
+                ("もはや「戦後」ではない",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1961-universal-pension",
+        date="1961-04-01",
+        layer="country",
+        place="JP",
+        title="国民年金の保険料の納付が始まる（国民皆年金）",
+        summary=(
+            "自営業や農業の人なども入る国民年金の保険料の納付が1961年4月に始まり、すべての国民が公的年金に入る「国民皆年金」が実現した。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-mhlw-website",
+                "https://www.mhlw.go.jp/stf/nenkin_shikumi_04.html",
+                "日本の公的年金の歩み（国民皆年金）",
+                ("拠出制の国民年金制度は昭和36(1961)年4月から実施",),
+            ),
+        ),
+    ),
 )
 
 

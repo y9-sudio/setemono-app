@@ -1,0 +1,101 @@
+{
+  "id": "jp.household_size_cities_before_1963",
+  "place": "JP",
+  "title": "世帯人員（1世帯平均、全都市、1962年まで）",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1947,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1948,
+      "value": 4.81,
+      "kind": "fact"
+    },
+    {
+      "year": 1949,
+      "value": 4.74,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 4.79,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 4.89,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 4.92,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 4.91,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 4.84,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 4.61,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 4.56,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 4.57,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 4.56,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 4.51,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 4.35,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 4.29,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-family-income-expenditure-survey-history",
+      "accessedOn": "2026-12-27",
+      "locator": "18-1-a 1世帯当たり年平均1か月間の支出（全都市、昭和21年～37年）"
+    }
+  ],
+  "note": "都市に住む世帯だけの値。1950年までの消費支出は「負担費」などを含まない（表の注による）。2000年からの系列（農林漁家世帯を含む）とは範囲が違うので、別の系列にしている。"
+}

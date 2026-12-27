@@ -128,6 +128,36 @@ const P3_REGION_EVENT_CARDS = [
 /** P4 の人生モデルの生活費に使う指標（家計調査）。 */
 const P4_LIFE_INDICATORS = ["jp.household_consumption", "jp.household_size"] as const;
 
+/** P11 の1960年より前（前史）の指標と、15歳の進路に使う高校進学率。期間は指標ごとに違う（data/TODO.md）。 */
+const P11_EARLY_INDICATORS = [
+  "jp.population_before_1960",
+  "jp.aging_rate_before_1960",
+  "jp.cpi_before_1960",
+  "jp.monthly_cash_earnings_before_1970",
+  "jp.household_consumption_cities_before_1963",
+  "jp.household_size_cities_before_1963",
+  "jp.household_consumption_nonfarm_before_2000",
+  "jp.household_size_nonfarm_before_2000",
+  "jp.high_school_enrollment_rate",
+  "jp-28214.population_before_city",
+] as const;
+
+/** 1960年より前の点を持ってよい指標（P11）と、その最初の年。ほかの指標は1960年から。 */
+const FIRST_YEARS: Readonly<Record<string, number>> = {
+  "jp.population_before_1960": 1920,
+  "jp.aging_rate_before_1960": 1920,
+  "jp-28214.population_before_city": 1920,
+  "jp.cpi_before_1960": 1947,
+  "jp.monthly_cash_earnings_before_1970": 1947,
+  "jp.household_consumption_cities_before_1963": 1947,
+  "jp.household_size_cities_before_1963": 1947,
+  "jp.high_school_enrollment_rate": 1950,
+  "jp.unemployment_rate": 1953,
+  "jp.university_enrollment_rate": 1954,
+  "jp-28214.population": 1955,
+  "jp-28214.households": 1955,
+};
+
 /** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
 const P5_LOAN_INDICATORS = [
   "jp.housing_finance_agency_base_rate",
@@ -159,6 +189,8 @@ const P4_RULES = [
   "jp.welfare_pension_insurance",
   "jp-28.health_insurance",
   "jp.old_age_pension",
+  // P11：生年月日ごとの経過措置
+  "jp.old_age_pension_birth_cohort",
   // P5：住宅ローン控除（居住年別）
   "jp.housing_loan_deduction",
 ] as const;
@@ -168,6 +200,8 @@ const P4_TABLES = [
   "jp.annual_earnings_by_age_education",
   // P5：就職のズームイン（雇用形態・企業規模別の年収）
   "jp.annual_earnings_by_age_employment_firm_size",
+  // P11：生まれた年代ごとの最終学歴
+  "jp.education_by_age_1990",
 ] as const;
 
 const APPROVED_INDICATORS = [
@@ -178,6 +212,7 @@ const APPROVED_INDICATORS = [
   ...P4_LIFE_INDICATORS,
   ...P5_LOAN_INDICATORS,
   ...P5_JOB_INDICATORS,
+  ...P11_EARLY_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -242,11 +277,11 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("史実の点は 1960〜2025年の範囲にある", () => {
+  it("史実の点は 1960〜2025年（前史のある指標は、その最初の年から）の範囲にある", () => {
     for (const { data } of series) {
       for (const point of data.points) {
         expect(point.kind).toBe("fact");
-        expect(point.year).toBeGreaterThanOrEqual(1960);
+        expect(point.year, data.id).toBeGreaterThanOrEqual(FIRST_YEARS[data.id] ?? 1960);
         expect(point.year).toBeLessThanOrEqual(2025);
       }
     }
@@ -256,7 +291,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     const todo = readFileSync(path.join(DATA, "TODO.md"), "utf-8");
     for (const { data } of series) {
       const years = data.points.map((point) => point.year);
-      const complete = years.length === 2025 - 1960 + 1;
+      const complete = years.filter((year) => year >= 1960).length === 2025 - 1960 + 1;
       if (!complete) expect(todo, data.id).toContain(`\`${data.id}\``);
     }
   });

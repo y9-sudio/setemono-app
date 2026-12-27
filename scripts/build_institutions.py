@@ -707,28 +707,108 @@ def health_insurance_hyogo() -> Table:
 # ---------------------------------------------------------------------------
 
 NENKIN_BASIC = "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html"
-NENKIN_HOSHUHIREI = "https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html"
+NAGANO = "jp-nagano-city-pension-amounts"
+NAGANO_PENSION_PDF = "https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf"
+MHLW_LECTURE_PDF = "https://www.mhlw.go.jp/content/12500000/001556528.pdf"
+MHLW_PENSION_HISTORY = "https://www.mhlw.go.jp/stf/nenkin_shikumi_04.html"
+NENKIN_COHORT_PDF = (
+    "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf"
+)
 
-OLD_AGE_PENSION = Table(
-    id="jp.old_age_pension",
-    place="JP",
-    category="social_insurance",
-    title="老齢年金の年金額の計算（老齢基礎年金の満額・報酬比例部分の給付乗率）",
-    param_units={
-        "basic_full_amount": "円/年",
-        "basic_full_months": "月",
-        "accrual_rate_before_2003_04": "割合（平均標準報酬月額に対して、加入1か月あたり）",
-        "accrual_rate_from_2003_04": "割合（平均標準報酬額に対して、加入1か月あたり）",
-    },
-    versions=[
+# 老齢基礎年金の満額（円/年）。前の年度と同じ額だった年度は書かない。(適用開始, 額, 長野市の表の「年・月」)
+BASIC_FULL_AMOUNTS: tuple[tuple[str, int, str], ...] = (
+    ("1986-04-01", 622_800, "61・4"),
+    ("1987-04-01", 626_500, "62・4"),
+    ("1988-04-01", 627_200, "63・4"),
+    ("1989-04-01", 666_000, "元・4"),
+    ("1990-04-01", 681_300, "2・4"),
+    ("1991-04-01", 702_000, "3・4"),
+    ("1992-04-01", 725_300, "4・4"),
+    ("1993-04-01", 737_300, "5・4"),
+    ("1994-04-01", 747_300, "6・4"),
+    ("1994-10-01", 780_000, "6・10"),
+    ("1995-04-01", 785_500, "7・4"),
+    ("1998-04-01", 799_500, "10・4"),
+    ("1999-04-01", 804_200, "11・4"),
+    ("2003-04-01", 797_000, "15・4"),
+    ("2004-04-01", 794_500, "16・4"),
+    ("2006-04-01", 792_100, "18・4"),
+    ("2011-04-01", 788_900, "23・4"),
+    ("2012-04-01", 786_500, "24・4"),
+    ("2013-10-01", 778_500, "25・10"),
+    ("2014-04-01", 772_800, "26・4"),
+    ("2015-04-01", 780_100, "27・4"),
+    ("2017-04-01", 779_300, "29.4"),
+    ("2019-04-01", 780_100, "31.4"),
+    ("2020-04-01", 781_700, "2.4"),
+    ("2021-04-01", 780_900, "3.4"),
+    ("2022-04-01", 777_800, "4.4"),
+)
+# 2023〜2025年度は厚生労働省の資料の表（令和5.4〜・令和6.4〜・令和7.4〜）
+BASIC_FULL_AMOUNTS_MHLW: tuple[tuple[str, int], ...] = (
+    ("2023-04-01", 795_000),
+    ("2024-04-01", 816_000),
+    ("2025-04-01", 831_700),
+)
+
+
+def old_age_pension() -> Table:
+    """老齢基礎年金の満額（年度別）。加入可能年数と給付乗率は生年月日で決まるので別の表（下）にする。"""
+    # 報酬比例部分は、平成12年改正の前（2000年3月分まで）は引き下げる前の乗率で計算する
+    versions = [
+        Version(
+            effective,
+            {"basic_full_amount": amount, "accrual_rates_before_2000_reform": effective < "2000-04-01"},
+            (
+                Evidence(
+                    NAGANO,
+                    NAGANO_PENSION_PDF,
+                    "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」",
+                    ("拠出年金額の推移", "国民年金法改正", f"{label}{amount:,}"),
+                ),
+            ),
+        )
+        for effective, amount, label in BASIC_FULL_AMOUNTS
+    ]
+    reform = Version(
+        "2000-04-01",
+        {"basic_full_amount": 804_200, "accrual_rates_before_2000_reform": False},
+        (
+            Evidence(
+                NAGANO,
+                NAGANO_PENSION_PDF,
+                "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（平成11年4月と12年4月は同じ額）",
+                ("拠出年金額の推移", "12・4804,200"),
+            ),
+            Evidence(
+                MHLW,
+                MHLW_PENSION_HISTORY,
+                "厚生労働省「日本の公的年金は「2階建て」：公的年金制度の歩み」の平成12(2000)年改正",
+                ("平成12(2000)年改正", "将来の厚生年金(報酬比例部分)の額を5%程度適正化した"),
+            ),
+        ),
+        note="平成12年改正で、報酬比例部分の給付乗率が5％引き下げられた（満額は前の年度と同じ）。",
+    )
+    versions.append(reform)
+    versions.extend(
+        Version(
+            effective,
+            {"basic_full_amount": amount, "accrual_rates_before_2000_reform": False},
+            (
+                Evidence(
+                    MHLW,
+                    MHLW_LECTURE_PDF,
+                    "厚生労働省の年金の手続きの資料「老齢基礎年金」の年額の表（満額）",
+                    ("老齢基礎年金", f"{amount:,}円(満額)"),
+                ),
+            ),
+        )
+        for effective, amount in BASIC_FULL_AMOUNTS_MHLW
+    )
+    versions.append(
         Version(
             "2026-04-01",
-            {
-                "basic_full_amount": 847_300,
-                "basic_full_months": 480,
-                "accrual_rate_before_2003_04": 0.007125,
-                "accrual_rate_from_2003_04": 0.005481,
-            },
+            {"basic_full_amount": 847_300, "accrual_rates_before_2000_reform": False},
             (
                 Evidence(
                     NENKIN,
@@ -739,28 +819,105 @@ OLD_AGE_PENSION = Table(
                         "年金額（令和8年4月分から）",
                         "昭和31年4月2日以後生まれの方",
                         "847,300円（※）×（保険料納付月数",
-                        "÷（40年（加入可能年数）×12月）",
                     ),
                 ),
-                Evidence(
-                    NENKIN,
-                    NENKIN_HOSHUHIREI,
-                    "日本年金機構「年金用語集 報酬比例部分」（計算式は画像の代替テキスト）",
-                    (
-                        "平均標準報酬月額（※2）×（7.125（※4）÷1000）×平成15年3月までの加入期間の月数",
-                        "平均標準報酬月額（※3）×（5.481（※4）÷1000）×平成15年4月以降の加入期間の月数",
-                        "昭和21年4月1日以前に生まれた方については、給付乗率が異なります。",
-                    ),
-                ),
-            ),
-            note=(
-                "令和8年4月分からの額（昭和31年4月2日以後生まれ）と、本来水準の給付乗率。"
-                "それより前の年度の満額は入れていない（制度データなし）。再評価率、従前額保障、経過的加算、"
-                "加給年金、マクロ経済スライドは入れていない。"
             ),
         )
-    ],
+    )
+    versions.sort(key=lambda version: version.effective_from)
+    note = (
+        "その年度に新しく受け取り始める人の満額。2023年度からは、受け取り始めたあとの年齢で額が少し違うが、"
+        "新しく受け取り始める人の額を全員に使う（簡略化）。"
+    )
+    for version in versions:
+        if version.effective_from >= "2023-04-01":
+            object.__setattr__(version, "note", note)
+    return Table(
+        id="jp.old_age_pension",
+        place="JP",
+        category="social_insurance",
+        title="老齢基礎年金の満額と、報酬比例部分の給付乗率が引き下げ前か後か",
+        param_units={
+            "basic_full_amount": "円/年",
+            "accrual_rates_before_2000_reform": "true：平成12年改正で引き下げる前の給付乗率で計算する",
+        },
+        versions=versions,
+    )
+
+
+# 生年月日ごとの経過措置。(生年の4月2日から, 加入可能年数, 旧乗率, 新乗率, 総報酬制後の新乗率)。乗率は1000分の
+PENSION_COHORTS: tuple[tuple[int, int, float, float, float], ...] = (
+    (1926, 25, 10.00, 9.500, 7.308),
+    (1927, 26, 9.86, 9.367, 7.205),
+    (1928, 27, 9.72, 9.234, 7.103),
+    (1929, 28, 9.58, 9.101, 7.001),
+    (1930, 29, 9.44, 8.968, 6.898),
+    (1931, 30, 9.31, 8.845, 6.804),
+    (1932, 31, 9.17, 8.712, 6.702),
+    (1933, 32, 9.04, 8.588, 6.606),
+    (1934, 33, 8.91, 8.465, 6.512),
+    (1935, 34, 8.79, 8.351, 6.424),
+    (1936, 35, 8.66, 8.227, 6.328),
+    (1937, 36, 8.54, 8.113, 6.241),
+    (1938, 37, 8.41, 7.990, 6.146),
+    (1939, 38, 8.29, 7.876, 6.058),
+    (1940, 39, 8.18, 7.771, 5.978),
+    (1941, 40, 8.06, 7.657, 5.890),
+    (1942, 40, 7.94, 7.543, 5.802),
+    (1943, 40, 7.83, 7.439, 5.722),
+    (1944, 40, 7.72, 7.334, 5.642),
+    (1945, 40, 7.61, 7.230, 5.562),
+    (1946, 40, 7.50, 7.125, 5.481),
 )
+
+
+def _era_date(year: int, month_day: str) -> str:
+    era = f"大正{year - 1911}" if year == 1926 and month_day == "4月2日" else f"昭和{year - 1925}"
+    return f"{era}年{month_day}"
+
+
+def old_age_pension_birth_cohort() -> Table:
+    """老齢年金の計算の、生年月日による経過措置。版の effectiveFrom は「この日以後に生まれた人」。"""
+    versions = []
+    for year, years_possible, old, new, total in PENSION_COHORTS:
+        # 表の行：「昭和2年4月2日～昭和3年4月1日 … 9.86 9.367 7.205」。加入可能年数は40年以後「〃」になる
+        rates = (f"{old:.2f}{new:.3f}{total:.3f}",)
+        years_text = (f"{years_possible}年",) if years_possible < 40 else ()
+        versions.append(
+            Version(
+                f"{year}-04-02",
+                {
+                    "basic_full_months": years_possible * 12,
+                    "accrual_rate_before_2003_04_old": round(old / 1000, 6),
+                    "accrual_rate_before_2003_04": round(new / 1000, 6),
+                    "accrual_rate_from_2003_04": round(total / 1000, 6),
+                },
+                (
+                    Evidence(
+                        NENKIN,
+                        NENKIN_COHORT_PDF,
+                        "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」",
+                        (f"{_era_date(year, '4月2日')}~{_era_date(year + 1, '4月1日')}", *years_text, *rates),
+                    ),
+                ),
+                note=(
+                    "昭和21年4月2日以後に生まれた人は、みなこの乗率。" if year == 1946 else None
+                ),
+            )
+        )
+    return Table(
+        id="jp.old_age_pension_birth_cohort",
+        place="JP",
+        category="social_insurance",
+        title="老齢年金の計算の経過措置（生年月日別の加入可能年数と給付乗率）",
+        param_units={
+            "basic_full_months": "月（満額になる納付月数。加入可能年数×12）",
+            "accrual_rate_before_2003_04_old": "割合（2003年3月までの加入1か月あたり。平成12年改正の前の乗率）",
+            "accrual_rate_before_2003_04": "割合（2003年3月までの加入1か月あたり）",
+            "accrual_rate_from_2003_04": "割合（2003年4月からの加入1か月あたり）",
+        },
+        versions=versions,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1654,7 +1811,8 @@ def main() -> int:
         EMPLOYMENT_INSURANCE,
         welfare_pension(),
         health_insurance_hyogo(),
-        OLD_AGE_PENSION,
+        old_age_pension(),
+        old_age_pension_birth_cohort(),
         HOUSING_LOAN_DEDUCTION,
     ]
     for table in tables:

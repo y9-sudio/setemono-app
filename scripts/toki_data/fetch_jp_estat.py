@@ -81,7 +81,8 @@ def _unemployment() -> Series:
         notes.append(f"{years}年は東日本大震災の影響による補完推計値（資料の注記による）。")
     notes.append("ベンチマーク人口の基準切り替えに伴う変動がある（資料の注記による）。")
 
-    points, missing = make_points(values)
+    # この表は1953年から（P11：1960年より前に働き始める主人公のため、表のはじめから使う）
+    points, missing = make_points(values, year_from=1953)
     return Series(
         id="jp.unemployment_rate",
         place="JP",

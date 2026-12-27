@@ -74,12 +74,12 @@
   "sources": [
     {
       "sourceId": "jp-stat-census",
-      "accessedOn": "2026-12-04",
+      "accessedOn": "2026-12-27",
       "locator": "平成17年国勢調査 最終報告書「日本の人口」第55表 世帯の家族類型別割合の「C 単独世帯」（1960〜1990年）"
     },
     {
       "sourceId": "jp-stat-census",
-      "accessedOn": "2026-12-04",
+      "accessedOn": "2026-12-27",
       "locator": "国勢調査 時系列データ 世帯の家族類型3 その3 世帯数割合 全国の「単独世帯」（1995〜2020年）"
     }
   ],

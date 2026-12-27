@@ -2,35 +2,455 @@
   "id": "jp.old_age_pension",
   "place": "JP",
   "category": "social_insurance",
-  "title": "老齢年金の年金額の計算（老齢基礎年金の満額・報酬比例部分の給付乗率）",
+  "title": "老齢基礎年金の満額と、報酬比例部分の給付乗率が引き下げ前か後か",
   "paramUnits": {
     "basic_full_amount": "円/年",
-    "basic_full_months": "月",
-    "accrual_rate_before_2003_04": "割合（平均標準報酬月額に対して、加入1か月あたり）",
-    "accrual_rate_from_2003_04": "割合（平均標準報酬額に対して、加入1か月あたり）"
+    "accrual_rates_before_2000_reform": "true：平成12年改正で引き下げる前の給付乗率で計算する"
   },
   "versions": [
+    {
+      "effectiveFrom": "1986-04-01",
+      "params": {
+        "basic_full_amount": 622800,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1987-04-01",
+      "params": {
+        "basic_full_amount": 626500,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1988-04-01",
+      "params": {
+        "basic_full_amount": 627200,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1989-04-01",
+      "params": {
+        "basic_full_amount": 666000,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1990-04-01",
+      "params": {
+        "basic_full_amount": 681300,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1991-04-01",
+      "params": {
+        "basic_full_amount": 702000,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1992-04-01",
+      "params": {
+        "basic_full_amount": 725300,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1993-04-01",
+      "params": {
+        "basic_full_amount": 737300,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1994-04-01",
+      "params": {
+        "basic_full_amount": 747300,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1994-10-01",
+      "params": {
+        "basic_full_amount": 780000,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1995-04-01",
+      "params": {
+        "basic_full_amount": 785500,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1998-04-01",
+      "params": {
+        "basic_full_amount": 799500,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1999-04-01",
+      "params": {
+        "basic_full_amount": 804200,
+        "accrual_rates_before_2000_reform": true
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2000-04-01",
+      "params": {
+        "basic_full_amount": 804200,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（平成11年4月と12年4月は同じ額）（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        },
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-27",
+          "locator": "厚生労働省「日本の公的年金は「2階建て」：公的年金制度の歩み」の平成12(2000)年改正（https://www.mhlw.go.jp/stf/nenkin_shikumi_04.html）"
+        }
+      ],
+      "note": "平成12年改正で、報酬比例部分の給付乗率が5％引き下げられた（満額は前の年度と同じ）。"
+    },
+    {
+      "effectiveFrom": "2003-04-01",
+      "params": {
+        "basic_full_amount": 797000,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2004-04-01",
+      "params": {
+        "basic_full_amount": 794500,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2006-04-01",
+      "params": {
+        "basic_full_amount": 792100,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2011-04-01",
+      "params": {
+        "basic_full_amount": 788900,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2012-04-01",
+      "params": {
+        "basic_full_amount": 786500,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2013-10-01",
+      "params": {
+        "basic_full_amount": 778500,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2014-04-01",
+      "params": {
+        "basic_full_amount": 772800,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2015-04-01",
+      "params": {
+        "basic_full_amount": 780100,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2017-04-01",
+      "params": {
+        "basic_full_amount": 779300,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2019-04-01",
+      "params": {
+        "basic_full_amount": 780100,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2020-04-01",
+      "params": {
+        "basic_full_amount": 781700,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2021-04-01",
+      "params": {
+        "basic_full_amount": 780900,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2022-04-01",
+      "params": {
+        "basic_full_amount": 777800,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nagano-city-pension-amounts",
+          "accessedOn": "2026-12-27",
+          "locator": "長野市の国民年金の資料「拠出年金額の推移」の「老齢基礎」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "2023-04-01",
+      "params": {
+        "basic_full_amount": 795000,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-27",
+          "locator": "厚生労働省の年金の手続きの資料「老齢基礎年金」の年額の表（満額）（https://www.mhlw.go.jp/content/12500000/001556528.pdf）"
+        }
+      ],
+      "note": "その年度に新しく受け取り始める人の満額。2023年度からは、受け取り始めたあとの年齢で額が少し違うが、新しく受け取り始める人の額を全員に使う（簡略化）。"
+    },
+    {
+      "effectiveFrom": "2024-04-01",
+      "params": {
+        "basic_full_amount": 816000,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-27",
+          "locator": "厚生労働省の年金の手続きの資料「老齢基礎年金」の年額の表（満額）（https://www.mhlw.go.jp/content/12500000/001556528.pdf）"
+        }
+      ],
+      "note": "その年度に新しく受け取り始める人の満額。2023年度からは、受け取り始めたあとの年齢で額が少し違うが、新しく受け取り始める人の額を全員に使う（簡略化）。"
+    },
+    {
+      "effectiveFrom": "2025-04-01",
+      "params": {
+        "basic_full_amount": 831700,
+        "accrual_rates_before_2000_reform": false
+      },
+      "sources": [
+        {
+          "sourceId": "jp-mhlw-website",
+          "accessedOn": "2026-12-27",
+          "locator": "厚生労働省の年金の手続きの資料「老齢基礎年金」の年額の表（満額）（https://www.mhlw.go.jp/content/12500000/001556528.pdf）"
+        }
+      ],
+      "note": "その年度に新しく受け取り始める人の満額。2023年度からは、受け取り始めたあとの年齢で額が少し違うが、新しく受け取り始める人の額を全員に使う（簡略化）。"
+    },
     {
       "effectiveFrom": "2026-04-01",
       "params": {
         "basic_full_amount": 847300,
-        "basic_full_months": 480,
-        "accrual_rate_before_2003_04": 0.007125,
-        "accrual_rate_from_2003_04": 0.005481
+        "accrual_rates_before_2000_reform": false
       },
       "sources": [
         {
           "sourceId": "jp-nenkin-website",
           "accessedOn": "2026-12-06",
           "locator": "日本年金機構「老齢基礎年金の受給要件・支給開始時期・年金額」の「年金額（令和8年4月分から）」（計算式は画像の代替テキスト）（https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html）"
-        },
-        {
-          "sourceId": "jp-nenkin-website",
-          "accessedOn": "2026-12-06",
-          "locator": "日本年金機構「年金用語集 報酬比例部分」（計算式は画像の代替テキスト）（https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html）"
         }
       ],
-      "note": "令和8年4月分からの額（昭和31年4月2日以後生まれ）と、本来水準の給付乗率。それより前の年度の満額は入れていない（制度データなし）。再評価率、従前額保障、経過的加算、加給年金、マクロ経済スライドは入れていない。"
+      "note": "その年度に新しく受け取り始める人の満額。2023年度からは、受け取り始めたあとの年齢で額が少し違うが、新しく受け取り始める人の額を全員に使う（簡略化）。"
     }
   ]
 }

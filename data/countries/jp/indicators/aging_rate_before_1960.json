@@ -1,0 +1,192 @@
+{
+  "id": "jp.aging_rate_before_1960",
+  "place": "JP",
+  "title": "高齢化率（1959年まで、人口推計）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1920,
+      "value": 5.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1921,
+      "value": 5.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1922,
+      "value": 5.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1923,
+      "value": 5.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1924,
+      "value": 5.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1925,
+      "value": 5.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1926,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1927,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1928,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1929,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1930,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1931,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1932,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1933,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1934,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1935,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1936,
+      "value": 4.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1937,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1938,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1939,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1940,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1947,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1948,
+      "value": 4.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1949,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 4.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 5.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 5.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 5.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 5.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 5.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 5.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 5.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 5.6,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-population-estimates",
+      "accessedOn": "2026-12-27",
+      "locator": "我が国の推計人口（大正9年～平成12年）第3表 年齢（5歳階級及び3区分）別人口（65歳以上の割合）"
+    }
+  ],
+  "note": "総人口に占める65歳以上の人の割合。1941〜1943年は年齢別の推計がなく、1944〜1946年は数え年の人口なので入れていない。1947年からは沖縄県を含まない。"
+}

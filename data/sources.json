@@ -1110,6 +1110,221 @@
         "script": "scripts/toki_data/fetch_projections.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-stat-population-estimates",
+      "publisher": "総務省統計局",
+      "title": "人口推計 長期時系列データ 我が国の推計人口（大正9年～平成12年）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200524",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「人口推計」（総務省統計局）",
+        "modificationNotice": "「人口推計 長期時系列データ」（総務省統計局）を加工して作成",
+        "redistribution": "allowed",
+        "note": "1920〜1959年の総人口と65歳以上の割合に使う（P11）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_early_years.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-stat-consumer-price-index",
+      "publisher": "総務省統計局",
+      "title": "2025年基準 消費者物価指数 長期時系列データ（持家の帰属家賃を除く総合、全国、年平均）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200573",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「消費者物価指数」（総務省統計局）",
+        "modificationNotice": "「消費者物価指数 長期時系列データ」（総務省統計局）を加工して作成",
+        "redistribution": "allowed",
+        "note": "1947〜1960年の物価に使う（P11）。1960年からは世界銀行の系列。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_early_years.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jilpt-long-term-labour-statistics",
+      "publisher": "独立行政法人 労働政策研究・研修機構（JILPT）",
+      "title": "早わかり グラフでみる長期労働統計 Ⅳ賃金 図1 賃金（統計表：現金給与総額、きまって支給する給与。もとは厚生労働省「毎月勤労統計調査」）",
+      "url": "https://www.jil.go.jp/kokunai/statistics/timeseries/html/g0401.html",
+      "license": {
+        "name": "労働政策研究・研修機構 サイトポリシー（無断の複製・転載は禁止）",
+        "url": "https://www.jil.go.jp/about/site/policy.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：厚生労働省「毎月勤労統計調査」、独立行政法人 労働政策研究・研修機構「早わかり グラフでみる長期労働統計」（https://www.jil.go.jp/kokunai/statistics/timeseries/html/g0401.html）",
+        "redistribution": "not_allowed",
+        "note": "サイトの情報・図表は同機構などの著作物で、無断の複製・転載は禁止（2026-12-27 確認）。表のファイル（生データ）はリポジトリに置かない。使うのは厚生労働省の統計の数値（1947〜1970年の年平均の月額）だけで、図表や文章は写さない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_early_years.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-stat-family-income-expenditure-survey-history",
+      "publisher": "総務省統計局",
+      "title": "家計調査 過去に作成していた結果表（18-1-a 全都市 昭和21年～37年、18-1 全国 二人以上の世帯 昭和38年～）",
+      "url": "https://www.stat.go.jp/data/kakei/longtime/index.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（総務省統計局「利用規約」）",
+        "url": "https://www.stat.go.jp/info/riyou.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：総務省統計局ホームページ「家計調査」（https://www.stat.go.jp/data/kakei/longtime/index.html）",
+        "modificationNotice": "「家計調査」（総務省統計局）（https://www.stat.go.jp/data/kakei/longtime/index.html）を加工して作成",
+        "redistribution": "allowed",
+        "note": "1947〜1999年の消費支出と世帯人員に使う（P11）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_early_years.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nagano-city-pension-amounts",
+      "publisher": "長野市",
+      "title": "長野市「国民年金」資料（拠出年金額の推移：老齢基礎年金の満額、昭和61年度～）",
+      "url": "https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf",
+      "license": {
+        "name": "長野市ホームページ「著作権等」（無断の複製・転用は不可。私的使用・引用など著作権法上認められた場合を除く）",
+        "url": "https://www.city.nagano.nagano.jp/site_policy.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：長野市「拠出年金額の推移」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）",
+        "redistribution": "not_allowed",
+        "note": "国の資料では1986年度からの老齢基礎年金の満額を1つの表で見つけられなかったので、市の資料の金額（事実）だけを使う。PDF（生データ）はリポジトリに置かない。2015年度以降は厚生労働省の資料でも確かめた。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_institutions.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mext-school-system-history",
+      "publisher": "文部科学省（もとは文部省）",
+      "title": "学制百年史（1972年刊行、文部科学省ウェブサイト掲載）",
+      "url": "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317552.htm",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）",
+        "url": "https://www.mext.go.jp/b_menu/1351168.htm",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：文部科学省ホームページ「学制百年史」（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317552.htm）",
+        "modificationNotice": "「学制百年史」（文部科学省）をもとに作成",
+        "redistribution": "allowed",
+        "note": "学徒出陣・学童疎開・新制中学校の事実カードに使う（P11）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-national-archives-ayumi",
+      "publisher": "国立公文書館",
+      "title": "公文書にみる日本のあゆみ",
+      "url": "https://www.archives.go.jp/ayumi/",
+      "license": {
+        "name": "国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示）",
+        "url": "https://www.archives.go.jp/ayumi/",
+        "checkedOn": "2026-12-27",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：国立公文書館「公文書にみる日本のあゆみ」（https://www.archives.go.jp/ayumi/）",
+        "redistribution": "unknown",
+        "note": "解説文の二次利用の条件を書いたページを見つけられなかった（2026-12-27）。事実（日付・内容）だけを自分の言葉で書き、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jacar-weekly-report",
+      "publisher": "国立公文書館 アジア歴史資料センター（JACAR）",
+      "title": "インターネット特別展「写真週報」にみる昭和の世相（年表）",
+      "url": "https://jacar.go.jp/shuhou/nenpyo.html",
+      "license": {
+        "name": "アジア歴史資料センターのウェブサイトの掲載情報（年表の二次利用の条件の表示なし）",
+        "url": "https://www.jacar.go.jp/",
+        "checkedOn": "2026-12-27",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：国立公文書館 アジア歴史資料センター「『写真週報』にみる昭和の世相」（https://jacar.go.jp/shuhou/nenpyo.html）",
+        "redistribution": "unknown",
+        "note": "年表の二次利用の条件を書いたページを見つけられなかった（2026-12-27）。出来事の日付（事実）だけを使い、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ndl-constitution-chronology",
+      "publisher": "国立国会図書館",
+      "title": "電子展示会「日本国憲法の誕生」年表",
+      "url": "https://www.ndl.go.jp/constitution/etc/history01.html",
+      "license": {
+        "name": "国立国会図書館ウェブサイトのコンテンツ利用規約（この電子展示会のコンテンツの転載は申込みが必要）",
+        "url": "https://www.ndl.go.jp/constitution/etc/about.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：国立国会図書館 電子展示会「日本国憲法の誕生」年表（https://www.ndl.go.jp/constitution/etc/history01.html）",
+        "redistribution": "not_allowed",
+        "note": "画像・文書・記事の転載は申込みが必要（2026-12-27 確認）。出来事の日付（事実）だけを使い、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mic-war-damage",
+      "publisher": "総務省",
+      "title": "一般戦災死没者の追悼：西宮市における戦災の状況（兵庫県）",
+      "url": "https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）",
+        "url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+        "checkedOn": "2026-12-27",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：総務省ホームページ「西宮市における戦災の状況（兵庫県）」（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html）",
+        "modificationNotice": "「西宮市における戦災の状況」（総務省）をもとに作成",
+        "redistribution": "allowed",
+        "note": "阪神間の空襲の事実カードに使う（P11）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
     }
   ]
 }

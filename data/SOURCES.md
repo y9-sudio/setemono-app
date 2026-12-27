@@ -23,8 +23,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
-| `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.university_enrollment_rate`、`us-jp.university_enrollment` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.high_school_enrollment_rate`、`jp.university_enrollment_rate`、`us-jp.university_enrollment` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -34,14 +34,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-esri-sna-quarterly` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-2015-retroactive` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
 | `jp-esri-sna-1998-68sna` | 内閣府 経済社会総合研究所 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.real_gdp` |
-| `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
+| `jp-cao-annual-economic-report` | 内閣府（旧・経済企画庁） | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1930-showa-depression`、`jp-1950-korean-war-boom`、`jp-1956-postwar-is-over`、`jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
-| `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue` |
+| `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`、`jp-28214.population_before_city` |
 | `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
-| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed` |
+| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
 | `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size` |
 | `jp-mhlw-employment-referrals` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.job_openings_ratio` |
@@ -51,8 +51,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-nta-housing-loan-deduction` | 国税庁 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
 | `jp-mic-local-tax` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction`、`jp.resident_tax`、`jp.resident_tax_basic_deduction` |
 | `jp-mic-local-government-codes` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.municipal_boundaries`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood`、`jp.residential_land_price_by_municipality` |
-| `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.employment_insurance`、`jp.welfare_pension_insurance` |
-| `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.old_age_pension`、`jp.welfare_pension_insurance` |
+| `jp-mhlw-website` | 厚生労働省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-1961-universal-pension`、`jp.employment_insurance`、`jp.old_age_pension`、`jp.welfare_pension_insurance` |
+| `jp-nenkin-website` | 日本年金機構 | 日本年金機構ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp.old_age_pension`、`jp.old_age_pension_birth_cohort`、`jp.welfare_pension_insurance` |
 | `jp-kyoukaikenpo-website` | 全国健康保険協会（協会けんぽ） | 全国健康保険協会ホームページの利用条件（未確認） | 要確認 | 不明（置かない） | `jp-28.health_insurance` |
 | `jp-mlit-ksj-administrative-areas` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「オープンデータ（CC_BY_4.0）」） | 確認済み | 可 | `jp.municipal_boundaries` |
 | `jp-mlit-ksj-did` | 国土交通省 | 国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）（データの個別ページの使用許諾条件「1995年（平成7年）以降：商用可」） | 確認済み | 可 | `jp.did_1995`、`jp.did_2000`、`jp.did_2005`、`jp.did_2010`、`jp.did_2015`、`jp.did_2020` |
@@ -61,6 +61,16 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-ipss-mortality-database` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `jp.mortality` |
 | `jp-ipss-regional-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json` |
 | `un-wpp-2024` | United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部） | Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO） | 要確認 | 不明（置かない） | `countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json` |
+| `jp-stat-population-estimates` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.aging_rate_before_1960`、`jp.population_before_1960` |
+| `jp-stat-consumer-price-index` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.cpi_before_1960` |
+| `jp-jilpt-long-term-labour-statistics` | 独立行政法人 労働政策研究・研修機構（JILPT） | 労働政策研究・研修機構 サイトポリシー（無断の複製・転載は禁止） | 確認済み | 不可 | `jp.monthly_cash_earnings_before_1970` |
+| `jp-stat-family-income-expenditure-survey-history` | 総務省統計局 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省統計局「利用規約」） | 確認済み | 可 | `jp.household_consumption_cities_before_1963`、`jp.household_consumption_nonfarm_before_2000`、`jp.household_size_cities_before_1963`、`jp.household_size_nonfarm_before_2000` |
+| `jp-nagano-city-pension-amounts` | 長野市 | 長野市ホームページ「著作権等」（無断の複製・転用は不可。私的使用・引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp.old_age_pension` |
+| `jp-mext-school-system-history` | 文部科学省（もとは文部省） | 公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約） | 確認済み | 可 | `jp-1943-student-mobilization`、`jp-1944-school-evacuation`、`jp-1947-new-junior-high-school` |
+| `jp-national-archives-ayumi` | 国立公文書館 | 国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示） | 要確認 | 不明（置かない） | `jp-1938-national-mobilization-law`、`jp-1946-new-yen` |
+| `jp-jacar-weekly-report` | 国立公文書館 アジア歴史資料センター（JACAR） | アジア歴史資料センターのウェブサイトの掲載情報（年表の二次利用の条件の表示なし） | 要確認 | 不明（置かない） | `jp-1937-sino-japanese-war` |
+| `jp-ndl-constitution-chronology` | 国立国会図書館 | 国立国会図書館ウェブサイトのコンテンツ利用規約（この電子展示会のコンテンツの転載は申込みが必要） | 確認済み | 不可 | `jp-1941-pacific-war`、`jp-1945-end-of-war` |
+| `jp-mic-war-damage` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-28-1945-hanshin-air-raids` |
 
 ## 情報源の詳細
 
@@ -69,7 +79,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：総務省統計局
 - 資料名：労働力調査 長期時系列データ（表2 就業状態別15歳以上人口）
 - URL：https://www.stat.go.jp/data/roudou/longtime/03roudou.html
-- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
@@ -84,7 +94,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：厚生労働省
 - 資料名：毎月勤労統計調査 長期時系列表（賃金指数 現金給与総額、事業所規模30人以上）
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00450071
-- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
@@ -256,14 +266,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：文部科学省
 - 資料名：学校基本調査 年次統計（総括表4 進学率（昭和23年～））
 - URL：https://www.e-stat.go.jp/stat-search/files?layout=dataset&toukei=00400001&tstat=000001011528&stat_infid=000031852304
-- 取得日：2026-12-04（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「学校基本調査 年次統計」（文部科学省）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp.university_enrollment_rate`、`us-jp.university_enrollment`
+- 使うデータ：`jp.high_school_enrollment_rate`、`jp.university_enrollment_rate`、`us-jp.university_enrollment`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 
 ### `jp-stat-census`
@@ -271,14 +281,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：総務省統計局
 - 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
-- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
+- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 - 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。
 
@@ -421,14 +431,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：内閣府（旧・経済企画庁）
 - 資料名：年次経済報告（経済白書）・年次経済財政報告（経済財政白書）
 - URL：https://www5.cao.go.jp/keizai3/keizaiwp/index.html
-- 取得日：2026-12-26（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.cao.go.jp/notice/rule.html）
 - 規約の確認：確認済み（2026-12-05）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「年次経済報告」「年次経済財政報告」（内閣府）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
+- 使うデータ：`jp-1930-showa-depression`、`jp-1950-korean-war-boom`、`jp-1956-postwar-is-over`、`jp-1973-oil-crisis`、`jp-1985-plaza-accord`、`jp-1989-discount-rate-hikes`、`world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic`
 - 利用条件メモ：内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。
 - 備考：事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。
 
@@ -475,7 +485,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：宝塚市「宝塚市統計書（令和7年版）」を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_takarazuka.py`）、APIキー：不要
-- 使うデータ：`jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`
+- 使うデータ：`jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`、`jp-28214.population_before_city`
 - 利用条件メモ：統計書のページに「このページに掲載されているデータはオープンデータ」とあり、宝塚市のオープンデータ一覧にも統計書が載っている。「オープンデータ利用上の注意事項」（rules_for_using_opendata.pdf）では、オープンデータは CC BY 4.0 で二次利用でき、編集・加工したものを宝塚市が作成したかのように公表してはいけない。表の中に第三者が権利を持つものがある場合は利用者が許諾を得る（統計書の表は総務省などの公的統計を含む）。表2-1（人口の推移）の1992年の行には令和4年の値が入っているため、人口は使わない。
 
 ### `jp-mlit-ksj-land-price`
@@ -527,13 +537,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：防災庁（旧・内閣府（防災担当））
 - 資料名：防災庁ウェブサイト（防災情報のページ）：災害対応資料集、阪神・淡路大震災教訓情報資料集
 - URL：https://www.bousai.go.jp/
-- 取得日：2026-12-05（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし）（https://www.bousai.go.jp/notice.html）
 - 規約の確認：要確認（2026-12-05）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`
+- 使うデータ：`jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`
 - 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
 ### `jp-stat-family-income-expenditure-survey`
@@ -674,14 +684,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：厚生労働省
 - 資料名：厚生労働省ウェブサイト（雇用保険料率のお知らせ、年金制度改正の資料）
 - URL：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html
-- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mhlw.go.jp/chosakuken/index.html）
 - 規約の確認：確認済み（2026-12-06）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：厚生労働省ウェブサイトの資料を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp.employment_insurance`、`jp.welfare_pension_insurance`
+- 使うデータ：`jp-1961-universal-pension`、`jp.employment_insurance`、`jp.old_age_pension`、`jp.welfare_pension_insurance`
 - 利用条件メモ：「著作権について」（2026-12-06 確認）で、権利表記のない限り PDL1.0 に準拠した利用条件で利用できるとされている。
 
 ### `jp-nenkin-website`
@@ -689,13 +699,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：日本年金機構
 - 資料名：日本年金機構ウェブサイト（厚生年金保険料率の変遷、厚生年金保険の保険料）
 - URL：https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.html
-- 取得日：2026-12-06（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
 - ライセンス：日本年金機構ホームページの利用条件（未確認）（https://www.nenkin.go.jp/）
 - 規約の確認：要確認（2026-12-06）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp.old_age_pension`、`jp.welfare_pension_insurance`
+- 使うデータ：`jp.old_age_pension`、`jp.old_age_pension_birth_cohort`、`jp.welfare_pension_insurance`
 - 利用条件メモ：利用条件のページを見つけられていない。ゲームでは料率の数値を計算に使うだけで、資料の文章は載せない。生データ（PDF・HTML）はリポジトリに置かない。
 
 ### `jp-kyoukaikenpo-website`
@@ -817,6 +827,151 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json`
 - 利用条件メモ：WPP 2024 の方法論の報告書（WPP2024_Methodology.pdf）と結果の要約に「made available under a Creative Commons license (CC BY 3.0 IGO)」と書かれている（2026-12-26 確認）。データのダウンロードのページそのものは画面がスクリプトで作られていて本文を読めなかったので needs_review にする。生データ（data/raw/）はリポジトリに置かない。割合は年齢5歳階級別の人口から計算した。
 
+### `jp-stat-population-estimates`
+
+- 機関名：総務省統計局
+- 資料名：人口推計 長期時系列データ 我が国の推計人口（大正9年～平成12年）
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200524
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「人口推計 長期時系列データ」（総務省統計局）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_early_years.py`）、APIキー：不要
+- 使うデータ：`jp.aging_rate_before_1960`、`jp.population_before_1960`
+- 利用条件メモ：1920〜1959年の総人口と65歳以上の割合に使う（P11）。
+
+### `jp-stat-consumer-price-index`
+
+- 機関名：総務省統計局
+- 資料名：2025年基準 消費者物価指数 長期時系列データ（持家の帰属家賃を除く総合、全国、年平均）
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200573
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「消費者物価指数 長期時系列データ」（総務省統計局）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_early_years.py`）、APIキー：不要
+- 使うデータ：`jp.cpi_before_1960`
+- 利用条件メモ：1947〜1960年の物価に使う（P11）。1960年からは世界銀行の系列。
+
+### `jp-jilpt-long-term-labour-statistics`
+
+- 機関名：独立行政法人 労働政策研究・研修機構（JILPT）
+- 資料名：早わかり グラフでみる長期労働統計 Ⅳ賃金 図1 賃金（統計表：現金給与総額、きまって支給する給与。もとは厚生労働省「毎月勤労統計調査」）
+- URL：https://www.jil.go.jp/kokunai/statistics/timeseries/html/g0401.html
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：労働政策研究・研修機構 サイトポリシー（無断の複製・転載は禁止）（https://www.jil.go.jp/about/site/policy.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_early_years.py`）、APIキー：不要
+- 使うデータ：`jp.monthly_cash_earnings_before_1970`
+- 利用条件メモ：サイトの情報・図表は同機構などの著作物で、無断の複製・転載は禁止（2026-12-27 確認）。表のファイル（生データ）はリポジトリに置かない。使うのは厚生労働省の統計の数値（1947〜1970年の年平均の月額）だけで、図表や文章は写さない。
+
+### `jp-stat-family-income-expenditure-survey-history`
+
+- 機関名：総務省統計局
+- 資料名：家計調査 過去に作成していた結果表（18-1-a 全都市 昭和21年～37年、18-1 全国 二人以上の世帯 昭和38年～）
+- URL：https://www.stat.go.jp/data/kakei/longtime/index.html
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（総務省統計局「利用規約」）（https://www.stat.go.jp/info/riyou.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「家計調査」（総務省統計局）（https://www.stat.go.jp/data/kakei/longtime/index.html）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_early_years.py`）、APIキー：不要
+- 使うデータ：`jp.household_consumption_cities_before_1963`、`jp.household_consumption_nonfarm_before_2000`、`jp.household_size_cities_before_1963`、`jp.household_size_nonfarm_before_2000`
+- 利用条件メモ：1947〜1999年の消費支出と世帯人員に使う（P11）。
+
+### `jp-nagano-city-pension-amounts`
+
+- 機関名：長野市
+- 資料名：長野市「国民年金」資料（拠出年金額の推移：老齢基礎年金の満額、昭和61年度～）
+- URL：https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：長野市ホームページ「著作権等」（無断の複製・転用は不可。私的使用・引用など著作権法上認められた場合を除く）（https://www.city.nagano.nagano.jp/site_policy.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
+- 使うデータ：`jp.old_age_pension`
+- 利用条件メモ：国の資料では1986年度からの老齢基礎年金の満額を1つの表で見つけられなかったので、市の資料の金額（事実）だけを使う。PDF（生データ）はリポジトリに置かない。2015年度以降は厚生労働省の資料でも確かめた。
+
+### `jp-mext-school-system-history`
+
+- 機関名：文部科学省（もとは文部省）
+- 資料名：学制百年史（1972年刊行、文部科学省ウェブサイト掲載）
+- URL：https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317552.htm
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）（https://www.mext.go.jp/b_menu/1351168.htm）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「学制百年史」（文部科学省）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1943-student-mobilization`、`jp-1944-school-evacuation`、`jp-1947-new-junior-high-school`
+- 利用条件メモ：学徒出陣・学童疎開・新制中学校の事実カードに使う（P11）。
+
+### `jp-national-archives-ayumi`
+
+- 機関名：国立公文書館
+- 資料名：公文書にみる日本のあゆみ
+- URL：https://www.archives.go.jp/ayumi/
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示）（https://www.archives.go.jp/ayumi/）
+- 規約の確認：要確認（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1938-national-mobilization-law`、`jp-1946-new-yen`
+- 利用条件メモ：解説文の二次利用の条件を書いたページを見つけられなかった（2026-12-27）。事実（日付・内容）だけを自分の言葉で書き、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-jacar-weekly-report`
+
+- 機関名：国立公文書館 アジア歴史資料センター（JACAR）
+- 資料名：インターネット特別展「写真週報」にみる昭和の世相（年表）
+- URL：https://jacar.go.jp/shuhou/nenpyo.html
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：アジア歴史資料センターのウェブサイトの掲載情報（年表の二次利用の条件の表示なし）（https://www.jacar.go.jp/）
+- 規約の確認：要確認（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1937-sino-japanese-war`
+- 利用条件メモ：年表の二次利用の条件を書いたページを見つけられなかった（2026-12-27）。出来事の日付（事実）だけを使い、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-ndl-constitution-chronology`
+
+- 機関名：国立国会図書館
+- 資料名：電子展示会「日本国憲法の誕生」年表
+- URL：https://www.ndl.go.jp/constitution/etc/history01.html
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：国立国会図書館ウェブサイトのコンテンツ利用規約（この電子展示会のコンテンツの転載は申込みが必要）（https://www.ndl.go.jp/constitution/etc/about.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1941-pacific-war`、`jp-1945-end-of-war`
+- 利用条件メモ：画像・文書・記事の転載は申込みが必要（2026-12-27 確認）。出来事の日付（事実）だけを使い、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。
+
+### `jp-mic-war-damage`
+
+- 機関名：総務省
+- 資料名：一般戦災死没者の追悼：西宮市における戦災の状況（兵庫県）
+- URL：https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html
+- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
+- 規約の確認：確認済み（2026-12-27）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「西宮市における戦災の状況」（総務省）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28-1945-hanshin-air-raids`
+- 利用条件メモ：阪神間の空襲の事実カードに使う（P11）。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -906,6 +1061,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成
 - United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024（CC BY 3.0 IGO）
   - World Population Prospects 2024（国連経済社会局人口部）をもとに加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「人口推計」（総務省統計局）
+  - 「人口推計 長期時系列データ」（総務省統計局）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「消費者物価指数」（総務省統計局）
+  - 「消費者物価指数 長期時系列データ」（総務省統計局）を加工して作成
+- 出典：厚生労働省「毎月勤労統計調査」、独立行政法人 労働政策研究・研修機構「早わかり グラフでみる長期労働統計」（https://www.jil.go.jp/kokunai/statistics/timeseries/html/g0401.html）
+- 出典：総務省統計局ホームページ「家計調査」（https://www.stat.go.jp/data/kakei/longtime/index.html）
+  - 「家計調査」（総務省統計局）（https://www.stat.go.jp/data/kakei/longtime/index.html）を加工して作成
+- 出典：長野市「拠出年金額の推移」（https://www.city.nagano.nagano.jp/documents/3703/757937_1.pdf）
+- 出典：文部科学省ホームページ「学制百年史」（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317552.htm）
+  - 「学制百年史」（文部科学省）をもとに作成
+- 出典：国立公文書館「公文書にみる日本のあゆみ」（https://www.archives.go.jp/ayumi/）
+- 出典：国立公文書館 アジア歴史資料センター「『写真週報』にみる昭和の世相」（https://jacar.go.jp/shuhou/nenpyo.html）
+- 出典：国立国会図書館 電子展示会「日本国憲法の誕生」年表（https://www.ndl.go.jp/constitution/etc/history01.html）
+- 出典：総務省ホームページ「西宮市における戦災の状況（兵庫県）」（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html）
+  - 「西宮市における戦災の状況」（総務省）をもとに作成
 
 ## 規約の確認待ち
 
@@ -923,3 +1093,5 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `jp-nenkin-website`：https://www.nenkin.go.jp/
 - `jp-kyoukaikenpo-website`：https://www.kyoukaikenpo.or.jp/
 - `un-wpp-2024`：http://creativecommons.org/licenses/by/3.0/igo/
+- `jp-national-archives-ayumi`：https://www.archives.go.jp/ayumi/
+- `jp-jacar-weekly-report`：https://www.jacar.go.jp/

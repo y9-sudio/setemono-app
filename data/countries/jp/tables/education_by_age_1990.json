@@ -1,0 +1,209 @@
+{
+  "id": "jp.education_by_age_1990",
+  "place": "JP",
+  "title": "年齢別の最終学歴の割合（1990年の国勢調査、男女計）",
+  "unit": "%",
+  "year": 1990,
+  "kind": "fact",
+  "dimensions": {
+    "age": {
+      "title": "1990年10月1日の年齢",
+      "values": {
+        "30_34": "30〜34歳（1955〜1960年生まれ）",
+        "35_39": "35〜39歳（1950〜1955年生まれ）",
+        "40_44": "40〜44歳（1945〜1950年生まれ）",
+        "45_49": "45〜49歳（1940〜1945年生まれ）",
+        "50_54": "50〜54歳（1935〜1940年生まれ）",
+        "55_59": "55〜59歳（1930〜1935年生まれ）",
+        "60_64": "60〜64歳（1925〜1930年生まれ）",
+        "65_69": "65〜69歳（1920〜1925年生まれ）"
+      }
+    },
+    "education": {
+      "title": "最終卒業学校",
+      "values": {
+        "primary": "初等教育（小学校・高等小学校・新制中学校など）",
+        "secondary": "中等教育（旧制中学校・高等女学校・新制高校など）",
+        "higher": "高等教育（旧制高校・専門学校・短大・大学など）"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dims": {
+        "age": "30_34",
+        "education": "primary"
+      },
+      "value": 8.3
+    },
+    {
+      "dims": {
+        "age": "30_34",
+        "education": "secondary"
+      },
+      "value": 49.9
+    },
+    {
+      "dims": {
+        "age": "30_34",
+        "education": "higher"
+      },
+      "value": 41.8
+    },
+    {
+      "dims": {
+        "age": "35_39",
+        "education": "primary"
+      },
+      "value": 15.8
+    },
+    {
+      "dims": {
+        "age": "35_39",
+        "education": "secondary"
+      },
+      "value": 53.3
+    },
+    {
+      "dims": {
+        "age": "35_39",
+        "education": "higher"
+      },
+      "value": 30.9
+    },
+    {
+      "dims": {
+        "age": "40_44",
+        "education": "primary"
+      },
+      "value": 22.5
+    },
+    {
+      "dims": {
+        "age": "40_44",
+        "education": "secondary"
+      },
+      "value": 53.9
+    },
+    {
+      "dims": {
+        "age": "40_44",
+        "education": "higher"
+      },
+      "value": 23.6
+    },
+    {
+      "dims": {
+        "age": "45_49",
+        "education": "primary"
+      },
+      "value": 32.8
+    },
+    {
+      "dims": {
+        "age": "45_49",
+        "education": "secondary"
+      },
+      "value": 50.1
+    },
+    {
+      "dims": {
+        "age": "45_49",
+        "education": "higher"
+      },
+      "value": 17.1
+    },
+    {
+      "dims": {
+        "age": "50_54",
+        "education": "primary"
+      },
+      "value": 40.2
+    },
+    {
+      "dims": {
+        "age": "50_54",
+        "education": "secondary"
+      },
+      "value": 46.2
+    },
+    {
+      "dims": {
+        "age": "50_54",
+        "education": "higher"
+      },
+      "value": 13.6
+    },
+    {
+      "dims": {
+        "age": "55_59",
+        "education": "primary"
+      },
+      "value": 46.2
+    },
+    {
+      "dims": {
+        "age": "55_59",
+        "education": "secondary"
+      },
+      "value": 42.4
+    },
+    {
+      "dims": {
+        "age": "55_59",
+        "education": "higher"
+      },
+      "value": 11.4
+    },
+    {
+      "dims": {
+        "age": "60_64",
+        "education": "primary"
+      },
+      "value": 49.9
+    },
+    {
+      "dims": {
+        "age": "60_64",
+        "education": "secondary"
+      },
+      "value": 39.5
+    },
+    {
+      "dims": {
+        "age": "60_64",
+        "education": "higher"
+      },
+      "value": 10.6
+    },
+    {
+      "dims": {
+        "age": "65_69",
+        "education": "primary"
+      },
+      "value": 59.9
+    },
+    {
+      "dims": {
+        "age": "65_69",
+        "education": "secondary"
+      },
+      "value": 31.1
+    },
+    {
+      "dims": {
+        "age": "65_69",
+        "education": "higher"
+      },
+      "value": 9.0
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-27",
+      "locator": "平成12年国勢調査 最終報告書「日本の人口」第23表 在学か否かの別・最終卒業学校の種類、年齢（5歳階級）、男女別15歳以上人口（全国）その4 平成2年"
+    }
+  ],
+  "note": "卒業者のうち学校の種類が分かる人を100%とした割合（表の人数から計算）。1990年まで生きていた人の割合なので、それまでに亡くなった人は入っていない。"
+}
