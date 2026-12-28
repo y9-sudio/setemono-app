@@ -29,6 +29,7 @@ export {
   type YearRecord,
 } from "./core/simulation";
 export type { MajorityComparison } from "./life/majority";
+export { appliesToRegion, concernsRegion } from "./region/place";
 export { NO_PLUGINS, type EnginePlugin } from "./plugins";
 export {
   indexIndicators,
@@ -110,6 +111,7 @@ export {
   councilWinProbability,
   effort,
   mayorWinProbability,
+  cityElectionsFrom,
   LIFE_EVENT_IDS,
   eventOptionLabel,
   LIFE_EVENT_LABELS_JA,

@@ -151,8 +151,17 @@ export const LIFE_PARAMS = {
     universityDefaultStudy: 45,
     neighborhoodRoleInfluence: 25,
     neighborhoodRoleProbability: 0.3,
-    /** 市議会議員の選挙に誘われる最初の年：宝塚市が生まれた1954年（事実カード jp-28214-1954-takarazuka-city-founded） */
-    cityElectionsFrom: 1954,
+    /** 今の地方自治の仕組み（市長も選挙で選ぶ）が始まった年：地方自治法の施行（事実カード jp-1947-local-autonomy-law） */
+    localAutonomyFrom: 1947,
+    /** 市が生まれた年（それぞれの市の事実カード「〜市が生まれる」。P12） */
+    cityFoundedIn: {
+      "JP-28202": 1916,
+      "JP-28204": 1925,
+      "JP-28206": 1940,
+      "JP-28207": 1940,
+      "JP-28214": 1954,
+      "JP-28217": 1954,
+    } as Readonly<Record<string, number>>,
     councilElectionInfluence: 50,
     councilElectionProbability: 0.25,
     councilWinOffset: 40,
@@ -235,7 +244,7 @@ export const LIFE_RULE_EXPLANATIONS: readonly ExplainedRule[] = [
   {
     label: "昔の街の役職",
     reason:
-      "市議会議員と市長の選挙は、宝塚市が生まれた1954年から。自治会の役員は、時代による仕組みの違い（戦争の時代の町内会など）を分けていない。",
+      "市議会議員と市長の選挙は、市が生まれた年と、今の地方自治の仕組みが始まった1947年の、遅いほうの年から（宝塚市・川西市は1954年、尼崎市・西宮市・芦屋市・伊丹市は1947年）。それより前の市議会の選挙は、仕組みが違うのでゲームでは扱わない。自治会の役員は、時代による仕組みの違い（戦争の時代の町内会など）を分けていない。",
   },
   {
     label: "1946年までのお金",

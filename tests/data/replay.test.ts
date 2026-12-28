@@ -7,7 +7,10 @@ import { describe, expect, it } from "vitest";
 import { loadCountryIndicators, loadRegionIndicators } from "../support/load-data";
 
 const countryIndicators = loadCountryIndicators();
-const regionIndicators = loadRegionIndicators();
+/** 舞台の宝塚市（と兵庫県）の指標。ほかの市は tests/data/regions.test.ts で確かめる */
+const regionIndicators = loadRegionIndicators().filter(({ place }) =>
+  ["JP-28", "JP-28214"].includes(place),
+);
 const indicators = [...countryIndicators, ...regionIndicators];
 const records = runSimulation(
   {

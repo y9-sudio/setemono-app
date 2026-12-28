@@ -135,7 +135,8 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
   const { startYear, endYear } = ctx.initial;
   const indicators = ctx.data.indicators ?? [];
   const seriesById = new Map(indicators.map((series) => [series.id, series]));
-  const table = indexIndicators(indicators);
+  // マクロモデルが使うのは世界・国の指標だけ（市の指標は多いので、表に入れない）
+  const table = indexIndicators(indicators.filter(({ place }) => layerOf(place) !== undefined));
 
   // 1. 史実
   const layers = new Map<number, MutableLayers>();
