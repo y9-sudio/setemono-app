@@ -3,6 +3,7 @@ import {
   InitialConditionsSchema,
   MACRO_INPUT_KEYS,
   MACRO_INPUT_LABELS_JA,
+  MVP_LIMITS,
   type BranchPoint,
   type EventCard,
   type InitialConditions,
@@ -200,7 +201,7 @@ export function WorldSettingsPanel({
           <h3>入力の書き換え</h3>
           <InputEditsEditor
             edits={world.inputEdits ?? []}
-            startYear={draft.startYear}
+            startYear={Math.max(draft.startYear, MVP_LIMITS.startYear)}
             endYear={draft.endYear}
             onChange={(inputEdits) => {
               setWorld({ ...world, inputEdits });

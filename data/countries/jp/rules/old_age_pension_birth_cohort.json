@@ -1,0 +1,351 @@
+{
+  "id": "jp.old_age_pension_birth_cohort",
+  "place": "JP",
+  "category": "social_insurance",
+  "title": "老齢年金の計算の経過措置（生年月日別の加入可能年数と給付乗率）",
+  "paramUnits": {
+    "basic_full_months": "月（満額になる納付月数。加入可能年数×12）",
+    "accrual_rate_before_2003_04_old": "割合（2003年3月までの加入1か月あたり。平成12年改正の前の乗率）",
+    "accrual_rate_before_2003_04": "割合（2003年3月までの加入1か月あたり）",
+    "accrual_rate_from_2003_04": "割合（2003年4月からの加入1か月あたり）"
+  },
+  "versions": [
+    {
+      "effectiveFrom": "1926-04-02",
+      "params": {
+        "basic_full_months": 300,
+        "accrual_rate_before_2003_04_old": 0.01,
+        "accrual_rate_before_2003_04": 0.0095,
+        "accrual_rate_from_2003_04": 0.007308
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1927-04-02",
+      "params": {
+        "basic_full_months": 312,
+        "accrual_rate_before_2003_04_old": 0.00986,
+        "accrual_rate_before_2003_04": 0.009367,
+        "accrual_rate_from_2003_04": 0.007205
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1928-04-02",
+      "params": {
+        "basic_full_months": 324,
+        "accrual_rate_before_2003_04_old": 0.00972,
+        "accrual_rate_before_2003_04": 0.009234,
+        "accrual_rate_from_2003_04": 0.007103
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1929-04-02",
+      "params": {
+        "basic_full_months": 336,
+        "accrual_rate_before_2003_04_old": 0.00958,
+        "accrual_rate_before_2003_04": 0.009101,
+        "accrual_rate_from_2003_04": 0.007001
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1930-04-02",
+      "params": {
+        "basic_full_months": 348,
+        "accrual_rate_before_2003_04_old": 0.00944,
+        "accrual_rate_before_2003_04": 0.008968,
+        "accrual_rate_from_2003_04": 0.006898
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1931-04-02",
+      "params": {
+        "basic_full_months": 360,
+        "accrual_rate_before_2003_04_old": 0.00931,
+        "accrual_rate_before_2003_04": 0.008845,
+        "accrual_rate_from_2003_04": 0.006804
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1932-04-02",
+      "params": {
+        "basic_full_months": 372,
+        "accrual_rate_before_2003_04_old": 0.00917,
+        "accrual_rate_before_2003_04": 0.008712,
+        "accrual_rate_from_2003_04": 0.006702
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1933-04-02",
+      "params": {
+        "basic_full_months": 384,
+        "accrual_rate_before_2003_04_old": 0.00904,
+        "accrual_rate_before_2003_04": 0.008588,
+        "accrual_rate_from_2003_04": 0.006606
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1934-04-02",
+      "params": {
+        "basic_full_months": 396,
+        "accrual_rate_before_2003_04_old": 0.00891,
+        "accrual_rate_before_2003_04": 0.008465,
+        "accrual_rate_from_2003_04": 0.006512
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1935-04-02",
+      "params": {
+        "basic_full_months": 408,
+        "accrual_rate_before_2003_04_old": 0.00879,
+        "accrual_rate_before_2003_04": 0.008351,
+        "accrual_rate_from_2003_04": 0.006424
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1936-04-02",
+      "params": {
+        "basic_full_months": 420,
+        "accrual_rate_before_2003_04_old": 0.00866,
+        "accrual_rate_before_2003_04": 0.008227,
+        "accrual_rate_from_2003_04": 0.006328
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1937-04-02",
+      "params": {
+        "basic_full_months": 432,
+        "accrual_rate_before_2003_04_old": 0.00854,
+        "accrual_rate_before_2003_04": 0.008113,
+        "accrual_rate_from_2003_04": 0.006241
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1938-04-02",
+      "params": {
+        "basic_full_months": 444,
+        "accrual_rate_before_2003_04_old": 0.00841,
+        "accrual_rate_before_2003_04": 0.00799,
+        "accrual_rate_from_2003_04": 0.006146
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1939-04-02",
+      "params": {
+        "basic_full_months": 456,
+        "accrual_rate_before_2003_04_old": 0.00829,
+        "accrual_rate_before_2003_04": 0.007876,
+        "accrual_rate_from_2003_04": 0.006058
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1940-04-02",
+      "params": {
+        "basic_full_months": 468,
+        "accrual_rate_before_2003_04_old": 0.00818,
+        "accrual_rate_before_2003_04": 0.007771,
+        "accrual_rate_from_2003_04": 0.005978
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1941-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.00806,
+        "accrual_rate_before_2003_04": 0.007657,
+        "accrual_rate_from_2003_04": 0.00589
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1942-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.00794,
+        "accrual_rate_before_2003_04": 0.007543,
+        "accrual_rate_from_2003_04": 0.005802
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1943-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.00783,
+        "accrual_rate_before_2003_04": 0.007439,
+        "accrual_rate_from_2003_04": 0.005722
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1944-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.00772,
+        "accrual_rate_before_2003_04": 0.007334,
+        "accrual_rate_from_2003_04": 0.005642
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1945-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.00761,
+        "accrual_rate_before_2003_04": 0.00723,
+        "accrual_rate_from_2003_04": 0.005562
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ]
+    },
+    {
+      "effectiveFrom": "1946-04-02",
+      "params": {
+        "basic_full_months": 480,
+        "accrual_rate_before_2003_04_old": 0.0075,
+        "accrual_rate_before_2003_04": 0.007125,
+        "accrual_rate_from_2003_04": 0.005481
+      },
+      "sources": [
+        {
+          "sourceId": "jp-nenkin-website",
+          "accessedOn": "2026-12-27",
+          "locator": "日本年金機構「年金給付の経過措置一覧（平成25年10月分から）」（https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-02.files/0000019814KmCqXw7ELY.pdf）"
+        }
+      ],
+      "note": "昭和21年4月2日以後に生まれた人は、みなこの乗率。"
+    }
+  ]
+}

@@ -16,10 +16,13 @@ export const DESIGN_LIMITS = {
 
 /** MVP の範囲（D4）。画面やゲーム設定で使う。 */
 export const MVP_LIMITS = {
-  birthYearMin: 1960,
-  birthYearMax: 2000,
-  /** 史実再現テストの起点（ルール4） */
+  /** 生年の範囲。P11 で1960〜2000年から、設計どおりの1920〜2030年に広げた */
+  birthYearMin: 1920,
+  birthYearMax: 2030,
+  /** 史実再現テストの起点（ルール4）。1960年以後に生まれた主人公も、この年から計算する */
   startYear: 1960,
+  /** 物価・賃金・家計の統計がそろい、お金を計算できる最初の年（P11） */
+  moneyFromYear: 1947,
   /** 予測の上限（D4）。P10 で2060年から2100年に広げた */
   endYearMax: 2100,
 } as const;
@@ -317,6 +320,11 @@ export const InitialConditionsSchema = z
     }),
     /** シミュレーションを始める年（この年の年ターンから処理する） */
     startYear: YearSchema,
+    /**
+     * プレイヤーが選び始める年（P11。2026-12-27 承認）。省略時は startYear から。
+     * これより前の年も計算するが、進路はその時代の統計を確率にした乱数で、ほかは既定の選び方で決まり、選択は書けない。
+     */
+    playFromYear: YearSchema.optional(),
     /** シミュレーションを終える年（この年の年ターンまで処理する） */
     endYear: YearSchema.max(DESIGN_LIMITS.simulationYearMax),
     /** 改変世界・架空波及の設定（P7）。省略時は史実どおり・検証済みの波及ルール */
@@ -326,6 +334,14 @@ export const InitialConditionsSchema = z
     error: "startYear は endYear 以前にしてください",
     path: ["startYear"],
   })
+  .refine(
+    ({ playFromYear, startYear, endYear }) =>
+      playFromYear === undefined || (playFromYear >= startYear && playFromYear <= endYear),
+    {
+      error: "playFromYear は startYear から endYear までの年にしてください",
+      path: ["playFromYear"],
+    },
+  )
   .superRefine((initial, ctx) => {
     const changes =
       (initial.world?.branchPoints ?? []).length + (initial.world?.inputEdits ?? []).length;
@@ -375,11 +391,12 @@ export const SaveDataSchema = z
           message: "choices は年の昇順に並べ、同じ年を重複させないでください",
         });
       }
-      if (choice.year < save.initial.startYear || choice.year > save.initial.endYear) {
+      const firstYear = save.initial.playFromYear ?? save.initial.startYear;
+      if (choice.year < firstYear || choice.year > save.initial.endYear) {
         ctx.addIssue({
           code: "custom",
           path: ["choices", index, "year"],
-          message: "選択の年がシミュレーションの期間外です",
+          message: "選択の年が、選べる期間（始まりの年から終わりの年まで）の外です",
         });
       }
     });

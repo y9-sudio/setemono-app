@@ -1,0 +1,206 @@
+{
+  "id": "jp.household_consumption_nonfarm_before_2000",
+  "place": "JP",
+  "title": "消費支出（1世帯の1か月平均、農林漁家世帯を除く、1999年まで）",
+  "unit": "円/月",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1963,
+      "value": 40246.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 44481.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 48396.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 52516.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 57071.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 63607.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 70386.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 79531.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 87475.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 96026.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 112116.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 136024.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 157982.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 174790.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 190497.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 201715.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 214697.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 230568.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 240014.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 253169.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 259521.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 266319.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 273114.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 276374.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 280944.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 291122.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 299350.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 311174.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 327113.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 333661.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 335246.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 333840.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 329062.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 328849.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 333313.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 328186.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 323008.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-family-income-expenditure-survey-history",
+      "accessedOn": "2026-12-27",
+      "locator": "18-1 1世帯当たり年平均1か月間の支出（二人以上の世帯、昭和38年～）"
+    }
+  ],
+  "note": "全国の二人以上の世帯のうち、農林漁家世帯を除く値。2000年からの系列（農林漁家世帯を含む）とは範囲が違うので、別の系列にしている。"
+}

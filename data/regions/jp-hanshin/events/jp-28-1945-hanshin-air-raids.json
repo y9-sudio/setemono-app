@@ -1,0 +1,18 @@
+{
+  "id": "jp-28-1945-hanshin-air-raids",
+  "date": "1945-08-05",
+  "layer": "region",
+  "place": "JP-28",
+  "kind": "fact",
+  "title": "阪神間の空襲",
+  "summary": "1945年5月から8月にかけて、西宮など阪神間の町がくり返し空襲を受けた。7月24日の空襲は、川西航空機の宝塚工場をねらったものだった。8月5日の夜からの空襲で、西宮の南部の市街地はほとんど焼けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-27",
+      "locator": "1. 空襲の状況（第1回〜第5回）（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html）"
+    }
+  ],
+  "status": "ok"
+}

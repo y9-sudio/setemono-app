@@ -1,0 +1,18 @@
+{
+  "id": "jp-1946-new-yen",
+  "date": "1946-02-17",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "預金の封鎖と新円への切り替え",
+  "summary": "終戦後の激しい物価の上昇をおさえるため、銀行の預金が引き出せなくなり、手持ちのお札は預けて新しいお札（新円）に替えることになった。引き出せる額も決められた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-national-archives-ayumi",
+      "accessedOn": "2026-12-27",
+      "locator": "金融緊急措置令が公布される（https://www.archives.go.jp/ayumi/kobetsu/s21_1946_02.html）"
+    }
+  ],
+  "status": "ok"
+}

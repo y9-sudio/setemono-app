@@ -6,6 +6,7 @@ import {
   type WorldData,
 } from "./context";
 import { LIFE_EVENT_RULES } from "../life/events";
+import { playFromYearOf } from "../life/schools";
 import { createInitialState, type GameState } from "./state";
 import { runTurn, type YearLog } from "./turn";
 
@@ -13,7 +14,7 @@ import { runTurn, type YearLog } from "./turn";
  * エンジンの版。計算結果が変わる変更をしたら上げる。
  * セーブデータに記録し、読み込み時に照合する。
  */
-export const ENGINE_VERSION = "0.6.0";
+export const ENGINE_VERSION = "0.7.0";
 
 export interface SimulationInput {
   readonly initial: InitialConditions;
@@ -48,6 +49,11 @@ function indexChoicesByYear(input: SimulationInput): ReadonlyMap<number, TurnCho
     if (choice.year < startYear || choice.year > endYear) {
       throw new SimulationInputError(
         `${choice.year}年の選択はシミュレーションの期間（${startYear}〜${endYear}年）外です`,
+      );
+    }
+    if (choice.year < playFromYearOf(input.initial)) {
+      throw new SimulationInputError(
+        `${choice.year}年は始まりの年（${playFromYearOf(input.initial)}年）より前なので、選択できません`,
       );
     }
     if (byYear.has(choice.year)) {

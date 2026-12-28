@@ -1,0 +1,95 @@
+{
+  "id": "jp.cpi_before_1960",
+  "place": "JP",
+  "title": "消費者物価指数（持家の帰属家賃を除く総合、1960年まで）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "indexBase": {
+    "period": "2025",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1947,
+      "value": 4.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1948,
+      "value": 8.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1949,
+      "value": 11.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1950,
+      "value": 10.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 12.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 13.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 13.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 14.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 14.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 14.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 15.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 15.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 15.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 15.7,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-consumer-price-index",
+      "accessedOn": "2026-12-27",
+      "locator": "2025年基準 消費者物価指数 長期時系列データ 全国 年平均「持家の帰属家賃を除く総合」"
+    }
+  ],
+  "note": "1947年からの系列。1960年からの jp.cpi（世界銀行）とは、1960年の値が合うようにつないで使う。"
+}

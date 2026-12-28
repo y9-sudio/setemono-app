@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { loadSpilloverRules } from "../data/geoData";
 import { loadSources, loadWorldData } from "../data/worldData";
+import { EraNotice, LockedNotice } from "./dashboard/EraNotice";
 import { IndicatorsPanel } from "./dashboard/IndicatorsPanel";
 import { CreditsPanel } from "./dashboard/InfoPanels";
 import { OverseasNewsPanel } from "./news/OverseasNewsPanel";
@@ -122,6 +123,31 @@ describe("画面の各欄（P6）", () => {
     expect(futureHtml).toContain("公式推計");
     expect(futureHtml).toContain("シナリオ");
     expect(futureHtml).not.toContain("badge-fact");
+  });
+});
+
+describe("前史の年の説明（P11）", () => {
+  const early = runSimulation(
+    { initial: { ...INITIAL, birthYear: 1925, startYear: 1925 }, seed: 1, choices: [] },
+    WORLD,
+  );
+  const notice = (year: number) => {
+    const record = early.find((r) => r.year === year);
+    if (record === undefined) throw new Error(`${String(year)}年の記録がありません`);
+    return renderToString(<EraNotice protagonist={record.state.protagonist} year={year} />);
+  };
+
+  it("戦争の時代は、省いていることを伝える。お金は1946年までデータなし。1960年は何も出さない", () => {
+    expect(notice(1941)).toContain("ゲームでは省いています");
+    expect(notice(1941)).toContain("昔の学校");
+    expect(notice(1946)).toContain("お金はデータなし");
+    expect(notice(1946)).not.toContain("戦争の時代");
+    expect(notice(1960)).toBe("");
+  });
+
+  it("始まりの年より前の年は、選べない理由を出す", () => {
+    const html = renderToString(<LockedNotice playFromYear={1960} onYear={() => undefined} />);
+    expect(html).toContain("変えられません");
   });
 });
 

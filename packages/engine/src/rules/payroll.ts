@@ -3,9 +3,11 @@ import {
   amountBracketsParam,
   booleanParam,
   bracketAmount,
+  findVersion,
   numberParam,
   progressiveTax,
   rateBracketsParam,
+  referenceDate,
   ruleForYear,
   type AppliedRule,
   type RuleIndex,
@@ -70,6 +72,7 @@ export const RULE_IDS = {
   welfarePension: "jp.welfare_pension_insurance",
   employmentInsurance: "jp.employment_insurance",
   oldAgePension: "jp.old_age_pension",
+  oldAgePensionCohort: "jp.old_age_pension_birth_cohort",
 } as const;
 
 /** 健康保険の制度ID（都道府県ごと。"JP-28214" → "jp-28.health_insurance"）。 */
@@ -308,7 +311,7 @@ export interface PensionRecord {
    */
   readonly indexedPayBefore2003: number;
   readonly indexedPayFrom2003: number;
-  /** 国民年金の保険料納付済み月数として数える月数（20〜59歳。学生の期間も納めたとみなす簡略化） */
+  /** 国民年金の保険料納付済み月数として数える月数（1961年4月から、20〜59歳。学生の期間も納めたとみなす簡略化） */
   readonly basicMonths: number;
 }
 
@@ -326,36 +329,62 @@ export interface PensionBenefit {
 }
 
 /**
+ * 生まれた年に使う経過措置の版（加入可能年数と給付乗率）。誕生日は7月1日とみなす。
+ * 表の最初の版（1926年4月2日以後に生まれた人）より前に生まれた人は旧い制度の年金で、計算式を入れていないので、
+ * 最初の版で計算した推計（extrapolation）とする（data/TODO.md）。
+ */
+export function pensionCohortRule(rules: RuleIndex, birthYear: number): AppliedRule | undefined {
+  const table = rules.get(RULE_IDS.oldAgePensionCohort);
+  if (table === undefined) return undefined;
+  const found = findVersion(table, referenceDate(birthYear));
+  const version = found ?? table.versions[0];
+  if (version === undefined) return undefined;
+  return {
+    ruleId: RULE_IDS.oldAgePensionCohort,
+    effectiveFrom: version.effectiveFrom,
+    params: version.params,
+    kind: found === undefined ? "extrapolation" : "fact",
+  };
+}
+
+/**
  * 老齢年金の年額（老齢基礎年金＋老齢厚生年金の報酬比例部分）。
- * wageIndex は受け取る年の名目賃金指数（再評価の代わり）。経過的加算・加給年金・在職老齢年金は入れていない。
+ * 満額はその年度の額、加入可能年数と給付乗率は生年月日ごとの経過措置の表を使う。2000年3月までは引き下げ前の乗率。
+ * wageIndex は受け取る年の名目賃金指数（再評価の代わり）。経過的加算・加給年金・在職老齢年金・従前額保障は入れていない。
  */
 export function pensionBenefit(
   rules: RuleIndex,
   year: number,
   record: PensionRecord,
   wageIndex: { readonly value: number; readonly kind: DataKind } | undefined,
+  birthYear: number,
 ): PensionBenefit {
   const rule = ruleForYear(rules, RULE_IDS.oldAgePension, year);
-  if (rule === undefined) {
-    return {
-      basic: noData([RULE_IDS.oldAgePension]),
-      earningsRelated: noData([RULE_IDS.oldAgePension]),
-    };
+  const cohort = pensionCohortRule(rules, birthYear);
+  if (rule === undefined || cohort === undefined) {
+    const missing = [
+      ...(rule === undefined ? [RULE_IDS.oldAgePension] : []),
+      ...(cohort === undefined ? [RULE_IDS.oldAgePensionCohort] : []),
+    ];
+    return { basic: noData(missing), earningsRelated: noData(missing) };
   }
-  const fullMonths = numberParam(rule, "basic_full_months");
+  const fullMonths = numberParam(cohort, "basic_full_months");
   const basic = okItem(
     (numberParam(rule, "basic_full_amount") * Math.min(record.basicMonths, fullMonths)) /
       fullMonths,
-    [rule],
+    [rule, cohort],
   );
   if (record.monthsBefore2003 + record.monthsFrom2003 === 0) {
     return { basic, earningsRelated: NOT_APPLICABLE };
   }
   if (wageIndex === undefined) return { basic, earningsRelated: noData(["jp.nominal_wage_index"]) };
   // Σ(各月の標準報酬)×乗率 ＝ 平均×月数×乗率。毎月の給与の合計は年額なので、そのまま乗率をかける
+  const before2003 = booleanParam(rule, "accrual_rates_before_2000_reform")
+    ? "accrual_rate_before_2003_04_old"
+    : "accrual_rate_before_2003_04";
   const amount =
     wageIndex.value *
-    (record.indexedPayBefore2003 * numberParam(rule, "accrual_rate_before_2003_04") +
-      record.indexedPayFrom2003 * numberParam(rule, "accrual_rate_from_2003_04"));
-  return { basic, earningsRelated: okItem(amount, [rule], [wageIndex.kind]) };
+    (record.indexedPayBefore2003 * numberParam(cohort, before2003) +
+      record.indexedPayFrom2003 * numberParam(cohort, "accrual_rate_from_2003_04"));
+  return { basic, earningsRelated: okItem(amount, [rule, cohort], [wageIndex.kind]) };
 }

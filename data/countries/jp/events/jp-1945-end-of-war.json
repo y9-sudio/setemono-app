@@ -1,0 +1,18 @@
+{
+  "id": "jp-1945-end-of-war",
+  "date": "1945-08-15",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "終戦",
+  "summary": "1945年8月15日、戦争の終わりを伝える天皇の言葉（終戦の詔書）がラジオで放送された。このあと日本は連合国の占領のもとで、制度を大きく変えていく。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndl-constitution-chronology",
+      "accessedOn": "2026-12-27",
+      "locator": "年表 1945年8月15日（https://www.ndl.go.jp/constitution/etc/history01.html）"
+    }
+  ],
+  "status": "ok"
+}

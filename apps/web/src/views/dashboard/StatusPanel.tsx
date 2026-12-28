@@ -1,13 +1,13 @@
 import {
   BUSINESS_LABELS_JA,
-  EDUCATION_LABELS_JA,
+  educationLabelFor,
   HOUSING_LABELS_JA,
   householdSize,
-  LIFE_STAGE_LABELS_JA,
   POSITION_LABELS_JA,
+  stageLabelIn,
   type ProtagonistState,
 } from "@toki/engine";
-import { EMPLOYMENT_TYPE_LABELS_JA, FIRM_SIZE_LABELS_JA } from "@toki/schema";
+import { EMPLOYMENT_TYPE_LABELS_JA, FIRM_SIZE_LABELS_JA, MVP_LIMITS } from "@toki/schema";
 import { GameRuleBadge } from "./badges";
 import { yen } from "./format";
 
@@ -36,14 +36,15 @@ export function StatusPanel({
   }
   if (p.age === null) return <p>まだ生まれていません。</p>;
   const children = p.family.childBirthYears.length;
+  const noMoneyData = year < MVP_LIMITS.moneyFromYear;
   return (
     <section className="panel">
       <h2>
-        {year}年 ・ {p.age}歳 ・ {LIFE_STAGE_LABELS_JA[p.stage]}
+        {year}年 ・ {p.age}歳 ・ {stageLabelIn(p.stage, year)}
       </h2>
       <dl className="facts">
         <dt>学歴</dt>
-        <dd>{EDUCATION_LABELS_JA[p.education]}</dd>
+        <dd>{educationLabelFor(p.education, p.birthYear)}</dd>
         <dt>住まい</dt>
         <dd>{HOUSING_LABELS_JA[p.housing]}</dd>
         <dt>家族</dt>
@@ -58,9 +59,17 @@ export function StatusPanel({
             `・${BUSINESS_LABELS_JA[p.business.type]}（${String(p.business.since)}年から）`}
         </dd>
         <dt>貯金</dt>
-        <dd className={p.savings < 0 ? "negative" : ""}>{yen(p.savings)}</dd>
+        <dd className={p.savings < 0 ? "negative" : ""}>
+          {noMoneyData ? <span className="badge badge-nodata">データなし</span> : yen(p.savings)}
+        </dd>
         <dt>住宅資金</dt>
-        <dd>{yen(p.housingFund)}</dd>
+        <dd>
+          {noMoneyData ? (
+            <span className="badge badge-nodata">データなし</span>
+          ) : (
+            yen(p.housingFund)
+          )}
+        </dd>
         <dt>勤め先</dt>
         <dd>
           {p.job === null

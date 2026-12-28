@@ -1,0 +1,18 @@
+{
+  "id": "jp-1943-student-mobilization",
+  "date": "1943-10",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "学生の徴兵猶予の停止（学徒出陣）",
+  "summary": "学生に認められていた、徴兵を先に延ばす仕組み（徴兵猶予）が、理工科系と教員養成の学生を除いて止められ、多くの学生が戦争に行くことになった。文科系の大学や専門学校は整理・統合された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mext-school-system-history",
+      "accessedOn": "2026-12-27",
+      "locator": "学制百年史 戦時下の学生・生徒（https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317703.htm）"
+    }
+  ],
+  "status": "ok"
+}

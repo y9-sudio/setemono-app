@@ -3,7 +3,8 @@ import type { SimulationContext } from "../core/context";
 import type { GameState } from "../core/state";
 import { indicatorAt, indicatorTitle, LIFE_INDICATORS } from "./economy";
 import { LIFE_PARAMS } from "./params";
-import { averageEarnings } from "./wages";
+import { highSchoolRate, isHighSchoolChoiceYear, universityRate } from "./schools";
+import { averageEarnings, wageEducationOf } from "./wages";
 
 /** 実際の多数派との比較（D7 ③）。 */
 export interface MajorityComparison {
@@ -20,7 +21,8 @@ export interface MajorityComparison {
 
 /**
  * 手順7（前半）：多数派との比較の値を計算する。
- * - 18歳の年：大学に進んだか と、その年の大学進学率
+ * - 15歳の年（高校進学率が9割に届かない時代だけ）：進学したか と、その時代に進学した人の割合
+ * - 18歳の年：大学に進んだか と、その年の大学進学率（統計の始まる前は、同じ年代に生まれた人の学歴の割合）
  * - 働いている年：年収 と、同じ年齢・学歴の平均年収（統計から計算）
  * - 15〜64歳で学生でない年：失業したか と、その年の完全失業率
  */
@@ -33,8 +35,27 @@ export function compareWithMajority(
   if (p.age === null) return [];
   const comparisons: MajorityComparison[] = [];
 
+  const cohortBasis = "1990年の国勢調査で、同じ年代に生まれた人のうち";
+  if (p.age === LIFE_PARAMS.stages.highSchoolAge && isHighSchoolChoiceYear(ctx, year)) {
+    const rate = highSchoolRate(ctx, p.birthYear);
+    if (rate !== undefined) {
+      comparisons.push({
+        metric: "15歳で進学",
+        unit: "%",
+        protagonist: p.stage === "high_school" ? 100 : 0,
+        majority: rate.value,
+        majorityKind: rate.kind,
+        basis:
+          rate.source === "cohort"
+            ? `${cohortBasis}、中等教育（旧制中学・高校など）以上を終えた人の割合`
+            : `その年の「${indicatorTitle(ctx, LIFE_INDICATORS.highSchoolRate) ?? LIFE_INDICATORS.highSchoolRate}」`,
+      });
+    }
+  }
+
   if (p.age === LIFE_PARAMS.stages.decisionAge) {
-    const rate = indicatorAt(ctx, LIFE_INDICATORS.universityRate, year, "level", state);
+    const fromIndicator = indicatorAt(ctx, LIFE_INDICATORS.universityRate, year, "level", state);
+    const rate = fromIndicator ?? universityRate(ctx, p.birthYear);
     if (rate !== undefined) {
       comparisons.push({
         metric: "大学進学",
@@ -42,14 +63,16 @@ export function compareWithMajority(
         protagonist: p.stage === "university" ? 100 : 0,
         majority: rate.value,
         majorityKind: rate.kind,
-        basis: `その年の「${indicatorTitle(ctx, LIFE_INDICATORS.universityRate) ?? LIFE_INDICATORS.universityRate}」`,
+        basis:
+          fromIndicator === undefined
+            ? `${cohortBasis}、高等教育（専門学校・短大・大学など）を終えた人の割合`
+            : `その年の「${indicatorTitle(ctx, LIFE_INDICATORS.universityRate) ?? LIFE_INDICATORS.universityRate}」`,
       });
     }
   }
 
   if ((p.stage === "working" || p.stage === "unemployed") && p.money?.gross.status === "ok") {
-    const education = p.education === "university" ? "university" : "high_school";
-    const average = averageEarnings(ctx, education, p.age, year, state);
+    const average = averageEarnings(ctx, wageEducationOf(p.education), p.age, year, state);
     if (average !== undefined) {
       comparisons.push({
         metric: "年収（同じ年齢・学歴の平均）",

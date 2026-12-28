@@ -1,0 +1,18 @@
+{
+  "id": "jp-1923-great-kanto-earthquake",
+  "date": "1923-09-01",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "関東大震災",
+  "summary": "大正12年9月1日、マグニチュード7.9の地震が南関東を襲い、火災が広がって東京や横浜を中心に約10万5,000人が亡くなったり行方が分からなくなったりした。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndma-website",
+      "accessedOn": "2026-12-27",
+      "locator": "令和5年版 防災白書 特集1 第1章第1節（https://www.bousai.go.jp/kaigirep/hakusho/r05/honbun/t1_1s_01_00.html）"
+    }
+  ],
+  "status": "ok"
+}

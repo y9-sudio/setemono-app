@@ -108,7 +108,7 @@ describe("印の位置", () => {
     expect(ids).toContain("jp-28214-1970-nakayamadai-new-town");
     expect(ids.some((id) => id.startsWith("world-"))).toBe(false);
     expect(markers.find((m) => m.id === "jp-28214-1995-earthquake-damage")?.current).toBe(true);
-    expect(eventMarkers(WORLD.eventCards, boundaries, 1953)).toStrictEqual([]);
+    expect(eventMarkers(WORLD.eventCards, boundaries, 1944)).toStrictEqual([]);
   });
 
   it("主人公の住まいは、家を買うまでは舞台の市、買った後は買った家の市区町村", () => {

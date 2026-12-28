@@ -139,18 +139,23 @@ def source_ref(source_id: str, downloaded: Downloaded, locator: str) -> dict[str
     return {"sourceId": source_id, "accessedOn": downloaded.retrieved_on, "locator": locator}
 
 
-def make_points(values: dict[int, float]) -> tuple[list[tuple[int, float]], list[int]]:
-    """期間内の点を年順に並べ、期間内で値のない年も返す。"""
+def make_points(
+    values: dict[int, float], year_from: int = YEAR_FROM, year_to: int = YEAR_TO
+) -> tuple[list[tuple[int, float]], list[int]]:
+    """期間内の点を年順に並べ、期間内で値のない年も返す。
+
+    期間はふつう YEAR_FROM〜YEAR_TO。1960年より前の前史データ（P11、D4）は、系列ごとに期間を指定する。
+    """
     points: list[tuple[int, float]] = []
     for year in sorted(values):
         value = values[year]
-        if not in_range(year):
+        if not year_from <= year <= year_to:
             continue
         if not math.isfinite(value):
             raise ValueError(f"{year} 年の値が数値ではありません: {value}")
         points.append((year, value))
     present = {year for year, _ in points}
-    missing = [year for year in range(YEAR_FROM, YEAR_TO + 1) if year not in present]
+    missing = [year for year in range(year_from, year_to + 1) if year not in present]
     return points, missing
 
 

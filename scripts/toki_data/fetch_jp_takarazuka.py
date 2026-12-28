@@ -98,8 +98,9 @@ def _population_series() -> list[Series]:
         "（旧長尾村の一部は伊丹市へ）。1960年からの区域はほぼ今と同じ。"
     )
     ref = source_ref(POPULATION_SOURCE_ID, got, "年別 推計世帯数・人口表（総数）")
-    pop_points, pop_missing = make_points(population)
-    hh_points, hh_missing = make_points(households)
+    # 1954年の値は長尾村・西谷村を編入する前（区域が違う）なので、1955年から使う
+    pop_points, pop_missing = make_points(population, year_from=1955)
+    hh_points, hh_missing = make_points(households, year_from=1955)
     return [
         Series(
             id=f"{PREFIX}.population",
@@ -132,6 +133,50 @@ def _population_series() -> list[Series]:
             missing_years=hh_missing,
         ),
     ]
+
+
+def _before_city_series() -> Series:
+    """宝塚市になる前の4つの町村の国勢調査の人口（統計書の表 3-7）。"""
+    got = download(BOOK_URL, BOOK_SOURCE_ID, "tshr07.xlsx")
+    sheet = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)["3-7"]
+    rows = [[c for c in row if c not in (None, "")] for row in sheet.iter_rows(values_only=True)]
+    values: dict[int, float] = {}
+    years: list[int] = []
+    for row in rows:
+        labels = ["".join(str(c).split()) for c in row]
+        found = [
+            era_to_year(label[:2], int(label[2:].rstrip("年")))
+            for label in labels
+            if label[:2] in ("大正", "昭和") and label[2:].rstrip("年").isdigit()
+        ]
+        if len(found) >= 4 and not years:
+            years = found
+        elif years and labels and labels[0] == "総数":
+            counts = [float(c) for c in row[1:] if isinstance(c, (int, float))]
+            if len(counts) != len(years):
+                raise ValueError(f"表 3-7 の総数の列の数が年と合いません: {years} {counts}")
+            values = dict(zip(years, counts))
+            break
+    if sorted(values) != [1920, 1925, 1930, 1935, 1950]:
+        raise ValueError(f"表 3-7 の年が想定と違います: {sorted(values)}")
+    points, _ = make_points(values, year_from=1920, year_to=1954)
+    return Series(
+        id=f"{PREFIX}.population_before_city",
+        place=PLACE,
+        title="宝塚市になる前の町村の人口（合計）",
+        unit="人",
+        period="calendar_year",
+        aggregation="point_in_time",
+        reference_date="10-01",
+        price_basis={"kind": "not_applicable"},
+        points=points,
+        sources=[source_ref(BOOK_SOURCE_ID, got, "表3-7 年齢別人口（総数）")],
+        note=(
+            "のちに宝塚市になる町村の国勢調査の人口の合計（1920・1925・1930・1935・1950年）。"
+            "あとで伊丹市へ分かれた地域を含むので、今の市の区域より広い。1940年はこの表にない。"
+        ),
+        missing_years=[],
+    )
 
 
 def _finance_series() -> list[Series]:
@@ -192,4 +237,4 @@ def _finance_series() -> list[Series]:
 
 
 def build() -> list[Series]:
-    return [*_population_series(), *_finance_series()]
+    return [*_population_series(), _before_city_series(), *_finance_series()]

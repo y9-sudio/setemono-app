@@ -1,0 +1,18 @@
+{
+  "id": "jp-1938-national-mobilization-law",
+  "date": "1938-04-01",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "国家総動員法の公布",
+  "summary": "戦争のために必要なとき、政府が人や物を広く統制できるようにする法律が公布された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-national-archives-ayumi",
+      "accessedOn": "2026-12-27",
+      "locator": "国家総動員法が制定される（https://www.archives.go.jp/ayumi/kobetsu/s13_1938_03.html）"
+    }
+  ],
+  "status": "ok"
+}

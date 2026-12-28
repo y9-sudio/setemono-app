@@ -1,0 +1,18 @@
+{
+  "id": "jp-1950-korean-war-boom",
+  "date": "1950",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "朝鮮戦争の特需",
+  "summary": "1950年に始まった朝鮮戦争で、戦争に関わる注文（特需）と輸出が増え、日本の生産と物価が上がった。景気が上向くきっかけになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-27",
+      "locator": "昭和26年度 年次経済報告（経済の動き）（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je51/wp-je51-010102.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-1930-showa-depression",
+  "date": "1930",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "昭和恐慌",
+  "summary": "金本位制への復帰（金解禁）と世界恐慌の影響が重なり、1930年と1931年に、消費者物価がそれぞれ前の年より10％以上下がった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-27",
+      "locator": "平成13年度 年次経済財政報告 第1章第2節（過去のデフレの説明）（https://www5.cao.go.jp/j-j/wp/wp-je01/wp-je01-00102.html）"
+    }
+  ],
+  "status": "ok"
+}

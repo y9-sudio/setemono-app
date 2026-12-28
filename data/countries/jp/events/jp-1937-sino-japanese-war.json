@@ -1,0 +1,18 @@
+{
+  "id": "jp-1937-sino-japanese-war",
+  "date": "1937-07-07",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "盧溝橋事件（日中戦争の始まり）",
+  "summary": "1937年7月7日に盧溝橋事件が起き、日中戦争の始まりになった。ここから、暮らしや教育が少しずつ戦時の体制に変わっていく。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jacar-weekly-report",
+      "accessedOn": "2026-12-27",
+      "locator": "年表 1937年（https://jacar.go.jp/shuhou/nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

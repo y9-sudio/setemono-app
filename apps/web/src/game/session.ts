@@ -30,6 +30,7 @@ export function describeSession(initial: InitialConditions): string {
     `未来は${FUTURE_SCENARIO_LABELS_JA[initial.futureScenario]}シナリオ`,
     `${String(initial.birthYear)}年生まれ`,
   ];
+  if (initial.playFromYear !== undefined) parts.push(`${String(initial.playFromYear)}年から選ぶ`);
   if ((initial.world?.spillover ?? []).length > 0) parts.push("架空波及あり");
   return parts.join("・");
 }

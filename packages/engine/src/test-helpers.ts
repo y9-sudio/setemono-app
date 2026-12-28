@@ -171,18 +171,42 @@ export function testRules(): InstitutionRuleTable[] {
     ]),
     testRule(
       "jp.old_age_pension",
+      { basic_full_amount: "円/年", accrual_rates_before_2000_reform: "真偽" },
+      [
+        {
+          from: "1995-04-01",
+          until: "1996-04-01",
+          params: { basic_full_amount: 700_000, accrual_rates_before_2000_reform: true },
+        },
+        {
+          from: "2026-04-01",
+          params: { basic_full_amount: 800_000, accrual_rates_before_2000_reform: false },
+        },
+      ],
+    ),
+    testRule(
+      "jp.old_age_pension_birth_cohort",
       {
-        basic_full_amount: "円/年",
         basic_full_months: "月",
+        accrual_rate_before_2003_04_old: "割合",
         accrual_rate_before_2003_04: "割合",
         accrual_rate_from_2003_04: "割合",
       },
       [
         {
-          from: "2026-04-01",
+          from: "1930-04-02",
           params: {
-            basic_full_amount: 800_000,
+            basic_full_months: 360,
+            accrual_rate_before_2003_04_old: 0.01,
+            accrual_rate_before_2003_04: 0.009,
+            accrual_rate_from_2003_04: 0.006,
+          },
+        },
+        {
+          from: "1946-04-02",
+          params: {
             basic_full_months: 480,
+            accrual_rate_before_2003_04_old: 0.0075,
             accrual_rate_before_2003_04: 0.007,
             accrual_rate_from_2003_04: 0.005,
           },
@@ -228,7 +252,12 @@ export function testIndicators(): IndicatorSeries[] {
 
 /** テスト用の架空の年収の表（2025年、千円/年）。どの年齢も毎月の給与×12 が 4000、賞与が 1000。 */
 export function testEarningsTable(): CrossSectionTable {
-  const educations = { all: "学歴計", high_school: "高校卒", university: "大学卒" };
+  const educations = {
+    all: "学歴計",
+    junior_high: "中学卒",
+    high_school: "高校卒",
+    university: "大学卒",
+  };
   const ages = [
     "15_19",
     "20_24",

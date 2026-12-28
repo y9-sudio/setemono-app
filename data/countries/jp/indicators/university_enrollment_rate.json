@@ -11,6 +11,36 @@
   },
   "points": [
     {
+      "year": 1954,
+      "value": 10.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 10.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 9.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 11.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 10.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 10.1,
+      "kind": "fact"
+    },
+    {
       "year": 1960,
       "value": 10.3,
       "kind": "fact"
@@ -344,7 +374,7 @@
   "sources": [
     {
       "sourceId": "jp-mext-school-basic-survey",
-      "accessedOn": "2026-12-04",
+      "accessedOn": "2026-12-27",
       "locator": "年次統計 総括表4「進学率（昭和23年～）」の「大学(学部)・短期大学(本科)への進学率(過年度高卒者等を含む) 計」"
     }
   ],

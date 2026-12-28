@@ -1,14 +1,19 @@
-import { LIFE_EVENT_LABELS_JA, type FiredEvent } from "@toki/engine";
+import { eventOptionLabel, LIFE_EVENT_LABELS_JA, type FiredEvent } from "@toki/engine";
 import type { EventCard } from "@toki/schema";
 import { GameRuleBadge, KindBadge } from "../dashboard/badges";
 
 /** その年の割り込みイベント（歴史的出来事と人生の節目）。選択肢のある節目はその場で選べる。 */
 export function EventPanel({
   events,
+  year,
   cards,
+  locked = false,
   onRespond,
 }: {
   readonly events: readonly FiredEvent[];
+  readonly year: number;
+  /** 始まりの年より前の年（見るだけで、選べない） */
+  readonly locked?: boolean;
   readonly cards: ReadonlyMap<string, EventCard>;
   readonly onRespond: (eventId: string, optionId: string) => void;
 }) {
@@ -35,25 +40,26 @@ export function EventPanel({
             );
           }
           const label = LIFE_EVENT_LABELS_JA[event.id];
-          const options = Object.entries(label?.options ?? {});
+          const options = Object.keys(label?.options ?? {});
           return (
             <li key={event.id}>
               <strong>{label?.title ?? event.id}</strong> <GameRuleBadge />
               {options.length > 0 && (
                 <div className="options">
-                  {options.map(([id, text]) => (
+                  {options.map((id) => (
                     <button
                       key={id}
                       type="button"
+                      disabled={locked}
                       className={event.appliedOption === id ? "selected" : ""}
                       onClick={() => {
                         onRespond(event.id, id);
                       }}
                     >
-                      {text}
+                      {eventOptionLabel(event.id, id, year)}
                     </button>
                   ))}
-                  {event.response === null && (
+                  {event.response === null && !locked && (
                     <span className="small muted">（未回答：既定の選び方）</span>
                   )}
                 </div>

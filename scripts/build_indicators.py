@@ -2,7 +2,7 @@
 
 P1 の主要指標（日本12本・アメリカ8本）、P2 の波及ルールの検証とマクロモデルに使う指標、
 P3 の阪神間（宝塚市）の指標（data/regions/jp-hanshin/indicators/）、P4 の人生モデルの生活費に使う指標、
-P5 の住宅ローンの金利の土台。
+P5 の住宅ローンの金利の土台、P11 の1960年より前（前史）の指標。
 
 使い方（リポジトリのルートで）:
     python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
@@ -26,6 +26,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_boj,
     fetch_jp_cao_municipal,
     fetch_jp_census_municipal,
+    fetch_jp_early_years,
     fetch_jp_estat,
     fetch_jp_esri_gdp,
     fetch_jp_estat_society,
@@ -79,6 +80,8 @@ MODULES = {
     "jp_job_openings": fetch_jp_job_openings,
     # 第2段階：街並みビュー（住宅の建て方・震災の住宅の被害）
     "jp_municipal_housing": fetch_jp_municipal_housing,
+    # P11：1960年より前（前史）の指標
+    "jp_early_years": fetch_jp_early_years,
 }
 
 

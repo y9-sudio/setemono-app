@@ -1,0 +1,402 @@
+{
+  "id": "jp.high_school_enrollment_rate",
+  "place": "JP",
+  "title": "高等学校等への進学率",
+  "unit": "%",
+  "period": "fiscal_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "05-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 42.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 45.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 47.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 48.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 50.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 51.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 51.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 51.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 53.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 55.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 57.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 62.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 64.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 66.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 69.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 70.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 72.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 74.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 76.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 79.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 82.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 84.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 87.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 89.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 90.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 91.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 92.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 93.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 93.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 93.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 94.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 94.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 94.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 93.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 93.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 93.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 93.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 93.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 94.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 94.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 94.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 94.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 94.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 95.2,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 95.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 95.7,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 95.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 96.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 96.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 96.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 96.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 96.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 96.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 96.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 96.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 96.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 96.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 96.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 96.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 96.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 95.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 95.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 95.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 94.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 93.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 92.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 92.7,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mext-school-basic-survey",
+      "accessedOn": "2026-12-27",
+      "locator": "年次統計 総括表4「進学率（昭和23年～）」の「高等学校等への進学率（通信制課程（本科）への進学者を除く）計」"
+    }
+  ],
+  "note": "その年の3月に中学校などを卒業した人のうち、高等学校・高等専門学校などに進んだ人の割合（男女計）。通信制課程への進学者は除く。1951〜1966年度は盲学校・聾学校・養護学校の卒業者を含まない（表の注による）。"
+}

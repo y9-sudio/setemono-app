@@ -1,0 +1,18 @@
+{
+  "id": "jp-1941-pacific-war",
+  "date": "1941-12-08",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "太平洋戦争の開戦",
+  "summary": "1941年12月8日、太平洋戦争が始まった。1937年からの日中戦争に続く戦争は、1945年8月まで続く。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndl-constitution-chronology",
+      "accessedOn": "2026-12-27",
+      "locator": "年表 1941年12月8日（https://www.ndl.go.jp/constitution/etc/history01.html）"
+    }
+  ],
+  "status": "ok"
+}

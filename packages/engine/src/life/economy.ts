@@ -8,6 +8,7 @@ import { LIFE_PARAMS } from "./params";
  * 人生モデルが使う国の指標（賃金・物価・失業率など）の、その年の値。
  * データのある年はデータ（手順1で読んだ値）を使う。データの最後の年より後は、標準シナリオ
  * （2026-12-06 承認）として延ばし、種類を scenario にする。データの最初の年より前は値なし（推測しない）。
+ * ただし賃金と物価は、範囲の違う古い統計があるので、それを最初の年の値が合うようにつなぐ（種類は extrapolation。P11）。
  */
 
 /** 延ばし方。growth：直近 n 年の平均の伸び率が続く / level：直近 n 年の平均の水準が続く */
@@ -77,8 +78,37 @@ export function extendPoints(
   return { value: last.value * growth ** (year - last.year), kind: "scenario" };
 }
 
+/** 指標のデータの、最初の史実の年。データがなければ undefined。 */
+export function firstFactYear(ctx: SimulationContext, id: string): number | undefined {
+  const series = seriesById(ctx, id);
+  return series === undefined ? undefined : factPoints(series.points)[0]?.year;
+}
+
+/** 最初の年より前をつなぐ、範囲の違う古い統計（P11）。 */
+const BACK_LINKS: Readonly<Record<string, string>> = {
+  "jp.nominal_wage_index": "jp.monthly_cash_earnings_before_1970",
+  "jp.cpi": "jp.cpi_before_1960",
+};
+
+/** 古い統計の動きで、最初の年より前へ戻した値（最初の年の値 × 古い統計の比。種類は extrapolation）。 */
+function backLinkedValue(
+  ctx: SimulationContext,
+  series: IndicatorSeries,
+  year: number,
+): IndicatorValue | undefined {
+  const linkId = BACK_LINKS[series.id];
+  const link = linkId === undefined ? undefined : seriesById(ctx, linkId);
+  const first = factPoints(series.points)[0];
+  if (link === undefined || first === undefined || year >= first.year) return undefined;
+  const at = (y: number): number | undefined => link.points.find((p) => p.year === y)?.value;
+  const then = at(year);
+  const joint = at(first.year);
+  if (then === undefined || joint === undefined || joint <= 0) return undefined;
+  return { value: (first.value * then) / joint, kind: "extrapolation" };
+}
+
 /**
- * その年の値。データの最後の年より後は延ばした値（scenario）。
+ * その年の値。データの最後の年より後は延ばした値（scenario）。賃金と物価は、最初の年より前もつないだ値を返す。
  * state は「その年の手順1を終えた状態」を渡す（省略時はデータだけを見る）。
  */
 export function indicatorAt(
@@ -90,7 +120,11 @@ export function indicatorAt(
 ): IndicatorValue | undefined {
   const series = seriesById(ctx, id);
   if (series === undefined) return undefined;
-  return dataValue(state, series, year) ?? extendPoints(series.points, year, method);
+  return (
+    dataValue(state, series, year) ??
+    backLinkedValue(ctx, series, year) ??
+    extendPoints(series.points, year, method)
+  );
 }
 
 const placeTableCache = new WeakMap<object, ReadonlyMap<string, PlaceSeriesTable>>();
@@ -171,20 +205,33 @@ export const LIFE_INDICATORS = {
   cpi: "jp.cpi",
   householdConsumption: "jp.household_consumption",
   householdSize: "jp.household_size",
+  highSchoolRate: "jp.high_school_enrollment_rate",
   universityRate: "jp.university_enrollment_rate",
   unemploymentRate: "jp.unemployment_rate",
 } as const;
+
+/**
+ * 家計調査の消費支出と世帯人員の組（新しい順）。調査の範囲が違うので別の系列だが、どれも実績なので、
+ * その年に値のある組をそのまま使う（P11）：2000年〜（農林漁家世帯を含む）、1963〜1999年（除く）、1947〜1962年（全都市）。
+ */
+export const HOUSEHOLD_SERIES: readonly (readonly [consumption: string, size: string])[] = [
+  [LIFE_INDICATORS.householdConsumption, LIFE_INDICATORS.householdSize],
+  ["jp.household_consumption_nonfarm_before_2000", "jp.household_size_nonfarm_before_2000"],
+  ["jp.household_consumption_cities_before_1963", "jp.household_size_cities_before_1963"],
+];
 
 export interface LivingCostBase {
   /** 大人1人分（等価尺度1）の1年の生活費（円/年） */
   readonly perEquivalentAdult: number;
   readonly kind: DataKind;
+  /** もとにした指標（消費支出・世帯人員） */
+  readonly basis: readonly string[];
 }
 
 /**
  * 大人1人分の1年の生活費 ＝ 二人以上の世帯の消費支出（月）÷ √世帯人員 × 12。
- * 家計調査のある2000〜2025年は史実、それより前は2000年の値を消費者物価指数で戻し（extrapolation）、
- * それより後は2025年の値を消費者物価指数（シナリオ）で延ばす（scenario）。
+ * 家計調査のある1947〜2025年は史実、それより後は2025年の値を消費者物価指数（シナリオ）で延ばす（scenario）。
+ * 1946年までは値なし。古い調査がデータにないときは、最初の年の値を消費者物価指数で戻す（extrapolation）。
  * √世帯人員で割るのは等価尺度（OECD の平方根尺度）の考え方を使うゲームの決まり。
  */
 export function livingCostBase(
@@ -192,20 +239,26 @@ export function livingCostBase(
   year: number,
   state?: GameState,
 ): LivingCostBase | undefined {
-  const perAdult = (y: number): number | undefined => {
-    const consumption = indicatorAt(ctx, LIFE_INDICATORS.householdConsumption, y, "level", state);
-    const size = indicatorAt(ctx, LIFE_INDICATORS.householdSize, y, "level", state);
-    if (consumption?.kind !== "fact" || size?.kind !== "fact") return undefined;
-    return (consumption.value / Math.sqrt(size.value)) * 12;
+  const perAdult = (y: number): LivingCostBase | undefined => {
+    for (const basis of HOUSEHOLD_SERIES) {
+      const consumption = indicatorAt(ctx, basis[0], y, "level", state);
+      const size = indicatorAt(ctx, basis[1], y, "level", state);
+      if (consumption?.kind !== "fact" || size?.kind !== "fact") continue;
+      const perEquivalentAdult = (consumption.value / Math.sqrt(size.value)) * 12;
+      return { perEquivalentAdult, kind: "fact", basis };
+    }
+    return undefined;
   };
   const direct = perAdult(year);
-  if (direct !== undefined) return { perEquivalentAdult: direct, kind: "fact" };
+  if (direct !== undefined) return direct;
 
   const series = seriesById(ctx, LIFE_INDICATORS.householdConsumption);
   if (series === undefined) return undefined;
-  const points = factPoints(series.points);
-  const firstYear = points[0]?.year;
-  const lastYear = points.at(-1)?.year;
+  const lastYear = factPoints(series.points).at(-1)?.year;
+  const firstYear = HOUSEHOLD_SERIES.map(([id]) => firstFactYear(ctx, id)).reduce(
+    (min, y) => (y === undefined || (min !== undefined && min <= y) ? min : y),
+    undefined,
+  );
   if (firstYear === undefined || lastYear === undefined) return undefined;
   const anchorYear = year < firstYear ? firstYear : lastYear;
   const anchor = perAdult(anchorYear);
@@ -213,7 +266,8 @@ export function livingCostBase(
   const cpiAnchor = indicatorAt(ctx, LIFE_INDICATORS.cpi, anchorYear, "growth");
   if (anchor === undefined || cpiNow === undefined || cpiAnchor === undefined) return undefined;
   return {
-    perEquivalentAdult: (anchor * cpiNow.value) / cpiAnchor.value,
+    perEquivalentAdult: (anchor.perEquivalentAdult * cpiNow.value) / cpiAnchor.value,
     kind: year < firstYear ? "extrapolation" : "scenario",
+    basis: [...anchor.basis, LIFE_INDICATORS.cpi],
   };
 }

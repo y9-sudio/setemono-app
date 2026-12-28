@@ -56,4 +56,33 @@ describe("人生のまとめ（P10）", () => {
     expect(html).toContain("史実（未来は推計）のままでした");
     expect(html).toContain("引退する");
   });
+
+  it("最後の年まで生きた人（2030年生まれ）は、寿命の比較を出さずに、ここまでのまとめを出す（P11）", () => {
+    const initial = { ...INITIAL, birthYear: 2030 };
+    const young = runSimulation({ initial, seed: 1, choices: [] }, WORLD);
+    expect(young.at(-1)?.state.protagonist.deathYear).toBeNull();
+    const html = renderToString(
+      <LifeSummaryPanel
+        ctx={{ ...ctx, initial }}
+        records={young}
+        year={2100}
+        placeName="宝塚市"
+        onYear={() => undefined}
+      />,
+    );
+    expect(html).toContain("ここまでの人生のまとめ");
+    expect(html).not.toContain("65歳まで生きた人のうち");
+  });
+
+  it("進学率の統計が始まる前の人は、同じ年代に生まれた人の割合と比べる（P11）", () => {
+    const initial = { ...INITIAL, birthYear: 1920, startYear: 1920 };
+    const early = runSimulation({ initial, seed: 1, choices: [] }, WORLD);
+    const rows = lifetimeComparisons(early);
+    expect(rows.find((row) => row.metric === "15歳で進学したか")?.majority).toBe(
+      "同じ年代に生まれた人の割合 40.1%",
+    );
+    expect(milestones(early).find((item) => item.text.startsWith("働き始める"))?.text).toContain(
+      "旧制",
+    );
+  });
 });

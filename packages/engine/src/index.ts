@@ -111,6 +111,7 @@ export {
   effort,
   mayorWinProbability,
   LIFE_EVENT_IDS,
+  eventOptionLabel,
   LIFE_EVENT_LABELS_JA,
   LIFE_EVENT_RULES,
   universityPassProbability,
@@ -156,7 +157,21 @@ export {
   type YearMoney,
 } from "./life/types";
 export { householdSize, rulesOf } from "./life/update";
-export { averageEarnings, EARNINGS_TABLE_ID, skillFactor } from "./life/wages";
+export { averageEarnings, EARNINGS_TABLE_ID, skillFactor, wageEducationOf } from "./life/wages";
+export {
+  COHORT_EDUCATION_TABLE_ID,
+  cohortEducation,
+  educationLabelFor,
+  highSchoolRate,
+  isHighSchoolChoiceYear,
+  playFromYearOf,
+  schoolNamesIn,
+  stageLabelIn,
+  universityRate,
+  type CohortEducation,
+  type SchoolNames,
+  type SchoolRate,
+} from "./life/schools";
 export {
   BUILDING_COST_TABLE_IDS,
   housePrice,

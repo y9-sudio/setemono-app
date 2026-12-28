@@ -10,6 +10,41 @@
   },
   "points": [
     {
+      "year": 1953,
+      "value": 1.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 2.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 2.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 2.3,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 1.9,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 2.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 2.2,
+      "kind": "fact"
+    },
+    {
       "year": 1960,
       "value": 1.7,
       "kind": "fact"
@@ -343,7 +378,7 @@
   "sources": [
     {
       "sourceId": "jp-stat-labour-force-survey",
-      "accessedOn": "2026-12-04",
+      "accessedOn": "2026-12-27",
       "locator": "長期時系列表2（就業状態別15歳以上人口）「長期02」シート"
     }
   ],
