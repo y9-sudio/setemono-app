@@ -1,0 +1,77 @@
+{
+  "id": "jp-28202.main_households_apartment_3_5f",
+  "place": "JP-28202",
+  "title": "尼崎市の共同住宅（3〜5階建）に住む主世帯の数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 2000,
+      "value": 48276.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 47527.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 53177.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 54678.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 60751.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 65367.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "平成12年 第19表（人口20万以上の市、兵庫県）、000000030E87、地域コード 28202"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "平成17年 小地域集計 第8表（兵庫県）の市の総数、000025514305、地域コード 28202"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "平成22年 人口等基本集計 第19-2表（兵庫県）、000012462349、地域コード 28202"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "平成27年 人口等基本集計 第19-2表（兵庫県）、000031473044、地域コード 28202"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和2年 人口等基本集計 第19-4表（原数値）、000032142552、地域コード 28202"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和7年 人口等基本集計 第24-4表（原数値）、000040506530、地域コード 28202"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。主世帯は、住宅に住む一般世帯から間借りを除いたもの。階数は、世帯が住む階ではなく建物全体の階数。2020・2025年は不詳を補完していない原数値。1995年以前の表は e-Stat のデータベースだけにあり、まだ入れていない。"
+}

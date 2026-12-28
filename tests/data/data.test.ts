@@ -113,6 +113,14 @@ const P3_REGION_INDICATORS = [
   "jp-28214.earthquake_houses_half_destroyed",
 ] as const;
 
+/** P12 で足した、宝塚市の隣の5つの市（尼崎・西宮・芦屋・伊丹・川西）の指標。財政だけは宝塚市と違い、普通会計。 */
+const P12_CITIES = ["jp-28202", "jp-28204", "jp-28206", "jp-28207", "jp-28217"] as const;
+const P12_REGION_INDICATORS = P12_CITIES.flatMap((city) =>
+  P3_REGION_INDICATORS.map((id) =>
+    id.replace("jp-28214.", `${city}.`).replace(".general_account_", ".ordinary_account_"),
+  ),
+);
+
 /**
  * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
  * 鉄道のカードは確かめられる出典が見つかるまで作らない（data/TODO.md の todo-jp-28214-railway-cards）。
@@ -156,6 +164,8 @@ const FIRST_YEARS: Readonly<Record<string, number>> = {
   "jp.university_enrollment_rate": 1954,
   "jp-28214.population": 1955,
   "jp-28214.households": 1955,
+  ...Object.fromEntries(P12_CITIES.map((city) => [`${city}.population`, 1950])),
+  "jp-28204.households": 1951,
 };
 
 /** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
@@ -213,6 +223,7 @@ const APPROVED_INDICATORS = [
   ...P5_LOAN_INDICATORS,
   ...P5_JOB_INDICATORS,
   ...P11_EARLY_INDICATORS,
+  ...P12_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -270,7 +281,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12 の隣の5市など）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);

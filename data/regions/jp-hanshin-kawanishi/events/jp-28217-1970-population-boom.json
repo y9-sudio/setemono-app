@@ -1,0 +1,18 @@
+{
+  "id": "jp-28217-1970-population-boom",
+  "date": "1970",
+  "layer": "local",
+  "place": "JP-28217",
+  "kind": "fact",
+  "title": "川西市が県内一の人口急増都市になる",
+  "summary": "1970年、清和台団地の分譲が始まった。この年、川西市は兵庫県で一番人口の増え方が急な市になり、公共施設の整備を急いだ。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kawanishi-website",
+      "accessedOn": "2026-12-28",
+      "locator": "川西市制70周年記念誌 川西市のあゆみ 1970年（https://www2.city.kawanishi.hyogo.jp/kinenshi70th/timeline/1970.html）"
+    }
+  ],
+  "status": "ok"
+}

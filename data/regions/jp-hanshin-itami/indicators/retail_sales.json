@@ -1,0 +1,86 @@
+{
+  "id": "jp-28207.retail_sales",
+  "place": "JP-28207",
+  "title": "伊丹市の小売業の年間商品販売額",
+  "unit": "百万円",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1974,
+      "value": 57889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 77849.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 99450.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 121070.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 137346.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 153579.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 190094.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 194131.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 181846.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 181214.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 155837.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 173993.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 180858.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-cao-municipal-economy-data",
+      "accessedOn": "2026-12-05",
+      "locator": "file06.xls「小売販売額」市区町村コード 282073"
+    }
+  ],
+  "note": "経済産業省「商業統計調査」の小売業年間商品販売額（消費税を含む）。調査のある年だけ（1974・1976・1979・1982・1985・1988・1991・1994・1997・1999・2002・2004・2007年）の値で、年は調査の年を表す（販売額の対象期間は元の調査の定義による）。2014年4月時点の市区町村の区域。"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "jp-28202.households",
+  "place": "JP-28202",
+  "title": "尼崎市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1970,
+      "value": 162027.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 170999.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 178151.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 177817.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 185819.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 191407.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 190894.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 198653.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 209343.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 209514.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 209537.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 210063.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 209956.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 210433.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 212377.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 214103.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 216462.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 219012.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 221404.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 222260.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 223188.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 224837.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 227085.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 229547.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-hyogo-municipal-indicators",
+      "accessedOn": "2026-12-28",
+      "locator": "推移編「1 人口・世帯」（1970〜2005年）"
+    },
+    {
+      "sourceId": "jp-hyogo-population-estimates",
+      "accessedOn": "2026-12-28",
+      "locator": "兵庫県推計人口（2010〜2025年の各年10月1日）"
+    }
+  ],
+  "note": "各年10月1日現在。2005年までは国勢調査の年（5年ごと）だけの値。1965年より前の値はまだない。2010年からは兵庫県推計人口の10月1日の値（国勢調査の年は国勢調査の値。その間の年は、次の国勢調査の結果に合うように県が補正した値）。"
+}

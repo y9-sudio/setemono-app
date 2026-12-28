@@ -1,0 +1,18 @@
+{
+  "id": "jp-28217-1954-kawanishi-city-founded",
+  "date": "1954-08-01",
+  "layer": "local",
+  "place": "JP-28217",
+  "kind": "fact",
+  "title": "川西市が生まれる",
+  "summary": "1954年8月1日、川西町・多田村・東谷村の1町2村が合併して川西市ができた。このときの人口は3万3,741人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kawanishi-website",
+      "accessedOn": "2026-12-28",
+      "locator": "川西市制70周年記念誌 川西市のあゆみ 1954年（https://www2.city.kawanishi.hyogo.jp/kinenshi70th/timeline/1954.html）"
+    }
+  ],
+  "status": "ok"
+}

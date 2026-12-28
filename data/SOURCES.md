@@ -24,7 +24,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 | `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.high_school_enrollment_rate`、`jp.university_enrollment_rate`、`us-jp.university_enrollment` |
-| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.influence_limits`、`jp-28202.main_households_apartment_11f_plus`、`jp-28202.main_households_apartment_1_2f`、`jp-28202.main_households_apartment_3_5f`、`jp-28202.main_households_apartment_6_10f`、`jp-28202.main_households_detached`、`jp-28202.main_households_row`、`jp-28202.population`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.influence_limits`、`jp-28204.main_households_apartment_11f_plus`、`jp-28204.main_households_apartment_1_2f`、`jp-28204.main_households_apartment_3_5f`、`jp-28204.main_households_apartment_6_10f`、`jp-28204.main_households_detached`、`jp-28204.main_households_row`、`jp-28204.population`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.influence_limits`、`jp-28206.main_households_apartment_11f_plus`、`jp-28206.main_households_apartment_1_2f`、`jp-28206.main_households_apartment_3_5f`、`jp-28206.main_households_apartment_6_10f`、`jp-28206.main_households_detached`、`jp-28206.main_households_row`、`jp-28206.population`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.influence_limits`、`jp-28207.main_households_apartment_11f_plus`、`jp-28207.main_households_apartment_1_2f`、`jp-28207.main_households_apartment_3_5f`、`jp-28207.main_households_apartment_6_10f`、`jp-28207.main_households_detached`、`jp-28207.main_households_row`、`jp-28207.population`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.influence_limits`、`jp-28217.main_households_apartment_11f_plus`、`jp-28217.main_households_apartment_1_2f`、`jp-28217.main_households_apartment_3_5f`、`jp-28217.main_households_apartment_6_10f`、`jp-28217.main_households_detached`、`jp-28217.main_households_row`、`jp-28217.population`、`jp-28217.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -38,10 +38,10 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `us-frb-monetary-policy-report` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `world-2008-global-financial-crisis`、`world-2020-covid-19-pandemic` |
 | `jp-takarazuka-population-estimates` | 兵庫県宝塚市 | 宝塚市オープンデータ（CC BY 4.0）に準じると考えられるが、掲載ページにライセンスの表示がない | 要確認 | 不明（置かない） | `jp-28214.households`、`jp-28214.population` |
 | `jp-takarazuka-statistical-book` | 兵庫県宝塚市 | CC BY 4.0（Creative Commons Attribution 4.0 International）（宝塚市オープンデータ） | 確認済み | 可 | `jp-28214-1954-takarazuka-city-founded`、`jp-28214-1987-population-200000`、`jp-28214.general_account_expenditure`、`jp-28214.general_account_revenue`、`jp-28214.population_before_city` |
-| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
-| `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28214.influence_limits`、`jp-28214.retail_sales` |
+| `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-28202.influence_limits`、`jp-28202.residential_land_price`、`jp-28202.residential_land_price_change`、`jp-28204.influence_limits`、`jp-28204.residential_land_price`、`jp-28204.residential_land_price_change`、`jp-28206.influence_limits`、`jp-28206.residential_land_price`、`jp-28206.residential_land_price_change`、`jp-28207.influence_limits`、`jp-28207.residential_land_price`、`jp-28207.residential_land_price_change`、`jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp-28217.influence_limits`、`jp-28217.residential_land_price`、`jp-28217.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
+| `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-28202.influence_limits`、`jp-28202.retail_sales`、`jp-28204.influence_limits`、`jp-28204.retail_sales`、`jp-28206.influence_limits`、`jp-28206.retail_sales`、`jp-28207.influence_limits`、`jp-28207.retail_sales`、`jp-28214.influence_limits`、`jp-28214.retail_sales`、`jp-28217.influence_limits`、`jp-28217.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
-| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed` |
+| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
 | `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size` |
 | `jp-mhlw-employment-referrals` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.job_openings_ratio` |
@@ -59,7 +59,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-gsi-tiles` | 国土地理院 | 国土地理院コンテンツ利用規約（地理院タイル一覧の「地理院タイルのご利用について」） | 確認済み | 不可 | `jp.gsi_basemap` |
 | `jp-ipss-population-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `countries/jp/projections/aging_rate.high.json`、`countries/jp/projections/aging_rate.low.json`、`countries/jp/projections/aging_rate.medium.json`、`countries/jp/projections/population.high.json`、`countries/jp/projections/population.low.json`、`countries/jp/projections/population.medium.json`、`countries/jp/projections/total_fertility_rate.high.json`、`countries/jp/projections/total_fertility_rate.low.json`、`countries/jp/projections/total_fertility_rate.medium.json`、`countries/jp/projections/working_age_share.high.json`、`countries/jp/projections/working_age_share.low.json`、`countries/jp/projections/working_age_share.medium.json`、`jp.mortality` |
 | `jp-ipss-mortality-database` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `jp.mortality` |
-| `jp-ipss-regional-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json` |
+| `jp-ipss-regional-projection-2023` | 国立社会保障・人口問題研究所 | 公共データ利用規約（第1.0版）（PDL1.0）（国立社会保障・人口問題研究所「サイトのご利用にあたって」） | 確認済み | 可 | `regions/jp-hanshin-amagasaki/projections/aging_rate.medium.json`、`regions/jp-hanshin-amagasaki/projections/child_population_share.medium.json`、`regions/jp-hanshin-amagasaki/projections/population.medium.json`、`regions/jp-hanshin-amagasaki/projections/working_age_share.medium.json`、`regions/jp-hanshin-ashiya/projections/aging_rate.medium.json`、`regions/jp-hanshin-ashiya/projections/child_population_share.medium.json`、`regions/jp-hanshin-ashiya/projections/population.medium.json`、`regions/jp-hanshin-ashiya/projections/working_age_share.medium.json`、`regions/jp-hanshin-itami/projections/aging_rate.medium.json`、`regions/jp-hanshin-itami/projections/child_population_share.medium.json`、`regions/jp-hanshin-itami/projections/population.medium.json`、`regions/jp-hanshin-itami/projections/working_age_share.medium.json`、`regions/jp-hanshin-kawanishi/projections/aging_rate.medium.json`、`regions/jp-hanshin-kawanishi/projections/child_population_share.medium.json`、`regions/jp-hanshin-kawanishi/projections/population.medium.json`、`regions/jp-hanshin-kawanishi/projections/working_age_share.medium.json`、`regions/jp-hanshin-nishinomiya/projections/aging_rate.medium.json`、`regions/jp-hanshin-nishinomiya/projections/child_population_share.medium.json`、`regions/jp-hanshin-nishinomiya/projections/population.medium.json`、`regions/jp-hanshin-nishinomiya/projections/working_age_share.medium.json`、`regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json` |
 | `un-wpp-2024` | United Nations, Department of Economic and Social Affairs, Population Division（国連経済社会局 人口部） | Creative Commons Attribution 3.0 IGO（CC BY 3.0 IGO） | 要確認 | 不明（置かない） | `countries/us/projections/aging_rate.medium.json`、`countries/us/projections/population.medium.json`、`countries/us/projections/total_fertility_rate.medium.json`、`countries/us/projections/working_age_share.medium.json` |
 | `jp-stat-population-estimates` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.aging_rate_before_1960`、`jp.population_before_1960` |
 | `jp-stat-consumer-price-index` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.cpi_before_1960` |
@@ -67,10 +67,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-stat-family-income-expenditure-survey-history` | 総務省統計局 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省統計局「利用規約」） | 確認済み | 可 | `jp.household_consumption_cities_before_1963`、`jp.household_consumption_nonfarm_before_2000`、`jp.household_size_cities_before_1963`、`jp.household_size_nonfarm_before_2000` |
 | `jp-nagano-city-pension-amounts` | 長野市 | 長野市ホームページ「著作権等」（無断の複製・転用は不可。私的使用・引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp.old_age_pension` |
 | `jp-mext-school-system-history` | 文部科学省（もとは文部省） | 公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約） | 確認済み | 可 | `jp-1943-student-mobilization`、`jp-1944-school-evacuation`、`jp-1947-new-junior-high-school` |
-| `jp-national-archives-ayumi` | 国立公文書館 | 国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示） | 要確認 | 不明（置かない） | `jp-1938-national-mobilization-law`、`jp-1946-new-yen` |
+| `jp-national-archives-ayumi` | 国立公文書館 | 国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示） | 要確認 | 不明（置かない） | `jp-1938-national-mobilization-law`、`jp-1946-new-yen`、`jp-1947-local-autonomy-law` |
 | `jp-jacar-weekly-report` | 国立公文書館 アジア歴史資料センター（JACAR） | アジア歴史資料センターのウェブサイトの掲載情報（年表の二次利用の条件の表示なし） | 要確認 | 不明（置かない） | `jp-1937-sino-japanese-war` |
 | `jp-ndl-constitution-chronology` | 国立国会図書館 | 国立国会図書館ウェブサイトのコンテンツ利用規約（この電子展示会のコンテンツの転載は申込みが必要） | 確認済み | 不可 | `jp-1941-pacific-war`、`jp-1945-end-of-war` |
 | `jp-mic-war-damage` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-28-1945-hanshin-air-raids` |
+| `jp-hyogo-municipal-indicators` | 兵庫県 | CC BY 4.0（Creative Commons Attribution 4.0 International）（兵庫県オープンデータカタログ。掲載ページの表示は CC BY 2.1 JP） | 確認済み | 可 | `jp-28202.households`、`jp-28202.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population` |
+| `jp-hyogo-population-estimates` | 兵庫県 | CC BY 2.1 JP（Creative Commons 表示 2.1 日本） | 確認済み | 可 | `jp-28202.households`、`jp-28202.population`、`jp-28204.households`、`jp-28204.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population` |
+| `jp-nishinomiya-statistical-book` | 兵庫県西宮市 | CC BY 2.1 JP（Creative Commons 表示 2.1 日本） | 確認済み | 可 | `jp-28204-1925-nishinomiya-city-founded`、`jp-28204.households`、`jp-28204.population` |
+| `jp-mic-local-autonomy-history` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-1947-local-autonomy-law` |
+| `jp-mic-municipal-finance` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue` |
+| `jp-amagasaki-website` | 兵庫県尼崎市 | 尼崎市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28202-1916-amagasaki-city-founded` |
+| `jp-nishinomiya-website` | 兵庫県西宮市 | 西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city` |
+| `jp-ashiya-website` | 兵庫県芦屋市 | 芦屋市ホームページの利用条件（商用の複製と、許可のない改変は不可） | 確認済み | 不可 | `jp-28206-1940-ashiya-city-founded`、`jp-28206-1951-international-residential-city` |
+| `jp-itami-website` | 兵庫県伊丹市 | 伊丹市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets` |
+| `jp-kawanishi-website` | 兵庫県川西市 | 川西市「サイトポリシー」（許可のない二次利用は不可） | 確認済み | 不可 | `jp-28217-1954-kawanishi-city-founded`、`jp-28217-1970-population-boom` |
+| `jp-erca-air-pollution-lawsuits` | 独立行政法人 環境再生保全機構 | 環境再生保全機構ホームページの掲載情報（ページに「All rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28202-2000-air-pollution-settlement` |
 
 ## 情報源の詳細
 
@@ -279,18 +290,18 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-stat-census`
 
 - 機関名：総務省統計局
-- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）
+- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、昭和30・40年国勢調査 市区町村別人口、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
-- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「国勢調査」（総務省統計局）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_estat_society.py`）、APIキー：不要
-- 使うデータ：`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
+- 使うデータ：`jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.influence_limits`、`jp-28202.main_households_apartment_11f_plus`、`jp-28202.main_households_apartment_1_2f`、`jp-28202.main_households_apartment_3_5f`、`jp-28202.main_households_apartment_6_10f`、`jp-28202.main_households_detached`、`jp-28202.main_households_row`、`jp-28202.population`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.influence_limits`、`jp-28204.main_households_apartment_11f_plus`、`jp-28204.main_households_apartment_1_2f`、`jp-28204.main_households_apartment_3_5f`、`jp-28204.main_households_apartment_6_10f`、`jp-28204.main_households_detached`、`jp-28204.main_households_row`、`jp-28204.population`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.influence_limits`、`jp-28206.main_households_apartment_11f_plus`、`jp-28206.main_households_apartment_1_2f`、`jp-28206.main_households_apartment_3_5f`、`jp-28206.main_households_apartment_6_10f`、`jp-28206.main_households_detached`、`jp-28206.main_households_row`、`jp-28206.population`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.influence_limits`、`jp-28207.main_households_apartment_11f_plus`、`jp-28207.main_households_apartment_1_2f`、`jp-28207.main_households_apartment_3_5f`、`jp-28207.main_households_apartment_6_10f`、`jp-28207.main_households_detached`、`jp-28207.main_households_row`、`jp-28207.population`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.influence_limits`、`jp-28217.main_households_apartment_11f_plus`、`jp-28217.main_households_apartment_1_2f`、`jp-28217.main_households_apartment_3_5f`、`jp-28217.main_households_apartment_6_10f`、`jp-28217.main_households_detached`、`jp-28217.main_households_row`、`jp-28217.population`、`jp-28217.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
-- 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。
+- 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。阪神間の市の1950〜1965年の人口（P12）は scripts/toki_data/fetch_jp_hanshin_cities.py（スキャンした画像の PDF を目で読んだ値）。
 
 ### `oecd-data-explorer`
 
@@ -500,7 +511,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_ksj_land_price.py`）、APIキー：不要
-- 使うデータ：`jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp.residential_land_price_by_municipality`
+- 使うデータ：`jp-28202.influence_limits`、`jp-28202.residential_land_price`、`jp-28202.residential_land_price_change`、`jp-28204.influence_limits`、`jp-28204.residential_land_price`、`jp-28204.residential_land_price_change`、`jp-28206.influence_limits`、`jp-28206.residential_land_price`、`jp-28206.residential_land_price_change`、`jp-28207.influence_limits`、`jp-28207.residential_land_price`、`jp-28207.residential_land_price_change`、`jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp-28217.influence_limits`、`jp-28217.residential_land_price`、`jp-28217.residential_land_price_change`、`jp.residential_land_price_by_municipality`
 - 利用条件メモ：データの個別ページの「使用許諾条件」は、2019年（平成31年）以降がオープンデータ（CC BY 4.0）、それ以外は非商用。2025年のファイル（各標準地の1983年からの価格を含む）だけを使う。編集・加工した情報を国が作成したかのように公表してはいけない。 P5 で関東・関西・九州の都府県のファイルを追加（2026-12-09、同じ利用許諾条件のページ）。
 
 ### `jp-cao-municipal-economy-data`
@@ -515,7 +526,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：内閣府「市区町村別の経済関係データ」（経済産業省「商業統計調査」）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_cao_municipal.py`）、APIキー：不要
-- 使うデータ：`jp-28214.influence_limits`、`jp-28214.retail_sales`
+- 使うデータ：`jp-28202.influence_limits`、`jp-28202.retail_sales`、`jp-28204.influence_limits`、`jp-28204.retail_sales`、`jp-28206.influence_limits`、`jp-28206.retail_sales`、`jp-28207.influence_limits`、`jp-28207.retail_sales`、`jp-28214.influence_limits`、`jp-28214.retail_sales`、`jp-28217.influence_limits`、`jp-28217.retail_sales`
 - 利用条件メモ：内閣府ホームページの掲載情報には、権利表記のない限り公共データ利用規約（第1.0版）が適用される（jp-esri-sna-1998-68sna と同じ規約、2026-12-05 確認）。e-Gov データポータルの登録では CC BY。元の統計は経済産業省の商業統計調査。
 
 ### `jp-takarazuka-press-release`
@@ -543,7 +554,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`
+- 使うデータ：`jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed`
 - 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
 ### `jp-stat-family-income-expenditure-survey`
@@ -809,7 +820,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）（https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp）を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_projections.py`）、APIキー：不要
-- 使うデータ：`regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json`
+- 使うデータ：`regions/jp-hanshin-amagasaki/projections/aging_rate.medium.json`、`regions/jp-hanshin-amagasaki/projections/child_population_share.medium.json`、`regions/jp-hanshin-amagasaki/projections/population.medium.json`、`regions/jp-hanshin-amagasaki/projections/working_age_share.medium.json`、`regions/jp-hanshin-ashiya/projections/aging_rate.medium.json`、`regions/jp-hanshin-ashiya/projections/child_population_share.medium.json`、`regions/jp-hanshin-ashiya/projections/population.medium.json`、`regions/jp-hanshin-ashiya/projections/working_age_share.medium.json`、`regions/jp-hanshin-itami/projections/aging_rate.medium.json`、`regions/jp-hanshin-itami/projections/child_population_share.medium.json`、`regions/jp-hanshin-itami/projections/population.medium.json`、`regions/jp-hanshin-itami/projections/working_age_share.medium.json`、`regions/jp-hanshin-kawanishi/projections/aging_rate.medium.json`、`regions/jp-hanshin-kawanishi/projections/child_population_share.medium.json`、`regions/jp-hanshin-kawanishi/projections/population.medium.json`、`regions/jp-hanshin-kawanishi/projections/working_age_share.medium.json`、`regions/jp-hanshin-nishinomiya/projections/aging_rate.medium.json`、`regions/jp-hanshin-nishinomiya/projections/child_population_share.medium.json`、`regions/jp-hanshin-nishinomiya/projections/population.medium.json`、`regions/jp-hanshin-nishinomiya/projections/working_age_share.medium.json`、`regions/jp-hanshin/projections/aging_rate.medium.json`、`regions/jp-hanshin/projections/child_population_share.medium.json`、`regions/jp-hanshin/projections/population.medium.json`、`regions/jp-hanshin/projections/working_age_share.medium.json`
 - 利用条件メモ：利用条件は全国推計と同じ（PDL1.0）。推計は2050年まで。2055〜2100年はゲームの側で延ばした値（extrapolation）で、社人研の推計ではない。年齢3区分の割合は5歳階級の人口から計算した。
 
 ### `un-wpp-2024`
@@ -920,13 +931,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：国立公文書館
 - 資料名：公文書にみる日本のあゆみ
 - URL：https://www.archives.go.jp/ayumi/
-- 取得日：2026-12-27（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
 - ライセンス：国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示）（https://www.archives.go.jp/ayumi/）
 - 規約の確認：要確認（2026-12-27）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-1938-national-mobilization-law`、`jp-1946-new-yen`
+- 使うデータ：`jp-1938-national-mobilization-law`、`jp-1946-new-yen`、`jp-1947-local-autonomy-law`
 - 利用条件メモ：解説文の二次利用の条件を書いたページを見つけられなかった（2026-12-27）。事実（日付・内容）だけを自分の言葉で書き、文章と画像は使わない。生データ（HTML）はリポジトリに置かない。
 
 ### `jp-jacar-weekly-report`
@@ -971,6 +982,165 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
 - 使うデータ：`jp-28-1945-hanshin-air-raids`
 - 利用条件メモ：阪神間の空襲の事実カードに使う（P11）。
+
+### `jp-hyogo-municipal-indicators`
+
+- 機関名：兵庫県
+- 資料名：市区町別主要統計指標（推移編）「1 人口・世帯」（1-2jinkousetai.xlsx）
+- URL：https://web.pref.hyogo.lg.jp/kk11/20260401cityou.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 4.0（Creative Commons Attribution 4.0 International）（兵庫県オープンデータカタログ。掲載ページの表示は CC BY 2.1 JP）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：兵庫県「市区町別主要統計指標（推移編）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_hanshin_cities.py`）、APIキー：不要
+- 使うデータ：`jp-28202.households`、`jp-28202.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`
+- 利用条件メモ：兵庫県オープンデータカタログに CC BY 4.0 として載っている。利用規約（kiyaku_opendata.pdf）の決めた形でクレジットを出す。
+
+### `jp-hyogo-population-estimates`
+
+- 機関名：兵庫県
+- 資料名：兵庫県推計人口 時系列データ（2010年10月〜、jinkou-jikeiretu.xlsx）
+- URL：https://web.pref.hyogo.lg.jp/kk11/jinkou-tochitoukei/suikeijinnkou.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 2.1 JP（Creative Commons 表示 2.1 日本）（https://creativecommons.org/licenses/by/2.1/jp/）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：兵庫県「兵庫県推計人口」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_hanshin_cities.py`）、APIキー：不要
+- 使うデータ：`jp-28202.households`、`jp-28202.population`、`jp-28204.households`、`jp-28204.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`
+- 利用条件メモ：掲載ページに CC BY 2.1 JP の表示がある。国勢調査のたびに、間の年の値が補正される（2025年の国勢調査の確定値で補正した版を使う）。
+
+### `jp-nishinomiya-statistical-book`
+
+- 機関名：兵庫県西宮市
+- 資料名：西宮市統計書（令和7年版）第2章 人口（R07-02-jinkou.xlsx）
+- URL：https://www.nishi.or.jp/shisei/tokei/tokeikankobutsu/tokeisho.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：CC BY 2.1 JP（Creative Commons 表示 2.1 日本）（https://creativecommons.org/licenses/by/2.1/jp/）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「西宮市統計書（令和7年版）」（西宮市）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_hanshin_cities.py`）、APIキー：不要
+- 使うデータ：`jp-28204-1925-nishinomiya-city-founded`、`jp-28204.households`、`jp-28204.population`
+- 利用条件メモ：統計書のページに CC BY 2.1 JP の表示がある。西宮市のデータを使っていることと、ページへのリンクを示す。
+
+### `jp-mic-local-autonomy-history`
+
+- 機関名：総務省
+- 資料名：地方自治制度の歴史
+- URL：https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/history.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「地方自治制度の歴史」（総務省）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-1947-local-autonomy-law`
+- 利用条件メモ：地方自治法の事実カードに使う（P12）。
+
+### `jp-mic-municipal-finance`
+
+- 機関名：総務省
+- 資料名：市町村別決算状況調（都市別 概況、平成14年度〜令和6年度）
+- URL：https://www.soumu.go.jp/iken/kessan_jokyo_2.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「市町村別決算状況調」（総務省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_hanshin_cities.py`）、APIキー：不要
+- 使うデータ：`jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue`
+- 利用条件メモ：総務省ホームページの利用条件はほかの総務省の資料と同じ。
+
+### `jp-amagasaki-website`
+
+- 機関名：兵庫県尼崎市
+- 資料名：尼崎市公式ホームページ（尼崎の歴史、市制110周年記念 基本方針）
+- URL：https://www.city.amagasaki.hyogo.jp/shisei/sogo_annai/history/index.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：尼崎市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認）（https://www.city.amagasaki.hyogo.jp/siteinfo/index.html）
+- 規約の確認：要確認（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28202-1916-amagasaki-city-founded`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-nishinomiya-website`
+
+- 機関名：兵庫県西宮市
+- 資料名：西宮市ホームページ（文教住宅都市宣言、さくらFM 西宮徹底解剖）
+- URL：https://www.nishi.or.jp/
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く）（https://www.nishi.or.jp/aboutweb/sitepolicy.html）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-ashiya-website`
+
+- 機関名：兵庫県芦屋市
+- 資料名：芦屋市ホームページ（芦屋市の歴史と略年表、芦屋市のあゆみ）
+- URL：https://www.city.ashiya.lg.jp/kouhou/ayumi.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：芦屋市ホームページの利用条件（商用の複製と、許可のない改変は不可）（https://www.city.ashiya.lg.jp/）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28206-1940-ashiya-city-founded`、`jp-28206-1951-international-residential-city`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。統計書の数値は使わない。
+
+### `jp-itami-website`
+
+- 機関名：兵庫県伊丹市
+- 資料名：伊丹市ホームページ（歴史）
+- URL：https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：伊丹市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）
+- 規約の確認：要確認（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-kawanishi-website`
+
+- 機関名：兵庫県川西市
+- 資料名：川西市ホームページ・川西市制70周年記念誌（川西市のあゆみ）
+- URL：https://www2.city.kawanishi.hyogo.jp/kinenshi70th/timeline/1954.html
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：川西市「サイトポリシー」（許可のない二次利用は不可）（https://www.city.kawanishi.hyogo.jp/policy/site_policy.html）
+- 規約の確認：確認済み（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28217-1954-kawanishi-city-founded`、`jp-28217-1970-population-boom`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。統計要覧の数値は使わない。
+
+### `jp-erca-air-pollution-lawsuits`
+
+- 機関名：独立行政法人 環境再生保全機構
+- 資料名：記録で見る大気汚染と裁判（尼崎）
+- URL：https://www.erca.go.jp/yobou/saiban/amagasaki/
+- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- ライセンス：環境再生保全機構ホームページの掲載情報（ページに「All rights Reserved」の表示。二次利用の条件は未確認）（https://www.erca.go.jp/yobou/saiban/amagasaki/）
+- 規約の確認：要確認（2026-12-28）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-28202-2000-air-pollution-settlement`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ## ゲーム内クレジット
 
@@ -1076,6 +1246,22 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：国立国会図書館 電子展示会「日本国憲法の誕生」年表（https://www.ndl.go.jp/constitution/etc/history01.html）
 - 出典：総務省ホームページ「西宮市における戦災の状況（兵庫県）」（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html）
   - 「西宮市における戦災の状況」（総務省）をもとに作成
+- この作品は、以下の著作物を改変して利用しています。市区町別主要統計指標（推移編）、兵庫県（https://web.pref.hyogo.lg.jp/kk11/20260401cityou.html）（CC BY 4.0）
+  - 兵庫県「市区町別主要統計指標（推移編）」を加工して作成
+- この作品は、以下の著作物を改変して利用しています。兵庫県推計人口、兵庫県（https://web.pref.hyogo.lg.jp/kk11/jinkou-tochitoukei/suikeijinnkou.html）（CC BY 2.1 JP）
+  - 兵庫県「兵庫県推計人口」を加工して作成
+- 西宮市のデータ「西宮市統計書（令和7年版）」を利用しています（https://www.nishi.or.jp/shisei/tokei/tokeikankobutsu/tokeisho.html）（CC BY 2.1 JP）
+  - 「西宮市統計書（令和7年版）」（西宮市）を加工して作成
+- 出典：総務省ホームページ「地方自治制度の歴史」（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/history.html）
+  - 「地方自治制度の歴史」（総務省）をもとに作成
+- 出典：総務省「市町村別決算状況調」（https://www.soumu.go.jp/iken/kessan_jokyo_2.html）
+  - 「市町村別決算状況調」（総務省）を加工して作成
+- 出典：尼崎市公式ホームページ（https://www.city.amagasaki.hyogo.jp/）
+- 出典：西宮市ホームページ（https://www.nishi.or.jp/）
+- 出典：芦屋市ホームページ（https://www.city.ashiya.lg.jp/）
+- 出典：伊丹市ホームページ「歴史」（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）
+- 出典：川西市「川西市制70周年記念誌 川西市のあゆみ」（https://www2.city.kawanishi.hyogo.jp/kinenshi70th/）
+- 出典：環境再生保全機構「記録で見る大気汚染と裁判」（https://www.erca.go.jp/yobou/saiban/amagasaki/）
 
 ## 規約の確認待ち
 
@@ -1095,3 +1281,6 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `un-wpp-2024`：http://creativecommons.org/licenses/by/3.0/igo/
 - `jp-national-archives-ayumi`：https://www.archives.go.jp/ayumi/
 - `jp-jacar-weekly-report`：https://www.jacar.go.jp/
+- `jp-amagasaki-website`：https://www.city.amagasaki.hyogo.jp/siteinfo/index.html
+- `jp-itami-website`：https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html
+- `jp-erca-air-pollution-lawsuits`：https://www.erca.go.jp/yobou/saiban/amagasaki/

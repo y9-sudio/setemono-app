@@ -44,7 +44,12 @@ function jsonFiles(dir: string): string[] {
  */
 export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28": "jp-hanshin",
+  "jp-28202": "jp-hanshin-amagasaki",
+  "jp-28204": "jp-hanshin-nishinomiya",
+  "jp-28206": "jp-hanshin-ashiya",
+  "jp-28207": "jp-hanshin-itami",
   "jp-28214": "jp-hanshin",
+  "jp-28217": "jp-hanshin-kawanishi",
 };
 
 type DataKind =
@@ -214,8 +219,14 @@ export function loadMortality(): MortalityTable[] {
 
 /** 主人公が街を動かせる範囲の上限（data/regions/<地域>/influence_limits.json、D8）。 */
 export function loadInfluenceLimits(): InfluenceLimits[] {
-  const file = path.join(DATA, "regions", "jp-hanshin", "influence_limits.json");
-  return [InfluenceLimitsSchema.parse(JSON.parse(readFileSync(file, "utf-8")) as unknown)];
+  const dirs = [...new Set(Object.values(REGION_DIRS))].sort();
+  return dirs.map((dir) =>
+    InfluenceLimitsSchema.parse(
+      JSON.parse(
+        readFileSync(path.join(DATA, "regions", dir, "influence_limits.json"), "utf-8"),
+      ) as unknown,
+    ),
+  );
 }
 
 /** ゲームと同じ data/ 一式（画面の loadWorldData と同じ中身）。 */

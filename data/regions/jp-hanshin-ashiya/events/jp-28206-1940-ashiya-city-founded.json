@@ -1,0 +1,18 @@
+{
+  "id": "jp-28206-1940-ashiya-city-founded",
+  "date": "1940-11-10",
+  "layer": "local",
+  "place": "JP-28206",
+  "kind": "fact",
+  "title": "芦屋市が生まれる",
+  "summary": "1940年11月10日、精道村が市になり、芦屋市ができた。全国で173番目の市で、村の中でよく知られていた地名「芦屋」を市の名前にした。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ashiya-website",
+      "accessedOn": "2026-12-28",
+      "locator": "A Brief History of Ashiya／芦屋市の歴史（https://www.city.ashiya.lg.jp/kokusai/living_information/a_brief_history_of_ashiya.html）"
+    }
+  ],
+  "status": "ok"
+}
