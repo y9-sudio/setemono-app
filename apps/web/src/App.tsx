@@ -35,6 +35,7 @@ import {
   setJobApplication,
   setTownAction,
 } from "./game/choices";
+import { DEFAULT_HOME_PLACE, HOME_PLACES, homePlaceName } from "./game/homePlaces";
 import { firstShownYear, startOptions, withBirthYear } from "./game/start";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
 import { EraNotice, LockedNotice } from "./views/dashboard/EraNotice";
@@ -69,15 +70,13 @@ const INDICATOR_META: ReadonlyMap<string, IndicatorSeries> = new Map(
   (WORLD.indicators ?? []).map((series) => [series.id, series]),
 );
 const DEFAULT_BIRTH_YEAR = 1980;
-const HOME_PLACE = "JP-28214";
-const HOME_PLACE_NAME = "宝塚市";
 
 function initialConditions(birthYear: number): InitialConditions {
   return {
     mode: "historical",
     futureScenario: "standard",
     birthYear,
-    homePlace: HOME_PLACE,
+    homePlace: DEFAULT_HOME_PLACE,
     startYear: MVP_LIMITS.startYear,
     endYear: MVP_LIMITS.endYearMax,
   };
@@ -131,6 +130,7 @@ export function App() {
   });
   const { initial, seed, choices } = session;
   const birthYear = initial.birthYear;
+  const placeName = homePlaceName(initial.homePlace);
   const playFromYear = playFromYearOf(initial);
   const starts = startOptions(birthYear);
   const setChoices = (next: Session["choices"]) => {
@@ -187,6 +187,7 @@ export function App() {
   const restart = (nextInitial: InitialConditions, nextSeed: number) => {
     setSession({ initial: nextInitial, seed: nextSeed, choices: [] });
     setCurrentSlotId(null);
+    setSuggestedPlace(undefined);
     setYear(firstShownYear(nextInitial));
   };
 
@@ -272,11 +273,25 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第3段階：生年を1920〜2030年に拡大）。舞台：兵庫県宝塚市。
-        {describeSession(initial)}
-        。エンジン版 {ENGINE_VERSION}
+        開発中（第3段階：舞台を阪神間の6市から選べる）。{describeSession(initial)}。エンジン版{" "}
+        {ENGINE_VERSION}
       </p>
       <div className="controls">
+        <label>
+          暮らす街
+          <select
+            value={initial.homePlace}
+            onChange={(e) => {
+              restart({ ...initial, homePlace: e.target.value }, seed);
+            }}
+          >
+            {HOME_PLACES.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           生まれた年
           <select
@@ -380,7 +395,7 @@ export function App() {
             ctx={ctx}
             records={records}
             year={record.year}
-            placeName={HOME_PLACE_NAME}
+            placeName={placeName}
             onYear={setYear}
           />
         )}
@@ -440,7 +455,7 @@ export function App() {
         )}
         {working && (
           <HousePurchasePanel
-            key={`${String(record.year)}-${suggestedPlace ?? ""}`}
+            key={`${String(record.year)}-${suggestedPlace ?? initial.homePlace}`}
             ctx={ctx}
             state={startState}
             year={record.year}
@@ -467,7 +482,7 @@ export function App() {
         record={record}
         records={records}
         choice={choice}
-        placeName={HOME_PLACE_NAME}
+        placeName={placeName}
         onAction={(action) => {
           setChoices(setTownAction(choices, record.year, action));
         }}
@@ -483,7 +498,14 @@ export function App() {
     timeline: (
       <YearLogList records={records} cards={CARDS} selectedYear={record.year} onSelect={setYear} />
     ),
-    cards: <FactCardsPanel cards={WORLD.eventCards} year={record.year} sources={SOURCE_BY_ID} />,
+    cards: (
+      <FactCardsPanel
+        cards={WORLD.eventCards}
+        year={record.year}
+        sources={SOURCE_BY_ID}
+        homePlace={initial.homePlace}
+      />
+    ),
     news: (
       <OverseasNewsPanel
         year={record.year}
@@ -498,7 +520,7 @@ export function App() {
     indicators: (
       <IndicatorsPanel
         year={record.year}
-        placeName={HOME_PLACE_NAME}
+        placeName={placeName}
         region={record.state.region.indicators}
         regionBase={record.state.region.base}
         japan={record.state.countries.JP.indicators}
@@ -587,7 +609,6 @@ export function App() {
           initialA={compareWith.a}
           initialB={compareWith.b}
           meta={INDICATOR_META}
-          homePlace={HOME_PLACE}
           resolve={resolveCandidate}
         />
       </main>
@@ -664,7 +685,7 @@ export function App() {
             protagonist={protagonist}
             cards={WORLD.eventCards}
             meta={INDICATOR_META}
-            placeName={HOME_PLACE_NAME}
+            placeName={placeName}
             lastYear={MVP_LIMITS.endYearMax}
             onYear={setYear}
           />

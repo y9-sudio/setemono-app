@@ -28,7 +28,6 @@ export function ComparePanel({
   initialA,
   initialB,
   meta,
-  homePlace,
   resolve,
 }: {
   readonly candidates: readonly CompareCandidate[];
@@ -37,11 +36,10 @@ export function ComparePanel({
   readonly initialA: string | undefined;
   readonly initialB: string | undefined;
   readonly meta: ReadonlyMap<string, IndicatorSeries>;
-  readonly homePlace: string;
 }) {
   const [aId, setAId] = useState(initialA ?? candidates[0]?.id ?? "");
   const [bId, setBId] = useState(initialB ?? candidates[1]?.id ?? candidates[0]?.id ?? "");
-  const metrics = compareMetrics(meta, homePlace);
+  const metrics = compareMetrics(meta);
   const [tableMetricId, setTableMetricId] = useState(metrics[0]?.id ?? "");
   const a = candidates.find((c) => c.id === aId);
   const b = candidates.find((c) => c.id === bId);

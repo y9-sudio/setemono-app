@@ -83,8 +83,16 @@ describe("画面の各欄（P6）", () => {
   it("事実カード：その年までのカードを出典つきで出し、その年のものに印を付ける", () => {
     const sources: ReadonlyMap<string, SourceRecord> = new Map(SOURCES.map((s) => [s.id, s]));
     const html = renderToString(
-      <FactCardsPanel cards={WORLD.eventCards} year={1995} sources={sources} />,
+      <FactCardsPanel
+        cards={WORLD.eventCards}
+        year={1995}
+        sources={sources}
+        homePlace="JP-28204"
+      />,
     );
+    // 舞台の街のカードを出し、周りの市のカードは「周りの市の出来事も見る」を選ぶまで出さない（P12）
+    expect(html).toContain("阪神・淡路大震災の西宮市の被害");
+    expect(html).not.toContain("阪神・淡路大震災の宝塚市の被害");
     expect(html).toContain("阪神・淡路大震災");
     expect(html).toContain("この年の出来事");
     expect(html).toContain("出典：");
@@ -223,7 +231,6 @@ describe("世界の設定と分岐の比較（P7）", () => {
         initialA="a"
         initialB="b"
         meta={META}
-        homePlace="JP-28214"
         resolve={(id) => ({ records: id === "a" ? records : plaza, error: null })}
       />,
     );

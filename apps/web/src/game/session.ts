@@ -11,6 +11,7 @@ import {
   type SaveSlot,
   type TurnChoice,
 } from "@toki/schema";
+import { homePlaceName } from "./homePlaces";
 
 /**
  * 遊んでいるゲーム（初期条件＋シード＋選択の履歴）と、セーブ・分岐の扱い（P7）。
@@ -28,6 +29,7 @@ export function describeSession(initial: InitialConditions): string {
   const parts = [
     MODE_LABELS_JA[initial.mode],
     `未来は${FUTURE_SCENARIO_LABELS_JA[initial.futureScenario]}シナリオ`,
+    homePlaceName(initial.homePlace),
     `${String(initial.birthYear)}年生まれ`,
   ];
   if (initial.playFromYear !== undefined) parts.push(`${String(initial.playFromYear)}年から選ぶ`);

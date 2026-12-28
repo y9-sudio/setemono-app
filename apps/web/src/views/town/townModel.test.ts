@@ -2,6 +2,7 @@ import { LAND_PRICE_TABLE_ID, placeSeriesAt, runSimulation, type YearRecord } fr
 import type { InitialConditions } from "@toki/schema";
 import { describe, expect, it } from "vitest";
 import { loadWorldData } from "../../data/worldData";
+import { HOME_PLACES } from "../../game/homePlaces";
 import { townItems } from "./townItems";
 import { TOWN_LAYOUT } from "./townLayout";
 import {
@@ -10,6 +11,7 @@ import {
   HOME_TYPES,
   householdsAt,
   TOWN_SCALE,
+  townScale,
   type TownModel,
 } from "./townModel";
 
@@ -209,5 +211,66 @@ describe("主人公の影響（D8）", () => {
     expect(model.addedShops).toBe(0);
     expect(model.homes.some((home) => home.added)).toBe(false);
     expect(row(model, "homes")?.influence).toContain("−5.0%");
+  });
+});
+
+describe("舞台の市ごとの模型の街（P12）", () => {
+  it.each(HOME_PLACES.map(({ id, name }) => [name, id]))(
+    "%s：模型が区画に入りきり、値のない年は始まりの年を書く",
+    (_name, homePlace) => {
+      const cityRecords = runSimulation(
+        { initial: { ...initial, homePlace }, seed: 1, choices: [] },
+        WORLD,
+      );
+      const build = (year: number) => {
+        const record = cityRecords.find((r) => r.year === year);
+        if (record === undefined) throw new Error(`${String(year)}年の記録がありません`);
+        return buildTown({
+          records: cityRecords,
+          year,
+          homePlace,
+          cpi,
+          landPrice: null,
+          protagonist: record.state.protagonist,
+        });
+      };
+      const scale = townScale(homePlace);
+      const prefix = homePlace.toLowerCase();
+      for (let year = 1960; year <= 2100; year += 1) {
+        const households = householdsAt(cityRecords, prefix, year)?.value ?? 0;
+        expect(build(year).homes, String(year)).toHaveLength(
+          Math.round(households / scale.householdsPerHome),
+        );
+      }
+      for (const year of [1991, 2007]) {
+        const sales = row(build(year), "shops")?.basis?.value ?? 0;
+        expect(build(year).shops).toBe(Math.round(sales / scale.salesPerShop));
+      }
+      expect(build(1970).figures.length).toBeGreaterThan(0);
+      expect(build(2025).hallFloors).toBeGreaterThan(0);
+      const account = homePlace === "JP-28214" ? "一般会計の歳出" : "普通会計の歳出";
+      expect(row(build(2025), "hall")?.value).toContain(account);
+      expect(row(build(1960), "hall")?.note).toBe(
+        `市の財政のデータは${homePlace === "JP-28214" ? "1979" : "2002"}年度から`,
+      );
+    },
+  );
+
+  it("世帯数のデータがない年は家を置かず、推測で埋めない（尼崎市は1970年から）", () => {
+    const amagasaki = { ...initial, homePlace: "JP-28202" };
+    const cityRecords = runSimulation({ initial: amagasaki, seed: 1, choices: [] }, WORLD);
+    const record = cityRecords.find((r) => r.year === 1965);
+    if (record === undefined) throw new Error("1965年の記録がありません");
+    const model = buildTown({
+      records: cityRecords,
+      year: 1965,
+      homePlace: "JP-28202",
+      cpi,
+      landPrice: null,
+      protagonist: record.state.protagonist,
+    });
+    expect(model.homes).toHaveLength(0);
+    expect(row(model, "homes")?.value).toBeNull();
+    expect(row(model, "homes")?.note).toContain("1970年から");
   });
 });
