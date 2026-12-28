@@ -28,19 +28,13 @@ const COUNTRY_IDS = [
 ] as const;
 
 /** 主人公 → 街 → 日本の順。指標の名前と単位はデータの値を使う。 */
-export function compareMetrics(
-  meta: ReadonlyMap<string, IndicatorSeries>,
-  homePlace: string,
-): CompareMetric[] {
-  const regionPopulation = `${homePlace.toLowerCase()}.population`;
-  const indicator = (id: string, layer: "region" | "JP"): CompareMetric => ({
+export function compareMetrics(meta: ReadonlyMap<string, IndicatorSeries>): CompareMetric[] {
+  const indicator = (id: string): CompareMetric => ({
     id,
     title: meta.get(id)?.title ?? id,
     unit: meta.get(id)?.unit ?? "",
     value: (record) => {
-      const values =
-        layer === "region" ? record.state.region.indicators : record.state.countries.JP.indicators;
-      const point = values[id];
+      const point = record.state.countries.JP.indicators[id];
       return point === undefined ? undefined : { value: point.value, kind: point.kind };
     },
   });
@@ -63,14 +57,23 @@ export function compareMetrics(
         return gross?.status === "ok" ? { value: gross.amount } : undefined;
       },
     },
-    indicator(regionPopulation, "region"),
+    {
+      id: "region.population",
+      title: "暮らす街の人口",
+      unit: "人",
+      // 街の違うセーブどうしでも比べられるように、それぞれの記録の街の値を使う
+      value: ({ state: { region } }) => {
+        const point = region.indicators[`${region.place.toLowerCase()}.population`];
+        return point === undefined ? undefined : { value: point.value, kind: point.kind };
+      },
+    },
     {
       id: "region.deviation",
       title: "街の史実からのずれ度",
       unit: "点",
       value: (record) => ({ value: record.state.region.deviation }),
     },
-    ...COUNTRY_IDS.map((id) => indicator(id, "JP")),
+    ...COUNTRY_IDS.map((id) => indicator(id)),
   ];
 }
 

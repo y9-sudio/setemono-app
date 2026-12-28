@@ -1,0 +1,18 @@
+{
+  "id": "jp-28207-1964-airport-jets",
+  "date": "1964-06",
+  "layer": "local",
+  "place": "JP-28207",
+  "kind": "fact",
+  "title": "大阪国際空港にジェット旅客機が就航する",
+  "summary": "大阪空港は1958年3月に開港し、翌年「大阪国際空港」になった。1964年6月にジェット旅客機が飛び始め、同じ年の10月には騒音対策の協議会ができた。伊丹市は1973年10月に空港の撤去を求める都市宣言をした。1990年12月に空港を残すことが決まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "歴史（年表）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）"
+    }
+  ],
+  "status": "ok"
+}

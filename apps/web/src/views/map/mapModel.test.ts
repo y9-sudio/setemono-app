@@ -102,13 +102,19 @@ describe("印の位置", () => {
   });
 
   it("地域・市区町村の出来事だけを、その年までのものを出す（その年のものを目立たせる）", () => {
-    const markers = eventMarkers(WORLD.eventCards, boundaries, 1995);
+    const markers = eventMarkers(WORLD.eventCards, boundaries, 1995, "JP-28214");
     const ids = markers.map((marker) => marker.id);
     expect(ids).toContain("jp-28214-1995-earthquake-damage");
     expect(ids).toContain("jp-28214-1970-nakayamadai-new-town");
     expect(ids.some((id) => id.startsWith("world-"))).toBe(false);
     expect(markers.find((m) => m.id === "jp-28214-1995-earthquake-damage")?.current).toBe(true);
-    expect(eventMarkers(WORLD.eventCards, boundaries, 1944)).toStrictEqual([]);
+    // 周りの市のその年の出来事は、点だけ（名札なし。P12）
+    expect(markers.find((m) => m.id === "jp-28204-1995-earthquake-damage")?.current).toBe(false);
+    // 一番古い地域のカードは、尼崎市が生まれた1916年
+    expect(eventMarkers(WORLD.eventCards, boundaries, 1915, "JP-28214")).toStrictEqual([]);
+    expect(
+      eventMarkers(WORLD.eventCards, boundaries, 1916, "JP-28214").map(({ id }) => id),
+    ).toStrictEqual(["jp-28202-1916-amagasaki-city-founded"]);
   });
 
   it("主人公の住まいは、家を買うまでは舞台の市、買った後は買った家の市区町村", () => {
@@ -130,7 +136,7 @@ describe("印の位置", () => {
 
   it("同じ場所の印は1つにまとめ、住まい → その年の出来事 → 前の出来事の順に並べる", () => {
     const cards = WORLD.eventCards.filter((card: EventCard) => card.place === "JP-28214");
-    const markers = eventMarkers(cards, boundaries, 1995);
+    const markers = eventMarkers(cards, boundaries, 1995, "JP-28214");
     const living: ProtagonistState = {
       ...createUnbornProtagonist(1980),
       stage: "high_school",

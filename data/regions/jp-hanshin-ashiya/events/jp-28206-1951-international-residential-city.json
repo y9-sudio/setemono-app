@@ -1,0 +1,18 @@
+{
+  "id": "jp-28206-1951-international-residential-city",
+  "date": "1951-03",
+  "layer": "local",
+  "place": "JP-28206",
+  "kind": "fact",
+  "title": "芦屋国際文化住宅都市建設法",
+  "summary": "戦災や台風からの復興が進むなか、住民投票の結果をうけて、1951年3月に「芦屋国際文化住宅都市建設法」が公布された。この法律をもとに、国際性と文化性のある住宅都市をめざすまちづくりが進められた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ashiya-website",
+      "accessedOn": "2026-12-28",
+      "locator": "芦屋市の歴史と略年表（https://www.city.ashiya.lg.jp/kouhou/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

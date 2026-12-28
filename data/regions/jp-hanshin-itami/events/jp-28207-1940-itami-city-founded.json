@@ -1,0 +1,23 @@
+{
+  "id": "jp-28207-1940-itami-city-founded",
+  "date": "1940-11-10",
+  "layer": "local",
+  "place": "JP-28207",
+  "kind": "fact",
+  "title": "伊丹市が生まれる",
+  "summary": "1940年11月10日、伊丹町と稲野村が合併して伊丹市ができた。1947年に神津村、1955年に長尾村の一部を編入し、今の市の区域になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "歴史（年表）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）"
+    },
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "伊丹市統計書 土地及び気象（市域の変遷）（https://www.city.itami.lg.jp/material/files/group/7/01tochioyobikisyou06.pdf）"
+    }
+  ],
+  "status": "ok"
+}

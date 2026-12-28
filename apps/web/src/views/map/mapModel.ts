@@ -1,4 +1,5 @@
 import {
+  concernsRegion,
   LAND_PRICE_TABLE_ID,
   landPriceAt,
   placeSeriesAt,
@@ -112,7 +113,7 @@ export function didYearFor(year: number): DidYear | null {
   return found;
 }
 
-type Position = readonly [number, number];
+export type Position = readonly [number, number];
 
 /** 場所コードの印の位置。市区町村はその重心、都道府県はその市区町村の範囲の中心。地図にない場所は null。 */
 export function positionOf(boundaries: GeoLayer, place: string): Position | null {
@@ -150,11 +151,13 @@ function cardYear(card: EventCard): number {
 /**
  * 地図に出す出来事カードの印（地域・市区町村の層だけ。世界・国の出来事は場所が一点に決まらないので、
  * 地図には出さずに「事実カード」「海外ニュース」の欄に出す）。その年までのカードを出し、その年のものを目立たせる。
+ * 目立たせる（名札を出す）のは舞台の街にかかわるものだけ。周りの市のものは点だけにする（重なって読めなくなるため。P12）。
  */
 export function eventMarkers(
   cards: readonly EventCard[],
   boundaries: GeoLayer,
   year: number,
+  homePlace: string,
 ): MapMarker[] {
   return cards
     .filter((card) => (card.layer === "region" || card.layer === "local") && cardYear(card) <= year)
@@ -167,7 +170,7 @@ export function eventMarkers(
           position,
           label: `${cardYear(card)}年 ${card.title}`,
           kind: "event" as const,
-          current: cardYear(card) === year,
+          current: cardYear(card) === year && concernsRegion(card.place, homePlace),
           dataKind: card.kind,
         },
       ];
@@ -214,9 +217,10 @@ export function gsiDemToTerrarium(pixels: Uint8ClampedArray): void {
   }
 }
 
+/** 舞台の市を見るときの拡大率。中心は、その市の境界の代表点（positionOf）。 */
+export const HOME_ZOOM = 9.6;
 /** 地図の視点の候補（地方ごと）。 */
 export const VIEWPOINTS = {
-  takarazuka: { label: "宝塚市", center: [135.36, 34.8] as Position, zoom: 9.6 },
   kansai: { label: "関西", center: [135.5, 34.75] as Position, zoom: 7.6 },
   kanto: { label: "関東", center: [139.65, 35.75] as Position, zoom: 7.6 },
   kyushu: { label: "九州", center: [130.75, 32.6] as Position, zoom: 7 },

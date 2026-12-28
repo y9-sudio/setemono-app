@@ -1,0 +1,18 @@
+{
+  "id": "jp-28202-1916-amagasaki-city-founded",
+  "date": "1916-04-01",
+  "layer": "local",
+  "place": "JP-28202",
+  "kind": "fact",
+  "title": "尼崎市が生まれる",
+  "summary": "1916年4月1日、尼崎町と立花村の一部が合併して尼崎市ができた。その後、1936年に小田村、1942年に大庄・武庫・立花の3村、1947年に園田村と一緒になり、ほぼ今の市の区域になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-amagasaki-website",
+      "accessedOn": "2026-12-28",
+      "locator": "尼崎市市制110周年記念 基本方針（尼崎市の沿革、市制110周年記念日）（https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/041/144/kihonhoushin.pdf）"
+    }
+  ],
+  "status": "ok"
+}

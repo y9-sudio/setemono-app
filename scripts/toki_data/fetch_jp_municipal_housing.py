@@ -7,12 +7,13 @@
   2020・2025年は不詳を補完していない「原数値」。
   1980〜1995年の表は e-Stat のデータベースだけにあり、API キー（利用登録）が要るので入れていない
   （data/TODO.md）。
-- 震災の住宅の被害：出来事カード jp-28214-1995-earthquake-damage と同じ、内閣府の災害対応資料集の表。
+- 震災の住宅の被害：市ごとの出来事カード（jp-28214-1995-earthquake-damage など）と同じ、内閣府の災害対応資料集の表。
 """
 
 from __future__ import annotations
 
 import csv
+import functools
 import io
 import json
 from collections.abc import Callable
@@ -21,13 +22,17 @@ import openpyxl
 import xlrd
 
 from . import documents
-from .common import SOURCES_JSON, Downloaded, Series, download, make_points, source_ref
+from .common import (
+    HANSHIN_CITIES,
+    SOURCES_JSON,
+    Downloaded,
+    Series,
+    download,
+    make_points,
+    source_ref,
+)
 
 CENSUS = "jp-stat-census"
-CODE = "28214"
-PLACE = f"JP-{CODE}"
-PREFIX = f"jp-{CODE}"
-CITY = "宝塚市"
 
 # 建て方の区分（15階建以上は2000・2005年の表にないので「11階建以上」にまとめる）
 TYPES = {
@@ -39,6 +44,8 @@ TYPES = {
     "apartment_11f_plus": "共同住宅（11階建以上）",
 }
 Counts = dict[str, float]
+# 表のファイルを読んで、市（5桁のコードと名前）の値を返す
+Reader = Callable[[bytes, str, str], Counts]
 
 
 def _number(cell: object) -> float:
@@ -50,7 +57,8 @@ def _number(cell: object) -> float:
 def _split(total: float, values: list[object]) -> Counts:
     """[一戸建, 長屋建, 共同住宅, 1・2階, 3〜5階, 6〜10階, 11階以上…] を区分ごとの数にし、合計を確かめる。"""
     detached, row, apartment, low, mid, high, *tower = [_number(value) for value in values]
-    if low + mid + high + sum(tower) != apartment:
+    # 2010年の西宮市は、元の表で階数別の合計が総数より1世帯少ない。1世帯までの差は元の表のまま使う
+    if not 0 <= apartment - (low + mid + high + sum(tower)) <= 1:
         raise ValueError("共同住宅の階数別の合計が、共同住宅の総数と合いません")
     if not 0 <= total - (detached + row + apartment) <= total * 0.01:
         raise ValueError("建て方別の合計が、主世帯の総数と合いません（差は「その他」のはず）")
@@ -62,7 +70,7 @@ def _expect(actual: object, wanted: str, label: str) -> None:
         raise ValueError(f"{label}: 「{wanted}」のはずが「{actual}」です")
 
 
-def _year_2000(body: bytes) -> Counts:
+def _year_2000(body: bytes, code: str, city: str) -> Counts:
     sheet = xlrd.open_workbook(file_contents=body).sheet_by_index(0)
     for column, label in ((16, "一戸建"), (17, "長屋建")):
         _expect(sheet.cell_value(10, column), label, f"2000年の表の{column}列")
@@ -70,61 +78,67 @@ def _year_2000(body: bytes) -> Counts:
         _expect(sheet.cell_value(11 if column == 18 else 12, column), label, f"2000年の表の{column}列")
     for r in range(sheet.nrows):
         # 住宅の所有の関係の番号 2 が「一般世帯数・主世帯」
-        if str(sheet.cell_value(r, 1)).strip() == f"{CODE}00" and sheet.cell_value(r, 5) == 2.0:
+        if str(sheet.cell_value(r, 1)).strip() == f"{code}00" and sheet.cell_value(r, 5) == 2.0:
             _expect(sheet.cell_value(r, 11), "主世帯", "2000年の表の行")
             row = sheet.row_values(r)
             return _split(_number(row[15]), row[16:23])
-    raise ValueError(f"2000年の表に {CITY} の行がありません")
+    raise ValueError(f"2000年の表に {city} の行がありません")
 
 
+@functools.lru_cache(maxsize=None)
 def _csv_rows(body: bytes) -> list[list[str]]:
     return list(csv.reader(io.StringIO(body.decode("cp932"))))
 
 
-def _year_2005(body: bytes) -> Counts:
+def _year_2005(body: bytes, code: str, city: str) -> Counts:
     rows = _csv_rows(body)
     _expect(rows[1][1], "住宅に住む主世帯数", "2005年の表の題")
     for column, label in ((9, "一戸建"), (10, "長屋建"), (11, "共同住宅"), (15, "11階建以上")):
         _expect(rows[4][column], label, f"2005年の表の{column}列")
-    row = next(r for r in rows if len(r) > 16 and r[1] == CODE and r[2] == "" and r[7] == "総数")
-    _expect(row[6], CITY, "2005年の表の行")
+    row = next(r for r in rows if len(r) > 16 and r[1] == code and r[2] == "" and r[7] == "総数")
+    _expect(row[6], city, "2005年の表の行")
     return _split(_number(row[8]), list(row[9:16]))
 
 
-def _csv_year(header_row: int, first: int, label_column: int, floor_area: bool) -> Callable[[bytes], Counts]:
+def _csv_year(header_row: int, first: int, label_column: int, floor_area: bool) -> Reader:
     """2010年・2015年の表（CSV）。first は「総数（住宅の建て方）」の列。"""
 
-    def read(body: bytes) -> Counts:
+    def read(body: bytes, code: str, city: str) -> Counts:
         rows = _csv_rows(body)
         for offset, label in ((0, "総数"), (1, "一戸建"), (2, "長屋建"), (3, "共同住宅"), (8, "15階建以上")):
             _expect(rows[header_row][first + offset], label, f"表の{first + offset}列")
         for row in rows:
             # 地域識別コード 2 は市の全域（d は人口集中地区）。seIX.0001 は一般世帯数、ju6BS.0002 は主世帯
-            if len(row) <= first or row[2:5] != [CODE, "2", "seIX.0001"] or row[6] != "ju6BS.0002":
+            if len(row) <= first or row[2:5] != [code, "2", "seIX.0001"] or row[6] != "ju6BS.0002":
                 continue
             if floor_area and row[8] != "juM6.0000":  # 延べ面積の総数だけ
                 continue
             _expect(row[label_column], "主世帯", "表の行")
             return _split(_number(row[first]), list(row[first + 1 : first + 9]))
-        raise ValueError(f"表に {CITY} の行がありません")
+        raise ValueError(f"表に {city} の行がありません")
 
     return read
 
 
-def _xlsx_year(title: str) -> Callable[[bytes], Counts]:
+@functools.lru_cache(maxsize=None)
+def _xlsx_rows(body: bytes) -> list[tuple[object, ...]]:
+    sheet = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True).worksheets[0]
+    return list(sheet.iter_rows(values_only=True))
+
+
+def _xlsx_year(title: str) -> Reader:
     """2020年・2025年の表（Excel）。"""
 
-    def read(body: bytes) -> Counts:
-        sheet = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True).worksheets[0]
+    def read(body: bytes, code: str, city: str) -> Counts:
         labels: list[str] | None = None
         heading = ""
-        for index, cells in enumerate(sheet.iter_rows(values_only=True)):
+        for index, cells in enumerate(_xlsx_rows(body)):
             row = [str(cell) for cell in cells if cell is not None]
             if index < 2:
                 heading += "".join(row)
             if "0_総数" in row and "11_一戸建" in row:
                 labels = row[row.index("0_総数") :]
-            if f"{CODE}_{CITY}" in row and "11_主世帯" in row:
+            if f"{code}_{city}" in row and "11_主世帯" in row:
                 _expect(heading, title, "表の題")
                 if labels is None:
                     raise ValueError("列の見出しが見つかりません")
@@ -134,13 +148,13 @@ def _xlsx_year(title: str) -> Callable[[bytes], Counts]:
                 wanted = ["11_一戸建", "12_長屋建", "13_共同住宅"]
                 wanted += [name for name in labels if name.startswith("130")]
                 return _split(_number(values["0_総数"]), [values[name] for name in wanted])
-        raise ValueError(f"表に {CITY} の行がありません")
+        raise ValueError(f"表に {city} の行がありません")
 
     return read
 
 
 # 年 → (statInfId, fileKind, 保存する名前, 表の名前, 読み方)
-TABLES: dict[int, tuple[str, int, str, str, Callable[[bytes], Counts]]] = {
+TABLES: dict[int, tuple[str, int, str, str, Reader]] = {
     2000: (
         "000000030E87", 0, "2000_a023-2_28.xls",
         "平成12年 第19表（人口20万以上の市、兵庫県）", _year_2000,
@@ -168,26 +182,29 @@ TABLES: dict[int, tuple[str, int, str, str, Callable[[bytes], Counts]]] = {
 }
 
 
-def _housing_series() -> list[Series]:
+def _housing_series(place: str, city: str) -> list[Series]:
+    code = place.removeprefix("JP-")
     by_type: dict[str, dict[int, float]] = {key: {} for key in TYPES}
     refs: list[dict[str, str]] = []
     for year, (stat_id, kind, filename, table, read) in TABLES.items():
+        if year == ONLY_IN_LARGE_CITY_TABLE and place in SMALL_CITIES_2000:
+            continue
         got: Downloaded = download(
             f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={stat_id}&fileKind={kind}",
             CENSUS,
             filename,
         )
-        for key, value in read(got.body).items():
+        for key, value in read(got.body, code, city).items():
             by_type[key][year] = value
-        refs.append(source_ref(CENSUS, got, f"{table}、{stat_id}、地域コード {CODE}"))
+        refs.append(source_ref(CENSUS, got, f"{table}、{stat_id}、地域コード {code}"))
     out: list[Series] = []
     for key, label in TYPES.items():
         points, missing = make_points(by_type[key])
         out.append(
             Series(
-                id=f"{PREFIX}.main_households_{key}",
-                place=PLACE,
-                title=f"宝塚市の{label}に住む主世帯の数",
+                id=f"jp-{code}.main_households_{key}",
+                place=place,
+                title=f"{city}の{label}に住む主世帯の数",
                 unit="世帯",
                 period="calendar_year",
                 aggregation="point_in_time",
@@ -204,14 +221,28 @@ def _housing_series() -> list[Series]:
     return out
 
 
+# 2000年の表は人口20万以上の市だけ。芦屋市・伊丹市・川西市は載っていない（data/TODO.md）
+ONLY_IN_LARGE_CITY_TABLE = 2000
+SMALL_CITIES_2000 = {"JP-28206", "JP-28207", "JP-28217"}
+
+
 DAMAGE_YEAR = 1995
+DAMAGE_LABELS = {"destroyed": "全壊", "half_destroyed": "半壊"}
+# 市 → （表の行：死者（率）・全壊・半壊・計、全壊、半壊）
 DAMAGE = {
-    "destroyed": ("全壊", 3559.0, "3,559"),
-    "half_destroyed": ("半壊", 9313.0, "9,313"),
+    "JP-28214": ("宝塚市117（1.83）3,5599,31312,872", 3559, 9313),
+    "JP-28202": ("尼崎市49（0.77）5,68836,00241,690", 5688, 36002),
+    "JP-28204": ("西宮市1,126（17.59）20,66714,59735,264", 20667, 14597),
+    "JP-28206": ("芦屋市443（6.92）3,9153,5717,486", 3915, 3571),
+    "JP-28207": ("伊丹市22（0.34）1,3957,4998,894", 1395, 7499),
+    "JP-28217": ("川西市4（0.06）5542,7283,282", 554, 2728),
 }
 
 
-def _damage_series() -> list[Series]:
+def _damage_series(place: str, city: str) -> list[Series]:
+    row, *counts = DAMAGE[place]
+    if not row.endswith(f"{sum(counts):,}"):
+        raise ValueError(f"{city}の全壊と半壊の合計が、表の計と合いません")
     registry = json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
     ref = documents.verify(
         documents.Evidence(
@@ -219,20 +250,19 @@ def _damage_series() -> list[Series]:
             "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
             "case199501.html",
             "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
-            # 宝塚市の行：死者（率）・全壊・半壊・計
-            ("宝塚市117（1.83）" + "".join(text for _, _, text in DAMAGE.values()) + "12,872",),
+            (row,),
         ),
         {record["id"] for record in registry["sources"]},
-        "宝塚市の震災の被害",
+        f"{city}の震災の被害",
     )
     out: list[Series] = []
-    for key, (label, value, _) in DAMAGE.items():
-        points, missing = make_points({DAMAGE_YEAR: value})
+    for (key, label), value in zip(DAMAGE_LABELS.items(), counts, strict=True):
+        points, missing = make_points({DAMAGE_YEAR: float(value)})
         out.append(
             Series(
-                id=f"{PREFIX}.earthquake_houses_{key}",
-                place=PLACE,
-                title=f"阪神・淡路大震災で{label}した宝塚市の住宅",
+                id=f"{place.lower()}.earthquake_houses_{key}",
+                place=place,
+                title=f"阪神・淡路大震災で{label}した{city}の住宅",
                 unit="棟",
                 period="calendar_year",
                 aggregation="annual_flow",
@@ -247,4 +277,8 @@ def _damage_series() -> list[Series]:
 
 
 def build() -> list[Series]:
-    return [*_housing_series(), *_damage_series()]
+    return [
+        series
+        for place, city in HANSHIN_CITIES.items()
+        for series in (*_housing_series(place, city), *_damage_series(place, city))
+    ]

@@ -90,6 +90,6 @@ describe("セーブの枠", () => {
   });
 
   it("設定の説明", () => {
-    expect(describeSession(initial)).toBe("史実モード・未来は標準シナリオ・1980年生まれ");
+    expect(describeSession(initial)).toBe("史実モード・未来は標準シナリオ・宝塚市・1980年生まれ");
   });
 });

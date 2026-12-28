@@ -1,0 +1,18 @@
+{
+  "id": "jp-28204-1963-education-residential-city",
+  "date": "1963-11-03",
+  "layer": "local",
+  "place": "JP-28204",
+  "kind": "fact",
+  "title": "西宮市の文教住宅都市宣言",
+  "summary": "1963年11月3日、西宮市は「文教住宅都市」を宣言した。工業や人口が都市に集まり、公害などの問題が起きるなかで、教育と住まいの環境を大切にするまちづくりを市の方針に決めた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nishinomiya-website",
+      "accessedOn": "2026-12-28",
+      "locator": "文教住宅都市宣言（https://www.nishi.or.jp/shisei/shinogaiyo/toshisengen/jutakutoshisengen.html）"
+    }
+  ],
+  "status": "ok"
+}

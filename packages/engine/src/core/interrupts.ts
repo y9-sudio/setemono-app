@@ -1,4 +1,5 @@
 import { yearOf, type EventCard, type TurnChoice } from "@toki/schema";
+import { cachedByRegion, concernsRegion } from "../region/place";
 import { SimulationInputError, type SimulationContext } from "./context";
 import { Rng } from "./rng";
 import type { GameState } from "./state";
@@ -27,6 +28,9 @@ function compareIds(a: { readonly id: string }, b: { readonly id: string }): num
   return a.id > b.id ? 1 : 0;
 }
 
+/** 舞台にかかわるカード（舞台の外の市のカードは、その年の出来事に出さない。P12）。 */
+const cardsOfRegion = cachedByRegion<EventCard>(concernsRegion);
+
 /** ゲームで使ってよいカードか。todo（未確認）は使わない。史実モードでは改変世界のカードを使わない。 */
 function isPlayableCard(card: EventCard, ctx: SimulationContext): boolean {
   if (card.status !== "ok") return false;
@@ -39,11 +43,9 @@ function isPlayableCard(card: EventCard, ctx: SimulationContext): boolean {
  * - 歴史的出来事：その年の日付をもつ事実カード（乱数を使わない）
  * - 人生の節目：規則ごとに別の乱数系列で発生を判定する
  * 結果はIDの順に並べ、データの読み込み順に左右されないようにする。
- *
- * P0 では枠だけ。どのカードをどの場所・層で出すかは P3・P4 で詰める。
  */
 function detectInterrupts(state: GameState, year: number, ctx: SimulationContext): DetectedEvent[] {
-  const history = ctx.data.eventCards
+  const history = cardsOfRegion(ctx.data.eventCards, ctx.initial.homePlace)
     .filter((card) => isPlayableCard(card, ctx) && yearOf(card.date) === year)
     .toSorted(compareIds)
     .map((card) => ({

@@ -1,0 +1,402 @@
+{
+  "id": "jp-28204.households",
+  "place": "JP-28204",
+  "title": "西宮市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1951,
+      "value": 40588.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 42453.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 44279.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 46356.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 48189.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 50497.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 53941.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 57424.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 60318.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 65551.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 69829.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 76062.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 81354.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 86646.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 91888.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 95470.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 98344.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 102931.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 107390.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 108292.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 112072.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 116068.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 120553.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 122602.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 124069.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 124377.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 125341.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 126766.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 127995.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 142451.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 143120.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 145535.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 147356.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 149482.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 148985.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 150381.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 151757.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 152401.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 155114.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 157978.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 159361.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 160935.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 162246.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 163776.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 150382.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 151933.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 156625.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 162782.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 168422.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 178084.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 182844.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 186257.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 189307.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 191756.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 192466.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 196860.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 200204.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 202847.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 204761.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 202648.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 204427.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 205297.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 207242.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 209065.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 210965.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 212192.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 213013.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 213784.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 214699.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 215651.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 216977.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 218908.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 220295.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 221872.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 223270.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-nishinomiya-statistical-book",
+      "accessedOn": "2026-12-28",
+      "locator": "西宮市統計書（令和7年版）表2-1 人口の推移（1951〜2009年）"
+    },
+    {
+      "sourceId": "jp-hyogo-population-estimates",
+      "accessedOn": "2026-12-28",
+      "locator": "兵庫県推計人口（2010〜2025年の各年10月1日）"
+    }
+  ],
+  "note": "各年10月1日現在。1951〜2009年は西宮市統計書の値。1980年の国勢調査からは、会社などの独身寮に住む人を1人1世帯と数えるので、それより前（1棟を1世帯）とは数え方が違う。2010年からは兵庫県推計人口の10月1日の値（国勢調査の年は国勢調査の値。その間の年は、次の国勢調査の結果に合うように県が補正した値）。"
+}

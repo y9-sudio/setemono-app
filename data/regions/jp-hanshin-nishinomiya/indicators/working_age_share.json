@@ -1,0 +1,67 @@
+{
+  "id": "jp-28204.working_age_share",
+  "place": "JP-28204",
+  "title": "西宮市の生産年齢人口（15〜64歳）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 68.98,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 70.14,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 71.96,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 72.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 70.95,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 68.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 65.59,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 62.61,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61.87,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-05",
+      "locator": "国勢調査 時系列データ 第6表（兵庫県、da0628.xlsx）地域コード 28204"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

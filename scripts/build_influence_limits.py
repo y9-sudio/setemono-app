@@ -4,7 +4,7 @@
     .venv/bin/python scripts/build_influence_limits.py            # 保存済みの生データがあればそれを使う
     .venv/bin/python scripts/build_influence_limits.py --refresh  # すべて取り直す
 
-出力：data/regions/jp-hanshin/influence_limits.json（形は packages/schema の InfluenceLimitsSchema）
+出力：data/regions/<地域>/influence_limits.json（舞台に選べる市ごと。形は packages/schema の InfluenceLimitsSchema）
 
 考え方：
 - 同じ阪神間にあって景気や国の制度をほぼ共有する市どうしでも、人口や地価の伸びには差がある。
@@ -34,7 +34,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from toki_data import common, fetch_jp_cao_municipal, fetch_jp_census_municipal  # noqa: E402
 
-OUT = common.ROOT / "data" / "regions" / "jp-hanshin" / "influence_limits.json"
 LAND_TABLE = (
     common.ROOT / "data" / "countries" / "jp" / "place_tables" / "residential_land_price_by_municipality.json"
 )
@@ -195,10 +194,8 @@ def main() -> None:
         for c in CITIES
         if c not in cities
     ]
-    result = {
-        "id": "jp-28214.influence_limits",
-        "place": "JP-28214",
-        "title": "主人公が宝塚市を動かせる範囲の上限（阪神間の市どうしの実際の差）",
+    # 上限は阪神間の市どうしの差なので、どの市を舞台にしても同じ値になる
+    shared = {
         "cities": [{"place": f"JP-{c}", "name": CITIES[c]} for c in cities],
         "excluded": excluded,
         "limits": [
@@ -212,13 +209,21 @@ def main() -> None:
         "一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。"
         "差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。",
     }
-    text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    # 期間 [始まり, 終わり] は1行で書く（整形ツールの書き方に合わせる）
-    text = re.sub(r"\[\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2]", text)
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    for item in result["limits"]:
+    for place, name in common.HANSHIN_CITIES.items():
+        result = {
+            "id": f"{place.lower()}.influence_limits",
+            "place": place,
+            "title": f"主人公が{name}を動かせる範囲の上限（阪神間の市どうしの実際の差）",
+            **shared,
+        }
+        text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        # 期間 [始まり, 終わり] は1行で書く（整形ツールの書き方に合わせる）
+        text = re.sub(r"\[\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2]", text)
+        out = common.series_dir(place.lower()) / "influence_limits.json"
+        out.write_text(text, encoding="utf-8", newline="\n")
+    for item in shared["limits"]:
         print({k: v for k, v in item.items() if k != "sources"})
-    print([city["name"] for city in result["cities"]], excluded)
+    print([city["name"] for city in shared["cities"]], excluded)
 
 
 if __name__ == "__main__":

@@ -161,9 +161,25 @@ def make_points(
 
 # 地域・市町村の指標の置き場所（場所コードの小文字 → data/regions/ の下のフォルダ）。
 # 地域を足すときはここに足す（CLAUDE.md 4章：data/regions/jp-hanshin/ は阪神間）。
+# 指標のファイル名には市の名前が入らないので、宝塚市のほかの市は市ごとのフォルダに分ける（P12）。
 REGION_DIRS = {
     "jp-28": "jp-hanshin",  # 兵庫県（阪神間の舞台の上の地域。県の出来事カードなど）
     "jp-28214": "jp-hanshin",  # 兵庫県宝塚市
+    "jp-28202": "jp-hanshin-amagasaki",  # 兵庫県尼崎市
+    "jp-28204": "jp-hanshin-nishinomiya",  # 兵庫県西宮市
+    "jp-28206": "jp-hanshin-ashiya",  # 兵庫県芦屋市
+    "jp-28207": "jp-hanshin-itami",  # 兵庫県伊丹市
+    "jp-28217": "jp-hanshin-kawanishi",  # 兵庫県川西市
+}
+
+# 舞台に選べる阪神間の市（場所コード → 名前）。宝塚市と、P12 で足した隣の5つの市
+HANSHIN_CITIES = {
+    "JP-28214": "宝塚市",
+    "JP-28202": "尼崎市",
+    "JP-28204": "西宮市",
+    "JP-28206": "芦屋市",
+    "JP-28207": "伊丹市",
+    "JP-28217": "川西市",
 }
 
 

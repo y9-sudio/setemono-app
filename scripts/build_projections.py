@@ -6,7 +6,7 @@
 
 出力（形は packages/schema の ProjectionSeriesSchema）:
 - data/countries/jp/projections/<指標名>.<推計>.json：社人研の全国推計（出生中位・高位・低位）
-- data/regions/jp-hanshin/projections/<指標名>.<推計>.json：社人研の地域別推計（宝塚市）
+- data/regions/<地域>/projections/<指標名>.<推計>.json：社人研の地域別推計（宝塚市と隣の5つの市）
 - data/countries/us/projections/<指標名>.<推計>.json：国連 WPP 2024 の中位推計
 
 推計と未来シナリオの対応（楽観・標準・悲観）は data/scenarios/ に書く。
@@ -23,15 +23,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from toki_data import common, fetch_projections  # noqa: E402
 
-OUT_DIRS = {
-    "JP": common.ROOT / "data" / "countries" / "jp" / "projections",
-    "US": common.ROOT / "data" / "countries" / "us" / "projections",
-    "JP-28214": common.ROOT / "data" / "regions" / "jp-hanshin" / "projections",
-}
-
-
 def write(projection: fetch_projections.ProjectionSeries) -> pathlib.Path:
-    out_dir = OUT_DIRS[projection.series.place]
+    out_dir = common.series_dir(projection.series.place.lower()) / "projections"
     out_dir.mkdir(parents=True, exist_ok=True)
     name = projection.base_indicator.split(".", 1)[1]
     path = out_dir / f"{name}.{projection.variant}.json"

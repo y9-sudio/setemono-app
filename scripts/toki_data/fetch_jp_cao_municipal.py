@@ -11,14 +11,22 @@ from __future__ import annotations
 
 import xlrd
 
-from .common import Series, download, make_points, source_ref
+from .common import HANSHIN_CITIES, Series, download, make_points, source_ref
 
 SOURCE_ID = "jp-cao-municipal-economy-data"
 URL = "https://www5.cao.go.jp/keizai-shimon/kaigi/special/future/keizai-jinkou_data/file06.xls"
 SHEET = "小売販売額"
 
 # 対象の市区町村（場所コード → 全国地方公共団体コード（6桁、検査数字つき））
-MUNICIPALITIES = {"JP-28214": ("282146", "兵庫県 宝塚市")}
+CODES = {
+    "JP-28214": "282146",
+    "JP-28202": "282022",
+    "JP-28204": "282049",
+    "JP-28206": "282065",
+    "JP-28207": "282073",
+    "JP-28217": "282171",
+}
+MUNICIPALITIES = {place: (code, f"兵庫県 {HANSHIN_CITIES[place]}") for place, code in CODES.items()}
 
 
 def build() -> list[Series]:
@@ -53,7 +61,7 @@ def build() -> list[Series]:
             Series(
                 id=f"{place.lower()}.retail_sales",
                 place=place,
-                title="宝塚市の小売業の年間商品販売額",
+                title=f"{HANSHIN_CITIES[place]}の小売業の年間商品販売額",
                 unit="百万円",
                 period="calendar_year",
                 aggregation="annual_flow",

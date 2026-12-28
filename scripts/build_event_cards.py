@@ -1,5 +1,5 @@
 """事実カード（出来事）を data/world/events/、data/countries/<国>/events/、data/regions/<地域>/events/ に
-書き出す（P2：マクロモデル用、P3：阪神間・宝塚市）。
+書き出す（P2：マクロモデル用、P3：阪神間・宝塚市、P12：隣の5つの市）。
 
 カードの解説は自分の言葉で書く（CLAUDE.md 5.1）。出典のページ（HTML・Excel・PDF）は実際に取得して
 data/raw/ に保存し、カードの根拠になる言葉が本文にあることを確かめてから書き出す（ルール1）。
@@ -282,6 +282,312 @@ CARDS: tuple[Card, ...] = (
             ),
         ),
     ),
+    # ---- 宝塚市の隣の5つの市（P12） ----
+    Card(
+        id="jp-28202-1916-amagasaki-city-founded",
+        date="1916-04-01",
+        layer="local",
+        place="JP-28202",
+        title="尼崎市が生まれる",
+        summary=(
+            "1916年4月1日、尼崎町と立花村の一部が合併して尼崎市ができた。その後、1936年に小田村、1"
+            "942年に大庄・武庫・立花の3村、1947年に園田村と一緒になり、ほぼ今の市の区域になった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-amagasaki-website",
+                "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/041/144/kihonhoushin.pdf",
+                "尼崎市市制110周年記念 基本方針（尼崎市の沿革、市制110周年記念日）",
+                ("市制施行日は大正5年(1916年)4月1日", "尼崎市と小田村が合併", "大庄村、武庫村、立花村が合併", "尼崎市と園田村が合併",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28202-2000-air-pollution-settlement",
+        date="2000-12-08",
+        layer="local",
+        place="JP-28202",
+        title="尼崎の大気汚染の裁判が和解する",
+        summary=(
+            "工場の煙や自動車の排気ガスで健康を害した尼崎市の公害病の患者と遺族が、1988年12月に国・阪神"
+            "高速道路公団と企業9社を訴えた。企業とは1999年2月に和解し、2000年1月の判決では、排気ガ"
+            "スの差し止めが全国で初めて認められた。同じ年の12月8日、国・公団とも和解した。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-erca-air-pollution-lawsuits",
+                "https://www.erca.go.jp/yobou/saiban/amagasaki/",
+                "記録で見る大気汚染と裁判「尼崎」",
+                ("1988年12月26日", "企業9社", "1999年2月17日", "差止が認められた全国で初めて", "2000年12月8日",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28204-1925-nishinomiya-city-founded",
+        date="1925-04-01",
+        layer="local",
+        place="JP-28204",
+        title="西宮市が生まれる",
+        summary=(
+            "1925年4月1日、西宮町が市になり、西宮市ができた。まわりの町や村との合併は1951年まで続き"
+            "、このとき、ほぼ今の市の区域になった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-nishinomiya-website",
+                "https://www.nishi.or.jp/shisei/koho/sakuraFM/tetteikaibo/2015/4gatsugo.html",
+                "西宮徹底解剖 4月号「市制90年 90年前の西宮あれこれ」",
+                ("大正14年4月1日", "西宮市が誕生",),
+            ),
+            Evidence(
+                "jp-nishinomiya-statistical-book",
+                "https://www.nishi.or.jp/shisei/tokei/tokeikankobutsu/tokeisho.files/R07-02-jinkou.xlsx",
+                "西宮市統計書（令和7年版）表2-1（合併のあった年と面積）",
+                ("26※", "※は、合併のあった年次である",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28204-1963-education-residential-city",
+        date="1963-11-03",
+        layer="local",
+        place="JP-28204",
+        title="西宮市の文教住宅都市宣言",
+        summary=(
+            "1963年11月3日、西宮市は「文教住宅都市」を宣言した。工業や人口が都市に集まり、公害などの問"
+            "題が起きるなかで、教育と住まいの環境を大切にするまちづくりを市の方針に決めた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-nishinomiya-website",
+                "https://www.nishi.or.jp/shisei/shinogaiyo/toshisengen/jutakutoshisengen.html",
+                "文教住宅都市宣言",
+                ("昭和38年11月3日", "「文教住宅都市」と定め", "公害",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28206-1940-ashiya-city-founded",
+        date="1940-11-10",
+        layer="local",
+        place="JP-28206",
+        title="芦屋市が生まれる",
+        summary=(
+            "1940年11月10日、精道村が市になり、芦屋市ができた。全国で173番目の市で、村の中でよく知"
+            "られていた地名「芦屋」を市の名前にした。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ashiya-website",
+                "https://www.city.ashiya.lg.jp/kokusai/living_information/a_brief_history_of_ashiya.html",
+                "A Brief History of Ashiya／芦屋市の歴史",
+                ("昭和15年(1940年)11月10日", "173番目の市", "精道村",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28206-1951-international-residential-city",
+        date="1951-03",
+        layer="local",
+        place="JP-28206",
+        title="芦屋国際文化住宅都市建設法",
+        summary=(
+            "戦災や台風からの復興が進むなか、住民投票の結果をうけて、1951年3月に「芦屋国際文化住宅都市建"
+            "設法」が公布された。この法律をもとに、国際性と文化性のある住宅都市をめざすまちづくりが進められた"
+            "。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ashiya-website",
+                "https://www.city.ashiya.lg.jp/kouhou/ayumi.html",
+                "芦屋市の歴史と略年表",
+                ("住民投票の結果、昭和26年3月「芦屋国際文化住宅都市建設法」が公布", "台風",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28207-1940-itami-city-founded",
+        date="1940-11-10",
+        layer="local",
+        place="JP-28207",
+        title="伊丹市が生まれる",
+        summary=(
+            "1940年11月10日、伊丹町と稲野村が合併して伊丹市ができた。1947年に神津村、1955年に"
+            "長尾村の一部を編入し、今の市の区域になった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-itami-website",
+                "https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html",
+                "歴史（年表）",
+                ("伊丹市制施行(10日)", "昭和22年3月神津村編入", "昭和30年4月長尾村の一部編入",),
+            ),
+            Evidence(
+                "jp-itami-website",
+                "https://www.city.itami.lg.jp/material/files/group/7/01tochioyobikisyou06.pdf",
+                "伊丹市統計書 土地及び気象（市域の変遷）",
+                ("昭和15年(1940年)11月10日伊丹町、稲野村合併、市制施行",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28207-1964-airport-jets",
+        date="1964-06",
+        layer="local",
+        place="JP-28207",
+        title="大阪国際空港にジェット旅客機が就航する",
+        summary=(
+            "大阪空港は1958年3月に開港し、翌年「大阪国際空港」になった。1964年6月にジェット旅客機が"
+            "飛び始め、同じ年の10月には騒音対策の協議会ができた。伊丹市は1973年10月に空港の撤去を求め"
+            "る都市宣言をした。1990年12月に空港を残すことが決まった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-itami-website",
+                "https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html",
+                "歴史（年表）",
+                ("昭和33年3月「大阪空港」開港", "昭和39年6月大阪国際空港にジェット旅客機就航。10月大阪国際空港騒音対", "10月大阪国際空港撤去都市を宣言", "12月大阪国際空港の存続決定",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28217-1954-kawanishi-city-founded",
+        date="1954-08-01",
+        layer="local",
+        place="JP-28217",
+        title="川西市が生まれる",
+        summary=(
+            "1954年8月1日、川西町・多田村・東谷村の1町2村が合併して川西市ができた。このときの人口は3"
+            "万3,741人だった。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-kawanishi-website",
+                "https://www2.city.kawanishi.hyogo.jp/kinenshi70th/timeline/1954.html",
+                "川西市制70周年記念誌 川西市のあゆみ 1954年",
+                ("8月1日に川西町、多田村、東谷村の1町2村が合併し、川西市が誕生", "3万3,741人",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28217-1970-population-boom",
+        date="1970",
+        layer="local",
+        place="JP-28217",
+        title="川西市が県内一の人口急増都市になる",
+        summary=(
+            "1970年、清和台団地の分譲が始まった。この年、川西市は兵庫県で一番人口の増え方が急な市になり、"
+            "公共施設の整備を急いだ。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-kawanishi-website",
+                "https://www2.city.kawanishi.hyogo.jp/kinenshi70th/timeline/1970.html",
+                "川西市制70周年記念誌 川西市のあゆみ 1970年",
+                ("清和台団地の分譲が開始", "県下一の人口急増都市", "公共施設の拡充整備",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28202-1995-earthquake-damage",
+        date="1995-01-17",
+        layer="local",
+        place="JP-28202",
+        title="阪神・淡路大震災の尼崎市の被害",
+        summary=(
+            "阪神・淡路大震災で、尼崎市では49人が亡くなり、住宅は全壊5,688棟・半壊36,002棟の被害"
+            "を受けた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndma-website",
+                "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
+                "case199501.html",
+                "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
+                ("尼崎市49（0.77）5,68836,00241,690",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28204-1995-earthquake-damage",
+        date="1995-01-17",
+        layer="local",
+        place="JP-28204",
+        title="阪神・淡路大震災の西宮市の被害",
+        summary=(
+            "阪神・淡路大震災で、西宮市では1,126人が亡くなり、住宅は全壊20,667棟・半壊14,597"
+            "棟の被害を受けた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndma-website",
+                "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
+                "case199501.html",
+                "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
+                ("西宮市1,126（17.59）20,66714,59735,264",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28206-1995-earthquake-damage",
+        date="1995-01-17",
+        layer="local",
+        place="JP-28206",
+        title="阪神・淡路大震災の芦屋市の被害",
+        summary=(
+            "阪神・淡路大震災で、芦屋市では443人が亡くなり、住宅は全壊3,915棟・半壊3,571棟の被害"
+            "を受けた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndma-website",
+                "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
+                "case199501.html",
+                "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
+                ("芦屋市443（6.92）3,9153,5717,486",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28207-1995-earthquake-damage",
+        date="1995-01-17",
+        layer="local",
+        place="JP-28207",
+        title="阪神・淡路大震災の伊丹市の被害",
+        summary=(
+            "阪神・淡路大震災で、伊丹市では22人が亡くなり、住宅は全壊1,395棟・半壊7,499棟の被害を"
+            "受けた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndma-website",
+                "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
+                "case199501.html",
+                "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
+                ("伊丹市22（0.34）1,3957,4998,894",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-28217-1995-earthquake-damage",
+        date="1995-01-17",
+        layer="local",
+        place="JP-28217",
+        title="阪神・淡路大震災の川西市の被害",
+        summary=(
+            "阪神・淡路大震災で、川西市では4人が亡くなり、住宅は全壊554棟・半壊2,728棟の被害を受けた"
+            "。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-ndma-website",
+                "https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/"
+                "case199501.html",
+                "災害対応資料集「平成7年阪神・淡路大震災」1. 災害の概要（市町別の被害の表）",
+                ("川西市4（0.06）5542,7283,282",),
+            ),
+        ),
+    ),
     # ---- 1960年より前（P11：1920〜1959年生まれの主人公のための前史）と国民皆年金 ----
     Card(
         id="jp-1923-great-kanto-earthquake",
@@ -494,6 +800,31 @@ CARDS: tuple[Card, ...] = (
                 "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1317739.htm",
                 "学制百年史 義務教育",
                 ("三年制の中学校を含めて義務教育を九年に延長し",),
+            ),
+        ),
+    ),
+    Card(
+        id="jp-1947-local-autonomy-law",
+        date="1947-04-17",
+        layer="country",
+        place="JP",
+        title="地方自治法が公布される",
+        summary=(
+            "1947年4月17日に地方自治法が公布され、5月3日に日本国憲法と同時に施行された。前の年の制度の改正で、"
+            "都道府県の知事や市町村長も選挙で選ぶことになり、今の地方自治の形ができた。"
+        ),
+        evidence=(
+            Evidence(
+                "jp-national-archives-ayumi",
+                "https://www.archives.go.jp/ayumi/kobetsu/s22_1947_04.html",
+                "昭和22年（1947）4月 地方自治法が制定される",
+                ("昭和22年(1947)4月17日地方自治法が公布され、日本国憲法と同時に施行されました",),
+            ),
+            Evidence(
+                "jp-mic-local-autonomy-history",
+                "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/history.html",
+                "地方自治制度の歴史（昭和21年の東京都制・府県制・市制・町村制改正）",
+                ("都道長官・府県知事・市町村長の公選",),
             ),
         ),
     ),

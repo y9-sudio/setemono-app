@@ -14,14 +14,14 @@ import io
 
 import openpyxl
 
-from .common import Series, download, make_points, round_value, source_ref
+from .common import HANSHIN_CITIES, Series, download, make_points, round_value, source_ref
 
 SOURCE_ID = "jp-stat-census"
 HYOGO_URL = "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000001086002&fileKind=0"
 TABLE_TITLE = "年齢（3区分），男女別人口及び年齢別割合"
 
 # 対象の市区町村（場所コード → 国勢調査の地域コード）。阪神間の市を足すときはここに足す
-MUNICIPALITIES = {"JP-28214": "28214"}
+MUNICIPALITIES = {place: place.removeprefix("JP-") for place in HANSHIN_CITIES}
 
 # 割合の列（0始まり）：総数の 15歳未満・15〜64歳・65歳以上
 SHARE_COLUMNS = {
@@ -72,7 +72,7 @@ def build() -> list[Series]:
                 Series(
                     id=f"{place.lower()}.{key}",
                     place=place,
-                    title=f"宝塚市の{title}",
+                    title=f"{HANSHIN_CITIES[place]}の{title}",
                     unit="%",
                     period="calendar_year",
                     aggregation="point_in_time",

@@ -1,11 +1,11 @@
 """国土数値情報（地価公示データ、令和7年）から、市区町村の住宅地の地価を作る（P3、P5）。
 
-- P3：宝塚市の住宅地の平均価格と平均変動率（指標の時系列）
+- P3・P12：宝塚市と隣の5つの市の住宅地の平均価格と平均変動率（指標の時系列）
 - P5：関東・関西・九州の都府県の全市区町村の住宅地の平均価格（場所ごとの時系列の表）。
   住宅購入のズームインで、どこで買うかを比べるために使う。
 
 令和7年（2025年）の地価公示データ（L01-25、兵庫県）には、各標準地の昭和58年（1983年）からの毎年の
-価格（円/m²、各年1月1日時点。選ばれていない年は 0）が入っている。これを使って、宝塚市の住宅地
+価格（円/m²、各年1月1日時点。選ばれていない年は 0）が入っている。これを使って、市ごとの住宅地
 （用途区分 000）の標準地について、次の2本を作る。
 
 - 平均価格：その年に価格のある標準地の単純平均（国土交通省の「平均価格」と同じ考え方）。
@@ -13,7 +13,7 @@
   （国土交通省の「平均変動率」と同じ考え方）。
 
 注意：使うのは2025年に残っている標準地だけで、途中でなくなった標準地の価格は入っていない。
-そのため、古い年ほど標準地の数が少ない（1983年は7地点、2025年は48地点）。
+そのため、古い年ほど標準地の数が少ない（宝塚市は1983年が7地点、2025年が48地点）。
 
 2019年以降の国土数値情報（地価公示）は「オープンデータ（CC BY 4.0）」で、公共データ利用規約（第1.0版）が
 適用される。2018年以前の年のファイルは「非商用」なので使わない。
@@ -27,7 +27,16 @@ import zipfile
 from typing import Any
 
 from . import municipal_codes
-from .common import Downloaded, Series, download, in_range, make_points, round_value, source_ref
+from .common import (
+    HANSHIN_CITIES,
+    Downloaded,
+    Series,
+    download,
+    in_range,
+    make_points,
+    round_value,
+    source_ref,
+)
 
 SOURCE_ID = "jp-mlit-ksj-land-price"
 URL = "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_{pref}_GML.zip"
@@ -36,7 +45,7 @@ DATA_YEAR = 2025
 FIRST_YEAR = 1983
 
 # 対象の市区町村（場所コード → 行政区域コード）
-MUNICIPALITIES = {"JP-28214": "28214"}
+MUNICIPALITIES = {place: place.removeprefix("JP-") for place in HANSHIN_CITIES}
 RESIDENTIAL = "000"
 
 # 属性：L01_001 行政区域コード、L01_002 用途区分、L01_007 年、L01_061 選定状況（1983年からの各年）、
@@ -121,7 +130,7 @@ def build() -> list[Series]:
             Series(
                 id=f"{place.lower()}.residential_land_price",
                 place=place,
-                title="宝塚市の住宅地の平均価格（地価公示）",
+                title=f"{HANSHIN_CITIES[place]}の住宅地の平均価格（地価公示）",
                 unit="円/m²",
                 period="calendar_year",
                 aggregation="point_in_time",
@@ -137,7 +146,7 @@ def build() -> list[Series]:
             Series(
                 id=f"{place.lower()}.residential_land_price_change",
                 place=place,
-                title="宝塚市の住宅地の平均変動率（地価公示）",
+                title=f"{HANSHIN_CITIES[place]}の住宅地の平均変動率（地価公示）",
                 unit="%",
                 period="calendar_year",
                 aggregation="point_in_time",

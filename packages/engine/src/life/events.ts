@@ -224,11 +224,17 @@ const neighborhoodRole: LifeEventRule = {
   defaultOption: () => "accept",
 };
 
+/** その街で、市議会議員・市長の選挙が始まる年。市の生まれた年がわからない場所では起きない。 */
+export function cityElectionsFrom(place: string): number {
+  const { localAutonomyFrom, cityFoundedIn } = LIFE_PARAMS.events;
+  return Math.max(localAutonomyFrom, cityFoundedIn[place] ?? Number.POSITIVE_INFINITY);
+}
+
 const councilElection: LifeEventRule = {
   id: LIFE_EVENT_IDS.councilElection,
   optionIds: ["run", "not_run"],
   probability: (state, year) =>
-    year >= LIFE_PARAMS.events.cityElectionsFrom &&
+    year >= cityElectionsFrom(state.region.place) &&
     state.protagonist.position === "neighborhood_officer" &&
     isCivicAge(state, year) &&
     state.protagonist.abilities.influence >= LIFE_PARAMS.events.councilElectionInfluence

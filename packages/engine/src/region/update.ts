@@ -3,33 +3,12 @@ import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
 import { worldTrackOf } from "../scenario/track";
 import { applyInfluence, deviationOf, influenceLimitsOf, stepInfluence } from "./influence";
+import { appliesToRegion, cachedByRegion } from "./place";
 
-/**
- * 地域・市町村の指標のうち、舞台（state.region.place）にあてはまるものか。
- * 舞台そのもの（"JP-28214"）と、それを含む上の地域（"JP-28"＝兵庫県）の指標を使う。
- * 国（"JP"）と世界は手順1で扱うので、ここでは使わない。
- */
-export function appliesToRegion(seriesPlace: string, regionPlace: string): boolean {
-  if (!seriesPlace.includes("-")) return false;
-  return (
-    regionPlace === seriesPlace ||
-    regionPlace.startsWith(`${seriesPlace}-`) ||
-    isParentCode(seriesPlace, regionPlace)
-  );
-}
+export { appliesToRegion };
 
-/**
- * 都道府県コードと市区町村コードの親子関係（"JP-28" は "JP-28214" の親）。
- * 全国地方公共団体コードは、市区町村コードの上2桁が都道府県コード。
- */
-function isParentCode(parent: string, child: string): boolean {
-  const parentMatch = /^([A-Z]{2})-(\d{2})$/.exec(parent);
-  const childMatch = /^([A-Z]{2})-(\d{5})$/.exec(child);
-  if (parentMatch === null || childMatch === null) return false;
-  return (
-    parentMatch[1] === childMatch[1] && childMatch[2]?.startsWith(parentMatch[2] ?? "") === true
-  );
-}
+const seriesOfRegion = cachedByRegion<IndicatorSeries>(appliesToRegion);
+const NO_SERIES: readonly IndicatorSeries[] = [];
 
 /** その年の点を探す。ない年は undefined（前の年の値で埋めない。ルール1）。 */
 function valueAt(series: IndicatorSeries, year: number): IndicatorValue | undefined {
@@ -46,8 +25,7 @@ function valueAt(series: IndicatorSeries, year: number): IndicatorValue | undefi
  */
 export function updateRegion(state: GameState, year: number, ctx: SimulationContext): GameState {
   const indicators: Record<string, IndicatorValue> = {};
-  for (const series of ctx.data.indicators ?? []) {
-    if (!appliesToRegion(series.place, state.region.place)) continue;
+  for (const series of seriesOfRegion(ctx.data.indicators ?? NO_SERIES, state.region.place)) {
     const value = valueAt(series, year);
     if (value !== undefined) indicators[series.id] = value;
   }

@@ -1,0 +1,23 @@
+{
+  "id": "jp-1947-local-autonomy-law",
+  "date": "1947-04-17",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "地方自治法が公布される",
+  "summary": "1947年4月17日に地方自治法が公布され、5月3日に日本国憲法と同時に施行された。前の年の制度の改正で、都道府県の知事や市町村長も選挙で選ぶことになり、今の地方自治の形ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-national-archives-ayumi",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和22年（1947）4月 地方自治法が制定される（https://www.archives.go.jp/ayumi/kobetsu/s22_1947_04.html）"
+    },
+    {
+      "sourceId": "jp-mic-local-autonomy-history",
+      "accessedOn": "2026-12-28",
+      "locator": "地方自治制度の歴史（昭和21年の東京都制・府県制・市制・町村制改正）（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/history.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "jp-28204-1925-nishinomiya-city-founded",
+  "date": "1925-04-01",
+  "layer": "local",
+  "place": "JP-28204",
+  "kind": "fact",
+  "title": "西宮市が生まれる",
+  "summary": "1925年4月1日、西宮町が市になり、西宮市ができた。まわりの町や村との合併は1951年まで続き、このとき、ほぼ今の市の区域になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nishinomiya-website",
+      "accessedOn": "2026-12-28",
+      "locator": "西宮徹底解剖 4月号「市制90年 90年前の西宮あれこれ」（https://www.nishi.or.jp/shisei/koho/sakuraFM/tetteikaibo/2015/4gatsugo.html）"
+    },
+    {
+      "sourceId": "jp-nishinomiya-statistical-book",
+      "accessedOn": "2026-12-28",
+      "locator": "西宮市統計書（令和7年版）表2-1（合併のあった年と面積）（https://www.nishi.or.jp/shisei/tokei/tokeikankobutsu/tokeisho.files/R07-02-jinkou.xlsx）"
+    }
+  ],
+  "status": "ok"
+}

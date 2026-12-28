@@ -1,5 +1,6 @@
 import type { GameState, ProtagonistState, SimulationContext } from "@toki/engine";
 import type { Basemap, EventCard, GeoLayer } from "@toki/schema";
+import { homePlaceName } from "../../game/homePlaces";
 import type { FeatureCollection } from "geojson";
 import type * as MapLibre from "maplibre-gl";
 import type { GeoJSONSource, Map as MapLibreMap, Marker, StyleSpecification } from "maplibre-gl";
@@ -19,9 +20,12 @@ import {
   NO_DATA_COLOR,
   PRICE_COLOR_STOPS,
   SCENARIO_COLOR_STOPS,
+  HOME_ZOOM,
+  positionOf,
   VIEWPOINTS,
   type MapMarker,
   type MarkerGroup,
+  type Position,
   type ViewpointId,
 } from "./mapModel";
 
@@ -51,6 +55,8 @@ const LAYER_LABELS: Readonly<Record<keyof Layers, string>> = {
   terrain: "地形の起伏",
 };
 
+/** 左の凡例の幅（px。styles.css の .map-panel と余白） */
+const LEGEND_WIDTH = 300;
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 const KSJ_BOUNDARY = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html";
 const KSJ_DID = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A16-2020.html";
@@ -193,7 +199,7 @@ export function MapView({
   const [loadedDid, setLoadedDid] = useState<{ year: number; layer: GeoLayer } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [zoom, setZoom] = useState<number>(VIEWPOINTS.takarazuka.zoom);
+  const [zoom, setZoom] = useState<number>(HOME_ZOOM);
   const [layers, setLayers] = useState<Layers>({
     land: true,
     flat: false,
@@ -244,7 +250,7 @@ export function MapView({
         moduleRef.current = maplibre;
         maplibre.removeProtocol(GSI_DEM_PROTOCOL);
         maplibre.addProtocol(GSI_DEM_PROTOCOL, loadGsiDemTile);
-        const view = VIEWPOINTS.takarazuka;
+        const view = VIEWPOINTS.kansai;
         map = new maplibre.Map({
           container: element,
           style: buildStyle(basemap, boundaries),
@@ -257,6 +263,8 @@ export function MapView({
           attributionControl: { compact: false },
         });
         map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "top-right");
+        // 左の凡例に隠れない範囲の真ん中を、地図の中心にする
+        if (element.clientWidth >= 2 * LEGEND_WIDTH - 60) map.setPadding({ left: LEGEND_WIDTH });
         map.on("zoomend", () => {
           if (map !== null) setZoom(map.getZoom());
         });
@@ -288,6 +296,14 @@ export function MapView({
       setReady(false);
     };
   }, [basemap, boundaries]);
+
+  // 舞台の市を真ん中に見せる（始めたときと、市を選び直したとき）
+  const homePlace = ctx.initial.homePlace;
+  useEffect(() => {
+    if (!ready || boundaries === null) return;
+    const center = positionOf(boundaries, homePlace);
+    if (center !== null) mapRef.current?.jumpTo({ center: [...center], zoom: HOME_ZOOM });
+  }, [ready, boundaries, homePlace]);
 
   const states = useMemo(
     () => (boundaries === null ? [] : landPriceStates(ctx, boundaries, year, state)),
@@ -339,9 +355,9 @@ export function MapView({
     if (!ready || map === null || maplibre === null || boundaries === null) return;
     for (const marker of markersRef.current) marker.remove();
     const markers: MapMarker[] = [];
-    if (layers.events) markers.push(...eventMarkers(cards, boundaries, year));
+    if (layers.events) markers.push(...eventMarkers(cards, boundaries, year, homePlace));
     if (layers.home) {
-      const home = homeMarker(boundaries, protagonist, ctx.initial.homePlace);
+      const home = homeMarker(boundaries, protagonist, homePlace);
       if (home !== null) markers.push(home);
     }
     markersRef.current = groupMarkers(markers).map((group) =>
@@ -349,12 +365,12 @@ export function MapView({
         .setLngLat([...group.position])
         .addTo(map),
     );
-  }, [ready, boundaries, cards, year, protagonist, ctx.initial.homePlace, layers]);
+  }, [ready, boundaries, cards, year, protagonist, homePlace, layers]);
 
-  const flyTo = (id: ViewpointId) => {
-    const view = VIEWPOINTS[id];
-    mapRef.current?.flyTo({ center: [...view.center], zoom: view.zoom, pitch: 55, bearing: -15 });
+  const flyTo = (center: Position, zoomTo: number) => {
+    mapRef.current?.flyTo({ center: [...center], zoom: zoomTo, pitch: 55, bearing: -15 });
   };
+  const homeCenter = boundaries === null ? null : positionOf(boundaries, homePlace);
 
   const selectedFeature = boundaries?.features.find((f) => f.properties.code === selected);
   const selectedState = states.find((state) => state.code === selected);
@@ -378,12 +394,22 @@ export function MapView({
           <strong>{year}年の地図</strong>（凡例・表示の切り替え）
         </summary>
         <div className="viewpoints">
+          {homeCenter !== null && (
+            <button
+              type="button"
+              onClick={() => {
+                flyTo(homeCenter, HOME_ZOOM);
+              }}
+            >
+              {homePlaceName(homePlace)}
+            </button>
+          )}
           {(Object.keys(VIEWPOINTS) as ViewpointId[]).map((id) => (
             <button
               key={id}
               type="button"
               onClick={() => {
-                flyTo(id);
+                flyTo(VIEWPOINTS[id].center, VIEWPOINTS[id].zoom);
               }}
             >
               {VIEWPOINTS[id].label}
