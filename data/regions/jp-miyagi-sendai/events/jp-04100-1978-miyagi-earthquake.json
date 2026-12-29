@@ -1,0 +1,18 @@
+{
+  "id": "jp-04100-1978-miyagi-earthquake",
+  "date": "1978",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "宮城県沖地震",
+  "summary": "1978年、宮城県沖でマグニチュード7.4の地震が起きた。仙台は震度5で、13人が亡くなった。翌年、仙台市は「防災都市宣言」をした。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-23100-2005-aichi-expo",
+  "date": "2005",
+  "layer": "local",
+  "place": "JP-23100",
+  "kind": "fact",
+  "title": "愛・地球博が開かれる",
+  "summary": "2005年、愛知県で万国博覧会「愛・地球博」が開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "略年表（統計でみた名古屋のスケッチ）（https://www.city.nagoya.jp/shisei/toukei/1003703/1004089/1004098.html）"
+    }
+  ],
+  "status": "ok"
+}

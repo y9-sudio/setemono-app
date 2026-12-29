@@ -1,0 +1,122 @@
+{
+  "id": "jp-15100.population",
+  "place": "JP-15100",
+  "title": "新潟市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 243266.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 261758.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 325018.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 356302.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 383919.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 423188.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 457785.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 475630.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 486097.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 494769.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 501431.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 785134.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 811901.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 810157.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 789275.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 759139.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」新潟県、000007914623"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」新潟県、000007917096"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」新潟県、000007915400"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（新潟県、da0615.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+}

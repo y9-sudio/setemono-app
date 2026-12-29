@@ -1,0 +1,131 @@
+{
+  "id": "jp-04100.influence_limits",
+  "place": "JP-04100",
+  "title": "主人公が仙台市を動かせる範囲の上限（宮城県と新潟県の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-04203",
+      "name": "塩竈市"
+    },
+    {
+      "place": "JP-04207",
+      "name": "名取市"
+    },
+    {
+      "place": "JP-04209",
+      "name": "多賀城市"
+    },
+    {
+      "place": "JP-15208",
+      "name": "小千谷市"
+    },
+    {
+      "place": "JP-15211",
+      "name": "見附市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.94,
+      "annualPeriod": [1990, 2000],
+      "cumulative": 52.9,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "名取市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（宮城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（新潟県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 2.95,
+      "annualPeriod": [1985, 1994],
+      "cumulative": 95.4,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "名取市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（宮城県と新潟県の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 2.77,
+      "annualPeriod": [2015, 2025],
+      "cumulative": 67.6,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "多賀城市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-29",
+          "locator": "L01-25_04（宮城県）用途区分 000（住宅地）"
+        },
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-29",
+          "locator": "L01-25_15（新潟県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.08,
+      "annualPeriod": [1990, 2000],
+      "cumulative": 2.0,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "名取市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（宮城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（新潟県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.13,
+      "annualPeriod": [2000, 2010],
+      "cumulative": 5.1,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "塩竈市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（宮城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（新潟県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

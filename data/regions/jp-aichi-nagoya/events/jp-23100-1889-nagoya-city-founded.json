@@ -1,0 +1,18 @@
+{
+  "id": "jp-23100-1889-nagoya-city-founded",
+  "date": "1889-10-01",
+  "layer": "local",
+  "place": "JP-23100",
+  "kind": "fact",
+  "title": "名古屋市が生まれる",
+  "summary": "1889年10月1日、市制がしかれて名古屋市ができた。人口は約15万7,000人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "名古屋のあゆみ・略年表（https://www.city.nagoya.jp/shisei/gaiyou/1013729/1013736.html）"
+    }
+  ],
+  "status": "ok"
+}

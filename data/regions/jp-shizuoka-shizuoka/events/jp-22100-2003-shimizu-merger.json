@@ -1,0 +1,18 @@
+{
+  "id": "jp-22100-2003-shimizu-merger",
+  "date": "2003-04-01",
+  "layer": "local",
+  "place": "JP-22100",
+  "kind": "fact",
+  "title": "静岡市と清水市が合併する",
+  "summary": "2003年4月1日、静岡市と清水市が合併して、新しい静岡市ができた。2006年に蒲原町、2008年に由比町が入った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shizuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "区政概要（https://www.city.shizuoka.lg.jp/s2547/s009053.html）"
+    }
+  ],
+  "status": "ok"
+}

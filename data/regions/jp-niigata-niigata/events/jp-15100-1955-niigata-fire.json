@@ -1,0 +1,18 @@
+{
+  "id": "jp-15100-1955-niigata-fire",
+  "date": "1955",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "新潟大火",
+  "summary": "1955年、新潟市で大火が起き、市役所や中心市街地の多くの建物が焼けた。このあと、街の中を通っていた堀の埋め立てが進んだ。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}

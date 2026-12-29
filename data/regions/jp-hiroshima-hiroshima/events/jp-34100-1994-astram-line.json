@@ -1,0 +1,18 @@
+{
+  "id": "jp-34100-1994-astram-line",
+  "date": "1994-08",
+  "layer": "local",
+  "place": "JP-34100",
+  "kind": "fact",
+  "title": "アストラムラインが開業する",
+  "summary": "1994年8月、広島市の新しい交通機関アストラムラインが開業した。10月には、市でアジア競技大会が開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-29",
+      "locator": "主要年表（令和7年版広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html）"
+    }
+  ],
+  "status": "ok"
+}

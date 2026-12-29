@@ -1,0 +1,18 @@
+{
+  "id": "jp-04100-2011-east-japan-earthquake",
+  "date": "2011",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "東日本大震災の仙台市の被害",
+  "summary": "2011年、マグニチュード9.0の東日本大震災が起きた。仙台市では宮城野区で震度6強を記録した。979人が亡くなり、30,034棟の建物が全壊した（2013年9月現在）。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

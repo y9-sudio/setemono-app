@@ -1,0 +1,111 @@
+{
+  "id": "jp-22100.influence_limits",
+  "place": "JP-22100",
+  "title": "主人公が静岡市を動かせる範囲の上限（静岡県東部の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-22205",
+      "name": "熱海市"
+    },
+    {
+      "place": "JP-22206",
+      "name": "三島市"
+    },
+    {
+      "place": "JP-22208",
+      "name": "伊東市"
+    },
+    {
+      "place": "JP-22215",
+      "name": "御殿場市"
+    },
+    {
+      "place": "JP-22220",
+      "name": "裾野市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.85,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 21.9,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "御殿場市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（静岡県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 2.47,
+      "annualPeriod": [1994, 2007],
+      "cumulative": 100.1,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "御殿場市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（静岡県東部の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 2.2,
+      "annualPeriod": [1995, 2005],
+      "cumulative": 78.1,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "裾野市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-29",
+          "locator": "L01-25_22（静岡県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.1,
+      "annualPeriod": [1990, 2000],
+      "cumulative": 1.5,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "御殿場市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（静岡県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.27,
+      "annualPeriod": [2000, 2010],
+      "cumulative": 10.9,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "熱海市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（静岡県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

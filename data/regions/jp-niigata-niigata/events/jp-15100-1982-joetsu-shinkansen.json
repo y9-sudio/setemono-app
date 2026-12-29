@@ -1,0 +1,18 @@
+{
+  "id": "jp-15100-1982-joetsu-shinkansen",
+  "date": "1982",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "上越新幹線が開通する",
+  "summary": "1982年、上越新幹線の新潟〜大宮が開通した。1985年に上野、1991年に東京までつながった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}

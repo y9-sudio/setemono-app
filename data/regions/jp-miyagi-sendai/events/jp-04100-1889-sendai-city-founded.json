@@ -1,0 +1,18 @@
+{
+  "id": "jp-04100-1889-sendai-city-founded",
+  "date": "1889",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "仙台市が生まれる",
+  "summary": "1889年、市制がしかれて仙台市ができた。人口は86,352人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

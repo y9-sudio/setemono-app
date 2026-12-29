@@ -1,0 +1,23 @@
+{
+  "id": "jp-15100-1889-niigata-city-founded",
+  "date": "1889",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "新潟市が生まれる",
+  "summary": "1889年、市制がしかれて新潟市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/shisei/gaiyo/profile/siseigaiyou.html）"
+    },
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}
