@@ -1,0 +1,18 @@
+{
+  "id": "jp-43-2016-kumamoto-earthquake",
+  "date": "2016-04-14",
+  "layer": "region",
+  "place": "JP-43",
+  "kind": "fact",
+  "title": "熊本地震",
+  "summary": "2016年4月14日の夜、益城町で震度7のゆれを記録する地震が起きた。16日の未明にはさらに大きい地震が起き、益城町と西原村で震度7を記録した。亡くなった人は災害関連死をふくめて273人、被害を受けた住宅は19万8000棟以上になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndma-website",
+      "accessedOn": "2026-12-29",
+      "locator": "特集 熊本地震から5年（https://www.bousai.go.jp/kohou/kouhoubousai/r03/102/special_01.html）"
+    }
+  ],
+  "status": "ok"
+}

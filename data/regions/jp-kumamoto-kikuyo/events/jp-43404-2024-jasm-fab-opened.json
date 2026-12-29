@@ -1,0 +1,18 @@
+{
+  "id": "jp-43404-2024-jasm-fab-opened",
+  "date": "2024-02-24",
+  "layer": "local",
+  "place": "JP-43404",
+  "kind": "fact",
+  "title": "菊陽町に半導体の大きな工場ができる（JASM）",
+  "summary": "2024年2月24日、台湾のTSMCなどが出資する会社JASMの、第一工場の開所式が菊陽町で開かれた。進出は2021年に発表されていた。町は、よい点として税収の増加などを、心配な点として渋滞・働く人の不足・地下水への影響・地価の上昇などをあげている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kikuyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "半導体企業の進出による変化（https://www.town.kikuyo.lg.jp/kiji0034997/3_4997_22790_up_ov10w770.pdf）"
+    }
+  ],
+  "status": "ok"
+}

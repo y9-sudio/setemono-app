@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-43404.population",
+  "variant": "medium",
+  "series": {
+    "id": "jp-43404.population.proj_medium",
+    "place": "JP-43404",
+    "title": "菊陽町の人口（将来推計）",
+    "unit": "人",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 45200.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 46307.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 46935.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 47146.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 46936.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 46391.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 45852,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 45320,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 43170,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 41006,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 38895,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 36893,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 34996,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 33156,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 31350,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 29591,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（熊本県、43.xlsx）シート 43404_菊陽町"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。"
+  }
+}

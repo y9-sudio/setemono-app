@@ -1,0 +1,122 @@
+{
+  "id": "jp-43216.population",
+  "place": "JP-43216",
+  "title": "合志市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 19071.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 19822.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 19200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 18678.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 19651.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 22664.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 31856.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 38142.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 42014.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 46925.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 49391.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 51647.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 55002.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 58370.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61772.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 64314.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」熊本県、000007914625"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」熊本県、000007917098"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」熊本県、000007915402"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（熊本県、da0643.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。2005年より前は、合併前の合志町・西合志町（1965年より前は村）の合計。"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-43100-1889-kumamoto-city-founded",
+  "date": "1889-04-01",
+  "layer": "local",
+  "place": "JP-43100",
+  "kind": "fact",
+  "title": "熊本市が生まれる",
+  "summary": "1889年4月1日、市制がしかれて熊本市ができた。人口は42,725人、面積は5.55平方キロメートルだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "熊本市の市勢あらましと市域変遷（https://www.city.kumamoto.jp/kiji00361083/3_61083_up_2nj4kr2p.pdf）"
+    }
+  ],
+  "status": "ok"
+}

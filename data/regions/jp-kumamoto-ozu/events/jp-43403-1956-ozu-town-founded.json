@@ -1,0 +1,23 @@
+{
+  "id": "jp-43403-1956-ozu-town-founded",
+  "date": "1956-08",
+  "layer": "local",
+  "place": "JP-43403",
+  "kind": "fact",
+  "title": "今の大津町が生まれる",
+  "summary": "1956年8月、近くの6つの町と村が合併して、今の大津町ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ozu-town-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大津町のあゆみ（https://www.town.ozu.kumamoto.jp/page/2092.html）"
+    },
+    {
+      "sourceId": "jp-ozu-town-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大津町のあゆみ（https://www.town.ozu.kumamoto.jp/page/1380.html）"
+    }
+  ],
+  "status": "ok"
+}

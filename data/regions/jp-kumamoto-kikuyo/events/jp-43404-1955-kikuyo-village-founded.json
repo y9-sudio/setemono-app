@@ -1,0 +1,23 @@
+{
+  "id": "jp-43404-1955-kikuyo-village-founded",
+  "date": "1955-04",
+  "layer": "local",
+  "place": "JP-43404",
+  "kind": "fact",
+  "title": "菊陽村が生まれる",
+  "summary": "1955年4月、津田村・原水村・白水村が合併して菊陽村ができた。1969年1月に町になり、そのあと武蔵ヶ丘団地ができて、急に都市化が進んだ。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kikuyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "きくようまちってこんなとこ（https://www.town.kikuyo.lg.jp/kiji003757/index.html）"
+    },
+    {
+      "sourceId": "jp-kikuyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "半導体企業の進出による変化（https://www.town.kikuyo.lg.jp/kiji0034997/3_4997_22790_up_ov10w770.pdf）"
+    }
+  ],
+  "status": "ok"
+}
