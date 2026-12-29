@@ -43,6 +43,8 @@ function jsonFiles(dir: string): string[] {
  * scripts/toki_data/common.py の REGION_DIRS と同じにする。
  */
 export const REGION_DIRS: Readonly<Record<string, string>> = {
+  "jp-26": "jp-kyoto",
+  "jp-26100": "jp-kyoto-kyoto",
   "jp-27": "jp-osaka",
   "jp-27100": "jp-osaka-osaka",
   "jp-27203": "jp-hokusetsu-toyonaka",
@@ -56,6 +58,7 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-27321": "jp-hokusetsu-toyono",
   "jp-27322": "jp-hokusetsu-nose",
   "jp-28": "jp-hanshin",
+  "jp-28100": "jp-hyogo-kobe",
   "jp-28202": "jp-hanshin-amagasaki",
   "jp-28204": "jp-hanshin-nishinomiya",
   "jp-28206": "jp-hanshin-ashiya",

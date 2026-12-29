@@ -1,0 +1,23 @@
+{
+  "id": "jp-26100-1978-tram-abolished",
+  "date": "1978-09",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都の市電がなくなる",
+  "summary": "1978年9月の末、京都市の路面電車（市電）がすべてなくなった。1970年から少しずつ廃止が進んでいて、市内の路面の交通は市バスが受け持つことになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都市交通局のあゆみ（https://www.city.kyoto.lg.jp/kotsu/page/0000006730.html）"
+    },
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都の歴史年表 都市のすがた（https://www2.city.kyoto.lg.jp/somu/rekishi/fm/nenpyou/toshi_nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

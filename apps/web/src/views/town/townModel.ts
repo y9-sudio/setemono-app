@@ -34,7 +34,7 @@ export const TOWN_SCALE: TownScale = {
   damagedHousesPerMark: 200,
 };
 /**
- * 人口の多い市は、模型1つが表す数を3倍（大阪市は30倍）にする（同じ縮尺だと、模型が区画に入りきらないため。P12・P13）。
+ * 人口の多い市は、模型1つが表す数を3倍（大阪市は30倍、神戸市・京都市は15倍）にする（同じ縮尺だと、模型が区画に入りきらないため。P12・P13・P15）。
  * 町は人口が少なく、模型がほとんど建たないので、5分の1にする。
  * 数は「模型の読み方」に出るので、市どうしで模型の数をそのまま比べないようにする。
  */
@@ -48,6 +48,7 @@ const LARGE_CITIES: ReadonlySet<string> = new Set([
 ]);
 function scaleFactor(place: string): number {
   if (place === "JP-27100") return 30;
+  if (place === "JP-28100" || place === "JP-26100") return 15;
   if (LARGE_CITIES.has(place)) return 3;
   return isTownOrVillage(place) ? 0.2 : 1;
 }

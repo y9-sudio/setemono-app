@@ -1,0 +1,407 @@
+{
+  "id": "jp-28100.households",
+  "place": "JP-28100",
+  "title": "神戸市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 192977.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 206468.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 215910.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 224133.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 233010.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 231874.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 238432.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 246697.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 256425.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 265692.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 279599.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 294896.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 312474.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 324962.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 339655.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 331388.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 344250.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 357343.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 369050.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 381948.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 377473.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 388997.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 398073.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 405548.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 412168.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 427031.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 428740.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 430679.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 432477.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 434659.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 462281.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 466894.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 473274.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 480458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 487969.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 487849.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 495244.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 502171.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 510362.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 519800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 539151.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 548716.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 559421.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 569206.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 578634.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 536508.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 541190.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 552091.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 563811.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 584761.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 606162.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 616444.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 624685.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 631611.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 637183.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 643351.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 652145.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 659388.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 667888.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 677167.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 684183.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 690715.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 688588.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 694196.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 699713.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 705459.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 712553.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 718183.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 723705.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 729466.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 734920.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 740648.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 747758.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 752659.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 760250.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 767786.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-kobe-statistical-book",
+      "accessedOn": "2026-12-29",
+      "locator": "神戸市統計書（令和7年度）表2-10 人口の推移（全市）"
+    },
+    {
+      "sourceId": "jp-hyogo-population-estimates",
+      "accessedOn": "2026-12-28",
+      "locator": "兵庫県推計人口（神戸市、2010〜2025年の各年10月1日）"
+    }
+  ],
+  "note": "各年10月1日現在。1950〜2009年は神戸市統計書の値（国勢調査の年は国勢調査、それ以外の年は推計人口、1998年は被災地人口実態調査）。2010年からは兵庫県推計人口の10月1日の値（国勢調査の年は国勢調査の値）。その年の市の区域の値。1951年に道場村・八多村・大沢村、1955年に長尾村、1958年に淡河村が神戸市に入り、その年からの値に含まれる（海の埋め立てでも市の広さは増えている）。1975年までの国勢調査は、会社などの独身寮を1棟で1世帯と数えていて、1980年からは1人を1世帯と数えるので、数え方が違う。"
+}

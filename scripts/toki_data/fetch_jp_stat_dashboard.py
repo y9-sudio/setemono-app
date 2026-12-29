@@ -36,6 +36,8 @@ SURVEYS = {
     2020: (2021, "経済センサス‐活動調査"),
 }
 RETAIL_FROM = 2012
+# 内閣府のデータは2014年の区域なので、そのあいだに合併した町の分も含む。統計ダッシュボードの町の値を足すと同じになる
+MERGED_LATER = {"JP-26100": "JP-26381"}  # 京都市 ← 京北町（2005年4月）
 
 Observations = dict[str, dict[int, float]]
 
@@ -63,6 +65,15 @@ def read(place: str) -> tuple[Observations, Downloaded]:
     return out, got
 
 
+def read_retail_only(place: str) -> dict[int, float]:
+    """いまはない町の、小売業の販売額だけ（合併した市の値を確かめるため）。"""
+    region = place.removeprefix("JP-")
+    query = urllib.parse.urlencode({"Lang": "JP", "IndicatorCode": RETAIL, "RegionCode": region})
+    got = download(f"{API_URL}?{query}", SOURCE_ID, f"{region}_retail.json", validate=_validate)
+    items = json.loads(got.body)["GET_STATS"]["STATISTICAL_DATA"]["DATA_INF"]["DATA_OBJ"]
+    return {int(item["VALUE"]["@time"][:4]): float(item["VALUE"]["$"]) for item in items}
+
+
 def ref(got: Downloaded, code: str, place: str, label: str) -> dict[str, str]:
     region = place.removeprefix("JP-")
     return source_ref(SOURCE_ID, got, f"統計ダッシュボード API getData 指標コード {code}（{label}）地域コード {region}")
@@ -80,7 +91,8 @@ def build() -> list[Series]:
         if set(sales) != set(SAME_AS_COMMERCE_CENSUS) | set(SURVEYS):
             raise ValueError(f"{name}の小売業の販売額の年が想定と違います: {sorted(sales)}")
         for year, survey in SAME_AS_COMMERCE_CENSUS.items():
-            if sales[year] != earlier[place][survey]:
+            town = read_retail_only(MERGED_LATER[place]).get(year, 0) if place in MERGED_LATER else 0
+            if sales[year] + town != earlier[place][survey]:
                 raise ValueError(f"{name}の{survey}年調査の販売額が、内閣府のデータと違います")
         points, missing = make_points(
             {survey: sales[year] for year, (survey, _) in SURVEYS.items()}, year_from=RETAIL_FROM

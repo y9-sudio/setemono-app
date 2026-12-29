@@ -1,5 +1,5 @@
 /**
- * 舞台の追加（P12・P13）：阪神間・北摂・大阪市の19市町のどれを選んでも、その市町のデータで最後まで計算でき、
+ * 舞台の追加（P12・P13・P15）：阪神間・北摂・大阪市・神戸市・京都市の21市町のどれを選んでも、その市町のデータで最後まで計算でき、
  * ほかの市の値・出来事が混ざらないことを、実データで確かめる。
  */
 import {
@@ -50,9 +50,9 @@ function play(homePlace: string, birthYear = 1980, seed = 1): YearRecord[] {
   );
 }
 
-describe("舞台に選べる19市町（P12・P13）", () => {
+describe("舞台に選べる21市町（P12・P13・P15）", () => {
   it("画面の一覧と同じ市町がそろっている", () => {
-    expect(CITIES).toHaveLength(19);
+    expect(CITIES).toHaveLength(21);
     expect(CITIES.toSorted()).toStrictEqual(HOME_PLACES.map(({ id }) => id).toSorted());
   });
 
@@ -102,10 +102,15 @@ describe("舞台に選べる19市町（P12・P13）", () => {
       expect(shown.some(({ id }) => id === `${place.toLowerCase()}-1995-earthquake-damage`)).toBe(
         own.some(({ id }) => id === damage),
       );
-      const regional = place.startsWith("JP-28")
-        ? "jp-28-1995-hanshin-awaji-earthquake"
-        : "jp-27-1970-osaka-expo";
-      expect(shown.some(({ id }) => id === regional)).toBe(true);
+      // 府県の出来事：京都府のカードはまだない（P15）
+      const regional = shown.map(({ id }) => id).filter((id) => /^jp-\d{2}-/.test(id));
+      if (place.startsWith("JP-28")) {
+        expect(regional).toContain("jp-28-1995-hanshin-awaji-earthquake");
+      } else if (place.startsWith("JP-27")) {
+        expect(regional).toContain("jp-27-1970-osaka-expo");
+      } else {
+        expect(regional).toStrictEqual([]);
+      }
       // 市が生まれた年は、エンジンの設定と事実カードで同じ（尼崎市の1916年は計算の始まりより前なので、カードで見る）
       const founded = data.eventCards.find(
         (card) => card.place === place && /-(city|town)-founded$/.test(card.id),

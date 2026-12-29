@@ -1,0 +1,18 @@
+{
+  "id": "jp-28100-2006-kobe-airport",
+  "date": "2006-02-16",
+  "layer": "local",
+  "place": "JP-28100",
+  "kind": "fact",
+  "title": "神戸空港が開港する",
+  "summary": "2006年2月16日、ポートアイランドの沖を埋め立てた島に神戸空港が開港した。島の埋め立ては1999年9月に始まっていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kobe-website",
+      "accessedOn": "2026-12-29",
+      "locator": "神戸空港は開港20周年！（https://www.city.kobe.lg.jp/a11380/20241010.html）"
+    }
+  ],
+  "status": "ok"
+}

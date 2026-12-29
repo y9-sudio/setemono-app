@@ -1,0 +1,107 @@
+{
+  "id": "jp-26100.influence_limits",
+  "place": "JP-26100",
+  "title": "主人公が京都市を動かせる範囲の上限（京都府南部の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-26204",
+      "name": "宇治市"
+    },
+    {
+      "place": "JP-26206",
+      "name": "亀岡市"
+    },
+    {
+      "place": "JP-26207",
+      "name": "城陽市"
+    },
+    {
+      "place": "JP-26209",
+      "name": "長岡京市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.47,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 9.5,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "亀岡市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 1.36,
+      "annualPeriod": [1985, 1994],
+      "cumulative": 29.9,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "亀岡市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（京都府南部の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 1.37,
+      "annualPeriod": [1985, 1995],
+      "cumulative": 4.1,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "長岡京市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_26（京都府）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.19,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 1.8,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "長岡京市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.16,
+      "annualPeriod": [2010, 2020],
+      "cumulative": 4.4,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "城陽市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

@@ -35,7 +35,8 @@ from .common import (
     to_halfwidth_digits,
 )
 
-NEIGHBOURS = {place: name for place, name in places_in("28").items() if place != "JP-28214"}
+# 神戸市は fetch_jp_kobe_kyoto.py で作る（P15）
+NEIGHBOURS = {place: name for place, name in places_in("28").items() if place not in ("JP-28214", "JP-28100")}
 
 CENSUS = "jp-stat-census"
 HYOGO_TRENDS = "jp-hyogo-municipal-indicators"
@@ -131,7 +132,7 @@ def _census_books() -> tuple[Values, Refs]:
     return population, refs
 
 
-def _hyogo_trends() -> tuple[Values, Values, Downloaded]:
+def hyogo_trends(places: dict[str, str] = NEIGHBOURS) -> tuple[Values, Values, Downloaded]:
     """1970〜2005年の国勢調査の人口・世帯数（5年ごと）。"""
     got = download(HYOGO_TRENDS_URL, HYOGO_TRENDS, "1-2jinkousetai.xlsx")
     book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
@@ -148,7 +149,7 @@ def _hyogo_trends() -> tuple[Values, Values, Downloaded]:
         if any(_text(rows[4][column]) != unit for column in columns.values()):
             raise ValueError(f"{sheet_name} の単位が {unit} ではありません")
         values: Values = {}
-        for place, name in NEIGHBOURS.items():
+        for place, name in places.items():
             [row] = [r for r in rows if _text(r[0]) == place[-3:] and _text(r[1]) == name]
             # 1970〜1980年は見出しが2列分に結合されていて、値は右の列に入っている
             values[place] = {
@@ -160,7 +161,7 @@ def _hyogo_trends() -> tuple[Values, Values, Downloaded]:
     return out[0], out[1], got
 
 
-def _hyogo_estimates() -> tuple[Values, Values, Downloaded]:
+def hyogo_estimates(places: dict[str, str] = NEIGHBOURS) -> tuple[Values, Values, Downloaded]:
     """2010〜2025年の10月1日の推計人口・世帯数（国勢調査の年は国勢調査の値）。"""
     got = download(HYOGO_ESTIMATES_URL, HYOGO_ESTIMATES, "jinkou-jikeiretu.xlsx")
     book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
@@ -169,18 +170,18 @@ def _hyogo_estimates() -> tuple[Values, Values, Downloaded]:
     wanted = {1: "西暦", 4: "月", 5: "市町コード", 6: "市区町名", 7: "世帯数", 9: "人口"}
     if any(heading[column] != label for column, label in wanted.items()) or _text(rows[6][8]) != "総数":
         raise ValueError(f"兵庫県推計人口の列が想定と違います: {heading}")
-    population: Values = {place: {} for place in NEIGHBOURS}
-    households: Values = {place: {} for place in NEIGHBOURS}
+    population: Values = {place: {} for place in places}
+    households: Values = {place: {} for place in places}
     for row in rows[7:]:
         place = f"JP-{_text(row[5])}"
-        if place not in NEIGHBOURS or row[4] != 10 or not 2010 <= int(row[1]) <= 2025:
+        if place not in places or row[4] != 10 or not 2010 <= int(row[1]) <= 2025:
             continue
         year = int(row[1])
-        if _text(row[6]) != NEIGHBOURS[place] or year in population[place]:
+        if _text(row[6]) != places[place] or year in population[place]:
             raise ValueError(f"兵庫県推計人口の {place} {year}年の行が想定と違います")
         population[place][year] = float(row[8])  # 総数の列（見出し「人口」の1つ左）
         households[place][year] = float(row[7])
-    for place in NEIGHBOURS:
+    for place in places:
         if sorted(population[place]) != list(range(2010, 2026)):
             raise ValueError(f"兵庫県推計人口の {place} の年がそろっていません")
     return population, households, got
@@ -226,8 +227,8 @@ NISHINOMIYA_REF = "西宮市統計書（令和7年版）表2-1 人口の推移�
 
 def _population_series() -> list[Series]:
     old, old_refs = _census_books()
-    trend_population, trend_households, trends = _hyogo_trends()
-    new_population, new_households, estimates = _hyogo_estimates()
+    trend_population, trend_households, trends = hyogo_trends()
+    new_population, new_households, estimates = hyogo_estimates()
     nishi_population, nishi_households, nishi = _nishinomiya()
     # 出典どうしで、同じ国勢調査の値が合うことを確かめる
     for year in (1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005):

@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-1994-world-heritage",
+  "date": "1994",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都市内の文化財が世界文化遺産になる",
+  "summary": "1994年、平安京ができて1200年になるのを記念する事業が行われた。同じ年に、市内の文化財が世界文化遺産に登録された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都市のあらまし（京都市のあゆみ）（https://www.city.kyoto.lg.jp/sogo/page/0000015599.html）"
+    }
+  ],
+  "status": "ok"
+}

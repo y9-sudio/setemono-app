@@ -117,8 +117,8 @@ export function didYearFor(year: number): DidYear | null {
 export type Position = readonly [number, number];
 
 /**
- * 場所コードの印の位置。市区町村はその重心、都道府県と政令指定都市（大阪市。区の境界だけがある）は、その市区町村・区の
- * 範囲の中心。地図にない場所は null。
+ * 場所コードの印の位置。市区町村はその重心、都道府県はその市区町村の範囲の中心。政令指定都市（大阪市・神戸市・京都市。
+ * 区の境界だけがある）は、各区の重心の平均（範囲の中心にすると、京都市は北の山の中になる。P15）。地図にない場所は null。
  */
 export function positionOf(boundaries: GeoLayer, place: string): Position | null {
   const exact = boundaries.features.find((feature) => feature.properties.code === place);
@@ -127,6 +127,14 @@ export function positionOf(boundaries: GeoLayer, place: string): Position | null
   const parts = boundaries.features.filter(({ properties: { code } }) =>
     isPrefecture ? code.startsWith(place) : isInHomeTown(code, place),
   );
+  if (!isPrefecture) {
+    const centers = parts.flatMap(({ properties: { center } }) =>
+      center === undefined ? [] : [center],
+    );
+    if (centers.length === 0) return null;
+    const mean = (axis: 0 | 1) => centers.reduce((sum, c) => sum + c[axis], 0) / centers.length;
+    return [mean(0), mean(1)];
+  }
   const boxes = parts.flatMap((feature) =>
     feature.properties.bbox === undefined ? [] : [feature.properties.bbox],
   );

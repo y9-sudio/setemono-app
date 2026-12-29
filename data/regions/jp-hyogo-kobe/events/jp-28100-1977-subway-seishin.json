@@ -1,0 +1,18 @@
+{
+  "id": "jp-28100-1977-subway-seishin",
+  "date": "1977-03-13",
+  "layer": "local",
+  "place": "JP-28100",
+  "kind": "fact",
+  "title": "神戸市営地下鉄が開業する（名谷〜新長田）",
+  "summary": "1977年3月13日、神戸市営地下鉄の名谷〜新長田の5.7キロメートルが開業した。路線はその後のび、1987年3月に西神中央までの西神・山手線が全線開通した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kobe-transport-website",
+      "accessedOn": "2026-12-29",
+      "locator": "交通局の沿革（https://kotsu.city.kobe.lg.jp/company/overview/enkaku/）"
+    }
+  ],
+  "status": "ok"
+}

@@ -28,6 +28,7 @@ from typing import Any
 
 from . import municipal_codes
 from .common import (
+    CITY_WARDS,
     HOME_PLACES,
     PREFECTURES,
     Downloaded,
@@ -54,10 +55,11 @@ def in_municipality(code: str, place: str) -> bool:
     """行政区域コードが、その市町（政令指定都市なら、その区のどれか）のものか。
 
     政令指定都市のコードは「都道府県2桁＋1＋市の番号＋0」の形で、区のコードは市のコードのあとに続く
-    （大阪市 27100 → 北区 27127 など）。大阪府の政令指定都市は大阪市（27100〜27139）と堺市（27140〜）。
+    （大阪市 27100 → 北区 27127 など）。
     """
-    if place == "JP-27100":
-        return "27101" <= code <= "27139"
+    if place in CITY_WARDS:
+        first, last = CITY_WARDS[place]
+        return first <= code <= last
     return code == place.removeprefix("JP-")
 
 
@@ -244,7 +246,7 @@ def build_place_tables() -> list[dict[str, Any]]:
             "note": (
                 "地価公示（各年1月1日時点）。2025年の地価公示データに残っている住宅地の標準地の、1983年からの価格の"
                 "単純平均（その年に価格のある地点だけ）。途中で廃止された標準地は含まないので、古い年ほど地点が少なく、"
-                "地点が1つもない年は値がない。政令指定都市は区ごと（大阪市だけは、舞台に選べるので市全体の平均も入れる）。住宅地の標準地がない市区町村は含まない。"
+                "地点が1つもない年は値がない。政令指定都市は区ごと（大阪市・神戸市・京都市は、舞台に選べるので市全体の平均も入れる）。住宅地の標準地がない市区町村は含まない。"
                 f"関東は1都6県、関西は2府4県、九州は7県（沖縄県は含めない）。標準地は全部で {total_points} 地点。"
             ),
         }
@@ -252,24 +254,25 @@ def build_place_tables() -> list[dict[str, Any]]:
 
 
 def _whole_city(places: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """舞台に選べる政令指定都市（大阪市）の、市全体の平均。指標 jp-27100.residential_land_price と同じ計算。"""
-    place = "JP-27100"
-    features, _got = _features(prefecture_code(place))
-    average, counts = _average_by_year(
-        [p for p in features if in_municipality(p[CODE], place) and p[USE] == RESIDENTIAL]
-    )
-    points = [
-        {"year": year, "value": value, "kind": "fact"} for year, value in sorted(average.items()) if in_range(year)
-    ]
-    first, last = points[0]["year"], points[-1]["year"]
-    return {
-        place: {
+    """舞台に選べる政令指定都市の、市全体の平均。指標 jp-27100.residential_land_price などと同じ計算。"""
+    out: dict[str, dict[str, Any]] = {}
+    for place in CITY_WARDS:
+        features, _got = _features(prefecture_code(place))
+        average, counts = _average_by_year(
+            [p for p in features if in_municipality(p[CODE], place) and p[USE] == RESIDENTIAL]
+        )
+        points = [
+            {"year": year, "value": value, "kind": "fact"} for year, value in sorted(average.items()) if in_range(year)
+        ]
+        first, last = points[0]["year"], points[-1]["year"]
+        ward = next(code for code in sorted(places) if in_municipality(code.removeprefix("JP-"), place))
+        out[place] = {
             "name": f"{HOME_PLACES[place]}（市全体の平均）",
-            "parent": places["JP-27127"]["parent"],
+            "parent": places[ward]["parent"],
             "points": points,
             "note": f"標準地の数は {first}年 {counts[first]}地点、{last}年 {counts[last]}地点。",
         }
-    }
+    return out
 
 
 def names_pref(pref: str, names: dict[str, municipal_codes.Municipality]) -> str:
