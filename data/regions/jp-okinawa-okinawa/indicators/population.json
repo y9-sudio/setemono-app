@@ -1,0 +1,92 @@
+{
+  "id": "jp-47211.population",
+  "place": "JP-47211",
+  "title": "沖縄市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1970,
+      "value": 82781.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 91347.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 94851.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 101210.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 105845.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 115336.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 119686.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 126400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 130249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 139279.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 142752.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 141660.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」沖縄県、000007915402"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（沖縄県、da0647.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1965年より前の値は、アメリカの統治のもとにあったためこの報告書に載っておらず、まだない。"
+}

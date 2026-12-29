@@ -1,0 +1,18 @@
+{
+  "id": "jp-40100-1963-kitakyushu-city-founded",
+  "date": "1963-02-10",
+  "layer": "local",
+  "place": "JP-40100",
+  "kind": "fact",
+  "title": "北九州市が生まれる",
+  "summary": "1963年2月10日、門司・小倉・若松・八幡・戸畑の5つの市が合併して、北九州市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kitakyushu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "7区の紹介（https://www.city.kitakyushu.lg.jp/category/90000752.html）"
+    }
+  ],
+  "status": "ok"
+}

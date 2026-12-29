@@ -1,0 +1,23 @@
+{
+  "id": "jp-47-1972-okinawa-reversion",
+  "date": "1972-05-15",
+  "layer": "region",
+  "place": "JP-47",
+  "kind": "fact",
+  "title": "沖縄が日本に復帰する",
+  "summary": "1972年5月15日、戦後ずっとアメリカの統治下にあった沖縄が日本に復帰し、沖縄県になった。記念の式典が、東京と那覇で同じ時間に開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okinawa-archives",
+      "accessedOn": "2026-12-29",
+      "locator": "1972年5月15日 沖縄県知事として沖縄復帰記念式典へ（https://www.archives.pref.okinawa.jp/news/that_day/4557）"
+    },
+    {
+      "sourceId": "jp-okinawa-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "広報おきなわ 4月号（No.478）（https://www.city.okinawa.okinawa.jp/kouhou/H26/04/02.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-01204-1972-kaimono-koen",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-01204",
+  "kind": "fact",
+  "title": "平和通買物公園ができる",
+  "summary": "1972年、旭川市の中心の通りに、車を入れず一年中歩ける「平和通買物公園」ができた。いつも歩行者天国になっている道は、全国で初めてだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-asahikawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "旭川市のあゆみ・旭川市民の日（https://www.city.asahikawa.hokkaido.jp/700/701/summary/p008252.html）"
+    }
+  ],
+  "status": "ok"
+}

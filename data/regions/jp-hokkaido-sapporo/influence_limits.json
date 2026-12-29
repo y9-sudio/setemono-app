@@ -1,0 +1,143 @@
+{
+  "id": "jp-01100.influence_limits",
+  "place": "JP-01100",
+  "title": "主人公が札幌市を動かせる範囲の上限（北海道の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-01203",
+      "name": "小樽市"
+    },
+    {
+      "place": "JP-01204",
+      "name": "旭川市"
+    },
+    {
+      "place": "JP-01205",
+      "name": "室蘭市"
+    },
+    {
+      "place": "JP-01207",
+      "name": "帯広市"
+    },
+    {
+      "place": "JP-01211",
+      "name": "網走市"
+    },
+    {
+      "place": "JP-01213",
+      "name": "苫小牧市"
+    },
+    {
+      "place": "JP-01214",
+      "name": "稚内市"
+    },
+    {
+      "place": "JP-01217",
+      "name": "江別市"
+    },
+    {
+      "place": "JP-01224",
+      "name": "千歳市"
+    },
+    {
+      "place": "JP-01225",
+      "name": "滝川市"
+    },
+    {
+      "place": "JP-01230",
+      "name": "登別市"
+    },
+    {
+      "place": "JP-01231",
+      "name": "恵庭市"
+    },
+    {
+      "place": "JP-01233",
+      "name": "伊達市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 1.24,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 76.3,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "恵庭市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（北海道、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 1.63,
+      "annualPeriod": [1974, 1985],
+      "cumulative": 98.8,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "千歳市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（北海道の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 3.33,
+      "annualPeriod": [2015, 2025],
+      "cumulative": 192.1,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "恵庭市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-29",
+          "locator": "L01-25_01（北海道）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.09,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 1.0,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "江別市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（北海道、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.11,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 4.5,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "小樽市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（北海道、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

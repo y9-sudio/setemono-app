@@ -1,0 +1,18 @@
+{
+  "id": "jp-01100-1972-winter-olympics",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-01100",
+  "kind": "fact",
+  "title": "札幌オリンピックが開かれる",
+  "summary": "1972年、札幌で冬季オリンピックが開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sapporo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "中央区年表（https://www.city.sapporo.jp/chuo/gaiyo/nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

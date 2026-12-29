@@ -1,0 +1,18 @@
+{
+  "id": "jp-40130-1981-subway-opened",
+  "date": "1981-07-26",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "福岡市の地下鉄が開業する",
+  "summary": "1981年7月26日、福岡市の地下鉄空港線の室見〜天神（5.8キロメートル）が開業した。1993年3月には福岡空港までのびた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "地下鉄の概要（https://subway.city.fukuoka.lg.jp/subway/about/）"
+    }
+  ],
+  "status": "ok"
+}

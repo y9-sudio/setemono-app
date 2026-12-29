@@ -1,0 +1,18 @@
+{
+  "id": "jp-01202-1988-seikan-tunnel",
+  "date": "1988",
+  "layer": "local",
+  "place": "JP-01202",
+  "kind": "fact",
+  "title": "青函トンネルが開通し、青函連絡船がなくなる",
+  "summary": "1988年、本州と北海道を結ぶ青函トンネルが開通した。函館と青森を結んでいた青函連絡船は、80年の歴史を終えた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hakodate-website",
+      "accessedOn": "2026-12-29",
+      "locator": "函館市の概要・函館大火（https://www.city.hakodate.hokkaido.jp/docs/2014012300506/）"
+    }
+  ],
+  "status": "ok"
+}

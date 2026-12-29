@@ -1,0 +1,18 @@
+{
+  "id": "jp-40130-1978-water-shortage",
+  "date": "1978",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "福岡市の渇水",
+  "summary": "1978年、雨が少なくて水が足りなくなり、福岡市では287日間、水道の給水が制限された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "福岡市のあゆみ（年表）（https://www.city.fukuoka.lg.jp/shisei/profile/04.html）"
+    }
+  ],
+  "status": "ok"
+}

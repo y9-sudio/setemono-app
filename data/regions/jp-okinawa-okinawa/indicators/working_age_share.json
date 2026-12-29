@@ -1,0 +1,77 @@
+{
+  "id": "jp-47211.working_age_share",
+  "place": "JP-47211",
+  "title": "沖縄市の生産年齢人口（15〜64歳）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 63.04,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 65.05,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 67.13,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 67.93,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 66.42,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 65.19,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 65.36,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 63.61,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61.92,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 61.18,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（沖縄県、da0647.xlsx）地域コード 47211"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-29",
+      "locator": "統計ダッシュボード API getData 指標コード 0201010010000010010・0201010010000010020・0201010010000010030（15歳未満・15〜64歳・65歳以上人口）地域コード 47211"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。2025年は、統計ダッシュボードの年齢3区分の人口から同じ方法で計算した。1975年以前の市区町村の値は、まだない。"
+}

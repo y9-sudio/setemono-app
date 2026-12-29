@@ -1,0 +1,23 @@
+{
+  "id": "jp-40100-1963-designated-city",
+  "date": "1963-04-01",
+  "layer": "local",
+  "place": "JP-40100",
+  "kind": "fact",
+  "title": "北九州市が政令指定都市になる",
+  "summary": "1963年4月1日、北九州市は政令指定都市になった。県がしていた仕事の一部を、市が受け持つようになった。九州で最初の政令指定都市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-kitakyushu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "7区の紹介（https://www.city.kitakyushu.lg.jp/category/90000752.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-40130-1975-shinkansen-hakata",
+  "date": "1975",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "山陽新幹線が博多まで開通する",
+  "summary": "1975年、山陽新幹線が博多まで開通した。同じ年に、福岡市の人口は100万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "福岡市のあゆみ（年表）（https://www.city.fukuoka.lg.jp/shisei/profile/04.html）"
+    }
+  ],
+  "status": "ok"
+}

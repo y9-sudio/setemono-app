@@ -1,0 +1,18 @@
+{
+  "id": "jp-40203-2005-merger",
+  "date": "2005-02-05",
+  "layer": "local",
+  "place": "JP-40203",
+  "kind": "fact",
+  "title": "久留米市が4つの町と合併する",
+  "summary": "2005年2月5日、久留米市は田主丸町・北野町・城島町・三潴町と合併した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kurume-website",
+      "accessedOn": "2026-12-29",
+      "locator": "Ⅰ．市勢 1．久留米市の変遷（https://www.city.kurume.fukuoka.jp/1050kurashi/2020zeikin/3100siori/files/shisei.pdf）"
+    }
+  ],
+  "status": "ok"
+}

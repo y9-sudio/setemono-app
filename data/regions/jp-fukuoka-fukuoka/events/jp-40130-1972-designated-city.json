@@ -1,0 +1,23 @@
+{
+  "id": "jp-40130-1972-designated-city",
+  "date": "1972-04-01",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "福岡市が政令指定都市になる",
+  "summary": "1972年4月1日、福岡市は政令指定都市になった。県がしていた仕事の一部を、市が受け持つようになった。はじめは5つの区だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "福岡市のあゆみ（年表）（https://www.city.fukuoka.lg.jp/shisei/profile/04.html）"
+    }
+  ],
+  "status": "ok"
+}

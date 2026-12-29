@@ -1,0 +1,18 @@
+{
+  "id": "jp-47211-1970-koza-riot",
+  "date": "1970-12-20",
+  "layer": "local",
+  "place": "JP-47211",
+  "kind": "fact",
+  "title": "コザ騒動",
+  "summary": "1970年12月20日の未明、コザ市（今の沖縄市）で、アメリカ人の車が道をわたっていた男性にけがをさせた。これをきっかけに、アメリカの統治に反対する騒動が起きた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okinawa-archives",
+      "accessedOn": "2026-12-29",
+      "locator": "1970年12月20日 コザ反米騒動（https://www.archives.pref.okinawa.jp/news/that_day/4704）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-01204-1967-asahiyama-zoo",
+  "date": "1967",
+  "layer": "local",
+  "place": "JP-01204",
+  "kind": "fact",
+  "title": "旭山動物園が開園する",
+  "summary": "1967年、旭川市に旭山動物園が開園した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-asahikawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "旭川市のあゆみ・旭川市民の日（https://www.city.asahikawa.hokkaido.jp/700/701/summary/p008252.html）"
+    }
+  ],
+  "status": "ok"
+}

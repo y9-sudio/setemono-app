@@ -1,0 +1,202 @@
+{
+  "id": "jp-47201.residential_land_price",
+  "place": "JP-47201",
+  "title": "那覇市の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1990,
+      "value": 159000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 172333.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 208667.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 189846.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 184000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 195722.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 192474.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 187474.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 183105.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 177895.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 172400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 165952.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 155667.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 144857.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 139739.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 133087.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 128935.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 127087.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 126809.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 124491.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 121626.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 121233.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 123980.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 124546.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 125604.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 127477.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 131669.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 135830.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 145641.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 164404.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 182185.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 183111.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 184852.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 188852.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 196889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 207464.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-29",
+      "locator": "L01-25_47（沖縄県）行政区域コード 47201、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1990年 2地点、2025年 28地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

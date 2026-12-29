@@ -1,0 +1,18 @@
+{
+  "id": "jp-01100-1922-sapporo-city-founded",
+  "date": "1922",
+  "layer": "local",
+  "place": "JP-01100",
+  "kind": "fact",
+  "title": "札幌市が生まれる",
+  "summary": "1922年、札幌に市制がしかれた。函館・小樽・旭川・室蘭・釧路も、同じときに市になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sapporo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "中央区年表（https://www.city.sapporo.jp/chuo/gaiyo/nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}
