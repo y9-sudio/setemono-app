@@ -1,6 +1,7 @@
 import {
   eventOptionLabel,
   LIFE_EVENT_LABELS_JA,
+  officeText,
   stageLabelIn,
   type YearRecord,
 } from "@toki/engine";
@@ -10,11 +11,14 @@ import type { EventCard } from "@toki/schema";
 export function YearLogList({
   records,
   cards,
+  homePlace,
   selectedYear,
   onSelect,
 }: {
   readonly records: readonly YearRecord[];
   readonly cards: ReadonlyMap<string, EventCard>;
+  /** 舞台の市町（町なら、市長を町長と書く） */
+  readonly homePlace: string;
   readonly selectedYear: number;
   readonly onSelect: (year: number) => void;
 }) {
@@ -44,7 +48,7 @@ export function YearLogList({
                   event.appliedOption === null
                     ? ""
                     : `→${eventOptionLabel(event.id, event.appliedOption, record.year)}`;
-                return `${label?.title ?? event.id}${option}`;
+                return officeText(`${label?.title ?? event.id}${option}`, homePlace);
               })
               .join("、")}
           </li>

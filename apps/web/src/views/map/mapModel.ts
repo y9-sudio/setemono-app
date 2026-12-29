@@ -1,4 +1,5 @@
 import {
+  isInHomeTown,
   concernsRegion,
   LAND_PRICE_TABLE_ID,
   landPriceAt,
@@ -115,15 +116,18 @@ export function didYearFor(year: number): DidYear | null {
 
 export type Position = readonly [number, number];
 
-/** 場所コードの印の位置。市区町村はその重心、都道府県はその市区町村の範囲の中心。地図にない場所は null。 */
+/**
+ * 場所コードの印の位置。市区町村はその重心、都道府県と政令指定都市（大阪市。区の境界だけがある）は、その市区町村・区の
+ * 範囲の中心。地図にない場所は null。
+ */
 export function positionOf(boundaries: GeoLayer, place: string): Position | null {
   const exact = boundaries.features.find((feature) => feature.properties.code === place);
   if (exact?.properties.center !== undefined) return exact.properties.center;
-  if (!/^JP-\d{2}$/.test(place)) return null;
-  const inPrefecture = boundaries.features.filter((feature) =>
-    feature.properties.code.startsWith(place),
+  const isPrefecture = /^JP-\d{2}$/.test(place);
+  const parts = boundaries.features.filter(({ properties: { code } }) =>
+    isPrefecture ? code.startsWith(place) : isInHomeTown(code, place),
   );
-  const boxes = inPrefecture.flatMap((feature) =>
+  const boxes = parts.flatMap((feature) =>
     feature.properties.bbox === undefined ? [] : [feature.properties.bbox],
   );
   if (boxes.length === 0) return null;
@@ -179,7 +183,7 @@ export function eventMarkers(
 }
 
 /**
- * 主人公の住まいの印。家を買っていれば買った家の市区町村、そうでなければ舞台の市（初期条件の場所）。
+ * 主人公の住まいの印。家を買っていれば買った家の市区町村、そうでなければ舞台の市町（初期条件の場所）。
  * 勤め先は人生モデルに場所がない（勤め先の企業規模・雇用形態だけを持つ）ので、地図には出さない。
  */
 export function homeMarker(

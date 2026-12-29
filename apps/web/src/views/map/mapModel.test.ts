@@ -4,6 +4,7 @@ import {
   type SimulationContext,
 } from "@toki/engine";
 import type { EventCard, GeoLayer } from "@toki/schema";
+import { HOME_PLACES } from "../../game/homePlaces";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadGeoLayer } from "../../data/geoData";
 import { loadWorldData } from "../../data/worldData";
@@ -98,6 +99,11 @@ describe("印の位置", () => {
     expect(hyogo?.[0]).toBeGreaterThan(134);
     expect(hyogo?.[0]).toBeLessThan(136);
     expect(positionOf(boundaries, "JP")).toBeNull();
+    // 大阪市は24区の範囲の中心
+    const osaka = positionOf(boundaries, "JP-27100");
+    expect(osaka?.[0]).toBeCloseTo(135.5, 1);
+    expect(osaka?.[1]).toBeCloseTo(34.68, 1);
+    for (const { id } of HOME_PLACES) expect(positionOf(boundaries, id), id).not.toBeNull();
     expect(positionOf(boundaries, "WORLD")).toBeNull();
   });
 
@@ -110,11 +116,11 @@ describe("印の位置", () => {
     expect(markers.find((m) => m.id === "jp-28214-1995-earthquake-damage")?.current).toBe(true);
     // 周りの市のその年の出来事は、点だけ（名札なし。P12）
     expect(markers.find((m) => m.id === "jp-28204-1995-earthquake-damage")?.current).toBe(false);
-    // 一番古い地域のカードは、尼崎市が生まれた1916年
-    expect(eventMarkers(WORLD.eventCards, boundaries, 1915, "JP-28214")).toStrictEqual([]);
+    // 一番古い地域のカードは、大阪市が生まれた1889年（境界は区ごとなので、印は区の範囲の中心に出す。P13）
+    expect(eventMarkers(WORLD.eventCards, boundaries, 1888, "JP-28214")).toStrictEqual([]);
     expect(
       eventMarkers(WORLD.eventCards, boundaries, 1916, "JP-28214").map(({ id }) => id),
-    ).toStrictEqual(["jp-28202-1916-amagasaki-city-founded"]);
+    ).toStrictEqual(["jp-28202-1916-amagasaki-city-founded", "jp-27100-1889-osaka-city-founded"]);
   });
 
   it("主人公の住まいは、家を買うまでは舞台の市、買った後は買った家の市区町村", () => {

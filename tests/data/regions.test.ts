@@ -1,5 +1,5 @@
 /**
- * 舞台の追加（P12）：阪神間の6市のどれを選んでも、その市のデータで最後まで計算でき、
+ * 舞台の追加（P12・P13）：阪神間・北摂・大阪市の19市町のどれを選んでも、その市町のデータで最後まで計算でき、
  * ほかの市の値・出来事が混ざらないことを、実データで確かめる。
  */
 import {
@@ -11,12 +11,26 @@ import {
   type YearRecord,
 } from "@toki/engine";
 import { describe, expect, it } from "vitest";
+import { HOME_PLACES } from "../../apps/web/src/game/homePlaces";
 import { loadAllWorldData, loadRegionIndicators, REGION_DIRS } from "../support/load-data";
 
 const data = loadAllWorldData();
 const CITIES = Object.keys(REGION_DIRS)
   .map((place) => place.toUpperCase())
-  .filter((place) => place !== "JP-28");
+  .filter((place) => /^JP-\d{5}$/.test(place));
+
+/** 選挙の始まる年が1947年ではない（そのあとで生まれた）市町。 */
+const ELECTIONS_FROM: Readonly<Record<string, number>> = {
+  "JP-28214": 1954,
+  "JP-28217": 1954,
+  "JP-28219": 1958,
+  "JP-28301": 1955,
+  "JP-27211": 1948,
+  "JP-27220": 1956,
+  "JP-27224": 1966,
+  "JP-27321": 1977,
+  "JP-27322": 1956,
+};
 
 function play(homePlace: string, birthYear = 1980, seed = 1): YearRecord[] {
   return runSimulation(
@@ -36,16 +50,10 @@ function play(homePlace: string, birthYear = 1980, seed = 1): YearRecord[] {
   );
 }
 
-describe("阪神間の6市（P12）", () => {
-  it("6市がそろっている", () => {
-    expect(CITIES.toSorted()).toStrictEqual([
-      "JP-28202",
-      "JP-28204",
-      "JP-28206",
-      "JP-28207",
-      "JP-28214",
-      "JP-28217",
-    ]);
+describe("舞台に選べる19市町（P12・P13）", () => {
+  it("画面の一覧と同じ市町がそろっている", () => {
+    expect(CITIES).toHaveLength(19);
+    expect(CITIES.toSorted()).toStrictEqual(HOME_PLACES.map(({ id }) => id).toSorted());
   });
 
   describe.each(CITIES)("%s", (place) => {
@@ -84,7 +92,7 @@ describe("阪神間の6市（P12）", () => {
       expect(at(2060)?.kind).toBe("extrapolation");
     });
 
-    it("出来事は、世界・国・兵庫県とその市のものだけで、市が生まれたカードと震災のカードがある", () => {
+    it("出来事は、世界・国・その府県と市町のものだけで、市町が生まれたカード（P12の市は震災のカードも）がある", () => {
       const cards = new Map(data.eventCards.map((card) => [card.id, card]));
       const shown = play(place, 1920)
         .flatMap(({ log }) => log.events)
@@ -92,12 +100,17 @@ describe("阪神間の6市（P12）", () => {
       for (const card of shown.filter(({ place: where }) => where.includes("-"))) {
         expect(appliesToRegion(card.place, place), card.id).toBe(true);
       }
+      const damage = `${place.toLowerCase()}.earthquake_houses_destroyed`;
       expect(shown.some(({ id }) => id === `${place.toLowerCase()}-1995-earthquake-damage`)).toBe(
-        true,
+        own.some(({ id }) => id === damage),
       );
+      const regional = place.startsWith("JP-28")
+        ? "jp-28-1995-hanshin-awaji-earthquake"
+        : "jp-27-1970-osaka-expo";
+      expect(shown.some(({ id }) => id === regional)).toBe(true);
       // 市が生まれた年は、エンジンの設定と事実カードで同じ（尼崎市の1916年は計算の始まりより前なので、カードで見る）
       const founded = data.eventCards.find(
-        (card) => card.place === place && card.id.endsWith("-city-founded"),
+        (card) => card.place === place && /-(city|town)-founded$/.test(card.id),
       );
       expect(Number(founded?.date.slice(0, 4))).toBe(LIFE_PARAMS.events.cityFoundedIn[place]);
     });
@@ -109,12 +122,12 @@ describe("阪神間の6市（P12）", () => {
 
   it("市議会議員・市長の選挙は、市が生まれた年と1947年の遅いほうから", () => {
     expect(CITIES.map((place) => [place, cityElectionsFrom(place)])).toStrictEqual(
-      CITIES.map((place) => [place, ["JP-28214", "JP-28217"].includes(place) ? 1954 : 1947]),
+      CITIES.map((place) => [place, ELECTIONS_FROM[place] ?? 1947]),
     );
     expect(cityElectionsFrom("JP-13101")).toBe(Number.POSITIVE_INFINITY);
     const law = data.eventCards.find(({ id }) => id === "jp-1947-local-autonomy-law");
     expect(Number(law?.date.slice(0, 4))).toBe(LIFE_PARAMS.events.localAutonomyFrom);
-    for (const place of ["JP-28202", "JP-28217"]) {
+    for (const place of ["JP-28202", "JP-28217", "JP-27321"]) {
       for (let seed = 1; seed <= 20; seed += 1) {
         for (const { year, log } of play(place, 1920, seed)) {
           if (log.events.some(({ id }) => id === LIFE_EVENT_IDS.councilElection)) {

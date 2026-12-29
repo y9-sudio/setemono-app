@@ -1,16 +1,19 @@
-import { eventOptionLabel, LIFE_EVENT_LABELS_JA, type FiredEvent } from "@toki/engine";
+import { eventOptionLabel, LIFE_EVENT_LABELS_JA, officeText, type FiredEvent } from "@toki/engine";
 import type { EventCard } from "@toki/schema";
 import { GameRuleBadge, KindBadge } from "../dashboard/badges";
 
 /** その年の割り込みイベント（歴史的出来事と人生の節目）。選択肢のある節目はその場で選べる。 */
 export function EventPanel({
   events,
+  homePlace,
   year,
   cards,
   locked = false,
   onRespond,
 }: {
   readonly events: readonly FiredEvent[];
+  /** 舞台の市町（町なら、市長を町長と書く） */
+  readonly homePlace: string;
   readonly year: number;
   /** 始まりの年より前の年（見るだけで、選べない） */
   readonly locked?: boolean;
@@ -43,7 +46,7 @@ export function EventPanel({
           const options = Object.keys(label?.options ?? {});
           return (
             <li key={event.id}>
-              <strong>{label?.title ?? event.id}</strong> <GameRuleBadge />
+              <strong>{officeText(label?.title ?? event.id, homePlace)}</strong> <GameRuleBadge />
               {options.length > 0 && (
                 <div className="options">
                   {options.map((id) => (
@@ -56,7 +59,7 @@ export function EventPanel({
                         onRespond(event.id, id);
                       }}
                     >
-                      {eventOptionLabel(event.id, id, year)}
+                      {officeText(eventOptionLabel(event.id, id, year), homePlace)}
                     </button>
                   ))}
                   {event.response === null && !locked && (

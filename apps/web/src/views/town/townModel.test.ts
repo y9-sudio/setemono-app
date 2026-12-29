@@ -1,4 +1,10 @@
-import { LAND_PRICE_TABLE_ID, placeSeriesAt, runSimulation, type YearRecord } from "@toki/engine";
+import {
+  isTownOrVillage,
+  LAND_PRICE_TABLE_ID,
+  placeSeriesAt,
+  runSimulation,
+  type YearRecord,
+} from "@toki/engine";
 import type { InitialConditions } from "@toki/schema";
 import { describe, expect, it } from "vitest";
 import { loadWorldData } from "../../data/worldData";
@@ -251,7 +257,9 @@ describe("舞台の市ごとの模型の街（P12）", () => {
       const account = homePlace === "JP-28214" ? "一般会計の歳出" : "普通会計の歳出";
       expect(row(build(2025), "hall")?.value).toContain(account);
       expect(row(build(1960), "hall")?.note).toBe(
-        `市の財政のデータは${homePlace === "JP-28214" ? "1979" : "2002"}年度から`,
+        isTownOrVillage(homePlace)
+          ? "町の財政のデータは2003年度から"
+          : `市の財政のデータは${homePlace === "JP-28214" ? "1979" : "2002"}年度から`,
       );
     },
   );

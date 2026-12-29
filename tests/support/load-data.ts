@@ -43,6 +43,18 @@ function jsonFiles(dir: string): string[] {
  * scripts/toki_data/common.py の REGION_DIRS と同じにする。
  */
 export const REGION_DIRS: Readonly<Record<string, string>> = {
+  "jp-27": "jp-osaka",
+  "jp-27100": "jp-osaka-osaka",
+  "jp-27203": "jp-hokusetsu-toyonaka",
+  "jp-27204": "jp-hokusetsu-ikeda",
+  "jp-27205": "jp-hokusetsu-suita",
+  "jp-27207": "jp-hokusetsu-takatsuki",
+  "jp-27211": "jp-hokusetsu-ibaraki",
+  "jp-27220": "jp-hokusetsu-minoh",
+  "jp-27224": "jp-hokusetsu-settsu",
+  "jp-27301": "jp-hokusetsu-shimamoto",
+  "jp-27321": "jp-hokusetsu-toyono",
+  "jp-27322": "jp-hokusetsu-nose",
   "jp-28": "jp-hanshin",
   "jp-28202": "jp-hanshin-amagasaki",
   "jp-28204": "jp-hanshin-nishinomiya",
@@ -50,6 +62,8 @@ export const REGION_DIRS: Readonly<Record<string, string>> = {
   "jp-28207": "jp-hanshin-itami",
   "jp-28214": "jp-hanshin",
   "jp-28217": "jp-hanshin-kawanishi",
+  "jp-28219": "jp-hanshin-sanda",
+  "jp-28301": "jp-hanshin-inagawa",
 };
 
 type DataKind =
@@ -219,14 +233,19 @@ export function loadMortality(): MortalityTable[] {
 
 /** 主人公が街を動かせる範囲の上限（data/regions/<地域>/influence_limits.json、D8）。 */
 export function loadInfluenceLimits(): InfluenceLimits[] {
-  const dirs = [...new Set(Object.values(REGION_DIRS))].sort();
-  return dirs.map((dir) =>
-    InfluenceLimitsSchema.parse(
-      JSON.parse(
-        readFileSync(path.join(DATA, "regions", dir, "influence_limits.json"), "utf-8"),
-      ) as unknown,
-    ),
+  // 都道府県だけのフォルダ（大阪府の jp-osaka）には、上限がない
+  const dirs = Object.entries(REGION_DIRS).flatMap(([place, dir]) =>
+    /^jp-\d{5}$/.test(place) ? [dir] : [],
   );
+  return dirs
+    .sort()
+    .map((dir) =>
+      InfluenceLimitsSchema.parse(
+        JSON.parse(
+          readFileSync(path.join(DATA, "regions", dir, "influence_limits.json"), "utf-8"),
+        ) as unknown,
+      ),
+    );
 }
 
 /** ゲームと同じ data/ 一式（画面の loadWorldData と同じ中身）。 */

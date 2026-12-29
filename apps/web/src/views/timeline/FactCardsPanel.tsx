@@ -45,7 +45,7 @@ export function FactCardsPanel({
             setNeighbours(e.target.checked);
           }}
         />
-        周りの市の出来事も見る
+        周りの市町の出来事も見る
       </label>
       {shown.length === 0 && (
         <p className="small muted">この年までの出来事のカードはありません。</p>

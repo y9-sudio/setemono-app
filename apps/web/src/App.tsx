@@ -35,7 +35,7 @@ import {
   setJobApplication,
   setTownAction,
 } from "./game/choices";
-import { DEFAULT_HOME_PLACE, HOME_PLACES, homePlaceName } from "./game/homePlaces";
+import { DEFAULT_HOME_PLACE, HOME_PLACE_GROUPS, homePlaceName } from "./game/homePlaces";
 import { firstShownYear, startOptions, withBirthYear } from "./game/start";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
 import { EraNotice, LockedNotice } from "./views/dashboard/EraNotice";
@@ -273,8 +273,8 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第3段階：舞台を阪神間の6市から選べる）。{describeSession(initial)}。エンジン版{" "}
-        {ENGINE_VERSION}
+        開発中（第3段階：舞台を阪神間・北摂・大阪市の19市町から選べる）。{describeSession(initial)}
+        。エンジン版 {ENGINE_VERSION}
       </p>
       <div className="controls">
         <label>
@@ -285,10 +285,14 @@ export function App() {
               restart({ ...initial, homePlace: e.target.value }, seed);
             }}
           >
-            {HOME_PLACES.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
+            {HOME_PLACE_GROUPS.map(({ label, places }) => (
+              <optgroup key={label} label={label}>
+                {places.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </label>
@@ -388,7 +392,7 @@ export function App() {
     life: (
       <>
         {lockedNotice}
-        <StatusPanel protagonist={protagonist} year={record.year} />
+        <StatusPanel protagonist={protagonist} year={record.year} homePlace={initial.homePlace} />
         <EraNotice protagonist={protagonist} year={record.year} />
         {(protagonist.deathYear !== null || record.year === initial.endYear) && (
           <LifeSummaryPanel
@@ -401,6 +405,7 @@ export function App() {
         )}
         <EventPanel
           events={record.log.events}
+          homePlace={initial.homePlace}
           year={record.year}
           cards={CARDS}
           locked={locked}
@@ -496,7 +501,13 @@ export function App() {
       />
     ),
     timeline: (
-      <YearLogList records={records} cards={CARDS} selectedYear={record.year} onSelect={setYear} />
+      <YearLogList
+        records={records}
+        cards={CARDS}
+        homePlace={initial.homePlace}
+        selectedYear={record.year}
+        onSelect={setYear}
+      />
     ),
     cards: (
       <FactCardsPanel

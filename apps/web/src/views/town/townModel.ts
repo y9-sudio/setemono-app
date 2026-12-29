@@ -1,4 +1,7 @@
 import {
+  isInHomeTown,
+  isTownOrVillage,
+  officeText,
   influencedIndicator,
   shiftByPercent,
   type IndicatorValue,
@@ -31,18 +34,31 @@ export const TOWN_SCALE: TownScale = {
   damagedHousesPerMark: 200,
 };
 /**
- * 人口の多い市は、模型1つが表す数を3倍にする（同じ縮尺だと、模型が区画に入りきらないため。P12）。
+ * 人口の多い市は、模型1つが表す数を3倍（大阪市は30倍）にする（同じ縮尺だと、模型が区画に入りきらないため。P12・P13）。
+ * 町は人口が少なく、模型がほとんど建たないので、5分の1にする。
  * 数は「模型の読み方」に出るので、市どうしで模型の数をそのまま比べないようにする。
  */
-const LARGE_CITIES: ReadonlySet<string> = new Set(["JP-28202", "JP-28204"]);
+const LARGE_CITIES: ReadonlySet<string> = new Set([
+  "JP-28202",
+  "JP-28204",
+  "JP-27203",
+  "JP-27205",
+  "JP-27207",
+  "JP-27211",
+]);
+function scaleFactor(place: string): number {
+  if (place === "JP-27100") return 30;
+  if (LARGE_CITIES.has(place)) return 3;
+  return isTownOrVillage(place) ? 0.2 : 1;
+}
 export function townScale(place: string): TownScale {
-  if (!LARGE_CITIES.has(place)) return TOWN_SCALE;
+  const factor = scaleFactor(place);
   return {
-    householdsPerHome: TOWN_SCALE.householdsPerHome * 3,
-    peoplePerFigure: TOWN_SCALE.peoplePerFigure * 3,
-    salesPerShop: TOWN_SCALE.salesPerShop * 3,
-    spendingPerHallFloor: TOWN_SCALE.spendingPerHallFloor * 3,
-    damagedHousesPerMark: TOWN_SCALE.damagedHousesPerMark * 3,
+    householdsPerHome: TOWN_SCALE.householdsPerHome * factor,
+    peoplePerFigure: TOWN_SCALE.peoplePerFigure * factor,
+    salesPerShop: TOWN_SCALE.salesPerShop * factor,
+    spendingPerHallFloor: TOWN_SCALE.spendingPerHallFloor * factor,
+    damagedHousesPerMark: TOWN_SCALE.damagedHousesPerMark * factor,
   };
 }
 /** これより古い値のままの模型は灰色にする（国勢調査の間隔の5年までは「今の値」とみなす） */
@@ -447,7 +463,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
           ? "最後のデータのまま（灰色）。今の販売額ではない"
           : null,
   });
-  // 宝塚市は市の統計書の一般会計、ほかの市は総務省の普通会計（範囲が少し違う。P12）
+  // 宝塚市は市の統計書の一般会計、ほかの市町は総務省の普通会計（範囲が少し違う。P12）
   const account =
     firstYear("general_account_expenditure") === null
       ? { name: "ordinary_account_expenditure", label: "普通会計" }
@@ -457,7 +473,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     spending === null ? 0 : Math.max(1, Math.round(spending.value / scale.spendingPerHallFloor));
   rows.push({
     id: "hall",
-    label: "市役所",
+    label: officeText("市役所", homePlace),
     models:
       hallFloors === 0
         ? "空き地"
@@ -465,7 +481,10 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     value: spending === null ? null : `${account.label}の歳出 ${oku(spending.value)}`,
     basis: spending,
     influence: null,
-    note: spending === null ? dataFrom("市の財政", account.name, "年度") : null,
+    note:
+      spending === null
+        ? dataFrom(isTownOrVillage(homePlace) ? "町の財政" : "市の財政", account.name, "年度")
+        : null,
   });
   const originalLand = input.originalLandPrice ?? landPrice;
   const landBasis: Basis | null =
@@ -484,7 +503,10 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     value: landPrice === null ? null : `住宅地の平均 ${number(landPrice.value)}円/m²`,
     basis: landBasis,
     influence: influenceText(landBasis, (value) => `${number(value)}円/m²`),
-    note: landPrice === null ? "地価のデータは1983年から（それより前は灰色）" : null,
+    note:
+      landPrice === null
+        ? "この年の地価のデータがない（多くの市町は1983年から。それより前は灰色）"
+        : null,
   });
 
   const place = protagonist.home?.purchase.place ?? homePlace;
@@ -505,7 +527,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     protagonistHome:
       protagonist.stage === "unborn" || protagonist.stage === "deceased"
         ? "none"
-        : place === homePlace
+        : isInHomeTown(place, homePlace)
           ? "here"
           : "elsewhere",
     protagonistOwns: protagonist.home !== null,
