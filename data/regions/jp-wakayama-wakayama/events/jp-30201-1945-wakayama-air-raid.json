@@ -1,0 +1,18 @@
+{
+  "id": "jp-30201-1945-wakayama-air-raid",
+  "date": "1945-07-09",
+  "layer": "local",
+  "place": "JP-30201",
+  "kind": "fact",
+  "title": "和歌山大空襲",
+  "summary": "1945年7月9日の夜から10日の未明にかけて、アメリカ軍のB29が和歌山市を爆撃した。1,101人が亡くなり、27,402戸が全焼した。和歌山城の天守閣も焼けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-29",
+      "locator": "和歌山市における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_14.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-26-1987-gakken-city-law",
+  "date": "1987-06",
+  "layer": "region",
+  "place": "JP-26",
+  "kind": "fact",
+  "title": "関西文化学術研究都市をつくる法律ができる",
+  "summary": "1987年6月、京都府の南部などで進める「関西文化学術研究都市」の建設のための法律が公布・施行された。前の年の1986年4月には、同志社大学が田辺町（今の京田辺市）に校地を開いていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "都市建設のあゆみ（https://www.pref.kyoto.jp/bunkaga/4.html）"
+    }
+  ],
+  "status": "ok"
+}

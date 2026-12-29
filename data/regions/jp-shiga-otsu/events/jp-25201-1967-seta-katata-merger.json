@@ -1,0 +1,18 @@
+{
+  "id": "jp-25201-1967-seta-katata-merger",
+  "date": "1967-04-01",
+  "layer": "local",
+  "place": "JP-25201",
+  "kind": "fact",
+  "title": "大津市が瀬田町・堅田町と合併する",
+  "summary": "1967年4月1日、大津市は瀬田町・堅田町と合併した。市の面積は303.68平方キロメートルになった。2006年3月20日には志賀町とも合併した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-otsu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市域の変遷（https://www.city.otsu.lg.jp/soshiki/005/1202/g/otsucity/1390612173798.html）"
+    }
+  ],
+  "status": "ok"
+}

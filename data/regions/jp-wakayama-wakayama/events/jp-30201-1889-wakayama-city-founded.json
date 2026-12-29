@@ -1,0 +1,18 @@
+{
+  "id": "jp-30201-1889-wakayama-city-founded",
+  "date": "1889-04-01",
+  "layer": "local",
+  "place": "JP-30201",
+  "kind": "fact",
+  "title": "和歌山市が生まれる",
+  "summary": "1889年4月1日、市制がしかれて和歌山市ができた。人口は51,603人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-wakayama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "和歌山市について（https://www.city.wakayama.wakayama.jp/shisei/wakayama/index.html）"
+    }
+  ],
+  "status": "ok"
+}

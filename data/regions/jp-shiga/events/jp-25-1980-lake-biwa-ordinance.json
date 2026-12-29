@@ -1,0 +1,18 @@
+{
+  "id": "jp-25-1980-lake-biwa-ordinance",
+  "date": "1980-07-01",
+  "layer": "region",
+  "place": "JP-25",
+  "kind": "fact",
+  "title": "琵琶湖を守る条例が始まる",
+  "summary": "1977年5月、琵琶湖で淡水赤潮が大きく発生し、水道水のにおいや魚の被害が出た。原因の一つが合成洗剤にふくまれる「りん」だとわかり、県民は粉石けんを使う運動を始めた。1980年7月1日、滋賀県は湖に流れこむ窒素やりんをおさえる条例を施行した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shiga-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "「びわ湖の日」とは？（https://www.pref.shiga.lg.jp/biwakatsu/quiz/index.html）"
+    }
+  ],
+  "status": "ok"
+}

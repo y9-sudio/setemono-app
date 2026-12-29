@@ -1,0 +1,18 @@
+{
+  "id": "jp-26209-1972-nagaokakyo-city-founded",
+  "date": "1972-10-01",
+  "layer": "local",
+  "place": "JP-26209",
+  "kind": "fact",
+  "title": "長岡京市が生まれる",
+  "summary": "1972年10月1日、長岡町が市になり、昔の都の名前をとって「長岡京市」と名づけられた。京都と大阪の間にあって工場や住宅がふえ、1970年に人口が5万人をこえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagaokakyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "長岡京市の概要（https://www.city.nagaokakyo.lg.jp/0000001986.html）"
+    }
+  ],
+  "status": "ok"
+}

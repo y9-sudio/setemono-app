@@ -1,0 +1,77 @@
+{
+  "id": "jp-26210.aging_rate",
+  "place": "JP-26210",
+  "title": "八幡市の高齢化率（65歳以上の人口の割合）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 5.04,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 5.79,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 7.21,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 9.54,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 12.99,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 16.71,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 21.46,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 28.28,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 31.53,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 32.47,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（京都府、da0626.xlsx）地域コード 26210"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-29",
+      "locator": "統計ダッシュボード API getData 指標コード 0201010010000010010・0201010010000010020・0201010010000010030（15歳未満・15〜64歳・65歳以上人口）地域コード 26210"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。2025年は、統計ダッシュボードの年齢3区分の人口から同じ方法で計算した。1975年以前の市区町村の値は、まだない。"
+}
