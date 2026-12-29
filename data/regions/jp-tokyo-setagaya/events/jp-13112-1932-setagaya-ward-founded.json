@@ -1,0 +1,18 @@
+{
+  "id": "jp-13112-1932-setagaya-ward-founded",
+  "date": "1932",
+  "layer": "local",
+  "place": "JP-13112",
+  "kind": "fact",
+  "title": "世田谷区が生まれる",
+  "summary": "1932年、世田谷町・駒沢町・玉川村・松沢村が合併して、世田谷区ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-setagaya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市街地形成の沿革（https://www.city.setagaya.lg.jp/documents/5619/251108-8-4_1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

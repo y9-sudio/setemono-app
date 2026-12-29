@@ -1,0 +1,18 @@
+{
+  "id": "jp-14100-1945-yokohama-air-raid",
+  "date": "1945-05",
+  "layer": "local",
+  "place": "JP-14100",
+  "kind": "fact",
+  "title": "横浜大空襲",
+  "summary": "1945年5月の横浜大空襲で、市街地の46パーセントが被害を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yokohama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "横浜市のあゆみ 略年表（https://www.city.yokohama.lg.jp/city-info/yokohamashi/gaiyo/ayumi/chronological-table.html）"
+    }
+  ],
+  "status": "ok"
+}

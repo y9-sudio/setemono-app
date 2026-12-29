@@ -1,0 +1,18 @@
+{
+  "id": "jp-12100-1921-chiba-city-founded",
+  "date": "1921-01",
+  "layer": "local",
+  "place": "JP-12100",
+  "kind": "fact",
+  "title": "千葉市が生まれる",
+  "summary": "1921年1月、市制がしかれて千葉市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-chiba-website",
+      "accessedOn": "2026-12-29",
+      "locator": "千葉市の年表（大正10年〜昭和63年）（https://www.city.chiba.jp/sogoseisaku/shichokoshitsu/kohokocho/t_s_history.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-13112-1936-setagaya-present-area",
+  "date": "1936",
+  "layer": "local",
+  "place": "JP-13112",
+  "kind": "fact",
+  "title": "世田谷区が今の広さになる",
+  "summary": "1936年、千歳村と砧村が世田谷区に入り、今の世田谷区の形になった。関東大震災のあと、東京の下町から郊外に移る人がふえ、鉄道にそって住宅地が広がっていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-setagaya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市街地形成の沿革（https://www.city.setagaya.lg.jp/documents/5619/251108-8-4_1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

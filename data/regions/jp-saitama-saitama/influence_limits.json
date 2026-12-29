@@ -1,0 +1,171 @@
+{
+  "id": "jp-11100.influence_limits",
+  "place": "JP-11100",
+  "title": "主人公がさいたま市を動かせる範囲の上限（埼玉県の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-11201",
+      "name": "川越市"
+    },
+    {
+      "place": "JP-11208",
+      "name": "所沢市"
+    },
+    {
+      "place": "JP-11212",
+      "name": "東松山市"
+    },
+    {
+      "place": "JP-11215",
+      "name": "狭山市"
+    },
+    {
+      "place": "JP-11216",
+      "name": "羽生市"
+    },
+    {
+      "place": "JP-11219",
+      "name": "上尾市"
+    },
+    {
+      "place": "JP-11221",
+      "name": "草加市"
+    },
+    {
+      "place": "JP-11222",
+      "name": "越谷市"
+    },
+    {
+      "place": "JP-11223",
+      "name": "蕨市"
+    },
+    {
+      "place": "JP-11224",
+      "name": "戸田市"
+    },
+    {
+      "place": "JP-11225",
+      "name": "入間市"
+    },
+    {
+      "place": "JP-11227",
+      "name": "朝霞市"
+    },
+    {
+      "place": "JP-11228",
+      "name": "志木市"
+    },
+    {
+      "place": "JP-11229",
+      "name": "和光市"
+    },
+    {
+      "place": "JP-11230",
+      "name": "新座市"
+    },
+    {
+      "place": "JP-11231",
+      "name": "桶川市"
+    },
+    {
+      "place": "JP-11233",
+      "name": "北本市"
+    },
+    {
+      "place": "JP-11234",
+      "name": "八潮市"
+    },
+    {
+      "place": "JP-11235",
+      "name": "富士見市"
+    },
+    {
+      "place": "JP-11238",
+      "name": "蓮田市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.68,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 29.3,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "戸田市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（埼玉県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 1.97,
+      "annualPeriod": [1974, 1985],
+      "cumulative": 64.2,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "蓮田市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（埼玉県の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 2.36,
+      "annualPeriod": [1985, 1995],
+      "cumulative": 128.3,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "桶川市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_11（埼玉県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.21,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 4.9,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "蕨市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（埼玉県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.25,
+      "annualPeriod": [2010, 2020],
+      "cumulative": 6.6,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "北本市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（埼玉県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

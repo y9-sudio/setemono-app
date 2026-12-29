@@ -1,0 +1,23 @@
+{
+  "id": "jp-14130-1972-pollution-ordinance",
+  "date": "1972-03",
+  "layer": "local",
+  "place": "JP-14130",
+  "kind": "fact",
+  "title": "川崎市公害防止条例ができる",
+  "summary": "1972年3月、川崎市は公害を防ぐための条例を定めた。川崎区の大師・田島地区は、公害病の対象地域になっていた。川崎公害訴訟は、最初の訴えから17年たって和解した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kawasaki-website",
+      "accessedOn": "2026-12-29",
+      "locator": "川崎市の歩み・川崎区のあゆみ（https://www.city.kawasaki.jp/170/cmsfiles/contents/0000179/179981/history/）"
+    },
+    {
+      "sourceId": "jp-kawasaki-website",
+      "accessedOn": "2026-12-29",
+      "locator": "川崎区のあゆみ（https://www.city.kawasaki.jp/kawasaki/page/0000025620.html）"
+    }
+  ],
+  "status": "ok"
+}

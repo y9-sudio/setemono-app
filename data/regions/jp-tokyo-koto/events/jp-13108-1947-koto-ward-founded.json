@@ -1,0 +1,18 @@
+{
+  "id": "jp-13108-1947-koto-ward-founded",
+  "date": "1947",
+  "layer": "local",
+  "place": "JP-13108",
+  "kind": "fact",
+  "title": "江東区が生まれる",
+  "summary": "1947年、深川区と城東区がひとつになって、江東区ができた。同じ年に、東京は今の23区の形になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "江東区のおいたち（https://www.city.koto.lg.jp/011501/kuse/profile/shokai/5362.html）"
+    }
+  ],
+  "status": "ok"
+}

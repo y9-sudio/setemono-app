@@ -1,0 +1,18 @@
+{
+  "id": "jp-11100-2001-saitama-city-founded",
+  "date": "2001-05-01",
+  "layer": "local",
+  "place": "JP-11100",
+  "kind": "fact",
+  "title": "さいたま市が生まれる",
+  "summary": "2001年5月1日、浦和市・大宮市・与野市の3つの市が合併して、さいたま市ができた。2005年4月1日には岩槻市も入った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-saitama-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市の歴史（https://www.city.saitama.lg.jp/006/012/001/007/p015749.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-13-1975-ward-mayor-elected",
+  "date": "1975",
+  "layer": "region",
+  "place": "JP-13",
+  "kind": "fact",
+  "title": "東京の区長をまた選挙で選ぶようになる",
+  "summary": "1975年、それぞれの区で続いた運動のあとで、東京の特別区の区長を、また住民の選挙で選ぶようになった。区の仕事も、市とほぼ同じ範囲に広がった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-tokyo-metro-website",
+      "accessedOn": "2026-12-29",
+      "locator": "都と特別区「特別区の沿革」（https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-14100-1889-yokohama-city-founded",
+  "date": "1889-04",
+  "layer": "local",
+  "place": "JP-14100",
+  "kind": "fact",
+  "title": "横浜市が生まれる",
+  "summary": "1889年4月、横浜に市制がしかれた。人口は116,193人、面積は5.40平方キロメートルだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yokohama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "横浜市のあゆみ 略年表（https://www.city.yokohama.lg.jp/city-info/yokohamashi/gaiyo/ayumi/chronological-table.html）"
+    }
+  ],
+  "status": "ok"
+}

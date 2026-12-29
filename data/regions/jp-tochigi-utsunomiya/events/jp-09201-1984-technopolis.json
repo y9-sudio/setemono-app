@@ -1,0 +1,18 @@
+{
+  "id": "jp-09201-1984-technopolis",
+  "date": "1984",
+  "layer": "local",
+  "place": "JP-09201",
+  "kind": "fact",
+  "title": "「宇都宮テクノポリス」に指定される",
+  "summary": "1984年、宇都宮は「宇都宮テクノポリス」の地域指定を受けた。1960年ごろから工業団地をつくってきたまちで、ものをつくる場所から、研究や開発もする場所になることをめざした。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-utsunomiya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "宇都宮の歩み（https://www.city.utsunomiya.lg.jp/shisei/gaiyo/aramashi/1007463.html）"
+    }
+  ],
+  "status": "ok"
+}

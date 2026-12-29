@@ -1,0 +1,23 @@
+{
+  "id": "jp-14150-2010-designated-city",
+  "date": "2010-04-01",
+  "layer": "local",
+  "place": "JP-14150",
+  "kind": "fact",
+  "title": "相模原市が政令指定都市になる",
+  "summary": "2010年4月1日、相模原市は政令指定都市になった。県がしていた仕事の一部を、市が受け持つようになった。2006年と2007年に津久井町・相模湖町・城山町・藤野町と合併し、人口が70万人をこえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-sagamihara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "さがみはらし プロフィール（https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012661.html）"
+    }
+  ],
+  "status": "ok"
+}

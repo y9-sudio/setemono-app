@@ -1,0 +1,23 @@
+{
+  "id": "jp-11100-2003-designated-city",
+  "date": "2003-04-01",
+  "layer": "local",
+  "place": "JP-11100",
+  "kind": "fact",
+  "title": "さいたま市が政令指定都市になる",
+  "summary": "2003年4月1日、さいたま市は政令指定都市になった。県がしていた仕事の一部を、市が受け持つようになった。全国で13番目だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-saitama-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市の歴史（https://www.city.saitama.lg.jp/006/012/001/007/p015749.html）"
+    }
+  ],
+  "status": "ok"
+}
