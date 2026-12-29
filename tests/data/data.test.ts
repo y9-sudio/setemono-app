@@ -121,7 +121,7 @@ const P12_REGION_INDICATORS = P12_CITIES.flatMap((city) =>
   ),
 );
 
-/** P13 で足した13市町（三田市・猪名川町・北摂の7市3町・大阪市）の指標。震災の住宅の被害は、使える表がまだない。 */
+/** P13 で足した13市町（三田市・猪名川町・北摂の7市3町・大阪市）の指標。大阪府の市町の震災の住宅の被害は、使える表がまだない。 */
 const P13_PLACES = [
   "jp-27100",
   "jp-27203",
@@ -143,9 +143,35 @@ const P13_REGION_INDICATORS = P13_PLACES.flatMap((place) =>
   ),
 );
 
+/** P14 で足した指標：2012年からの小売業の販売額（19市町）と、三田市・猪名川町の震災の住宅の被害。 */
+const P14_REGION_INDICATORS = [
+  ...["jp-28214", ...P12_CITIES, ...P13_PLACES].map((place) => `${place}.retail_sales_since_2012`),
+  ...["jp-28219", "jp-28301"].flatMap((place) =>
+    ["destroyed", "half_destroyed"].map((name) => `${place}.earthquake_houses_${name}`),
+  ),
+];
+
+/** P14 で足した出来事カード（鉄道と、三田市・猪名川町の震災の被害）：ID・場所・フォルダ。 */
+const P14_REGION_EVENT_CARDS = [
+  ["jp-28214-1981-fukuchiyama-line-double-track", "JP-28214", "jp-hanshin"],
+  ["jp-28204-1986-nishinomiya-najio-station", "JP-28204", "jp-hanshin-nishinomiya"],
+  ["jp-28207-1968-hankyu-itami-elevated", "JP-28207", "jp-hanshin-itami"],
+  ["jp-28207-1981-fukuchiyama-line-double-track", "JP-28207", "jp-hanshin-itami"],
+  ["jp-28219-1995-earthquake-damage", "JP-28219", "jp-hanshin-sanda"],
+  ["jp-28301-1978-nose-railway-nissei-line", "JP-28301", "jp-hanshin-inagawa"],
+  ["jp-28301-1995-earthquake-damage", "JP-28301", "jp-hanshin-inagawa"],
+  ["jp-27100-1933-midosuji-line", "JP-27100", "jp-osaka-osaka"],
+  ["jp-27100-1964-midosuji-line-shin-osaka", "JP-27100", "jp-osaka-osaka"],
+  ["jp-27203-1990-osaka-monorail", "JP-27203", "jp-hokusetsu-toyonaka"],
+  ["jp-27205-1970-midosuji-line-esaka", "JP-27205", "jp-hokusetsu-suita"],
+  ["jp-27211-2007-saito-monorail", "JP-27211", "jp-hokusetsu-ibaraki"],
+  ["jp-27224-1997-osaka-monorail-settsu", "JP-27224", "jp-hokusetsu-settsu"],
+  ["jp-27301-2008-jr-shimamoto-station", "JP-27301", "jp-hokusetsu-shimamoto"],
+] as const;
+
 /**
  * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
- * 鉄道のカードは確かめられる出典が見つかるまで作らない（data/TODO.md の todo-jp-28214-railway-cards）。
+ * 鉄道のカードは、確かめられる出典が見つかったものを P14 で足した（P14_REGION_EVENT_CARDS）。
  */
 const P3_REGION_EVENT_CARDS = [
   "jp-28214-1954-takarazuka-city-founded",
@@ -252,6 +278,7 @@ const APPROVED_INDICATORS = [
   ...P11_EARLY_INDICATORS,
   ...P12_REGION_INDICATORS,
   ...P13_REGION_INDICATORS,
+  ...P14_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -309,7 +336,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12・P13 で足した市町など）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12〜P14 で足した市町など）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
@@ -383,6 +410,21 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
       expect(card?.status).toBe("ok");
       expect(["region", "local"]).toContain(card?.layer);
       expect(["JP-28", "JP-28214"]).toContain(card?.place);
+      expect(card?.sources.length ?? 0).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(P14_REGION_EVENT_CARDS)(
+    "P14 のカード %s は %s のフォルダにあり、出典つきの史実である",
+    (id, place, dir) => {
+      const file = eventCardFiles().find((candidate) => path.basename(candidate, ".json") === id);
+      expect(path.relative(DATA, path.dirname(file ?? "")).split(path.sep)).toStrictEqual([
+        "regions",
+        dir,
+        "events",
+      ]);
+      const card = cards.find((candidate) => candidate.id === id);
+      expect(card).toMatchObject({ kind: "fact", status: "ok", layer: "local", place });
       expect(card?.sources.length ?? 0).toBeGreaterThan(0);
     },
   );

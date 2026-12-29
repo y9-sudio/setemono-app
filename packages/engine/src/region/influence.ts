@@ -198,6 +198,8 @@ export function influencedIndicator(
   }
   switch (name) {
     case "retail_sales":
+    case "retail_sales_since_2012":
+      // 2012年からは調査の方法が違うので別の指標（P14）。主人公の影響は同じ割合でかける
       return shiftByPercent(value, offsets.retail_sales);
     case "residential_land_price":
       return shiftByPercent(value, offsets.land_price);

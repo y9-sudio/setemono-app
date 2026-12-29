@@ -18,13 +18,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood` |
-| `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_loan_deduction` |
+| `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp.housing_loan_deduction` |
 | `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
 | `jp-mext-school-basic-survey` | 文部科学省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.high_school_enrollment_rate`、`jp.university_enrollment_rate`、`us-jp.university_enrollment` |
 | `jp-stat-census` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-27100.aging_rate`、`jp-27100.child_population_share`、`jp-27100.influence_limits`、`jp-27100.main_households_apartment_11f_plus`、`jp-27100.main_households_apartment_1_2f`、`jp-27100.main_households_apartment_3_5f`、`jp-27100.main_households_apartment_6_10f`、`jp-27100.main_households_detached`、`jp-27100.main_households_row`、`jp-27100.working_age_share`、`jp-27203.aging_rate`、`jp-27203.child_population_share`、`jp-27203.households`、`jp-27203.influence_limits`、`jp-27203.main_households_apartment_11f_plus`、`jp-27203.main_households_apartment_1_2f`、`jp-27203.main_households_apartment_3_5f`、`jp-27203.main_households_apartment_6_10f`、`jp-27203.main_households_detached`、`jp-27203.main_households_row`、`jp-27203.population`、`jp-27203.working_age_share`、`jp-27204.aging_rate`、`jp-27204.child_population_share`、`jp-27204.households`、`jp-27204.influence_limits`、`jp-27204.main_households_apartment_11f_plus`、`jp-27204.main_households_apartment_1_2f`、`jp-27204.main_households_apartment_3_5f`、`jp-27204.main_households_apartment_6_10f`、`jp-27204.main_households_detached`、`jp-27204.main_households_row`、`jp-27204.population`、`jp-27204.working_age_share`、`jp-27205.aging_rate`、`jp-27205.child_population_share`、`jp-27205.households`、`jp-27205.influence_limits`、`jp-27205.main_households_apartment_11f_plus`、`jp-27205.main_households_apartment_1_2f`、`jp-27205.main_households_apartment_3_5f`、`jp-27205.main_households_apartment_6_10f`、`jp-27205.main_households_detached`、`jp-27205.main_households_row`、`jp-27205.population`、`jp-27205.working_age_share`、`jp-27207.aging_rate`、`jp-27207.child_population_share`、`jp-27207.households`、`jp-27207.influence_limits`、`jp-27207.main_households_apartment_11f_plus`、`jp-27207.main_households_apartment_1_2f`、`jp-27207.main_households_apartment_3_5f`、`jp-27207.main_households_apartment_6_10f`、`jp-27207.main_households_detached`、`jp-27207.main_households_row`、`jp-27207.population`、`jp-27207.working_age_share`、`jp-27211.aging_rate`、`jp-27211.child_population_share`、`jp-27211.households`、`jp-27211.influence_limits`、`jp-27211.main_households_apartment_11f_plus`、`jp-27211.main_households_apartment_1_2f`、`jp-27211.main_households_apartment_3_5f`、`jp-27211.main_households_apartment_6_10f`、`jp-27211.main_households_detached`、`jp-27211.main_households_row`、`jp-27211.population`、`jp-27211.working_age_share`、`jp-27220.aging_rate`、`jp-27220.child_population_share`、`jp-27220.households`、`jp-27220.influence_limits`、`jp-27220.main_households_apartment_11f_plus`、`jp-27220.main_households_apartment_1_2f`、`jp-27220.main_households_apartment_3_5f`、`jp-27220.main_households_apartment_6_10f`、`jp-27220.main_households_detached`、`jp-27220.main_households_row`、`jp-27220.population`、`jp-27220.working_age_share`、`jp-27224.aging_rate`、`jp-27224.child_population_share`、`jp-27224.households`、`jp-27224.influence_limits`、`jp-27224.main_households_apartment_11f_plus`、`jp-27224.main_households_apartment_1_2f`、`jp-27224.main_households_apartment_3_5f`、`jp-27224.main_households_apartment_6_10f`、`jp-27224.main_households_detached`、`jp-27224.main_households_row`、`jp-27224.population`、`jp-27224.working_age_share`、`jp-27301.aging_rate`、`jp-27301.child_population_share`、`jp-27301.households`、`jp-27301.influence_limits`、`jp-27301.main_households_apartment_11f_plus`、`jp-27301.main_households_apartment_1_2f`、`jp-27301.main_households_apartment_3_5f`、`jp-27301.main_households_apartment_6_10f`、`jp-27301.main_households_detached`、`jp-27301.main_households_row`、`jp-27301.population`、`jp-27301.working_age_share`、`jp-27321.aging_rate`、`jp-27321.child_population_share`、`jp-27321.households`、`jp-27321.influence_limits`、`jp-27321.main_households_apartment_11f_plus`、`jp-27321.main_households_apartment_1_2f`、`jp-27321.main_households_apartment_3_5f`、`jp-27321.main_households_apartment_6_10f`、`jp-27321.main_households_detached`、`jp-27321.main_households_row`、`jp-27321.population`、`jp-27321.working_age_share`、`jp-27322.aging_rate`、`jp-27322.child_population_share`、`jp-27322.households`、`jp-27322.influence_limits`、`jp-27322.main_households_apartment_11f_plus`、`jp-27322.main_households_apartment_1_2f`、`jp-27322.main_households_apartment_3_5f`、`jp-27322.main_households_apartment_6_10f`、`jp-27322.main_households_detached`、`jp-27322.main_households_row`、`jp-27322.population`、`jp-27322.working_age_share`、`jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.influence_limits`、`jp-28202.main_households_apartment_11f_plus`、`jp-28202.main_households_apartment_1_2f`、`jp-28202.main_households_apartment_3_5f`、`jp-28202.main_households_apartment_6_10f`、`jp-28202.main_households_detached`、`jp-28202.main_households_row`、`jp-28202.population`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.influence_limits`、`jp-28204.main_households_apartment_11f_plus`、`jp-28204.main_households_apartment_1_2f`、`jp-28204.main_households_apartment_3_5f`、`jp-28204.main_households_apartment_6_10f`、`jp-28204.main_households_detached`、`jp-28204.main_households_row`、`jp-28204.population`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.influence_limits`、`jp-28206.main_households_apartment_11f_plus`、`jp-28206.main_households_apartment_1_2f`、`jp-28206.main_households_apartment_3_5f`、`jp-28206.main_households_apartment_6_10f`、`jp-28206.main_households_detached`、`jp-28206.main_households_row`、`jp-28206.population`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.influence_limits`、`jp-28207.main_households_apartment_11f_plus`、`jp-28207.main_households_apartment_1_2f`、`jp-28207.main_households_apartment_3_5f`、`jp-28207.main_households_apartment_6_10f`、`jp-28207.main_households_detached`、`jp-28207.main_households_row`、`jp-28207.population`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.influence_limits`、`jp-28217.main_households_apartment_11f_plus`、`jp-28217.main_households_apartment_1_2f`、`jp-28217.main_households_apartment_3_5f`、`jp-28217.main_households_apartment_6_10f`、`jp-28217.main_households_detached`、`jp-28217.main_households_row`、`jp-28217.population`、`jp-28217.working_age_share`、`jp-28219.aging_rate`、`jp-28219.child_population_share`、`jp-28219.influence_limits`、`jp-28219.main_households_apartment_11f_plus`、`jp-28219.main_households_apartment_1_2f`、`jp-28219.main_households_apartment_3_5f`、`jp-28219.main_households_apartment_6_10f`、`jp-28219.main_households_detached`、`jp-28219.main_households_row`、`jp-28219.population`、`jp-28219.working_age_share`、`jp-28301.aging_rate`、`jp-28301.child_population_share`、`jp-28301.influence_limits`、`jp-28301.main_households_apartment_11f_plus`、`jp-28301.main_households_apartment_1_2f`、`jp-28301.main_households_apartment_3_5f`、`jp-28301.main_households_apartment_6_10f`、`jp-28301.main_households_detached`、`jp-28301.main_households_row`、`jp-28301.population`、`jp-28301.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share` |
+| `jp-stat-dashboard` | 総務省統計局 | 公共データ利用規約（第1.0版）（PDL1.0）（統計ダッシュボード利用規約） | 確認済み | 可 | `jp-27100.aging_rate`、`jp-27100.child_population_share`、`jp-27100.retail_sales_since_2012`、`jp-27100.working_age_share`、`jp-27203.aging_rate`、`jp-27203.child_population_share`、`jp-27203.retail_sales_since_2012`、`jp-27203.working_age_share`、`jp-27204.aging_rate`、`jp-27204.child_population_share`、`jp-27204.households`、`jp-27204.retail_sales_since_2012`、`jp-27204.working_age_share`、`jp-27205.aging_rate`、`jp-27205.child_population_share`、`jp-27205.households`、`jp-27205.retail_sales_since_2012`、`jp-27205.working_age_share`、`jp-27207.aging_rate`、`jp-27207.child_population_share`、`jp-27207.households`、`jp-27207.retail_sales_since_2012`、`jp-27207.working_age_share`、`jp-27211.aging_rate`、`jp-27211.child_population_share`、`jp-27211.households`、`jp-27211.retail_sales_since_2012`、`jp-27211.working_age_share`、`jp-27220.aging_rate`、`jp-27220.child_population_share`、`jp-27220.households`、`jp-27220.retail_sales_since_2012`、`jp-27220.working_age_share`、`jp-27224.aging_rate`、`jp-27224.child_population_share`、`jp-27224.retail_sales_since_2012`、`jp-27224.working_age_share`、`jp-27301.aging_rate`、`jp-27301.child_population_share`、`jp-27301.households`、`jp-27301.retail_sales_since_2012`、`jp-27301.working_age_share`、`jp-27321.aging_rate`、`jp-27321.child_population_share`、`jp-27321.households`、`jp-27321.retail_sales_since_2012`、`jp-27321.working_age_share`、`jp-27322.aging_rate`、`jp-27322.child_population_share`、`jp-27322.households`、`jp-27322.retail_sales_since_2012`、`jp-27322.working_age_share`、`jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.retail_sales_since_2012`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.retail_sales_since_2012`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.retail_sales_since_2012`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.retail_sales_since_2012`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.retail_sales_since_2012`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.retail_sales_since_2012`、`jp-28217.working_age_share`、`jp-28219.aging_rate`、`jp-28219.child_population_share`、`jp-28219.retail_sales_since_2012`、`jp-28219.working_age_share`、`jp-28301.aging_rate`、`jp-28301.child_population_share`、`jp-28301.retail_sales_since_2012`、`jp-28301.working_age_share` |
 | `oecd-data-explorer` | OECD（経済協力開発機構） | 要確認（OECD Terms and Conditions。2024年7月以降の公開物は CC BY 4.0 と案内されている） | 要確認 | 不明（置かない） | `jp.female_lfpr`、`jp.industry_employment_share`、`jp.services_employment_share`、`us-jp.female_lfpr`、`us-jp.industry_employment_share`、`us-jp.services_employment_share`、`us.female_lfpr`、`us.industry_employment_share`、`us.services_employment_share` |
 | `us-nces-digest` | U.S. Department of Education, National Center for Education Statistics（米国教育統計センター） | 要確認（米国教育省 IES のサイトの「Permission to Replicate Information」） | 要確認 | 不明（置かない） | `us-jp.university_enrollment`、`us.college_enrollment_rate` |
 | `us-census-cps-households` | U.S. Census Bureau（米国国勢調査局） | 要確認（Census Bureau の引用の方針） | 要確認 | 不明（置かない） | `us-jp.one_person_household_share`、`us.one_person_household_share` |
@@ -75,31 +76,33 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-stat-municipal-changes` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-27321-1977-toyono-town-founded` |
 | `jp-hyogo-municipal-indicators` | 兵庫県 | CC BY 4.0（Creative Commons Attribution 4.0 International）（兵庫県オープンデータカタログ。掲載ページの表示は CC BY 2.1 JP） | 確認済み | 可 | `jp-28202.households`、`jp-28202.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`、`jp-28219.households`、`jp-28219.population`、`jp-28301.households`、`jp-28301.population` |
 | `jp-hyogo-population-estimates` | 兵庫県 | CC BY 2.1 JP（Creative Commons 表示 2.1 日本） | 確認済み | 可 | `jp-28202.households`、`jp-28202.population`、`jp-28204.households`、`jp-28204.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`、`jp-28219.households`、`jp-28219.population`、`jp-28301.households`、`jp-28301.population` |
+| `jp-hyogo-website` | 兵庫県 | 兵庫県ホームページ「リンク・著作権・免責事項」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp-28219-1995-earthquake-damage`、`jp-28219.earthquake_houses_destroyed`、`jp-28219.earthquake_houses_half_destroyed`、`jp-28301-1995-earthquake-damage`、`jp-28301.earthquake_houses_destroyed`、`jp-28301.earthquake_houses_half_destroyed` |
 | `jp-nishinomiya-statistical-book` | 兵庫県西宮市 | CC BY 2.1 JP（Creative Commons 表示 2.1 日本） | 確認済み | 可 | `jp-28204-1925-nishinomiya-city-founded`、`jp-28204.households`、`jp-28204.population` |
 | `jp-osaka-city-census-trend` | 大阪府大阪市 | 大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要） | 確認済み | 可 | `jp-27100-1965-population-peak`、`jp-27100.households`、`jp-27100.population` |
 | `jp-toyonaka-statistical-book` | 大阪府豊中市 | CC BY 4.0（Creative Commons 表示 4.0 国際） | 確認済み | 可 | `jp-27203-1936-toyonaka-city-founded`、`jp-27203.households`、`jp-27203.population` |
 | `jp-settsu-statistical-book` | 大阪府摂津市 | CC BY 4.0（Creative Commons 表示 4.0 国際） | 確認済み | 可 | `jp-27224.households`、`jp-27224.population` |
 | `jp-mic-local-autonomy-history` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-1947-local-autonomy-law` |
 | `jp-mic-municipal-finance` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-27100.ordinary_account_expenditure`、`jp-27100.ordinary_account_revenue`、`jp-27203.ordinary_account_expenditure`、`jp-27203.ordinary_account_revenue`、`jp-27204.ordinary_account_expenditure`、`jp-27204.ordinary_account_revenue`、`jp-27205.ordinary_account_expenditure`、`jp-27205.ordinary_account_revenue`、`jp-27207.ordinary_account_expenditure`、`jp-27207.ordinary_account_revenue`、`jp-27211.ordinary_account_expenditure`、`jp-27211.ordinary_account_revenue`、`jp-27220.ordinary_account_expenditure`、`jp-27220.ordinary_account_revenue`、`jp-27224.ordinary_account_expenditure`、`jp-27224.ordinary_account_revenue`、`jp-27301.ordinary_account_expenditure`、`jp-27301.ordinary_account_revenue`、`jp-27321.ordinary_account_expenditure`、`jp-27321.ordinary_account_revenue`、`jp-27322.ordinary_account_expenditure`、`jp-27322.ordinary_account_revenue`、`jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue`、`jp-28219.ordinary_account_expenditure`、`jp-28219.ordinary_account_revenue`、`jp-28301.ordinary_account_expenditure`、`jp-28301.ordinary_account_revenue` |
+| `jp-mic-local-finance-survey` | 総務省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-27100.ordinary_account_expenditure`、`jp-27100.ordinary_account_revenue`、`jp-27203.ordinary_account_expenditure`、`jp-27203.ordinary_account_revenue`、`jp-27204.ordinary_account_expenditure`、`jp-27204.ordinary_account_revenue`、`jp-27205.ordinary_account_expenditure`、`jp-27205.ordinary_account_revenue`、`jp-27207.ordinary_account_expenditure`、`jp-27207.ordinary_account_revenue`、`jp-27211.ordinary_account_expenditure`、`jp-27211.ordinary_account_revenue`、`jp-27220.ordinary_account_expenditure`、`jp-27220.ordinary_account_revenue`、`jp-27224.ordinary_account_expenditure`、`jp-27224.ordinary_account_revenue`、`jp-27301.ordinary_account_expenditure`、`jp-27301.ordinary_account_revenue`、`jp-27321.ordinary_account_expenditure`、`jp-27321.ordinary_account_revenue`、`jp-27322.ordinary_account_expenditure`、`jp-27322.ordinary_account_revenue`、`jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue`、`jp-28219.ordinary_account_expenditure`、`jp-28219.ordinary_account_revenue`、`jp-28301.ordinary_account_expenditure`、`jp-28301.ordinary_account_revenue` |
 | `jp-amagasaki-website` | 兵庫県尼崎市 | 尼崎市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28202-1916-amagasaki-city-founded` |
-| `jp-nishinomiya-website` | 兵庫県西宮市 | 西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city` |
+| `jp-nishinomiya-website` | 兵庫県西宮市 | 西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く） | 確認済み | 不可 | `jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city`、`jp-28204-1986-nishinomiya-najio-station`、`jp-28214-1981-fukuchiyama-line-double-track` |
 | `jp-ashiya-website` | 兵庫県芦屋市 | 芦屋市ホームページの利用条件（商用の複製と、許可のない改変は不可） | 確認済み | 不可 | `jp-28206-1940-ashiya-city-founded`、`jp-28206-1951-international-residential-city` |
-| `jp-itami-website` | 兵庫県伊丹市 | 伊丹市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets` |
+| `jp-itami-website` | 兵庫県伊丹市 | 伊丹市ホームページの掲載情報（ページに「All Rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets`、`jp-28207-1968-hankyu-itami-elevated`、`jp-28207-1981-fukuchiyama-line-double-track`、`jp-28214-1981-fukuchiyama-line-double-track` |
 | `jp-kawanishi-website` | 兵庫県川西市 | 川西市「サイトポリシー」（許可のない二次利用は不可） | 確認済み | 不可 | `jp-28217-1954-kawanishi-city-founded`、`jp-28217-1970-population-boom` |
-| `jp-osaka-city-website` | 大阪府大阪市 | 大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要） | 確認済み | 可 | `jp-27100-1889-osaka-city-founded`、`jp-27100-1925-great-osaka`、`jp-27100-1956-designated-city` |
-| `jp-suita-website` | 大阪府吹田市 | 吹田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded` |
+| `jp-osaka-city-website` | 大阪府大阪市 | 大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要） | 確認済み | 可 | `jp-27100-1889-osaka-city-founded`、`jp-27100-1925-great-osaka`、`jp-27100-1933-midosuji-line`、`jp-27100-1956-designated-city` |
+| `jp-suita-website` | 大阪府吹田市 | 吹田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka` |
 | `jp-ikeda-website` | 大阪府池田市 | 池田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27204-1939-ikeda-city-founded` |
 | `jp-takatsuki-website` | 大阪府高槻市 | 高槻市「著作権について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27207-1943-takatsuki-city-founded`、`jp-27207-1973-takatsuki-population-boom` |
 | `jp-ibaraki-website` | 大阪府茨木市 | 茨木市「著作権・リンク」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27211-1948-ibaraki-city-founded` |
-| `jp-minoh-website` | 大阪府箕面市 | 箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可） | 確認済み | 不可 | `jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension` |
-| `jp-settsu-website` | 大阪府摂津市 | 摂津市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27224-1966-settsu-city-founded` |
-| `jp-shimamoto-website` | 大阪府島本町 | 島本町「著作権」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27301-1940-shimamoto-town-founded` |
-| `jp-osaka-pref-website` | 大阪府 | 大阪府「このサイトのご利用について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27322-1956-nose-town-founded` |
+| `jp-minoh-website` | 大阪府箕面市 | 箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可） | 確認済み | 不可 | `jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension` |
+| `jp-settsu-website` | 大阪府摂津市 | 摂津市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu` |
+| `jp-shimamoto-website` | 大阪府島本町 | 島本町「著作権」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27301-1940-shimamoto-town-founded`、`jp-27301-2008-jr-shimamoto-station` |
+| `jp-osaka-pref-website` | 大阪府 | 大阪府「このサイトのご利用について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27203-1990-osaka-monorail`、`jp-27211-2007-saito-monorail`、`jp-27224-1997-osaka-monorail-settsu`、`jp-27322-1956-nose-town-founded` |
 | `jp-sakai-website` | 大阪府堺市 | 堺市「リンク・著作権等について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27100-1945-osaka-air-raid` |
 | `jp-expo70-park-website` | 大阪府・万博記念公園マネジメント・パートナーズ | 万博記念公園「サイトポリシー」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27-1970-osaka-expo` |
 | `jp-jma-earthquake-reports` | 気象庁 | 公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて） | 確認済み | 可 | `jp-27-2018-osaka-north-earthquake` |
 | `jp-sanda-website` | 兵庫県三田市 | 三田市「著作権について」（出所を明示すれば引用・転載・複製できる） | 確認済み | 不可 | `jp-28219-1958-sanda-city-founded`、`jp-28219-1987-fastest-growing-city` |
-| `jp-inagawa-website` | 兵庫県猪名川町 | 猪名川町「このサイトについて」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-28301-1955-inagawa-town-founded`、`jp-28301-1975-nissei-new-town` |
+| `jp-inagawa-website` | 兵庫県猪名川町 | 猪名川町「このサイトについて」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-28301-1955-inagawa-town-founded`、`jp-28301-1975-nissei-new-town`、`jp-28301-1978-nose-railway-nissei-line` |
 | `jp-erca-air-pollution-lawsuits` | 独立行政法人 環境再生保全機構 | 環境再生保全機構ホームページの掲載情報（ページに「All rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28202-2000-air-pollution-settlement` |
 
 ## 情報源の詳細
@@ -225,14 +228,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：国土交通省
 - 資料名：国土交通省ウェブサイトの資料（住宅ローン減税の制度概要・経緯等の審議会資料）
 - URL：https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf
-- 取得日：2026-12-08（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
 - 規約の確認：確認済み（2026-12-09）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：国土交通省ウェブサイトの資料を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp.housing_loan_deduction`
+- 使うデータ：`jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp.housing_loan_deduction`
 - 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
 
 ### `worldbank-wdi`
@@ -321,6 +324,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp-27100.aging_rate`、`jp-27100.child_population_share`、`jp-27100.influence_limits`、`jp-27100.main_households_apartment_11f_plus`、`jp-27100.main_households_apartment_1_2f`、`jp-27100.main_households_apartment_3_5f`、`jp-27100.main_households_apartment_6_10f`、`jp-27100.main_households_detached`、`jp-27100.main_households_row`、`jp-27100.working_age_share`、`jp-27203.aging_rate`、`jp-27203.child_population_share`、`jp-27203.households`、`jp-27203.influence_limits`、`jp-27203.main_households_apartment_11f_plus`、`jp-27203.main_households_apartment_1_2f`、`jp-27203.main_households_apartment_3_5f`、`jp-27203.main_households_apartment_6_10f`、`jp-27203.main_households_detached`、`jp-27203.main_households_row`、`jp-27203.population`、`jp-27203.working_age_share`、`jp-27204.aging_rate`、`jp-27204.child_population_share`、`jp-27204.households`、`jp-27204.influence_limits`、`jp-27204.main_households_apartment_11f_plus`、`jp-27204.main_households_apartment_1_2f`、`jp-27204.main_households_apartment_3_5f`、`jp-27204.main_households_apartment_6_10f`、`jp-27204.main_households_detached`、`jp-27204.main_households_row`、`jp-27204.population`、`jp-27204.working_age_share`、`jp-27205.aging_rate`、`jp-27205.child_population_share`、`jp-27205.households`、`jp-27205.influence_limits`、`jp-27205.main_households_apartment_11f_plus`、`jp-27205.main_households_apartment_1_2f`、`jp-27205.main_households_apartment_3_5f`、`jp-27205.main_households_apartment_6_10f`、`jp-27205.main_households_detached`、`jp-27205.main_households_row`、`jp-27205.population`、`jp-27205.working_age_share`、`jp-27207.aging_rate`、`jp-27207.child_population_share`、`jp-27207.households`、`jp-27207.influence_limits`、`jp-27207.main_households_apartment_11f_plus`、`jp-27207.main_households_apartment_1_2f`、`jp-27207.main_households_apartment_3_5f`、`jp-27207.main_households_apartment_6_10f`、`jp-27207.main_households_detached`、`jp-27207.main_households_row`、`jp-27207.population`、`jp-27207.working_age_share`、`jp-27211.aging_rate`、`jp-27211.child_population_share`、`jp-27211.households`、`jp-27211.influence_limits`、`jp-27211.main_households_apartment_11f_plus`、`jp-27211.main_households_apartment_1_2f`、`jp-27211.main_households_apartment_3_5f`、`jp-27211.main_households_apartment_6_10f`、`jp-27211.main_households_detached`、`jp-27211.main_households_row`、`jp-27211.population`、`jp-27211.working_age_share`、`jp-27220.aging_rate`、`jp-27220.child_population_share`、`jp-27220.households`、`jp-27220.influence_limits`、`jp-27220.main_households_apartment_11f_plus`、`jp-27220.main_households_apartment_1_2f`、`jp-27220.main_households_apartment_3_5f`、`jp-27220.main_households_apartment_6_10f`、`jp-27220.main_households_detached`、`jp-27220.main_households_row`、`jp-27220.population`、`jp-27220.working_age_share`、`jp-27224.aging_rate`、`jp-27224.child_population_share`、`jp-27224.households`、`jp-27224.influence_limits`、`jp-27224.main_households_apartment_11f_plus`、`jp-27224.main_households_apartment_1_2f`、`jp-27224.main_households_apartment_3_5f`、`jp-27224.main_households_apartment_6_10f`、`jp-27224.main_households_detached`、`jp-27224.main_households_row`、`jp-27224.population`、`jp-27224.working_age_share`、`jp-27301.aging_rate`、`jp-27301.child_population_share`、`jp-27301.households`、`jp-27301.influence_limits`、`jp-27301.main_households_apartment_11f_plus`、`jp-27301.main_households_apartment_1_2f`、`jp-27301.main_households_apartment_3_5f`、`jp-27301.main_households_apartment_6_10f`、`jp-27301.main_households_detached`、`jp-27301.main_households_row`、`jp-27301.population`、`jp-27301.working_age_share`、`jp-27321.aging_rate`、`jp-27321.child_population_share`、`jp-27321.households`、`jp-27321.influence_limits`、`jp-27321.main_households_apartment_11f_plus`、`jp-27321.main_households_apartment_1_2f`、`jp-27321.main_households_apartment_3_5f`、`jp-27321.main_households_apartment_6_10f`、`jp-27321.main_households_detached`、`jp-27321.main_households_row`、`jp-27321.population`、`jp-27321.working_age_share`、`jp-27322.aging_rate`、`jp-27322.child_population_share`、`jp-27322.households`、`jp-27322.influence_limits`、`jp-27322.main_households_apartment_11f_plus`、`jp-27322.main_households_apartment_1_2f`、`jp-27322.main_households_apartment_3_5f`、`jp-27322.main_households_apartment_6_10f`、`jp-27322.main_households_detached`、`jp-27322.main_households_row`、`jp-27322.population`、`jp-27322.working_age_share`、`jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.influence_limits`、`jp-28202.main_households_apartment_11f_plus`、`jp-28202.main_households_apartment_1_2f`、`jp-28202.main_households_apartment_3_5f`、`jp-28202.main_households_apartment_6_10f`、`jp-28202.main_households_detached`、`jp-28202.main_households_row`、`jp-28202.population`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.influence_limits`、`jp-28204.main_households_apartment_11f_plus`、`jp-28204.main_households_apartment_1_2f`、`jp-28204.main_households_apartment_3_5f`、`jp-28204.main_households_apartment_6_10f`、`jp-28204.main_households_detached`、`jp-28204.main_households_row`、`jp-28204.population`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.influence_limits`、`jp-28206.main_households_apartment_11f_plus`、`jp-28206.main_households_apartment_1_2f`、`jp-28206.main_households_apartment_3_5f`、`jp-28206.main_households_apartment_6_10f`、`jp-28206.main_households_detached`、`jp-28206.main_households_row`、`jp-28206.population`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.influence_limits`、`jp-28207.main_households_apartment_11f_plus`、`jp-28207.main_households_apartment_1_2f`、`jp-28207.main_households_apartment_3_5f`、`jp-28207.main_households_apartment_6_10f`、`jp-28207.main_households_detached`、`jp-28207.main_households_row`、`jp-28207.population`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.influence_limits`、`jp-28214.main_households_apartment_11f_plus`、`jp-28214.main_households_apartment_1_2f`、`jp-28214.main_households_apartment_3_5f`、`jp-28214.main_households_apartment_6_10f`、`jp-28214.main_households_detached`、`jp-28214.main_households_row`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.influence_limits`、`jp-28217.main_households_apartment_11f_plus`、`jp-28217.main_households_apartment_1_2f`、`jp-28217.main_households_apartment_3_5f`、`jp-28217.main_households_apartment_6_10f`、`jp-28217.main_households_detached`、`jp-28217.main_households_row`、`jp-28217.population`、`jp-28217.working_age_share`、`jp-28219.aging_rate`、`jp-28219.child_population_share`、`jp-28219.influence_limits`、`jp-28219.main_households_apartment_11f_plus`、`jp-28219.main_households_apartment_1_2f`、`jp-28219.main_households_apartment_3_5f`、`jp-28219.main_households_apartment_6_10f`、`jp-28219.main_households_detached`、`jp-28219.main_households_row`、`jp-28219.population`、`jp-28219.working_age_share`、`jp-28301.aging_rate`、`jp-28301.child_population_share`、`jp-28301.influence_limits`、`jp-28301.main_households_apartment_11f_plus`、`jp-28301.main_households_apartment_1_2f`、`jp-28301.main_households_apartment_3_5f`、`jp-28301.main_households_apartment_6_10f`、`jp-28301.main_households_detached`、`jp-28301.main_households_row`、`jp-28301.population`、`jp-28301.working_age_share`、`jp.education_by_age_1990`、`jp.one_person_household_share`、`us-jp.one_person_household_share`
 - 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は労働力調査などと同じ（2026-12-04 確認）。
 - 備考：市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。阪神間の市の1950〜1965年の人口（P12）は scripts/toki_data/fetch_jp_hanshin_cities.py（スキャンした画像の PDF を目で読んだ値）。大阪府の市町の人口・世帯数（P13）は scripts/toki_data/fetch_jp_osaka_cities.py（1995年の世帯数だけは統計局のホームページのファイル）。
+
+### `jp-stat-dashboard`
+
+- 機関名：総務省統計局
+- 資料名：統計ダッシュボード（API。国勢調査の世帯数・年齢3区分の人口、小売業年間商品販売額）
+- URL：https://dashboard.e-stat.go.jp/
+- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（統計ダッシュボード利用規約）（https://dashboard.e-stat.go.jp/static/terms）
+- 規約の確認：確認済み（2026-12-29）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：API（`scripts/toki_data/fetch_jp_stat_dashboard.py`）、APIキー：不要
+- 使うデータ：`jp-27100.aging_rate`、`jp-27100.child_population_share`、`jp-27100.retail_sales_since_2012`、`jp-27100.working_age_share`、`jp-27203.aging_rate`、`jp-27203.child_population_share`、`jp-27203.retail_sales_since_2012`、`jp-27203.working_age_share`、`jp-27204.aging_rate`、`jp-27204.child_population_share`、`jp-27204.households`、`jp-27204.retail_sales_since_2012`、`jp-27204.working_age_share`、`jp-27205.aging_rate`、`jp-27205.child_population_share`、`jp-27205.households`、`jp-27205.retail_sales_since_2012`、`jp-27205.working_age_share`、`jp-27207.aging_rate`、`jp-27207.child_population_share`、`jp-27207.households`、`jp-27207.retail_sales_since_2012`、`jp-27207.working_age_share`、`jp-27211.aging_rate`、`jp-27211.child_population_share`、`jp-27211.households`、`jp-27211.retail_sales_since_2012`、`jp-27211.working_age_share`、`jp-27220.aging_rate`、`jp-27220.child_population_share`、`jp-27220.households`、`jp-27220.retail_sales_since_2012`、`jp-27220.working_age_share`、`jp-27224.aging_rate`、`jp-27224.child_population_share`、`jp-27224.retail_sales_since_2012`、`jp-27224.working_age_share`、`jp-27301.aging_rate`、`jp-27301.child_population_share`、`jp-27301.households`、`jp-27301.retail_sales_since_2012`、`jp-27301.working_age_share`、`jp-27321.aging_rate`、`jp-27321.child_population_share`、`jp-27321.households`、`jp-27321.retail_sales_since_2012`、`jp-27321.working_age_share`、`jp-27322.aging_rate`、`jp-27322.child_population_share`、`jp-27322.households`、`jp-27322.retail_sales_since_2012`、`jp-27322.working_age_share`、`jp-28202.aging_rate`、`jp-28202.child_population_share`、`jp-28202.retail_sales_since_2012`、`jp-28202.working_age_share`、`jp-28204.aging_rate`、`jp-28204.child_population_share`、`jp-28204.retail_sales_since_2012`、`jp-28204.working_age_share`、`jp-28206.aging_rate`、`jp-28206.child_population_share`、`jp-28206.retail_sales_since_2012`、`jp-28206.working_age_share`、`jp-28207.aging_rate`、`jp-28207.child_population_share`、`jp-28207.retail_sales_since_2012`、`jp-28207.working_age_share`、`jp-28214.aging_rate`、`jp-28214.child_population_share`、`jp-28214.retail_sales_since_2012`、`jp-28214.working_age_share`、`jp-28217.aging_rate`、`jp-28217.child_population_share`、`jp-28217.retail_sales_since_2012`、`jp-28217.working_age_share`、`jp-28219.aging_rate`、`jp-28219.child_population_share`、`jp-28219.retail_sales_since_2012`、`jp-28219.working_age_share`、`jp-28301.aging_rate`、`jp-28301.child_population_share`、`jp-28301.retail_sales_since_2012`、`jp-28301.working_age_share`
+- 利用条件メモ：API を使うサービスは、決められたクレジットの文を出す。短い時間に大量に呼ばないこと（規約）。ゲームからは呼ばず、開発のときに1市町につき1回だけ取る。
 
 ### `oecd-data-explorer`
 
@@ -1062,6 +1080,21 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp-28202.households`、`jp-28202.population`、`jp-28204.households`、`jp-28204.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`、`jp-28219.households`、`jp-28219.population`、`jp-28301.households`、`jp-28301.population`
 - 利用条件メモ：掲載ページに CC BY 2.1 JP の表示がある。国勢調査のたびに、間の年の値が補正される（2025年の国勢調査の確定値で補正した版を使う）。
 
+### `jp-hyogo-website`
+
+- 機関名：兵庫県
+- 資料名：兵庫県ホームページ（阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定））
+- URL：https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html
+- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- ライセンス：兵庫県ホームページ「リンク・著作権・免責事項」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く）（https://web.pref.hyogo.lg.jp/about_link.html）
+- 規約の確認：確認済み（2026-12-29）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_municipal_housing.py`）、APIキー：不要
+- 使うデータ：`jp-28219-1995-earthquake-damage`、`jp-28219.earthquake_houses_destroyed`、`jp-28219.earthquake_houses_half_destroyed`、`jp-28301-1995-earthquake-damage`、`jp-28301.earthquake_houses_destroyed`、`jp-28301.earthquake_houses_half_destroyed`
+- 利用条件メモ：三田市・猪名川町の被害の数（事実）だけを使い、表や文章は写さない。生データはリポジトリに置かない。
+- 備考：事実カード（scripts/build_event_cards.py）でも使う。
+
 ### `jp-nishinomiya-statistical-book`
 
 - 機関名：兵庫県西宮市
@@ -1152,6 +1185,22 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp-27100.ordinary_account_expenditure`、`jp-27100.ordinary_account_revenue`、`jp-27203.ordinary_account_expenditure`、`jp-27203.ordinary_account_revenue`、`jp-27204.ordinary_account_expenditure`、`jp-27204.ordinary_account_revenue`、`jp-27205.ordinary_account_expenditure`、`jp-27205.ordinary_account_revenue`、`jp-27207.ordinary_account_expenditure`、`jp-27207.ordinary_account_revenue`、`jp-27211.ordinary_account_expenditure`、`jp-27211.ordinary_account_revenue`、`jp-27220.ordinary_account_expenditure`、`jp-27220.ordinary_account_revenue`、`jp-27224.ordinary_account_expenditure`、`jp-27224.ordinary_account_revenue`、`jp-27301.ordinary_account_expenditure`、`jp-27301.ordinary_account_revenue`、`jp-27321.ordinary_account_expenditure`、`jp-27321.ordinary_account_revenue`、`jp-27322.ordinary_account_expenditure`、`jp-27322.ordinary_account_revenue`、`jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue`、`jp-28219.ordinary_account_expenditure`、`jp-28219.ordinary_account_revenue`、`jp-28301.ordinary_account_expenditure`、`jp-28301.ordinary_account_revenue`
 - 利用条件メモ：総務省ホームページの利用条件はほかの総務省の資料と同じ。
 
+### `jp-mic-local-finance-survey`
+
+- 機関名：総務省
+- 資料名：地方財政状況調査 市町村分 調査表「決算収支の状況」（平成元年度〜平成14年度の決算）
+- URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755
+- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
+- 規約の確認：確認済み（2026-12-29）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「地方財政状況調査」（総務省）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_municipal_finance.py`）、APIキー：不要
+- 使うデータ：`jp-27100.ordinary_account_expenditure`、`jp-27100.ordinary_account_revenue`、`jp-27203.ordinary_account_expenditure`、`jp-27203.ordinary_account_revenue`、`jp-27204.ordinary_account_expenditure`、`jp-27204.ordinary_account_revenue`、`jp-27205.ordinary_account_expenditure`、`jp-27205.ordinary_account_revenue`、`jp-27207.ordinary_account_expenditure`、`jp-27207.ordinary_account_revenue`、`jp-27211.ordinary_account_expenditure`、`jp-27211.ordinary_account_revenue`、`jp-27220.ordinary_account_expenditure`、`jp-27220.ordinary_account_revenue`、`jp-27224.ordinary_account_expenditure`、`jp-27224.ordinary_account_revenue`、`jp-27301.ordinary_account_expenditure`、`jp-27301.ordinary_account_revenue`、`jp-27321.ordinary_account_expenditure`、`jp-27321.ordinary_account_revenue`、`jp-27322.ordinary_account_expenditure`、`jp-27322.ordinary_account_revenue`、`jp-28202.ordinary_account_expenditure`、`jp-28202.ordinary_account_revenue`、`jp-28204.ordinary_account_expenditure`、`jp-28204.ordinary_account_revenue`、`jp-28206.ordinary_account_expenditure`、`jp-28206.ordinary_account_revenue`、`jp-28207.ordinary_account_expenditure`、`jp-28207.ordinary_account_revenue`、`jp-28217.ordinary_account_expenditure`、`jp-28217.ordinary_account_revenue`、`jp-28219.ordinary_account_expenditure`、`jp-28219.ordinary_account_revenue`、`jp-28301.ordinary_account_expenditure`、`jp-28301.ordinary_account_revenue`
+- 利用条件メモ：ファイルは e-Stat から取得する。e-Stat の利用規約は国勢調査などと同じ。
+- 備考：1つの年度のファイルに、その年度と前の年度の2年分の行がある（平成元年度の表に昭和63年度の値）。
+
 ### `jp-amagasaki-website`
 
 - 機関名：兵庫県尼崎市
@@ -1169,15 +1218,15 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-nishinomiya-website`
 
 - 機関名：兵庫県西宮市
-- 資料名：西宮市ホームページ（文教住宅都市宣言、さくらFM 西宮徹底解剖）
+- 資料名：西宮市ホームページ（文教住宅都市宣言、さくらFM 西宮徹底解剖、西宮の昔の写真）
 - URL：https://www.nishi.or.jp/
-- 取得日：2026-12-28（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
 - ライセンス：西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く）（https://www.nishi.or.jp/aboutweb/sitepolicy.html）
 - 規約の確認：確認済み（2026-12-28）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city`
+- 使うデータ：`jp-28204-1925-nishinomiya-city-founded`、`jp-28204-1963-education-residential-city`、`jp-28204-1986-nishinomiya-najio-station`、`jp-28214-1981-fukuchiyama-line-double-track`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-ashiya-website`
@@ -1205,7 +1254,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets`
+- 使うデータ：`jp-28207-1940-itami-city-founded`、`jp-28207-1964-airport-jets`、`jp-28207-1968-hankyu-itami-elevated`、`jp-28207-1981-fukuchiyama-line-double-track`、`jp-28214-1981-fukuchiyama-line-double-track`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-kawanishi-website`
@@ -1234,7 +1283,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 加工したことの表示：「市会のあゆみ」（大阪市）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27100-1889-osaka-city-founded`、`jp-27100-1925-great-osaka`、`jp-27100-1956-designated-city`
+- 使うデータ：`jp-27100-1889-osaka-city-founded`、`jp-27100-1925-great-osaka`、`jp-27100-1933-midosuji-line`、`jp-27100-1956-designated-city`
 - 利用条件メモ：事実カードに使う。
 
 ### `jp-suita-website`
@@ -1248,7 +1297,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`
+- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-ikeda-website`
@@ -1304,7 +1353,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension`
+- 使うデータ：`jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-settsu-website`
@@ -1318,7 +1367,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27224-1966-settsu-city-founded`
+- 使うデータ：`jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-shimamoto-website`
@@ -1332,13 +1381,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27301-1940-shimamoto-town-founded`
+- 使うデータ：`jp-27301-1940-shimamoto-town-founded`、`jp-27301-2008-jr-shimamoto-station`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-osaka-pref-website`
 
 - 機関名：大阪府
-- 資料名：大阪府ホームページ（町村の将来のあり方に関する勉強会 能勢町、千里ニュータウンの再生について）
+- 資料名：大阪府ホームページ（町村の将来のあり方に関する勉強会 能勢町、千里ニュータウンの再生について、大阪モノレール）
 - URL：https://www.pref.osaka.lg.jp/jumachi/senri/index.html
 - 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
 - ライセンス：大阪府「このサイトのご利用について」（無断使用・無断転載は不可）（https://www.pref.osaka.lg.jp/o070050/koho/information/use.html）
@@ -1346,7 +1395,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27322-1956-nose-town-founded`
+- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27203-1990-osaka-monorail`、`jp-27211-2007-saito-monorail`、`jp-27224-1997-osaka-monorail-settsu`、`jp-27322-1956-nose-town-founded`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。府の推計人口の数値は使わない。
 
 ### `jp-sakai-website`
@@ -1417,7 +1466,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-28301-1955-inagawa-town-founded`、`jp-28301-1975-nissei-new-town`
+- 使うデータ：`jp-28301-1955-inagawa-town-founded`、`jp-28301-1975-nissei-new-town`、`jp-28301-1978-nose-railway-nissei-line`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-erca-air-pollution-lawsuits`
@@ -1461,6 +1510,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「学校基本調査 年次統計」（文部科学省）を加工して作成
 - 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「国勢調査」（総務省統計局）
   - 「国勢調査」（総務省統計局）を加工して作成
+- 出典：統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成。このサービスは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+  - 統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成
 - 出典：OECD Data Explorer（OECD）のデータを加工して作成
 - U.S. Department of Education, National Center for Education Statistics, Digest of Education Statistics, Table 302.10
 - Source: U.S. Census Bureau, Current Population Survey, March and Annual Social and Economic Supplements, Table HH-4
@@ -1546,6 +1597,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 兵庫県「市区町別主要統計指標（推移編）」を加工して作成
 - この作品は、以下の著作物を改変して利用しています。兵庫県推計人口、兵庫県（https://web.pref.hyogo.lg.jp/kk11/jinkou-tochitoukei/suikeijinnkou.html）（CC BY 2.1 JP）
   - 兵庫県「兵庫県推計人口」を加工して作成
+- 出典：兵庫県ホームページ「阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定）」（https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html）
 - 西宮市のデータ「西宮市統計書（令和7年版）」を利用しています（https://www.nishi.or.jp/shisei/tokei/tokeikankobutsu/tokeisho.html）（CC BY 2.1 JP）
   - 「西宮市統計書（令和7年版）」（西宮市）を加工して作成
 - 出典：大阪市ホームページ「大阪市の国勢調査結果及び人口調査結果の推移」
@@ -1558,6 +1610,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
   - 「地方自治制度の歴史」（総務省）をもとに作成
 - 出典：総務省「市町村別決算状況調」（https://www.soumu.go.jp/iken/kessan_jokyo_2.html）
   - 「市町村別決算状況調」（総務省）を加工して作成
+- 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「地方財政状況調査」（総務省）
+  - 「地方財政状況調査」（総務省）を加工して作成
 - 出典：尼崎市公式ホームページ（https://www.city.amagasaki.hyogo.jp/）
 - 出典：西宮市ホームページ（https://www.nishi.or.jp/）
 - 出典：芦屋市ホームページ（https://www.city.ashiya.lg.jp/）

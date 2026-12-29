@@ -1,0 +1,18 @@
+{
+  "id": "jp-28207-1981-fukuchiyama-line-double-track",
+  "date": "1981-04",
+  "layer": "local",
+  "place": "JP-28207",
+  "kind": "fact",
+  "title": "福知山線の塚口〜宝塚が複線・電化される",
+  "summary": "1981年4月、国鉄福知山線の塚口〜宝塚の複線化と電化の工事が終わり、伊丹市を通る国鉄も電車の走る複線になった。翌5月には国鉄伊丹駅の新しい駅舎もできた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "歴史（年表）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）"
+    }
+  ],
+  "status": "ok"
+}

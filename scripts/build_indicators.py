@@ -1,7 +1,7 @@
 """日本・アメリカ・地域の指標を取得・整形して data/ の indicators/ に書き出す。
 
 P1 の主要指標（日本12本・アメリカ8本）、P2 の波及ルールの検証とマクロモデルに使う指標、
-P3 の宝塚市と P12・P13 で足した市町の指標（data/regions/<地域>/indicators/）、P4 の人生モデルの生活費に使う指標、
+P3 の宝塚市と P12〜P14 で足した市町の指標（data/regions/<地域>/indicators/）、P4 の人生モデルの生活費に使う指標、
 P5 の住宅ローンの金利の土台、P11 の1960年より前（前史）の指標。
 
 使い方（リポジトリのルートで）:
@@ -40,6 +40,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_municipal_finance,
     fetch_jp_municipal_housing,
     fetch_jp_osaka_cities,
+    fetch_jp_stat_dashboard,
     fetch_jp_takarazuka,
     fetch_oecd,
     fetch_us_bls,
@@ -87,6 +88,8 @@ MODULES = {
     "jp_hanshin_cities": fetch_jp_hanshin_cities,
     "jp_osaka_cities": fetch_jp_osaka_cities,
     "jp_municipal_finance": fetch_jp_municipal_finance,
+    # P14：舞台の市町の、2012年からの小売業の販売額（統計ダッシュボード）
+    "jp_stat_dashboard": fetch_jp_stat_dashboard,
     # P11：1960年より前（前史）の指標
     "jp_early_years": fetch_jp_early_years,
 }

@@ -1,11 +1,14 @@
-"""市町村の普通会計の歳入・歳出（決算）を作る（P12・P13）。
+"""市町村の普通会計の歳入・歳出（決算）を作る（P12〜P14）。
 
 総務省「市町村別決算状況調」の「都市別 概況」（市）と「町村別 概況」（町）の2002〜2024年度（町は2003年度から）。
+それより前の1988〜2001年度（町は2002年度まで）は、同じ総務省の「地方財政状況調査」の調査表（e-Stat の CSV）の
+「決算収支の状況」から取る（P14）。同じ年度の値が両方の資料で同じことを確かめる。
 宝塚市は市の統計書の一般会計を使っている（fetch_jp_takarazuka.py）ので、ここでは作らない。
 """
 
 from __future__ import annotations
 
+import csv
 import io
 from typing import Any
 
@@ -16,6 +19,7 @@ from . import documents
 from .common import HOME_PLACES, Series, download, make_points, source_ref
 
 FINANCE = "jp-mic-municipal-finance"
+SURVEY = "jp-mic-local-finance-survey"
 PLACES = {place: name for place, name in HOME_PLACES.items() if place != "JP-28214"}
 CITIES = {place: name for place, name in PLACES.items() if name.endswith("市")}
 TOWNS = {place: name for place, name in PLACES.items() if name.endswith("町")}
@@ -49,7 +53,7 @@ FINANCE_URLS = {
     2024: _MAIN + "001061669.xlsx",
 }
 # 年度 → 「町村別」のファイル。2003〜2006年度は「歳入内訳」と「歳出内訳」の2つ、2007年度からは「概況」に両方の総額がある。
-# 2002年度の町村別の表は、まだ見つかっていない（data/TODO.md）
+# 2002年度の町村別の表は見つからないので、地方財政状況調査の値を使う
 TOWN_FINANCE_URLS = {
     2003: (_ZAISEI + "h15_shichouson_08.XLS", _ZAISEI + "h15_shichouson_09.XLS"),
     2004: (_ZAISEI + "h16_shichouson_08.xls", _ZAISEI + "h16_shichouson_09.xls"),
@@ -74,6 +78,26 @@ TOWN_FINANCE_URLS = {
     2023: (_MAIN + "000999905.xlsx",),
     2024: (_MAIN + "001061674.xlsx",),
 }
+
+# 年度 → 地方財政状況調査（市町村分）の調査表「決算収支の状況」の CSV（e-Stat の statInfId）。
+# どの表にも、その年度と前の年度の2行がある
+SURVEY_IDS = {
+    1989: "000031446963",
+    1990: "000031447010",
+    1991: "000031446381",
+    1992: "000031445996",
+    1993: "000031445839",
+    1994: "000031445614",
+    1995: "000031443593",
+    1996: "000031442884",
+    1997: "000031442518",
+    1998: "000031443754",
+    1999: "000031444074",
+    2000: "000031442719",
+    2001: "000031442472",
+    2002: "000031442197",
+}
+SURVEY_URL = "https://www.e-stat.go.jp/stat-search/file-download?statInfId={}&fileKind=1"
 
 Values = dict[str, dict[int, float]]
 
@@ -119,6 +143,48 @@ def _read(url: str, filename: str, year: int, names: dict[str, str]) -> tuple[di
     return out, source_ref(FINANCE, got, f"{year}年度 市町村別決算状況調 {kind} {totals}（{url}）")
 
 
+def _read_survey(year: int) -> tuple[dict[int, dict[str, tuple[float, float]]], dict[str, str]]:
+    """調査表の、年度（その年度と前の年度）→ 市町 → (歳入総額, 歳出総額) と、出典の参照。"""
+    url = SURVEY_URL.format(SURVEY_IDS[year])
+    got = download(url, SURVEY, f"{year}_{SURVEY_IDS[year]}.csv")
+    rows = list(csv.reader(io.StringIO(got.body.decode("cp932"))))
+    header = [_text(cell) for cell in rows[0]]
+    fiscal, code, name, line, revenue, expenditure = (
+        header.index(label)
+        for label in ("決算年度", "団体コード", "団体名", "行番号", "001:歳入総額", "002:歳出総額")
+    )
+    out: dict[int, dict[str, tuple[float, float]]] = {year: {}, year - 1: {}}
+    for row in rows[1:]:
+        # 団体コードは「都道府県2桁＋市区町村3桁＋検査数字」の6桁
+        place = f"JP-{row[code].strip()[:5]}"
+        if place not in PLACES or len(row[code].strip()) != 6:
+            continue
+        if _text(row[name]) != PLACES[place] or int(row[fiscal]) != year:
+            raise ValueError(f"{year}年度の調査表の {place} の行が想定と違います: {row[:10]}")
+        by_place = out[year + 1 - int(row[line])]
+        if place in by_place:
+            raise ValueError(f"{year}年度の調査表に {place} の行が2つあります")
+        by_place[place] = (float(row[revenue]), float(row[expenditure]))
+    for found_year, by_place in out.items():
+        if set(by_place) != set(PLACES):
+            raise ValueError(f"{year}年度の調査表の{found_year}年度に、市町がそろっていません")
+    return out, source_ref(SURVEY, got, f"地方財政状況調査 市町村分 {year}年度 表02「決算収支の状況」、{SURVEY_IDS[year]}")
+
+
+def _survey() -> tuple[dict[int, dict[str, tuple[float, float]]], list[dict[str, str]]]:
+    """1988〜2002年度の歳入総額と歳出総額。次の年度の表の「前の年度」の行と同じことも確かめる。"""
+    values: dict[int, dict[str, tuple[float, float]]] = {}
+    refs: list[dict[str, str]] = []
+    for year in sorted(SURVEY_IDS):
+        found, ref = _read_survey(year)
+        if year - 1 in values and values[year - 1] != found[year - 1]:
+            different = [place for place in PLACES if values[year - 1][place] != found[year - 1][place]]
+            raise ValueError(f"{year - 1}年度の値が、次の年度の表と違います: {different}")
+        values = {**found, **values, year: found[year]}
+        refs.append(ref)
+    return values, refs
+
+
 def build() -> list[Series]:
     totals: dict[str, Values] = {label: {place: {} for place in PLACES} for label in LABELS}
     city_refs: list[dict[str, str]] = []
@@ -138,6 +204,12 @@ def build() -> list[Series]:
             missing_places = [place for place in names if year not in totals[label][place]]
             if missing_places:
                 raise ValueError(f"{year}年度の表に、{label}のない市町があります: {missing_places}")
+    survey, survey_refs = _survey()
+    for year, by_place in survey.items():
+        for place, pair in by_place.items():
+            for label, value in zip(LABELS, pair, strict=True):
+                if totals[label][place].setdefault(year, value) != value:
+                    raise ValueError(f"{place} の{year}年度の{label}が、2つの資料で違います")
     out: list[Series] = []
     for place, name in PLACES.items():
         for key, label, values in (
@@ -155,8 +227,9 @@ def build() -> list[Series]:
                     aggregation="annual_flow",
                     price_basis={"kind": "nominal"},
                     points=points,
-                    sources=city_refs if place in CITIES else town_refs,
-                    note="総務省「市町村別決算状況調」の普通会計の決算額（年度、名目、千円）。普通会計は、市どうしを"
+                    sources=[*survey_refs, *(city_refs if place in CITIES else town_refs)],
+                    note="総務省「市町村別決算状況調」（1988〜2001年度と町の2002年度は「地方財政状況調査」）の普通会計の"
+                    "決算額（年度、名目、千円）。普通会計は、市どうしを"
                     "比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは"
                     "範囲が少し違う。",
                     missing_years=missing,

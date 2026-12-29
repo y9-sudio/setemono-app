@@ -1,0 +1,18 @@
+{
+  "id": "jp-27100-1964-midosuji-line-shin-osaka",
+  "date": "1964-09-24",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "地下鉄の御堂筋線が新大阪までのびる",
+  "summary": "1964年9月24日、大阪市の地下鉄御堂筋線の梅田〜新大阪（3.5km）が開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-29",
+      "locator": "地下鉄・空港アクセス鉄道等開業一覧（平成25年4月1日現在）（https://www.mlit.go.jp/common/001000724.pdf）"
+    }
+  ],
+  "status": "ok"
+}

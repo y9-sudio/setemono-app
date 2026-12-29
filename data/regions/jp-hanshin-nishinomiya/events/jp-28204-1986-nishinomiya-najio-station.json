@@ -1,0 +1,18 @@
+{
+  "id": "jp-28204-1986-nishinomiya-najio-station",
+  "date": "1986-11-01",
+  "layer": "local",
+  "place": "JP-28204",
+  "kind": "fact",
+  "title": "西宮名塩駅ができる",
+  "summary": "1986年11月1日、国鉄福知山線の複線化と電化にあわせて引き直された線路に、西宮名塩駅ができた。西宮市は1978年に駅をつくるよう国鉄に求め、1982年に認められていた。山の斜面にはニュータウンが開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nishinomiya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "国鉄(JR)西宮名塩駅開業（昭和61年11月1日）（https://www.nishi.or.jp/bunka/rekishitobunkazai/mukashiphoto/JRnasioekikaigyou.html）"
+    }
+  ],
+  "status": "ok"
+}

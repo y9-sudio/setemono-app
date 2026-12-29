@@ -1,0 +1,18 @@
+{
+  "id": "jp-27301-2008-jr-shimamoto-station",
+  "date": "2008",
+  "layer": "local",
+  "place": "JP-27301",
+  "kind": "fact",
+  "title": "JR島本駅ができる",
+  "summary": "2008年、JR島本駅が開業した。これをきっかけに大きなマンションなどの住宅開発が進み、3万人を割っていた町の人口は2011年にふたたび3万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shimamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "第五次島本町総合計画（素案）序論（https://www.town.shimamoto.lg.jp/uploaded/attachment/3694.pdf）"
+    }
+  ],
+  "status": "ok"
+}

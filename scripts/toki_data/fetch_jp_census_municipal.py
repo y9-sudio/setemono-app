@@ -4,6 +4,8 @@ e-Stat「国勢調査 時系列データ 男女，年齢，配偶関係」第6�
 「年齢（3区分），男女別人口及び年齢別割合 － 都道府県，市区町村（昭和55年～令和2年）」の兵庫県（da0628.xlsx）と
 大阪府（da0627.xlsx）のファイル。1980〜2020年の5年ごと。割合は年齢「不詳」を除いて計算されたもの（元の表の注）。
 2015年と2020年は「原数値」のシートを使う（それより前の年と同じく、不詳を補完していない値）。
+2025年の値はこのファイルにまだないので、統計ダッシュボードの年齢3区分の人口（国勢調査）から同じ計算で作る（P14）。
+1980〜2020年も統計ダッシュボードから計算し、第6表の割合と同じになることを確かめる。
 
 e-Stat の「ファイル」のダウンロード URL（statInfId）から取る。スクレイピングはしない。
 """
@@ -14,6 +16,7 @@ import io
 
 import openpyxl
 
+from . import fetch_jp_stat_dashboard as dashboard
 from .common import (
     HOME_PLACES,
     PREFECTURES,
@@ -50,6 +53,25 @@ def fetch_file(pref: str) -> Downloaded:
     return download(FILE_URL.format(stat_id=stat_id), SOURCE_ID, filename)
 
 
+DASHBOARD_YEAR = 2025
+
+
+def _shares_2025(place: str, table: dict[str, dict[int, float]]) -> tuple[dict[str, float], list[dict[str, str]]]:
+    """統計ダッシュボードの年齢3区分の人口から、2025年の割合（年齢「不詳」を除く）を計算する。"""
+    observations, got = dashboard.read(place)
+    counts = {key: observations[code] for key, code in dashboard.AGES.items()}
+
+    def share(key: str, year: int) -> float:
+        return round_value(100 * counts[key][year] / sum(by_year[year] for by_year in counts.values()), 2)
+
+    for key, by_year in table.items():
+        for year, value in by_year.items():
+            if abs(share(key, year) - value) > 0.011:  # 端数の丸めの差だけを許す
+                raise ValueError(f"{place} の {year}年の {key} が、第6表と統計ダッシュボードで違います")
+    refs = [dashboard.ref(got, "・".join(dashboard.AGES.values()), place, "15歳未満・15〜64歳・65歳以上人口")]
+    return {key: share(key, DASHBOARD_YEAR) for key in table}, refs
+
+
 def _build_prefecture(pref: str) -> list[Series]:
     got = fetch_file(pref)
     municipalities = {place: place.removeprefix("JP-") for place in places_in(pref)}
@@ -81,8 +103,9 @@ def _build_prefecture(pref: str) -> list[Series]:
 
     out: list[Series] = []
     for place, by_key in values.items():
+        latest, latest_refs = _shares_2025(place, by_key)
         for key, (_, _, title) in SHARE_COLUMNS.items():
-            points, missing = make_points(by_key[key])
+            points, missing = make_points({**by_key[key], DASHBOARD_YEAR: latest[key]})
             out.append(
                 Series(
                     id=f"{place.lower()}.{key}",
@@ -100,11 +123,12 @@ def _build_prefecture(pref: str) -> list[Series]:
                             got,
                             f"国勢調査 時系列データ 第6表（{PREFECTURES[pref]}、{FILES[pref][1]}）"
                             f"地域コード {municipalities[place]}",
-                        )
+                        ),
+                        *latest_refs,
                     ],
                     note="国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値"
-                    "（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、"
-                    "このファイルにはない。",
+                    "（2015・2020年は不詳を補完していない原数値）。2025年は、統計ダッシュボードの"
+                    "年齢3区分の人口から同じ方法で計算した。1975年以前の市区町村の値は、まだない。",
                     missing_years=missing,
                 )
             )

@@ -325,6 +325,28 @@
       "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。阪神間の市の1950〜1965年の人口（P12）は scripts/toki_data/fetch_jp_hanshin_cities.py（スキャンした画像の PDF を目で読んだ値）。大阪府の市町の人口・世帯数（P13）は scripts/toki_data/fetch_jp_osaka_cities.py（1995年の世帯数だけは統計局のホームページのファイル）。"
     },
     {
+      "id": "jp-stat-dashboard",
+      "publisher": "総務省統計局",
+      "title": "統計ダッシュボード（API。国勢調査の世帯数・年齢3区分の人口、小売業年間商品販売額）",
+      "url": "https://dashboard.e-stat.go.jp/",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（統計ダッシュボード利用規約）",
+        "url": "https://dashboard.e-stat.go.jp/static/terms",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成。このサービスは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
+        "modificationNotice": "統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成",
+        "redistribution": "allowed",
+        "note": "API を使うサービスは、決められたクレジットの文を出す。短い時間に大量に呼ばないこと（規約）。ゲームからは呼ばず、開発のときに1市町につき1回だけ取る。"
+      },
+      "retrieval": {
+        "method": "api",
+        "script": "scripts/toki_data/fetch_jp_stat_dashboard.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "oecd-data-explorer",
       "publisher": "OECD（経済協力開発機構）",
       "title": "OECD Data Explorer（SDMX API）：Employment and unemployment by five-year age group and sex - indicators／Employment by activities and status (ALFS)",
@@ -1415,6 +1437,28 @@
       }
     },
     {
+      "id": "jp-hyogo-website",
+      "publisher": "兵庫県",
+      "title": "兵庫県ホームページ（阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定））",
+      "url": "https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html",
+      "license": {
+        "name": "兵庫県ホームページ「リンク・著作権・免責事項」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く）",
+        "url": "https://web.pref.hyogo.lg.jp/about_link.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：兵庫県ホームページ「阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定）」（https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html）",
+        "redistribution": "not_allowed",
+        "note": "三田市・猪名川町の被害の数（事実）だけを使い、表や文章は写さない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_municipal_housing.py",
+        "keyRequired": false
+      },
+      "note": "事実カード（scripts/build_event_cards.py）でも使う。"
+    },
+    {
       "id": "jp-nishinomiya-statistical-book",
       "publisher": "兵庫県西宮市",
       "title": "西宮市統計書（令和7年版）第2章 人口（R07-02-jinkou.xlsx）",
@@ -1547,6 +1591,29 @@
       }
     },
     {
+      "id": "jp-mic-local-finance-survey",
+      "publisher": "総務省",
+      "title": "地方財政状況調査 市町村分 調査表「決算収支の状況」（平成元年度〜平成14年度の決算）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「地方財政状況調査」（総務省）",
+        "modificationNotice": "「地方財政状況調査」（総務省）を加工して作成",
+        "redistribution": "allowed",
+        "note": "ファイルは e-Stat から取得する。e-Stat の利用規約は国勢調査などと同じ。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_municipal_finance.py",
+        "keyRequired": false
+      },
+      "note": "1つの年度のファイルに、その年度と前の年度の2年分の行がある（平成元年度の表に昭和63年度の値）。"
+    },
+    {
       "id": "jp-amagasaki-website",
       "publisher": "兵庫県尼崎市",
       "title": "尼崎市公式ホームページ（尼崎の歴史、市制110周年記念 基本方針）",
@@ -1570,7 +1637,7 @@
     {
       "id": "jp-nishinomiya-website",
       "publisher": "兵庫県西宮市",
-      "title": "西宮市ホームページ（文教住宅都市宣言、さくらFM 西宮徹底解剖）",
+      "title": "西宮市ホームページ（文教住宅都市宣言、さくらFM 西宮徹底解剖、西宮の昔の写真）",
       "url": "https://www.nishi.or.jp/",
       "license": {
         "name": "西宮市ホームページ「サイトポリシー」（無断の複製・転用は不可。引用など著作権法上認められた場合を除く）",
@@ -1823,7 +1890,7 @@
     {
       "id": "jp-osaka-pref-website",
       "publisher": "大阪府",
-      "title": "大阪府ホームページ（町村の将来のあり方に関する勉強会 能勢町、千里ニュータウンの再生について）",
+      "title": "大阪府ホームページ（町村の将来のあり方に関する勉強会 能勢町、千里ニュータウンの再生について、大阪モノレール）",
       "url": "https://www.pref.osaka.lg.jp/jumachi/senri/index.html",
       "license": {
         "name": "大阪府「このサイトのご利用について」（無断使用・無断転載は不可）",

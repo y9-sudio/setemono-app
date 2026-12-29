@@ -1,0 +1,18 @@
+{
+  "id": "jp-28301-1995-earthquake-damage",
+  "date": "1995-01-17",
+  "layer": "local",
+  "place": "JP-28301",
+  "kind": "fact",
+  "title": "阪神・淡路大震災の猪名川町の被害",
+  "summary": "阪神・淡路大震災で、猪名川町では3人が軽いけがをし、住宅1,334棟の一部が壊れた。全壊・半壊の住宅と、亡くなった人はなかった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hyogo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定）（https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html）"
+    }
+  ],
+  "status": "ok"
+}
