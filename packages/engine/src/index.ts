@@ -33,7 +33,9 @@ export {
   appliesToRegion,
   concernsRegion,
   isInHomeTown,
+  isSpecialWard,
   isTownOrVillage,
+  municipalityKind,
   officeText,
 } from "./region/place";
 export { NO_PLUGINS, type EnginePlugin } from "./plugins";
@@ -118,6 +120,7 @@ export {
   effort,
   mayorWinProbability,
   cityElectionsFrom,
+  electsMayor,
   LIFE_EVENT_IDS,
   eventOptionLabel,
   LIFE_EVENT_LABELS_JA,
