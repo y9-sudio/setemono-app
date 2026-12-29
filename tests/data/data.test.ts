@@ -169,6 +169,38 @@ const P14_REGION_EVENT_CARDS = [
   ["jp-27301-2008-jr-shimamoto-station", "JP-27301", "jp-hokusetsu-shimamoto"],
 ] as const;
 
+/** P15 で足した神戸市・京都市の指標。1950年より前は、国勢調査の年だけの別の指標。神戸市は震災の住宅の被害もある。 */
+const P15_PLACES = ["jp-28100", "jp-26100"] as const;
+const P15_REGION_INDICATORS = P15_PLACES.flatMap((place) => [
+  ...P3_REGION_INDICATORS.filter((id) => place === "jp-28100" || !id.includes("earthquake")).map(
+    (id) => id.replace("jp-28214.", `${place}.`).replace(".general_account_", ".ordinary_account_"),
+  ),
+  `${place}.retail_sales_since_2012`,
+  `${place}.population_before_1950`,
+]);
+
+/** P15 で足した神戸市・京都市の出来事カード：ID・場所・フォルダ。 */
+const P15_REGION_EVENT_CARDS = [
+  ["jp-28100-1889-kobe-city-founded", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1945-kobe-air-raid", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1956-designated-city", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1971-tram-abolished", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1977-subway-seishin", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1981-portopia", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-1995-earthquake-damage", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-28100-2006-kobe-airport", "JP-28100", "jp-hyogo-kobe"],
+  ["jp-26100-1889-kyoto-city-founded", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1931-city-expansion", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1945-umamachi-air-raid", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1956-designated-city", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1978-tram-abolished", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1981-subway-karasuma", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1994-world-heritage", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-1997-climate-conference", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-2005-keihoku-merger", "JP-26100", "jp-kyoto-kyoto"],
+  ["jp-26100-2007-landscape-policy", "JP-26100", "jp-kyoto-kyoto"],
+] as const;
+
 /**
  * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
  * 鉄道のカードは、確かめられる出典が見つかったものを P14 で足した（P14_REGION_EVENT_CARDS）。
@@ -218,6 +250,13 @@ const FIRST_YEARS: Readonly<Record<string, number>> = {
   "jp-27100.households": 1950,
   "jp-27203.households": 1955,
   "jp-27224.households": 1950,
+  ...Object.fromEntries(
+    P15_PLACES.flatMap((place) => [
+      [`${place}.population`, 1950],
+      [`${place}.households`, 1950],
+      [`${place}.population_before_1950`, 1920],
+    ]),
+  ),
 };
 
 /** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
@@ -251,6 +290,7 @@ const P4_RULES = [
   "jp.welfare_pension_insurance",
   "jp-28.health_insurance",
   "jp-27.health_insurance",
+  "jp-26.health_insurance",
   "jp.old_age_pension",
   // P11：生年月日ごとの経過措置
   "jp.old_age_pension_birth_cohort",
@@ -279,6 +319,7 @@ const APPROVED_INDICATORS = [
   ...P12_REGION_INDICATORS,
   ...P13_REGION_INDICATORS,
   ...P14_REGION_INDICATORS,
+  ...P15_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -336,7 +377,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12〜P14 で足した市町など）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12〜P15 で足した市町など）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
@@ -414,8 +455,8 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
     },
   );
 
-  it.each(P14_REGION_EVENT_CARDS)(
-    "P14 のカード %s は %s のフォルダにあり、出典つきの史実である",
+  it.each([...P14_REGION_EVENT_CARDS, ...P15_REGION_EVENT_CARDS])(
+    "P14・P15 のカード %s は %s のフォルダにあり、出典つきの史実である",
     (id, place, dir) => {
       const file = eventCardFiles().find((candidate) => path.basename(candidate, ".json") === id);
       expect(path.relative(DATA, path.dirname(file ?? "")).split(path.sep)).toStrictEqual([

@@ -99,10 +99,17 @@ describe("印の位置", () => {
     expect(hyogo?.[0]).toBeGreaterThan(134);
     expect(hyogo?.[0]).toBeLessThan(136);
     expect(positionOf(boundaries, "JP")).toBeNull();
-    // 大阪市は24区の範囲の中心
+    // 大阪市は24区の重心の平均
     const osaka = positionOf(boundaries, "JP-27100");
     expect(osaka?.[0]).toBeCloseTo(135.5, 1);
     expect(osaka?.[1]).toBeCloseTo(34.68, 1);
+    // 神戸市は9区、京都市は11区の重心の平均。京都市は、北の山ではなく市街地の近くになる（P15）
+    const kobe = positionOf(boundaries, "JP-28100");
+    expect(kobe?.[0]).toBeCloseTo(135.13, 1);
+    expect(kobe?.[1]).toBeCloseTo(34.72, 1);
+    const kyoto = positionOf(boundaries, "JP-26100");
+    expect(kyoto?.[0]).toBeCloseTo(135.72, 1);
+    expect(kyoto?.[1]).toBeCloseTo(35.02, 1);
     for (const { id } of HOME_PLACES) expect(positionOf(boundaries, id), id).not.toBeNull();
     expect(positionOf(boundaries, "WORLD")).toBeNull();
   });
@@ -116,11 +123,18 @@ describe("印の位置", () => {
     expect(markers.find((m) => m.id === "jp-28214-1995-earthquake-damage")?.current).toBe(true);
     // 周りの市のその年の出来事は、点だけ（名札なし。P12）
     expect(markers.find((m) => m.id === "jp-28204-1995-earthquake-damage")?.current).toBe(false);
-    // 一番古い地域のカードは、大阪市が生まれた1889年（境界は区ごとなので、印は区の範囲の中心に出す。P13）
+    // 一番古い地域のカードは、京都市・大阪市・神戸市が生まれた1889年（境界は区ごとなので、印は各区の重心の平均に出す。P13・P15）
     expect(eventMarkers(WORLD.eventCards, boundaries, 1888, "JP-28214")).toStrictEqual([]);
     expect(
-      eventMarkers(WORLD.eventCards, boundaries, 1916, "JP-28214").map(({ id }) => id),
-    ).toStrictEqual(["jp-28202-1916-amagasaki-city-founded", "jp-27100-1889-osaka-city-founded"]);
+      eventMarkers(WORLD.eventCards, boundaries, 1916, "JP-28214")
+        .map(({ id }) => id)
+        .toSorted(),
+    ).toStrictEqual([
+      "jp-26100-1889-kyoto-city-founded",
+      "jp-27100-1889-osaka-city-founded",
+      "jp-28100-1889-kobe-city-founded",
+      "jp-28202-1916-amagasaki-city-founded",
+    ]);
   });
 
   it("主人公の住まいは、家を買うまでは舞台の市、買った後は買った家の市区町村", () => {

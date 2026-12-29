@@ -1,8 +1,9 @@
 /**
- * 舞台に選べる市町（P12・P13）。データは data/regions/ の下の、市町ごとのフォルダにある。
+ * 舞台に選べる市町（P12・P13・P15）。データは data/regions/ の下の、市町ごとのフォルダにある。
  * 市町を足すときは、scripts/toki_data/common.py の HOME_PLACES とデータを先に用意する。
  */
 export const HOME_PLACES = [
+  { id: "JP-28100", name: "神戸市" },
   { id: "JP-28202", name: "尼崎市" },
   { id: "JP-28204", name: "西宮市" },
   { id: "JP-28206", name: "芦屋市" },
@@ -22,17 +23,22 @@ export const HOME_PLACES = [
   { id: "JP-27321", name: "豊能町" },
   { id: "JP-27322", name: "能勢町" },
   { id: "JP-27100", name: "大阪市" },
+  { id: "JP-26100", name: "京都市" },
 ] as const;
 
 /** 選ぶ欄での分け方（場所コードの上2桁が都道府県）。 */
 export const HOME_PLACE_GROUPS = [
   {
-    label: "兵庫県（阪神間・三田）",
+    label: "兵庫県（阪神間・三田・神戸市）",
     places: HOME_PLACES.filter(({ id }) => id.startsWith("JP-28")),
   },
   {
     label: "大阪府（北摂・大阪市）",
     places: HOME_PLACES.filter(({ id }) => id.startsWith("JP-27")),
+  },
+  {
+    label: "京都府（京都市）",
+    places: HOME_PLACES.filter(({ id }) => id.startsWith("JP-26")),
   },
 ] as const;
 

@@ -273,7 +273,8 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第3段階：舞台を阪神間・北摂・大阪市の19市町から選べる）。{describeSession(initial)}
+        開発中（第3段階：舞台を阪神間・北摂・大阪市・神戸市・京都市の21市町から選べる）。
+        {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
       <div className="controls">

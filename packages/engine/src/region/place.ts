@@ -25,14 +25,17 @@ function isParentCode(parent: string, child: string): boolean {
 
 /**
  * 政令指定都市の区のコードの範囲（全国地方公共団体コード）。舞台の市 → [最初, 最後]。
- * 区のデータしかないもの（境界・家を買う場所）を、市のものとして扱うために使う（P13）。
- * scripts/toki_data/fetch_jp_ksj_land_price.py の in_municipality と同じ範囲。
+ * 区のデータしかないもの（境界・家を買う場所）を、市のものとして扱うために使う（P13・P15）。
+ * 神戸市・京都市は、区の番号のうち使われていないものもふくむ（市の番号は 28100・26100 で、ほかの市は 201 から）。
+ * scripts/toki_data/fetch_jp_ksj_land_price.py （common.py の CITY_WARDS）と同じ範囲。
  */
 const WARDS_OF_CITY: Readonly<Record<string, readonly [string, string]>> = {
+  "JP-26100": ["JP-26101", "JP-26199"],
   "JP-27100": ["JP-27101", "JP-27139"],
+  "JP-28100": ["JP-28101", "JP-28199"],
 };
 
-/** その場所（市区町村）が、舞台の市町の中か。大阪市は、どの区でも市の中とする。 */
+/** その場所（市区町村）が、舞台の市町の中か。大阪市・神戸市・京都市は、どの区でも市の中とする。 */
 export function isInHomeTown(place: string, homePlace: string): boolean {
   if (place === homePlace) return true;
   const wards = WARDS_OF_CITY[homePlace];

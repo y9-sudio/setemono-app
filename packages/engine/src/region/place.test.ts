@@ -20,6 +20,16 @@ describe("舞台の市町の中か（isInHomeTown、P13）", () => {
     expect(isInHomeTown("JP-27102", "JP-28214")).toBe(false);
   });
 
+  it("神戸市・京都市も、どの区でも市の中とする。隣の市は外（P15）", () => {
+    expect(isInHomeTown("JP-28101", "JP-28100")).toBe(true);
+    expect(isInHomeTown("JP-28111", "JP-28100")).toBe(true);
+    expect(isInHomeTown("JP-28202", "JP-28100")).toBe(false);
+    expect(isInHomeTown("JP-28", "JP-28100")).toBe(false);
+    expect(isInHomeTown("JP-26111", "JP-26100")).toBe(true);
+    expect(isInHomeTown("JP-26204", "JP-26100")).toBe(false);
+    expect(isInHomeTown("JP-28101", "JP-26100")).toBe(false);
+  });
+
   it("大阪市の区に家を買っても、大阪市の地域の立場で働きかけられる", () => {
     const owner = (place: string): ProtagonistState => ({
       ...createUnbornProtagonist(1980),
