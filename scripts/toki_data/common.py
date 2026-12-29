@@ -159,9 +159,35 @@ def make_points(
     return points, missing
 
 
+# 舞台に選べる市町（場所コード → 名前）。宝塚市と、P12 で足した隣の5つの市、P13 で足した三田市・猪名川町、
+# 大阪府の北摂の7市3町と大阪市。都道府県は場所コードの上2桁で分かる（prefecture_code）
+HOME_PLACES = {
+    "JP-28214": "宝塚市",
+    "JP-28202": "尼崎市",
+    "JP-28204": "西宮市",
+    "JP-28206": "芦屋市",
+    "JP-28207": "伊丹市",
+    "JP-28217": "川西市",
+    "JP-28219": "三田市",
+    "JP-28301": "猪名川町",
+    "JP-27100": "大阪市",
+    "JP-27203": "豊中市",
+    "JP-27204": "池田市",
+    "JP-27205": "吹田市",
+    "JP-27207": "高槻市",
+    "JP-27211": "茨木市",
+    "JP-27220": "箕面市",
+    "JP-27224": "摂津市",
+    "JP-27301": "島本町",
+    "JP-27321": "豊能町",
+    "JP-27322": "能勢町",
+}
+PREFECTURES = {"27": "大阪府", "28": "兵庫県"}
+
 # 地域・市町村の指標の置き場所（場所コードの小文字 → data/regions/ の下のフォルダ）。
 # 地域を足すときはここに足す（CLAUDE.md 4章：data/regions/jp-hanshin/ は阪神間）。
-# 指標のファイル名には市の名前が入らないので、宝塚市のほかの市は市ごとのフォルダに分ける（P12）。
+# 指標のファイル名には市の名前が入らないので、宝塚市のほかの市町は市町ごとのフォルダに分ける（P12）。
+# tests/support/load-data.ts の REGION_DIRS と同じにする。
 REGION_DIRS = {
     "jp-28": "jp-hanshin",  # 兵庫県（阪神間の舞台の上の地域。県の出来事カードなど）
     "jp-28214": "jp-hanshin",  # 兵庫県宝塚市
@@ -170,17 +196,31 @@ REGION_DIRS = {
     "jp-28206": "jp-hanshin-ashiya",  # 兵庫県芦屋市
     "jp-28207": "jp-hanshin-itami",  # 兵庫県伊丹市
     "jp-28217": "jp-hanshin-kawanishi",  # 兵庫県川西市
+    "jp-28219": "jp-hanshin-sanda",  # 兵庫県三田市
+    "jp-28301": "jp-hanshin-inagawa",  # 兵庫県川辺郡猪名川町
+    "jp-27": "jp-osaka",  # 大阪府
+    "jp-27100": "jp-osaka-osaka",  # 大阪府大阪市
+    "jp-27203": "jp-hokusetsu-toyonaka",  # 大阪府豊中市
+    "jp-27204": "jp-hokusetsu-ikeda",  # 大阪府池田市
+    "jp-27205": "jp-hokusetsu-suita",  # 大阪府吹田市
+    "jp-27207": "jp-hokusetsu-takatsuki",  # 大阪府高槻市
+    "jp-27211": "jp-hokusetsu-ibaraki",  # 大阪府茨木市
+    "jp-27220": "jp-hokusetsu-minoh",  # 大阪府箕面市
+    "jp-27224": "jp-hokusetsu-settsu",  # 大阪府摂津市
+    "jp-27301": "jp-hokusetsu-shimamoto",  # 大阪府三島郡島本町
+    "jp-27321": "jp-hokusetsu-toyono",  # 大阪府豊能郡豊能町
+    "jp-27322": "jp-hokusetsu-nose",  # 大阪府豊能郡能勢町
 }
 
-# 舞台に選べる阪神間の市（場所コード → 名前）。宝塚市と、P12 で足した隣の5つの市
-HANSHIN_CITIES = {
-    "JP-28214": "宝塚市",
-    "JP-28202": "尼崎市",
-    "JP-28204": "西宮市",
-    "JP-28206": "芦屋市",
-    "JP-28207": "伊丹市",
-    "JP-28217": "川西市",
-}
+
+def prefecture_code(place: str) -> str:
+    """場所コードの都道府県コード（"JP-28214" → "28"）。"""
+    return place.removeprefix("JP-")[:2]
+
+
+def places_in(pref: str) -> dict[str, str]:
+    """その都道府県の、舞台に選べる市町。"""
+    return {place: name for place, name in HOME_PLACES.items() if prefecture_code(place) == pref}
 
 
 def series_dir(place_prefix: str) -> pathlib.Path:

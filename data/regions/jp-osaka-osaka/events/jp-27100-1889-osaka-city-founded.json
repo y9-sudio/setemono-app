@@ -1,0 +1,18 @@
+{
+  "id": "jp-27100-1889-osaka-city-founded",
+  "date": "1889-04",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪市が生まれる",
+  "summary": "1889年4月、大阪に市制がしかれて大阪市ができた。市役所は大阪府庁の中に置かれ、6月に最初の市会議員選挙があった。市の広さは15平方キロメートルだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市会「市会のあゆみ」（https://www.city.osaka.lg.jp/shikai/page/0000001377.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,237 @@
+{
+  "id": "jp-27205.residential_land_price",
+  "place": "JP-27205",
+  "title": "吹田市の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1983,
+      "value": 208500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 214727.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 221182.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 224077.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 234857.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 494286.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 578412.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 790000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 797833.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 547111.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 380385.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 360844.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 352206.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 323686.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 312343.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 306914.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 292714.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 278800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 264257.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 248514.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 231444.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 218222.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 209361.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 206054.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 211892.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 219459.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 214378.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 204816.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 201359.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 200975.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 201756.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 202262.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 202302.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 200860.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 202020.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 203500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 207094.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 211574.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 211204.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 212145.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 214518.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 220268.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 230000.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_27（大阪府）行政区域コード 27205、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 10地点、2025年 56地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

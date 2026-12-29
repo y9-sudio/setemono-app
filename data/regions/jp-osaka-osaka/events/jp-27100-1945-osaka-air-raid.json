@@ -1,0 +1,18 @@
+{
+  "id": "jp-27100-1945-osaka-air-raid",
+  "date": "1945-03-13",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪大空襲",
+  "summary": "1945年3月13日の深夜から翌14日の未明にかけて、アメリカ軍のB29爆撃機274機が大阪の市街地に焼夷弾を落とした。約13万6千戸が被災し、約4,000人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sakai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "1945年の出来事（https://www.city.sakai.lg.jp/shisei/jinken/jinken/80year/1945dekigoto.html）"
+    }
+  ],
+  "status": "ok"
+}

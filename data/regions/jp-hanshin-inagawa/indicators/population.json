@@ -1,0 +1,177 @@
+{
+  "id": "jp-28301.population",
+  "place": "JP-28301",
+  "title": "猪名川町の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 7747.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 7610.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 7178.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 7038.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 7032.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 7940.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 11526.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 14430.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 21558.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 27130.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 29094.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 30021.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 31739.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 31629.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 31379.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 31034.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 30983.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 30838.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 30865.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 30602.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 30421.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 30096.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 29680.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 29245.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 28750.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 28356.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 27857.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 27411.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」兵庫県（146ページ）、000007914624"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」兵庫県（150ページ）、000007917097"
+    },
+    {
+      "sourceId": "jp-hyogo-municipal-indicators",
+      "accessedOn": "2026-12-28",
+      "locator": "推移編「1 人口・世帯」（1970〜2005年）"
+    },
+    {
+      "sourceId": "jp-hyogo-population-estimates",
+      "accessedOn": "2026-12-28",
+      "locator": "兵庫県推計人口（2010〜2025年の各年10月1日）"
+    }
+  ],
+  "note": "各年10月1日現在。2005年までは国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に組み替えた値。2010年からは兵庫県推計人口の10月1日の値（国勢調査の年は国勢調査の値。その間の年は、次の国勢調査の結果に合うように県が補正した値）。"
+}

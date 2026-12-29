@@ -304,7 +304,7 @@
     {
       "id": "jp-stat-census",
       "publisher": "総務省統計局",
-      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、昭和30・40年国勢調査 市区町村別人口、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）",
+      "title": "国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、昭和30・40・50年国勢調査 市区町村別人口、平成7・12年国勢調査 市区町村別世帯数、平成22年〜令和7年国勢調査 市区町村別の主な結果、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）",
       "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200521",
       "license": {
         "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
@@ -322,7 +322,7 @@
         "script": "scripts/toki_data/fetch_jp_estat_society.py",
         "keyRequired": false
       },
-      "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。阪神間の市の1950〜1965年の人口（P12）は scripts/toki_data/fetch_jp_hanshin_cities.py（スキャンした画像の PDF を目で読んだ値）。"
+      "note": "市区町村の年齢3区分（P3）は scripts/toki_data/fetch_jp_census_municipal.py で取得する。住宅の建て方別の主世帯数（街並みビュー）は scripts/toki_data/fetch_jp_municipal_housing.py で取得する。阪神間の市の1950〜1965年の人口（P12）は scripts/toki_data/fetch_jp_hanshin_cities.py（スキャンした画像の PDF を目で読んだ値）。大阪府の市町の人口・世帯数（P13）は scripts/toki_data/fetch_jp_osaka_cities.py（1995年の世帯数だけは統計局のホームページのファイル）。"
     },
     {
       "id": "oecd-data-explorer",
@@ -1307,7 +1307,7 @@
     {
       "id": "jp-mic-war-damage",
       "publisher": "総務省",
-      "title": "一般戦災死没者の追悼：西宮市における戦災の状況（兵庫県）",
+      "title": "一般戦災死没者の追悼：西宮市・豊中市における戦災の状況ほか",
       "url": "https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）",
@@ -1318,7 +1318,51 @@
         "attribution": "出典：総務省ホームページ「西宮市における戦災の状況（兵庫県）」（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html）",
         "modificationNotice": "「西宮市における戦災の状況」（総務省）をもとに作成",
         "redistribution": "allowed",
-        "note": "阪神間の空襲の事実カードに使う（P11）。"
+        "note": "阪神間（P11）と豊中市（P13）の空襲の事実カードに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mic-designated-cities",
+      "publisher": "総務省",
+      "title": "指定都市一覧",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）",
+        "url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：総務省ホームページ「指定都市一覧」（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）",
+        "modificationNotice": "「指定都市一覧」（総務省）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-stat-municipal-changes",
+      "publisher": "総務省統計局",
+      "title": "統計に用いる標準地域コード 廃置分合等情報",
+      "url": "https://www.e-stat.go.jp/municipalities/cities/absorption-separation-of-municipalities",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「廃置分合等情報」",
+        "modificationNotice": "e-Stat「廃置分合等情報」をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う。"
       },
       "retrieval": {
         "method": "file_download",
@@ -1393,6 +1437,72 @@
       }
     },
     {
+      "id": "jp-osaka-city-census-trend",
+      "publisher": "大阪府大阪市",
+      "title": "大阪市の国勢調査結果及び人口調査結果の推移（令和7年国勢調査 確報の統計表）",
+      "url": "https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000683/683542/02_R7kokusei-kakuhou-toukeihyou2.pdf",
+      "license": {
+        "name": "大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要）",
+        "url": "https://www.city.osaka.lg.jp/main/site_policy/0000000124.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：大阪市ホームページ「大阪市の国勢調査結果及び人口調査結果の推移」",
+        "modificationNotice": "「大阪市の国勢調査結果及び人口調査結果の推移」（大阪市）を加工して作成",
+        "redistribution": "allowed",
+        "note": "利用ルールに、数値データや簡単な表は著作権の対象ではなく自由に利用できるとも書かれている。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_osaka_cities.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-toyonaka-statistical-book",
+      "publisher": "大阪府豊中市",
+      "title": "豊中市統計書（令和7年版）第2章 人口（R7-02.xlsx）",
+      "url": "https://www.city.toyonaka.osaka.jp/joho/toukei_joho/toukeisho/tokei/index.html",
+      "license": {
+        "name": "CC BY 4.0（Creative Commons 表示 4.0 国際）",
+        "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "豊中市「豊中市統計書」（https://www.city.toyonaka.osaka.jp/joho/toukei_joho/toukeisho/tokei/index.html）（CC BY 4.0）",
+        "modificationNotice": "「豊中市統計書」（豊中市）を加工して作成",
+        "redistribution": "allowed",
+        "note": "オープンデータのカタログ（BODIK、データセット「豊中市統計書」）に CC BY 4.0 と書かれ、このページを指している。市のホームページ全体の著作権の案内は無断転用を認めていないので、統計書だけを使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_osaka_cities.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-settsu-statistical-book",
+      "publisher": "大阪府摂津市",
+      "title": "摂津市統計要覧 第3章 国勢調査（7kokuseityousa.xls）",
+      "url": "https://www.city.settsu.osaka.jp/soshiki/soumubu/soumuka/toukeiyouran/h00_11/30521.html",
+      "license": {
+        "name": "CC BY 4.0（Creative Commons 表示 4.0 国際）",
+        "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "摂津市「摂津市統計要覧」（https://www.city.settsu.osaka.jp/soshiki/soumubu/soumuka/toukeiyouran/h00_11/30521.html）（CC BY 4.0）",
+        "modificationNotice": "「摂津市統計要覧」（摂津市）を加工して作成",
+        "redistribution": "allowed",
+        "note": "オープンデータのカタログ（BODIK、データセット「国勢調査」）に CC BY 4.0 と書かれ、このページを指している。市のホームページ全体の著作権の案内は無断転用を認めていないので、国勢調査の章だけを使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_osaka_cities.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-mic-local-autonomy-history",
       "publisher": "総務省",
       "title": "地方自治制度の歴史",
@@ -1417,7 +1527,7 @@
     {
       "id": "jp-mic-municipal-finance",
       "publisher": "総務省",
-      "title": "市町村別決算状況調（都市別 概況、平成14年度〜令和6年度）",
+      "title": "市町村別決算状況調（都市別 概況、平成14年度〜令和6年度。町村別 概況、平成15年度〜令和6年度）",
       "url": "https://www.soumu.go.jp/iken/kessan_jokyo_2.html",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）",
@@ -1432,7 +1542,7 @@
       },
       "retrieval": {
         "method": "file_download",
-        "script": "scripts/toki_data/fetch_jp_hanshin_cities.py",
+        "script": "scripts/toki_data/fetch_jp_municipal_finance.py",
         "keyRequired": false
       }
     },
@@ -1534,6 +1644,302 @@
         "attribution": "出典：川西市「川西市制70周年記念誌 川西市のあゆみ」（https://www2.city.kawanishi.hyogo.jp/kinenshi70th/）",
         "redistribution": "not_allowed",
         "note": "事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。統計要覧の数値は使わない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-osaka-city-website",
+      "publisher": "大阪府大阪市",
+      "title": "大阪市ホームページ（大阪市会「市会のあゆみ」）",
+      "url": "https://www.city.osaka.lg.jp/shikai/page/0000001377.html",
+      "license": {
+        "name": "大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要）",
+        "url": "https://www.city.osaka.lg.jp/main/site_policy/0000000124.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：大阪市ホームページ「市会のあゆみ」（https://www.city.osaka.lg.jp/shikai/page/0000001377.html）",
+        "modificationNotice": "「市会のあゆみ」（大阪市）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-suita-website",
+      "publisher": "大阪府吹田市",
+      "title": "吹田市公式ウェブサイト（吹田市の沿革）",
+      "url": "https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html",
+      "license": {
+        "name": "吹田市「著作権について」（無断での複製・転用は不可）",
+        "url": "https://www.city.suita.osaka.jp/about/1029496.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：吹田市公式ウェブサイト「吹田市の沿革」（https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ikeda-website",
+      "publisher": "大阪府池田市",
+      "title": "池田市ホームページ（市の沿革）",
+      "url": "https://www.city.ikeda.osaka.jp/material/files/group/39/6ennkaku.pdf",
+      "license": {
+        "name": "池田市「著作権について」（無断での複製・転用は不可）",
+        "url": "https://www.city.ikeda.osaka.jp/homepage/copyright.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：池田市「沿革」（https://www.city.ikeda.osaka.jp/material/files/group/39/6ennkaku.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-takatsuki-website",
+      "publisher": "大阪府高槻市",
+      "title": "高槻市ホームページ（市の沿革）",
+      "url": "https://www.city.takatsuki.osaka.jp/uploaded/attachment/58620.pdf",
+      "license": {
+        "name": "高槻市「著作権について」（無断使用・無断転載は不可）",
+        "url": "https://www.city.takatsuki.osaka.jp/soshiki/6/38436.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：高槻市「沿革」（https://www.city.takatsuki.osaka.jp/uploaded/attachment/58620.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ibaraki-website",
+      "publisher": "大阪府茨木市",
+      "title": "茨木市ホームページ（市のあゆみ）",
+      "url": "https://www.city.ibaraki.osaka.jp/kikou/kikaku/machimiryoku/menu/ibarakicity/ayumi.html",
+      "license": {
+        "name": "茨木市「著作権・リンク」（無断での複製・転用は不可）",
+        "url": "https://www.city.ibaraki.osaka.jp/aboutsite/copyright.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：茨木市ホームページ「市のあゆみ」（https://www.city.ibaraki.osaka.jp/kikou/kikaku/machimiryoku/menu/ibarakicity/ayumi.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-minoh-website",
+      "publisher": "大阪府箕面市",
+      "title": "箕面市ホームページ（市制施行70周年、北大阪急行線の延伸）",
+      "url": "https://www.city.minoh.lg.jp/kouhou/houdou/shiseisekou70syuunen.html",
+      "license": {
+        "name": "箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可）",
+        "url": "https://www.city.minoh.lg.jp/about.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：箕面市ホームページ（https://www.city.minoh.lg.jp/kouhou/houdou/shiseisekou70syuunen.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-settsu-website",
+      "publisher": "大阪府摂津市",
+      "title": "摂津市ホームページ（市制施行50周年）",
+      "url": "https://www.city.settsu.osaka.jp/material/files/group/27/91000556.pdf",
+      "license": {
+        "name": "摂津市「著作権について」（無断での複製・転用は不可）",
+        "url": "https://www.city.settsu.osaka.jp/soshiki/shichoukoushitsu/kouhouka/homepage/6297.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：摂津市「摂津が歩んだ50年」（https://www.city.settsu.osaka.jp/material/files/group/27/91000556.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-shimamoto-website",
+      "publisher": "大阪府島本町",
+      "title": "島本町ホームページ（第五次島本町総合計画 素案「島本町のあゆみ」）",
+      "url": "https://www.town.shimamoto.lg.jp/uploaded/attachment/3694.pdf",
+      "license": {
+        "name": "島本町「著作権」（無断での複製・転用は不可）",
+        "url": "https://www.town.shimamoto.lg.jp/site/userguide/1984.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：島本町「第五次島本町総合計画（素案）」（https://www.town.shimamoto.lg.jp/uploaded/attachment/3694.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-osaka-pref-website",
+      "publisher": "大阪府",
+      "title": "大阪府ホームページ（町村の将来のあり方に関する勉強会 能勢町、千里ニュータウンの再生について）",
+      "url": "https://www.pref.osaka.lg.jp/jumachi/senri/index.html",
+      "license": {
+        "name": "大阪府「このサイトのご利用について」（無断使用・無断転載は不可）",
+        "url": "https://www.pref.osaka.lg.jp/o070050/koho/information/use.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：大阪府ホームページ（https://www.pref.osaka.lg.jp/jumachi/senri/index.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。府の推計人口の数値は使わない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sakai-website",
+      "publisher": "大阪府堺市",
+      "title": "堺市ホームページ（戦後80年 1945年の出来事）",
+      "url": "https://www.city.sakai.lg.jp/shisei/jinken/jinken/80year/1945dekigoto.html",
+      "license": {
+        "name": "堺市「リンク・著作権等について」（無断での複製・転用は不可）",
+        "url": "https://www.city.sakai.lg.jp/aboutweb/linkchosakuken.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：堺市ホームページ（https://www.city.sakai.lg.jp/shisei/jinken/jinken/80year/1945dekigoto.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-expo70-park-website",
+      "publisher": "大阪府・万博記念公園マネジメント・パートナーズ",
+      "title": "万博記念公園（大阪万博）",
+      "url": "https://www.expo70-park.jp/cause/expo/",
+      "license": {
+        "name": "万博記念公園「サイトポリシー」（無断使用・無断転載は不可）",
+        "url": "https://www.expo70-park.jp/other/site-policy/",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：万博記念公園「大阪万博」（https://www.expo70-park.jp/cause/expo/）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jma-earthquake-reports",
+      "publisher": "気象庁",
+      "title": "災害時地震報告 平成30年6月18日大阪府北部の地震",
+      "url": "https://www.jma.go.jp/jma/kishou/books/saigaiji/saigaiji_201804.pdf",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて）",
+        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：気象庁ホームページ（https://www.jma.go.jp/jma/kishou/books/saigaiji/saigaiji_201804.pdf）",
+        "modificationNotice": "「災害時地震報告 平成30年6月18日大阪府北部の地震」（気象庁）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sanda-website",
+      "publisher": "兵庫県三田市",
+      "title": "三田市ホームページ（三田市ができるまで、都市計画マスタープラン）",
+      "url": "https://www.city.sanda.lg.jp/soshiki/2/gyomu/kids/135.html",
+      "license": {
+        "name": "三田市「著作権について」（出所を明示すれば引用・転載・複製できる）",
+        "url": "https://www.city.sanda.lg.jp/homepage/copyright.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：三田市ホームページ（https://www.city.sanda.lg.jp/soshiki/2/gyomu/kids/135.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-inagawa-website",
+      "publisher": "兵庫県猪名川町",
+      "title": "猪名川町ホームページ（位置・沿革、猪名川町の歴史年表）",
+      "url": "https://www.town.inagawa.lg.jp/soshiki/1004/gyomu/10/894.html",
+      "license": {
+        "name": "猪名川町「このサイトについて」（無断での複製・転用は不可）",
+        "url": "https://www.town.inagawa.lg.jp/1504.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：猪名川町ホームページ「位置・沿革・地域（面積）」（https://www.town.inagawa.lg.jp/soshiki/1004/gyomu/10/894.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
       },
       "retrieval": {
         "method": "file_download",

@@ -1,0 +1,102 @@
+{
+  "id": "jp-27100.population",
+  "place": "JP-27100",
+  "title": "大阪市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 2015350.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 2547316.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 3011563.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 3156222.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 2980487.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 2778987.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 2648180.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 2636249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2623801.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 2602421.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 2598774.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 2628811.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 2665314.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 2691185.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 2752412.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 2805371.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-census-trend",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市の国勢調査結果及び人口調査結果の推移（現在の市域）"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は今の市域に組み替えた値。"
+}

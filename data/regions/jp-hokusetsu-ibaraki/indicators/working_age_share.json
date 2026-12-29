@@ -1,0 +1,67 @@
+{
+  "id": "jp-27211.working_age_share",
+  "place": "JP-27211",
+  "title": "茨木市の生産年齢人口（15〜64歳）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 68.21,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 69.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 73.02,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 74.31,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 72.72,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 69.66,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 65.48,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 61.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61.44,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）地域コード 27211"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "jp-27204.child_population_share",
+  "place": "JP-27204",
+  "title": "池田市の年少人口（15歳未満）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 23.4,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 20.65,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 16.92,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 14.49,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 13.52,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 13.09,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 13.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 13.01,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 12.57,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）地域コード 27204"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

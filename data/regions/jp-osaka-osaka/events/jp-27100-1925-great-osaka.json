@@ -1,0 +1,18 @@
+{
+  "id": "jp-27100-1925-great-osaka",
+  "date": "1925-04",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪市が大きく広がる（第2次市域拡張）",
+  "summary": "1925年4月、大阪市はまわりの町や村を取りこんで13の区になり、広さは182平方キロメートル、人口は211万人になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市会「市会のあゆみ」（https://www.city.osaka.lg.jp/shikai/page/0000001377.html）"
+    }
+  ],
+  "status": "ok"
+}

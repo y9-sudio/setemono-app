@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-27204.population",
+  "variant": "medium",
+  "series": {
+    "id": "jp-27204.population.proj_medium",
+    "place": "JP-27204",
+    "title": "池田市の人口（将来推計）",
+    "unit": "人",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 104319.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 102749.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 100900.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 98794.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 96377.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 94005.0,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 91691,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 89434,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 85191,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 80921,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 76755,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 72805,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 69062,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 65432,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 61868,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 58396,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（大阪府、27.xlsx）シート 27204_池田市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "jp-27224.population",
+  "place": "JP-27224",
+  "title": "摂津市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 15496.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 16249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 24360.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 43479.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 60116.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 76704.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 80684.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 86332.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 87453.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 87330.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 85065.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 85009.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 83720.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 85007.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 87456.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 86426.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-settsu-statistical-book",
+      "accessedOn": "2026-12-29",
+      "locator": "摂津市統計要覧 第3章 国勢調査【11】国勢調査世帯数、男女別人口推移"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」大阪府（143〜144ページ）、000007914624"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」大阪府（146ページ）、000007917097"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」大阪府（118ページ）、000007915401"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950・1955年は、合併前の3つの村（味舌・味生・鳥飼）の合計。1960・1965年は、摂津市になる前の三島町の値。1970年は1975年10月1日の区域に組み替えた値。"
+}

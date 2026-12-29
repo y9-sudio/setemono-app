@@ -28,7 +28,7 @@ from dataclasses import dataclass
 
 import openpyxl
 
-from .common import HANSHIN_CITIES, Downloaded, Series, download, round_value, source_ref
+from .common import PREFECTURES, Downloaded, Series, download, places_in, round_value, source_ref
 
 IPSS_NATIONAL = "jp-ipss-population-projection-2023"
 IPSS_REGIONAL = "jp-ipss-regional-projection-2023"
@@ -253,7 +253,6 @@ def build_japan() -> list[ProjectionSeries]:
 # 市区町村（地域別推計）
 # ---------------------------------------------------------------------------
 
-REGIONAL_PLACES = HANSHIN_CITIES
 REGIONAL_YEARS = (2025, 2030, 2035, 2040, 2045, 2050)
 TREND_YEARS = (2055, 2060)  # 2045〜2050年の変化が続くとして延ばす年
 NATIONAL_YEARS = tuple(range(2065, LAST_YEAR + 1, 5))  # 全国の推計の変化に合わせて延ばす年
@@ -297,11 +296,15 @@ def _age_from(label: str) -> int:
 
 
 def build_regions() -> list[ProjectionSeries]:
+    return [series for pref in PREFECTURES for series in _build_prefecture(pref)]
+
+
+def _build_prefecture(pref: str) -> list[ProjectionSeries]:
     out: list[ProjectionSeries] = []
     downloaded = download(
-        IPSS_REGIONAL_URL.format(pref="28"),
+        IPSS_REGIONAL_URL.format(pref=pref),
         IPSS_REGIONAL,
-        "28.xlsx",
+        f"{pref}.xlsx",
         validate=lambda body: _expect(body, ("将来の男女5歳階級別推計人口",)),
     )
     national = _national_population("medium")[2]
@@ -309,10 +312,10 @@ def build_regions() -> list[ProjectionSeries]:
     def national_share(column: int, year: int) -> float:
         return national[year][column] / national[year][0] * 100
 
-    for place, name in REGIONAL_PLACES.items():
+    for place, name in places_in(pref).items():
         code = place.removeprefix("JP-")
         rows = _regional_sheet(downloaded.body, code)
-        ref = [source_ref(IPSS_REGIONAL, downloaded, f"男女・年齢（5歳）階級別の推計結果（兵庫県、28.xlsx）シート {code}_{name}")]
+        ref = [source_ref(IPSS_REGIONAL, downloaded, f"男女・年齢（5歳）階級別の推計結果（{PREFECTURES[pref]}、{pref}.xlsx）シート {code}_{name}")]
         kinds = {year: "projection" for year in REGIONAL_YEARS} | {
             year: "extrapolation" for year in EXTRAPOLATED_YEARS
         }

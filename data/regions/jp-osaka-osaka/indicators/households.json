@@ -1,0 +1,102 @@
+{
+  "id": "jp-27100.households",
+  "place": "JP-27100",
+  "title": "大阪市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 484167.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 580006.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 735525.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 852825.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 891966.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 906749.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 938541.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 976978.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 1050560.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 1105351.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 1169621.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 1245012.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 1317990.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 1354793.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 1469718.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 1591120.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-census-trend",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市の国勢調査結果及び人口調査結果の推移（現在の市域）"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は今の市域に組み替えた値。"
+}

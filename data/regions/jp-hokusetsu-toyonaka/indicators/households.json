@@ -1,0 +1,362 @@
+{
+  "id": "jp-27203.households",
+  "place": "JP-27203",
+  "title": "豊中市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1955,
+      "value": 29251.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 31301.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 35143.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 39732.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 43610.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 52020.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 86131.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 94195.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 101838.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 107460.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 111609.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 114458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 119239.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 122638.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 125318.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 128449.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 129997.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 130216.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 132178.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 133819.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 133997.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 140343.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 141121.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 142511.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 143864.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 145035.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 146510.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 148722.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 149619.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 149969.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 150720.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 151489.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 152602.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 153695.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 154558.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 154755.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 155001.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 155255.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 156333.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 156889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 158041.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 159146.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 159724.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 160303.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 160710.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 160780.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 161418.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 162576.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 163567.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 165268.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 166016.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 166677.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 167155.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 167621.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 168727.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 169158.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 170325.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 171381.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 172622.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 173347.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 175335.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 176967.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 178091.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 178693.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 180070.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 181292.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 187247.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-toyonaka-statistical-book",
+      "accessedOn": "2026-12-29",
+      "locator": "豊中市統計書（令和7年版）6 人口の変遷（1955〜2024年）"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "各年10月1日現在。1955〜2024年は豊中市統計書の値（1961〜1964年は値がない）、2025年は国勢調査。2021〜2024年の推計は2025年の国勢調査で直す前の値なので、2025年に段差がある。"
+}

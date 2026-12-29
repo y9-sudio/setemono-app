@@ -1,0 +1,18 @@
+{
+  "id": "jp-27220-1956-minoh-city-founded",
+  "date": "1956-12-01",
+  "layer": "local",
+  "place": "JP-27220",
+  "kind": "fact",
+  "title": "箕面市が生まれる",
+  "summary": "1956年12月1日、箕面町と豊川村が合併して箕面市ができた。大阪府で24番目の市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-minoh-website",
+      "accessedOn": "2026-12-29",
+      "locator": "箕面市は市制施行70周年を迎えます（https://www.city.minoh.lg.jp/kouhou/houdou/shiseisekou70syuunen.html）"
+    }
+  ],
+  "status": "ok"
+}

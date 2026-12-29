@@ -1,4 +1,4 @@
-"""主人公が街を動かせる範囲の上限（D8・ルール5）を、阪神間の市どうしの実際の差から計算する。
+"""主人公が街を動かせる範囲の上限（D8・ルール5）を、近くの市どうしの実際の差から計算する。
 
 使い方（リポジトリのルートで。先に build_indicators.py と build_place_tables.py を実行しておく）:
     .venv/bin/python scripts/build_influence_limits.py            # 保存済みの生データがあればそれを使う
@@ -7,7 +7,9 @@
 出力：data/regions/<地域>/influence_limits.json（舞台に選べる市ごと。形は packages/schema の InfluenceLimitsSchema）
 
 考え方：
-- 同じ阪神間にあって景気や国の制度をほぼ共有する市どうしでも、人口や地価の伸びには差がある。
+- 兵庫県の市町は阪神間の市どうし、大阪府の市町は北摂の市どうしで比べる（P13）。町と大阪市は、人口の規模が大きく違うので
+  比べる市には入れず、同じ府県の市の上限を使う。
+- 同じ地域にあって景気や国の制度をほぼ共有する市どうしでも、人口や地価の伸びには差がある。
   主人公が市長になって力を入れ続けても、その差を超えては街を動かせないことにする。
 - 1年の上限（annual）＝ 約10年ごとの期間で、市ごとの年あたりの伸びの標準偏差を求め、一番大きい期間の値。
 - 累計の上限（cumulative）＝ 一番長い期間で、市の平均からプラス側に一番大きく離れた市の差。
@@ -26,6 +28,7 @@ import re
 import statistics
 import sys
 import unicodedata
+from dataclasses import dataclass
 
 import openpyxl
 import xlrd
@@ -37,14 +40,42 @@ from toki_data import common, fetch_jp_cao_municipal, fetch_jp_census_municipal 
 LAND_TABLE = (
     common.ROOT / "data" / "countries" / "jp" / "place_tables" / "residential_land_price_by_municipality.json"
 )
-CITIES = {
-    "28202": "尼崎市",
-    "28204": "西宮市",
-    "28206": "芦屋市",
-    "28207": "伊丹市",
-    "28214": "宝塚市",
-    "28217": "川西市",
-    "28219": "三田市",
+
+
+@dataclass(frozen=True)
+class Group:
+    """上限を計算するための、比べる市の組。"""
+
+    label: str
+    cities: dict[str, str]  # 行政区域コード → 名前
+
+
+# 都道府県コード → 比べる市
+GROUPS = {
+    "28": Group(
+        "阪神間",
+        {
+            "28202": "尼崎市",
+            "28204": "西宮市",
+            "28206": "芦屋市",
+            "28207": "伊丹市",
+            "28214": "宝塚市",
+            "28217": "川西市",
+            "28219": "三田市",
+        },
+    ),
+    "27": Group(
+        "北摂",
+        {
+            "27203": "豊中市",
+            "27204": "池田市",
+            "27205": "吹田市",
+            "27207": "高槻市",
+            "27211": "茨木市",
+            "27220": "箕面市",
+            "27224": "摂津市",
+        },
+    ),
 }
 OUTLIER_GROWTH = 3.0  # 年あたり%
 
@@ -54,14 +85,13 @@ RETAIL_PERIODS = [(1974, 1985), (1985, 1994), (1994, 2007)]
 LAND_PERIODS = [(1985, 1995), (1995, 2005), (2005, 2015), (2015, 2025)]
 
 
-def read_census() -> tuple[dict[str, Values], dict[str, str]]:
+def read_census(pref: str) -> tuple[dict[str, Values], dict[str, str]]:
     """国勢調査の総人口・15歳未満の割合・65歳以上の割合（1980〜2020年）。"""
-    got = common.download(
-        fetch_jp_census_municipal.HYOGO_URL, fetch_jp_census_municipal.SOURCE_ID, "da0628.xlsx"
-    )
+    cities = GROUPS[pref].cities
+    got = fetch_jp_census_municipal.fetch_file(pref)
     book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
     columns = {"population": 4, "child_share": 16, "aging_rate": 18}
-    out: dict[str, Values] = {key: {code: {} for code in CITIES} for key in columns}
+    out: dict[str, Values] = {key: {code: {} for code in cities} for key in columns}
     for sheet in book.worksheets:
         if "不詳補完値" in sheet.title:
             continue
@@ -71,21 +101,24 @@ def read_census() -> tuple[dict[str, Values], dict[str, str]]:
             raise ValueError(f"シート {sheet.title} の割合の列が想定と違います")
         for row in rows:
             code = str(row[2]).strip()
-            if code not in CITIES:
+            if code not in cities:
                 continue
             # 古い年の表は「塚」が互換漢字（U+FA10）なので、正規化してから比べる
-            if unicodedata.normalize("NFKC", str(row[3])).strip() != CITIES[code]:
+            if unicodedata.normalize("NFKC", str(row[3])).strip() != cities[code]:
                 raise ValueError(f"{sheet.title} の {code} の名前が違います: {row[3]!r}")
             year = int(str(row[0]).removesuffix("年"))
             for key, column in columns.items():
                 out[key][code][year] = float(row[column])
     ref = common.source_ref(
-        fetch_jp_census_municipal.SOURCE_ID, got, "第6表（兵庫県、1980〜2020年）の総人口・年齢3区分の割合"
+        fetch_jp_census_municipal.SOURCE_ID,
+        got,
+        f"第6表（{common.PREFECTURES[pref]}、1980〜2020年）の総人口・年齢3区分の割合",
     )
     return out, ref
 
 
-def read_retail() -> tuple[Values, dict[str, str]]:
+def read_retail(pref: str) -> tuple[Values, dict[str, str]]:
+    cities = GROUPS[pref].cities
     got = common.download(
         fetch_jp_cao_municipal.URL, fetch_jp_cao_municipal.SOURCE_ID, "file06.xls"
     )
@@ -101,9 +134,9 @@ def read_retail() -> tuple[Values, dict[str, str]]:
     out: Values = {}
     for r in range(header_row + 1, sheet.nrows):
         code = str(sheet.cell_value(r, 1))[:5]
-        if code not in CITIES:
+        if code not in cities:
             continue
-        if str(sheet.cell_value(r, 0)).strip() != f"兵庫県 {CITIES[code]}":
+        if str(sheet.cell_value(r, 0)).strip() != f"{common.PREFECTURES[pref]} {cities[code]}":
             raise ValueError(f"{code} の名前が違います: {sheet.cell_value(r, 0)}")
         out[code] = {
             year: float(sheet.cell_value(r, c))
@@ -111,20 +144,22 @@ def read_retail() -> tuple[Values, dict[str, str]]:
             if isinstance(sheet.cell_value(r, c), float)
         }
     ref = common.source_ref(
-        fetch_jp_cao_municipal.SOURCE_ID, got, "file06.xls 小売販売額（阪神間の各市、1974〜2007年）"
+        fetch_jp_cao_municipal.SOURCE_ID,
+        got,
+        f"file06.xls 小売販売額（{GROUPS[pref].label}の各市、1974〜2007年）",
     )
     return out, ref
 
 
-def read_land() -> tuple[Values, dict[str, str]]:
+def read_land(pref: str) -> tuple[Values, dict[str, str]]:
     table = json.loads(LAND_TABLE.read_text(encoding="utf-8"))
     out: Values = {}
-    for code, name in CITIES.items():
+    for code, name in GROUPS[pref].cities.items():
         entry = table["places"][f"JP-{code}"]
         if entry["name"] != name:
             raise ValueError(f"地価の表の {code} の名前が違います: {entry['name']}")
         out[code] = {p["year"]: p["value"] for p in entry["points"] if p["kind"] == "fact"}
-    [ref] = [s for s in table["sources"] if "兵庫県" in s["locator"]]
+    [ref] = [s for s in table["sources"] if common.PREFECTURES[pref] in s["locator"]]
     return out, ref
 
 
@@ -139,7 +174,7 @@ def limit(
     target: str,
     values: Values,
     periods: list[tuple[int, int]],
-    cities: list[str],
+    cities: dict[str, str],
     ratio: bool,
     ref: dict[str, str],
 ) -> dict[str, object]:
@@ -165,7 +200,7 @@ def limit(
         "annualPeriod": list(annual_period),
         "cumulative": common.round_value(gaps[top], 1),
         "cumulativePeriod": [start, end],
-        "cumulativeCity": CITIES[top],
+        "cumulativeCity": cities[top],
         "sources": [ref],
     }
 
@@ -175,55 +210,62 @@ def main() -> None:
     parser.add_argument("--refresh", action="store_true", help="保存済みの生データを使わずに取り直す")
     args = parser.parse_args()
     common.set_refresh(args.refresh)
-    census, census_ref = read_census()
-    retail, retail_ref = read_retail()
-    land, land_ref = read_land()
+    for pref, group in GROUPS.items():
+        shared = _shared(pref, group)
+        for place, name in common.places_in(pref).items():
+            result = {
+                "id": f"{place.lower()}.influence_limits",
+                "place": place,
+                "title": f"主人公が{name}を動かせる範囲の上限（{group.label}の市どうしの実際の差）",
+                **shared,
+            }
+            text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            # 期間 [始まり, 終わり] は1行で書く（整形ツールの書き方に合わせる）
+            text = re.sub(r"\[\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2]", text)
+            out = common.series_dir(place.lower()) / "influence_limits.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _shared(pref: str, group: Group) -> dict[str, object]:
+    """1つの組の上限。どの市町を舞台にしても、同じ府県なら同じ値になる。"""
+    census, census_ref = read_census(pref)
+    retail, retail_ref = read_retail(pref)
+    land, land_ref = read_land(pref)
 
     population = census["population"]
     top_growth = {
-        c: max(annual_change(population[c], a, b, True) for a, b in CENSUS_PERIODS) for c in CITIES
+        c: max(annual_change(population[c], a, b, True) for a, b in CENSUS_PERIODS) for c in group.cities
     }
-    cities = [c for c in CITIES if top_growth[c] <= OUTLIER_GROWTH]
+    cities = {c: name for c, name in group.cities.items() if top_growth[c] <= OUTLIER_GROWTH}
     excluded = [
         {
             "place": f"JP-{c}",
-            "name": CITIES[c],
+            "name": name,
             "reason": f"人口が年{top_growth[c]:.1f}%伸びた期間があり、ほかの市（最大で年"
             f"{max(top_growth[x] for x in cities):.1f}%）と性質が違う",
         }
-        for c in CITIES
+        for c, name in group.cities.items()
         if c not in cities
     ]
-    # 上限は阪神間の市どうしの差なので、どの市を舞台にしても同じ値になる
-    shared = {
-        "cities": [{"place": f"JP-{c}", "name": CITIES[c]} for c in cities],
+    limits = [
+        limit("population", population, CENSUS_PERIODS, cities, True, census_ref),
+        limit("retail_sales", retail, RETAIL_PERIODS, cities, True, retail_ref),
+        limit("land_price", land, LAND_PERIODS, cities, True, land_ref),
+        limit("child_share", census["child_share"], CENSUS_PERIODS, cities, False, census_ref),
+        limit("aging_rate", census["aging_rate"], CENSUS_PERIODS, cities, False, census_ref),
+    ]
+    for item in limits:
+        print({k: v for k, v in item.items() if k != "sources"})
+    print(list(cities.values()), excluded)
+    return {
+        "cities": [{"place": f"JP-{c}", "name": name} for c, name in cities.items()],
         "excluded": excluded,
-        "limits": [
-            limit("population", population, CENSUS_PERIODS, cities, True, census_ref),
-            limit("retail_sales", retail, RETAIL_PERIODS, cities, True, retail_ref),
-            limit("land_price", land, LAND_PERIODS, cities, True, land_ref),
-            limit("child_share", census["child_share"], CENSUS_PERIODS, cities, False, census_ref),
-            limit("aging_rate", census["aging_rate"], CENSUS_PERIODS, cities, False, census_ref),
-        ],
+        "limits": limits,
         "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち"
         "一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。"
         "差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。",
     }
-    for place, name in common.HANSHIN_CITIES.items():
-        result = {
-            "id": f"{place.lower()}.influence_limits",
-            "place": place,
-            "title": f"主人公が{name}を動かせる範囲の上限（阪神間の市どうしの実際の差）",
-            **shared,
-        }
-        text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-        # 期間 [始まり, 終わり] は1行で書く（整形ツールの書き方に合わせる）
-        text = re.sub(r"\[\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2]", text)
-        out = common.series_dir(place.lower()) / "influence_limits.json"
-        out.write_text(text, encoding="utf-8", newline="\n")
-    for item in shared["limits"]:
-        print({k: v for k, v in item.items() if k != "sources"})
-    print([city["name"] for city in shared["cities"]], excluded)
 
 
 if __name__ == "__main__":

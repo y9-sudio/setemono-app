@@ -16,19 +16,21 @@ import csv
 import functools
 import io
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import openpyxl
 import xlrd
 
 from . import documents
 from .common import (
-    HANSHIN_CITIES,
+    HOME_PLACES,
+    PREFECTURES,
     SOURCES_JSON,
     Downloaded,
     Series,
     download,
     make_points,
+    prefecture_code,
     source_ref,
 )
 
@@ -44,6 +46,9 @@ TYPES = {
     "apartment_11f_plus": "共同住宅（11階建以上）",
 }
 Counts = dict[str, float]
+# 大阪市の24区（27102 都島区〜27128 中央区。101・105・110・112 は使われていない番号）。2000・2005年の表には大阪市の
+# 合計の行がなく、区の行だけがある
+OSAKA_WARDS = tuple(f"27{n}" for n in range(102, 129) if n not in (105, 110, 112))
 # 表のファイルを読んで、市（5桁のコードと名前）の値を返す
 Reader = Callable[[bytes, str, str], Counts]
 
@@ -54,7 +59,7 @@ def _number(cell: object) -> float:
     return 0.0 if text == "-" else float(text)
 
 
-def _split(total: float, values: list[object]) -> Counts:
+def _split(total: float, values: Sequence[object]) -> Counts:
     """[一戸建, 長屋建, 共同住宅, 1・2階, 3〜5階, 6〜10階, 11階以上…] を区分ごとの数にし、合計を確かめる。"""
     detached, row, apartment, low, mid, high, *tower = [_number(value) for value in values]
     # 2010年の西宮市は、元の表で階数別の合計が総数より1世帯少ない。1世帯までの差は元の表のまま使う
@@ -76,13 +81,29 @@ def _year_2000(body: bytes, code: str, city: str) -> Counts:
         _expect(sheet.cell_value(10, column), label, f"2000年の表の{column}列")
     for column, label in ((18, "総数"), (19, "1・2階建"), (22, "11階建")):
         _expect(sheet.cell_value(11 if column == 18 else 12, column), label, f"2000年の表の{column}列")
+    codes = {f"{area}00" for area in _areas(code)}
+    found: dict[str, list[float]] = {}
     for r in range(sheet.nrows):
         # 住宅の所有の関係の番号 2 が「一般世帯数・主世帯」
-        if str(sheet.cell_value(r, 1)).strip() == f"{code}00" and sheet.cell_value(r, 5) == 2.0:
+        area = str(sheet.cell_value(r, 1)).strip()
+        if area in codes and sheet.cell_value(r, 5) == 2.0:
             _expect(sheet.cell_value(r, 11), "主世帯", "2000年の表の行")
-            row = sheet.row_values(r)
-            return _split(_number(row[15]), row[16:23])
-    raise ValueError(f"2000年の表に {city} の行がありません")
+            if area in found:
+                raise ValueError(f"2000年の表に {city} の行（{area}）が2つあります")
+            found[area] = [_number(cell) for cell in sheet.row_values(r)[15:23]]
+    if set(found) != codes:
+        raise ValueError(f"2000年の表に {city} の行がありません: {sorted(codes - set(found))}")
+    total, *values = _sum_rows(list(found.values()))
+    return _split(total, values)
+
+
+def _areas(code: str) -> tuple[str, ...]:
+    """市の値を作る行のコード。大阪市だけは24の区。"""
+    return OSAKA_WARDS if code == "27100" else (code,)
+
+
+def _sum_rows(rows: list[list[float]]) -> list[float]:
+    return [sum(column) for column in zip(*rows, strict=True)]
 
 
 @functools.lru_cache(maxsize=None)
@@ -95,9 +116,13 @@ def _year_2005(body: bytes, code: str, city: str) -> Counts:
     _expect(rows[1][1], "住宅に住む主世帯数", "2005年の表の題")
     for column, label in ((9, "一戸建"), (10, "長屋建"), (11, "共同住宅"), (15, "11階建以上")):
         _expect(rows[4][column], label, f"2005年の表の{column}列")
-    row = next(r for r in rows if len(r) > 16 and r[1] == code and r[2] == "" and r[7] == "総数")
-    _expect(row[6], city, "2005年の表の行")
-    return _split(_number(row[8]), list(row[9:16]))
+    found: list[list[float]] = []
+    for area in _areas(code):
+        row = next(r for r in rows if len(r) > 16 and r[1] == area and r[2] == "" and r[7] == "総数")
+        _expect(row[6], city, "2005年の表の行")
+        found.append([_number(cell) for cell in row[8:16]])
+    total, *values = _sum_rows(found)
+    return _split(total, values)
 
 
 def _csv_year(header_row: int, first: int, label_column: int, floor_area: bool) -> Reader:
@@ -108,8 +133,8 @@ def _csv_year(header_row: int, first: int, label_column: int, floor_area: bool) 
         for offset, label in ((0, "総数"), (1, "一戸建"), (2, "長屋建"), (3, "共同住宅"), (8, "15階建以上")):
             _expect(rows[header_row][first + offset], label, f"表の{first + offset}列")
         for row in rows:
-            # 地域識別コード 2 は市の全域（d は人口集中地区）。seIX.0001 は一般世帯数、ju6BS.0002 は主世帯
-            if len(row) <= first or row[2:5] != [code, "2", "seIX.0001"] or row[6] != "ju6BS.0002":
+            # 地域識別コード 1 は政令指定都市、2 は市、3 は町村の全域（d は人口集中地区）。seIX.0001 は一般世帯数、ju6BS.0002 は主世帯
+            if len(row) <= first or row[2] != code or row[3] not in ("1", "2", "3") or row[4] != "seIX.0001" or row[6] != "ju6BS.0002":
                 continue
             if floor_area and row[8] != "juM6.0000":  # 延べ面積の総数だけ
                 continue
@@ -153,32 +178,27 @@ def _xlsx_year(title: str) -> Reader:
     return read
 
 
-# 年 → (statInfId, fileKind, 保存する名前, 表の名前, 読み方)
-TABLES: dict[int, tuple[str, int, str, str, Reader]] = {
-    2000: (
-        "000000030E87", 0, "2000_a023-2_28.xls",
-        "平成12年 第19表（人口20万以上の市、兵庫県）", _year_2000,
-    ),
-    2005: (
-        "000025514305", 1, "2005_small_area_08_28.csv",
-        "平成17年 小地域集計 第8表（兵庫県）の市の総数", _year_2005,
-    ),
-    2010: (
-        "000012462349", 1, "2010_19-2_28.csv",
-        "平成22年 人口等基本集計 第19-2表（兵庫県）", _csv_year(10, 11, 10, True),
-    ),
-    2015: (
-        "000031473044", 1, "2015_19-2_28.csv",
-        "平成27年 人口等基本集計 第19-2表（兵庫県）", _csv_year(6, 9, 8, False),
-    ),
-    2020: (
-        "000032142552", 0, "2020_b19_04.xlsx",
-        "令和2年 人口等基本集計 第19-4表（原数値）", _xlsx_year("令和2年国勢調査"),
-    ),
-    2025: (
-        "000040506530", 0, "2025_b24_04.xlsx",
-        "令和7年 人口等基本集計 第24-4表（原数値）", _xlsx_year("令和7年国勢調査"),
-    ),
+# 年 → (表の名前, 読み方)
+TABLES: dict[int, tuple[str, Reader]] = {
+    2000: ("平成12年 第19表（人口20万以上の市、{pref}）", _year_2000),
+    2005: ("平成17年 小地域集計 第8表（{pref}）の市の総数", _year_2005),
+    2010: ("平成22年 人口等基本集計 第19-2表（{pref}）", _csv_year(10, 11, 10, True)),
+    2015: ("平成27年 人口等基本集計 第19-2表（{pref}）", _csv_year(6, 9, 8, False)),
+    2020: ("令和2年 人口等基本集計 第19-4表（原数値）", _xlsx_year("令和2年国勢調査")),
+    2025: ("令和7年 人口等基本集計 第24-4表（原数値）", _xlsx_year("令和7年国勢調査")),
+}
+# (年, 都道府県) → (statInfId, fileKind, 保存する名前)。2020・2025年は全国で1つのファイル
+FILES: dict[tuple[int, str], tuple[str, int, str]] = {
+    (2000, "28"): ("000000030E87", 0, "2000_a023-2_28.xls"),
+    (2000, "27"): ("000000030DF0", 0, "2000_a023-2_27.xls"),
+    (2005, "28"): ("000025514305", 1, "2005_small_area_08_28.csv"),
+    (2005, "27"): ("000025514290", 1, "2005_small_area_08_27.csv"),
+    (2010, "28"): ("000012462349", 1, "2010_19-2_28.csv"),
+    (2010, "27"): ("000012462283", 1, "2010_19-2_27.csv"),
+    (2015, "28"): ("000031473044", 1, "2015_19-2_28.csv"),
+    (2015, "27"): ("000031472979", 1, "2015_19-2_27.csv"),
+    **{(2020, pref): ("000032142552", 0, "2020_b19_04.xlsx") for pref in PREFECTURES},
+    **{(2025, pref): ("000040506530", 0, "2025_b24_04.xlsx") for pref in PREFECTURES},
 }
 
 
@@ -186,9 +206,11 @@ def _housing_series(place: str, city: str) -> list[Series]:
     code = place.removeprefix("JP-")
     by_type: dict[str, dict[int, float]] = {key: {} for key in TYPES}
     refs: list[dict[str, str]] = []
-    for year, (stat_id, kind, filename, table, read) in TABLES.items():
-        if year == ONLY_IN_LARGE_CITY_TABLE and place in SMALL_CITIES_2000:
+    pref = prefecture_code(place)
+    for year, (table, read) in TABLES.items():
+        if year == ONLY_IN_LARGE_CITY_TABLE and place not in LARGE_CITIES_2000:
             continue
+        stat_id, kind, filename = FILES[year, pref]
         got: Downloaded = download(
             f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={stat_id}&fileKind={kind}",
             CENSUS,
@@ -196,7 +218,10 @@ def _housing_series(place: str, city: str) -> list[Series]:
         )
         for key, value in read(got.body, code, city).items():
             by_type[key][year] = value
-        refs.append(source_ref(CENSUS, got, f"{table}、{stat_id}、地域コード {code}"))
+        area = "24区の合計" if place == "JP-27100" and year in (2000, 2005) else f"地域コード {code}"
+        refs.append(
+            source_ref(CENSUS, got, f"{table.format(pref=PREFECTURES[pref])}、{stat_id}、{area}")
+        )
     out: list[Series] = []
     for key, label in TYPES.items():
         points, missing = make_points(by_type[key])
@@ -221,13 +246,23 @@ def _housing_series(place: str, city: str) -> list[Series]:
     return out
 
 
-# 2000年の表は人口20万以上の市だけ。芦屋市・伊丹市・川西市は載っていない（data/TODO.md）
+# 2000年の表は人口20万以上の市だけ。ほかの市町は載っていない（data/TODO.md）
 ONLY_IN_LARGE_CITY_TABLE = 2000
-SMALL_CITIES_2000 = {"JP-28206", "JP-28207", "JP-28217"}
+LARGE_CITIES_2000 = {
+    "JP-28202",
+    "JP-28204",
+    "JP-28214",
+    "JP-27100",
+    "JP-27203",
+    "JP-27205",
+    "JP-27207",
+    "JP-27211",
+}
 
 
 DAMAGE_YEAR = 1995
 DAMAGE_LABELS = {"destroyed": "全壊", "half_destroyed": "半壊"}
+# この表に三田市・猪名川町と大阪府の市町は載っていないので、被害の数はまだない（data/TODO.md）
 # 市 → （表の行：死者（率）・全壊・半壊・計、全壊、半壊）
 DAMAGE = {
     "JP-28214": ("宝塚市117（1.83）3,5599,31312,872", 3559, 9313),
@@ -279,6 +314,9 @@ def _damage_series(place: str, city: str) -> list[Series]:
 def build() -> list[Series]:
     return [
         series
-        for place, city in HANSHIN_CITIES.items()
-        for series in (*_housing_series(place, city), *_damage_series(place, city))
+        for place, city in HOME_PLACES.items()
+        for series in (
+            *_housing_series(place, city),
+            *(_damage_series(place, city) if place in DAMAGE else ()),
+        )
     ]

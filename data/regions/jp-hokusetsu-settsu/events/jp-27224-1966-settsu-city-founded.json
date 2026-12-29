@@ -1,0 +1,18 @@
+{
+  "id": "jp-27224-1966-settsu-city-founded",
+  "date": "1966-11",
+  "layer": "local",
+  "place": "JP-27224",
+  "kind": "fact",
+  "title": "摂津市が生まれる",
+  "summary": "1966年11月、三島町が市になって摂津市ができた。大阪府で28番目の市で、人口は4万3,557人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-settsu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "摂津が歩んだ50年（https://www.city.settsu.osaka.jp/material/files/group/27/91000556.pdf）"
+    }
+  ],
+  "status": "ok"
+}

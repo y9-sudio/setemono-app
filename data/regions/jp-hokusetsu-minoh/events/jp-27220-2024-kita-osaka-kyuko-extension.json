@@ -1,0 +1,18 @@
+{
+  "id": "jp-27220-2024-kita-osaka-kyuko-extension",
+  "date": "2024-03-23",
+  "layer": "local",
+  "place": "JP-27220",
+  "kind": "fact",
+  "title": "北大阪急行線が箕面市までのびる",
+  "summary": "2024年3月23日、北大阪急行線が千里中央駅から北へのび、箕面船場阪大前駅と箕面萱野駅が開業した。大阪市の地下鉄御堂筋線と直接つながっている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-minoh-website",
+      "accessedOn": "2026-12-29",
+      "locator": "北大阪急行線の延伸と関連まちづくり（https://www.city.minoh.lg.jp/kitakyu/kitakyu-enshin.html）"
+    }
+  ],
+  "status": "ok"
+}

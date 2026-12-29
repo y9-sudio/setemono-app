@@ -1,0 +1,18 @@
+{
+  "id": "jp-27207-1943-takatsuki-city-founded",
+  "date": "1943-01-01",
+  "layer": "local",
+  "place": "JP-27207",
+  "kind": "fact",
+  "title": "高槻市が生まれる",
+  "summary": "太平洋戦争のさなかの1943年1月1日、高槻町が市になって高槻市ができた。大阪府で9番目の市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takatsuki-website",
+      "accessedOn": "2026-12-29",
+      "locator": "沿革（https://www.city.takatsuki.osaka.jp/uploaded/attachment/58620.pdf）"
+    }
+  ],
+  "status": "ok"
+}
