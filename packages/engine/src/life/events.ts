@@ -1,6 +1,7 @@
 import type { Allocation, LifeCategory } from "@toki/schema";
 import type { LifeEventRule } from "../core/context";
 import type { GameState } from "../core/state";
+import { isInHomeTown } from "../region/place";
 import { indicatorAt, LIFE_INDICATORS } from "./economy";
 import { deathProbability } from "./mortality";
 import { LIFE_PARAMS } from "./params";
@@ -224,7 +225,7 @@ const neighborhoodRole: LifeEventRule = {
   defaultOption: () => "accept",
 };
 
-/** その街で、市議会議員・市長の選挙が始まる年。市の生まれた年がわからない場所では起きない。 */
+/** その街で、議員と市長（町長）の選挙が始まる年。市町の生まれた年がわからない場所では起きない。 */
 export function cityElectionsFrom(place: string): number {
   const { localAutonomyFrom, cityFoundedIn } = LIFE_PARAMS.events;
   return Math.max(localAutonomyFrom, cityFoundedIn[place] ?? Number.POSITIVE_INFINITY);
@@ -248,7 +249,7 @@ const mayorElection: LifeEventRule = {
   optionIds: ["run", "not_run"],
   probability: (state, year) => {
     const { position, home, abilities } = state.protagonist;
-    const livesHere = home === null || home.purchase.place === state.region.place;
+    const livesHere = home === null || isInHomeTown(home.purchase.place, state.region.place);
     return position === "city_councilor" &&
       livesHere &&
       isCivicAge(state, year) &&
