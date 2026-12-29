@@ -444,7 +444,9 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
   });
 
   // 店（元の単位は百万円）と市役所（千円）
-  const sales = toRealPrice(scaled(latest("retail_sales"), 1_000_000), cpi);
+  // 2012年からは調査の方法が違う別の指標（P14）。値があるときは新しいほうを使う
+  const newSales = latest("retail_sales_since_2012");
+  const sales = toRealPrice(scaled(newSales ?? latest("retail_sales"), 1_000_000), cpi);
   const shopCount = (yen: number | undefined) =>
     Math.min(Math.round((yen ?? 0) / scale.salesPerShop), layout.shops.length);
   const shops = shopCount(sales?.value);
@@ -461,7 +463,9 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
         ? `${dataFrom("小売業", "retail_sales")}（店がなかったのではない）`
         : sales.look === "stale"
           ? "最後のデータのまま（灰色）。今の販売額ではない"
-          : null,
+          : newSales === null
+            ? null
+            : "2012年からは調査の方法が違うので、2007年までの店の数とそのまま比べられない",
   });
   // 宝塚市は市の統計書の一般会計、ほかの市町は総務省の普通会計（範囲が少し違う。P12）
   const account =

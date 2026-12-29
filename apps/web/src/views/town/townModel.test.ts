@@ -91,13 +91,19 @@ describe("模型の街（第2段階）", () => {
     expect(row(town(2023), "home-types")?.basis?.year).toBe(2020);
   });
 
-  it("データが始まる前・途切れた後を区別する（店：1974〜2007年）", () => {
+  it("データが始まる前・途切れた後を区別する（店：1974〜2007年と2012〜2021年）", () => {
     expect(town(1973).shops).toBe(0);
     expect(row(town(1973), "shops")?.value).toBeNull();
     expect(town(2007).shopsLook).toBe("fact");
-    expect(town(2020).shops).toBe(town(2007).shops);
-    expect(town(2020).shopsLook).toBe("stale");
-    expect(row(town(2020), "shops")?.basis?.year).toBe(2007);
+    expect(row(town(2007), "shops")?.note).toBeNull();
+    // 2008〜2011年は2007年の値のまま。2012年からは別の調査の値に切り替わり、比べられないことを書く
+    expect(row(town(2011), "shops")?.basis?.year).toBe(2007);
+    expect(row(town(2012), "shops")?.basis?.year).toBe(2012);
+    expect(town(2012).shopsLook).toBe("fact");
+    expect(row(town(2012), "shops")?.note).toContain("調査の方法が違う");
+    expect(town(2030).shops).toBe(town(2021).shops);
+    expect(town(2030).shopsLook).toBe("stale");
+    expect(row(town(2030), "shops")?.basis?.year).toBe(2021);
   });
 
   it("金額は2020年の物価に直して比べる（1974年の名目367億円をそのまま使わない）", () => {
@@ -198,7 +204,7 @@ describe("主人公の影響（D8）", () => {
       model.homes.length - base.homes.length,
     );
     expect(model.homesLook).toBe(base.homesLook);
-    // 小売の値は2007年で途切れているが、主人公の影響は表示している年のものをかける
+    // 小売の値は2016年の調査のものだが、主人公の影響は表示している年のものをかける
     expect(model.shops).toBeGreaterThan(base.shops);
     expect(model.addedShops).toBe(model.shops - base.shops);
     expect(row(model, "homes")?.influence).toContain("+10.0%");
@@ -257,9 +263,7 @@ describe("舞台の市ごとの模型の街（P12）", () => {
       const account = homePlace === "JP-28214" ? "一般会計の歳出" : "普通会計の歳出";
       expect(row(build(2025), "hall")?.value).toContain(account);
       expect(row(build(1960), "hall")?.note).toBe(
-        isTownOrVillage(homePlace)
-          ? "町の財政のデータは2003年度から"
-          : `市の財政のデータは${homePlace === "JP-28214" ? "1979" : "2002"}年度から`,
+        `${isTownOrVillage(homePlace) ? "町" : "市"}の財政のデータは${homePlace === "JP-28214" ? "1979" : "1988"}年度から`,
       );
     },
   );
