@@ -42,6 +42,12 @@ h3 {
   margin: 0.5rem 0;
 }
 
+fieldset.controls {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
 .controls label {
   display: flex;
   gap: 0.4rem;

@@ -1,5 +1,5 @@
 import {
-  isTownOrVillage,
+  municipalityKind,
   LAND_PRICE_TABLE_ID,
   placeSeriesAt,
   runSimulation,
@@ -21,7 +21,7 @@ import {
   type TownModel,
 } from "./townModel";
 
-const WORLD = loadWorldData();
+const WORLD = await loadWorldData(HOME_PLACES.map(({ id }) => id));
 const initial: InitialConditions = {
   mode: "historical",
   futureScenario: "standard",
@@ -226,6 +226,13 @@ describe("主人公の影響（D8）", () => {
   });
 });
 
+/** 財政のデータが1988年度から始まらない市（宝塚市は市の統計書、さいたま市・合志市は合併のあとだけ）。 */
+const FINANCE_FROM: Readonly<Record<string, number>> = {
+  "JP-28214": 1979,
+  "JP-11100": 2001,
+  "JP-43216": 2005,
+};
+
 describe("舞台の市ごとの模型の街（P12）", () => {
   it.each(HOME_PLACES.map(({ id, name }) => [name, id]))(
     "%s：模型が区画に入りきり、値のない年は始まりの年を書く",
@@ -263,7 +270,7 @@ describe("舞台の市ごとの模型の街（P12）", () => {
       const account = homePlace === "JP-28214" ? "一般会計の歳出" : "普通会計の歳出";
       expect(row(build(2025), "hall")?.value).toContain(account);
       expect(row(build(1960), "hall")?.note).toBe(
-        `${isTownOrVillage(homePlace) ? "町" : "市"}の財政のデータは${homePlace === "JP-28214" ? "1979" : "1988"}年度から`,
+        `${municipalityKind(homePlace)}の財政のデータは${String(FINANCE_FROM[homePlace] ?? 1988)}年度から`,
       );
     },
   );

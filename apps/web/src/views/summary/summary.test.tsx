@@ -6,7 +6,7 @@ import { loadWorldData } from "../../data/worldData";
 import { lifetimeComparisons, milestones } from "./lifeSummary";
 import { LifeSummaryPanel } from "./LifeSummaryPanel";
 
-const WORLD = loadWorldData();
+const WORLD = await loadWorldData(["JP-28214"]);
 const INITIAL: InitialConditions = {
   mode: "historical",
   futureScenario: "standard",

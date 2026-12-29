@@ -67,9 +67,30 @@ describe("地図の形のデータ（data/countries/jp/geo/）", () => {
     const land = loadPlaceTables().find(
       (table) => table.id === "jp.residential_land_price_by_municipality",
     );
-    // 京都市・大阪市・神戸市（市全体の平均）だけは、境界が区ごとにある（P13・P15）
+    // 政令指定都市（市全体の平均）だけは、境界が区ごとにある（P13・P15・P16）
     const missing = Object.keys(land?.places ?? {}).filter((code) => !codes.has(code));
-    expect(missing.toSorted()).toStrictEqual(["JP-26100", "JP-27100", "JP-28100"]);
+    expect(missing.toSorted()).toStrictEqual([
+      "JP-01100",
+      "JP-04100",
+      "JP-11100",
+      "JP-12100",
+      "JP-14100",
+      "JP-14130",
+      "JP-14150",
+      "JP-15100",
+      "JP-22100",
+      "JP-22130",
+      "JP-23100",
+      "JP-26100",
+      "JP-27100",
+      "JP-27140",
+      "JP-28100",
+      "JP-33100",
+      "JP-34100",
+      "JP-40100",
+      "JP-40130",
+      "JP-43100",
+    ]);
     expect(codes.has("JP-27127")).toBe(true);
     const takarazuka = boundaries?.features.find((f) => f.properties.code === "JP-28214");
     expect(takarazuka?.properties).toMatchObject({ name: "宝塚市", parent: "兵庫県（関西）" });

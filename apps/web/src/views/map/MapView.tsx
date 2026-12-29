@@ -199,6 +199,9 @@ export function MapView({
   const [loadedDid, setLoadedDid] = useState<{ year: number; layer: GeoLayer } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const homePlace = ctx.initial.homePlace;
+  /** 地図を開いたときの舞台。はじめからその街を映し、使わない場所の地図を読み込まない（P16）。 */
+  const [firstHome] = useState(homePlace);
   const [zoom, setZoom] = useState<number>(HOME_ZOOM);
   const [layers, setLayers] = useState<Layers>({
     land: true,
@@ -250,12 +253,12 @@ export function MapView({
         moduleRef.current = maplibre;
         maplibre.removeProtocol(GSI_DEM_PROTOCOL);
         maplibre.addProtocol(GSI_DEM_PROTOCOL, loadGsiDemTile);
-        const view = VIEWPOINTS.kansai;
+        const center = positionOf(boundaries, firstHome) ?? VIEWPOINTS.kansai.center;
         map = new maplibre.Map({
           container: element,
           style: buildStyle(basemap, boundaries),
-          center: [...view.center],
-          zoom: view.zoom,
+          center: [...center],
+          zoom: HOME_ZOOM,
           pitch: 55,
           bearing: -15,
           maxPitch: 75,
@@ -295,10 +298,9 @@ export function MapView({
       mapRef.current = null;
       setReady(false);
     };
-  }, [basemap, boundaries]);
+  }, [basemap, boundaries, firstHome]);
 
   // 舞台の市を真ん中に見せる（始めたときと、市を選び直したとき）
-  const homePlace = ctx.initial.homePlace;
   useEffect(() => {
     if (!ready || boundaries === null) return;
     const center = positionOf(boundaries, homePlace);
