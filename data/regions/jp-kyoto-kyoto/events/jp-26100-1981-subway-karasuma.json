@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-1981-subway-karasuma",
+  "date": "1981-05-29",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都市営地下鉄の烏丸線が開業する",
+  "summary": "1981年5月29日、京都市営地下鉄の烏丸線（北大路〜京都、6.6キロメートル）が開業した。1997年10月12日には、東西線（二条〜醍醐）も開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都市交通局のあゆみ（https://www.city.kyoto.lg.jp/kotsu/page/0000006730.html）"
+    }
+  ],
+  "status": "ok"
+}

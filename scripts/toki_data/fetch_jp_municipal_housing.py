@@ -47,9 +47,14 @@ TYPES = {
     "apartment_11f_plus": "共同住宅（11階建以上）",
 }
 Counts = dict[str, float]
-# 大阪市の24区（27102 都島区〜27128 中央区。101・105・110・112 は使われていない番号）。2000・2005年の表には大阪市の
-# 合計の行がなく、区の行だけがある
-OSAKA_WARDS = tuple(f"27{n}" for n in range(102, 129) if n not in (105, 110, 112))
+# 政令指定都市の区。2000・2005年の表には市の合計の行がなく、区の行だけがある。
+# 大阪市の24区は 27102 都島区〜27128 中央区（101・105・110・112 は使われていない番号）、神戸市の9区は 28101 東灘区〜
+# 28111 西区（103・104 は使われていない番号）、京都市の11区は 26101 北区〜26111 西京区
+WARDS = {
+    "27100": tuple(f"27{n}" for n in range(102, 129) if n not in (105, 110, 112)),
+    "28100": tuple(f"28{n}" for n in range(101, 112) if n not in (103, 104)),
+    "26100": tuple(f"26{n}" for n in range(101, 112)),
+}
 # 表のファイルを読んで、市（5桁のコードと名前）の値を返す
 Reader = Callable[[bytes, str, str], Counts]
 
@@ -99,8 +104,8 @@ def _year_2000(body: bytes, code: str, city: str) -> Counts:
 
 
 def _areas(code: str) -> tuple[str, ...]:
-    """市の値を作る行のコード。大阪市だけは24の区。"""
-    return OSAKA_WARDS if code == "27100" else (code,)
+    """市の値を作る行のコード。政令指定都市はすべての区。"""
+    return WARDS.get(code, (code,))
 
 
 def _sum_rows(rows: list[list[float]]) -> list[float]:
@@ -192,12 +197,16 @@ TABLES: dict[int, tuple[str, Reader]] = {
 FILES: dict[tuple[int, str], tuple[str, int, str]] = {
     (2000, "28"): ("000000030E87", 0, "2000_a023-2_28.xls"),
     (2000, "27"): ("000000030DF0", 0, "2000_a023-2_27.xls"),
+    (2000, "26"): ("000000030D72", 0, "2000_a023-2_26.xls"),
     (2005, "28"): ("000025514305", 1, "2005_small_area_08_28.csv"),
     (2005, "27"): ("000025514290", 1, "2005_small_area_08_27.csv"),
+    (2005, "26"): ("000025514274", 1, "2005_small_area_08_26.csv"),
     (2010, "28"): ("000012462349", 1, "2010_19-2_28.csv"),
     (2010, "27"): ("000012462283", 1, "2010_19-2_27.csv"),
+    (2010, "26"): ("000012462217", 1, "2010_19-2_26.csv"),
     (2015, "28"): ("000031473044", 1, "2015_19-2_28.csv"),
     (2015, "27"): ("000031472979", 1, "2015_19-2_27.csv"),
+    (2015, "26"): ("000031472914", 1, "2015_19-2_26.csv"),
     **{(2020, pref): ("000032142552", 0, "2020_b19_04.xlsx") for pref in PREFECTURES},
     **{(2025, pref): ("000040506530", 0, "2025_b24_04.xlsx") for pref in PREFECTURES},
 }
@@ -219,7 +228,7 @@ def _housing_series(place: str, city: str) -> list[Series]:
         )
         for key, value in read(got.body, code, city).items():
             by_type[key][year] = value
-        area = "24区の合計" if place == "JP-27100" and year in (2000, 2005) else f"地域コード {code}"
+        area = f"{len(WARDS[code])}区の合計" if code in WARDS and year in (2000, 2005) else f"地域コード {code}"
         refs.append(
             source_ref(CENSUS, got, f"{table.format(pref=PREFECTURES[pref])}、{stat_id}、{area}")
         )
@@ -258,6 +267,8 @@ LARGE_CITIES_2000 = {
     "JP-27205",
     "JP-27207",
     "JP-27211",
+    "JP-28100",
+    "JP-26100",
 }
 
 
@@ -272,6 +283,7 @@ DAMAGE = {
     "JP-28206": ("芦屋市443（6.92）3,9153,5717,486", 3915, 3571),
     "JP-28207": ("伊丹市22（0.34）1,3957,4998,894", 1395, 7499),
     "JP-28217": ("川西市4（0.06）5542,7283,282", 554, 2728),
+    "JP-28100": ("神戸市4,564（71.29）61,80051,125112,925", 61800, 51125),
 }
 
 

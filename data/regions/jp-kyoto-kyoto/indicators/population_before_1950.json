@@ -1,0 +1,52 @@
+{
+  "id": "jp-26100.population_before_1950",
+  "place": "JP-26100",
+  "title": "京都市の人口（1947年まで、そのころの市の区域）",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1920,
+      "value": 591323.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1925,
+      "value": 679963.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1930,
+      "value": 765142.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1935,
+      "value": 1080593.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1940,
+      "value": 1089726.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1947,
+      "value": 999660.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-population-estimates",
+      "accessedOn": "2026-12-29",
+      "locator": "推計人口 長期時系列データ（京都市、各年10月）"
+    }
+  ],
+  "note": "国勢調査（1947年は臨時国勢調査）の人口。その年の市の区域の値で、区域は今よりずっとせまい。1931年に伏見市など、まわりの市町村が京都市に入ったので、その分も増えている。1945年の国勢調査はない。1950年からの値は population にある。"
+}

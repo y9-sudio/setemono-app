@@ -1,0 +1,402 @@
+{
+  "id": "jp-26100.households",
+  "place": "JP-26100",
+  "title": "京都市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 263729.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1951,
+      "value": 269323.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1952,
+      "value": 273094.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1953,
+      "value": 276698.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1954,
+      "value": 279255.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 274878.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1956,
+      "value": 277400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1957,
+      "value": 281300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1958,
+      "value": 283500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1959,
+      "value": 286100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 317059.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 319200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 322400.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 326100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 330600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 363905.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 367800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 372000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 375892.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 379110.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 420768.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 426389.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 428109.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 430442.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 435598.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 476336.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 477296.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 478974.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 482351.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 486517.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 523708.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 525461.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 527889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 531029.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 533600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 534821.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 539008.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 543175.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 545628.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 548647.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 552325.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 558627.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 565643.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 571383.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 576769.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 586647.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 594004.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 600225.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 607312.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 613125.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 620327.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 627020.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 633152.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 639745.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 646051.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 653860.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 660837.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 665745.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 671855.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 676815.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 681581.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 686248.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 689063.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 694432.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 700124.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 705874.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 711870.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 716527.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 721982.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 727913.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 729524.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 731571.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 739344.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 745630.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 752362.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 757287.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-population-estimates",
+      "accessedOn": "2026-12-29",
+      "locator": "推計人口 長期時系列データ（京都市、各年10月）"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年は国勢調査の値、それ以外の年は、国勢調査の人口に毎月の出生・死亡や引っ越しを足し引きした市の推計人口。その年の市の区域の値。1950年に大枝村・久我村・羽束師村、1957年に淀町など、1959年に久世村・大原野村、2005年に京北町が京都市に入り、そのあとの値に含まれる。1975年までの国勢調査は、会社などの独身寮を1棟で1世帯と数えていて、1980年からは1人を1世帯と数えるので、数え方が違う。"
+}

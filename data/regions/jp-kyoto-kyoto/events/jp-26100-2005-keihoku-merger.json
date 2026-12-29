@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-2005-keihoku-merger",
+  "date": "2005-04-01",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京北町が京都市に入る",
+  "summary": "2005年4月1日、京都市の北にあった京北町が右京区に入った。右京区は、市街地から北の山あいの地域まで広がる、面積の大きな区になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "右京区基本計画「右京区のまちの姿」（https://www.city.kyoto.lg.jp/ukyo/page/0000096790.html）"
+    }
+  ],
+  "status": "ok"
+}

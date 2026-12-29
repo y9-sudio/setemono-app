@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-2007-landscape-policy",
+  "date": "2007-09-01",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都市の新景観政策が始まる",
+  "summary": "2007年9月1日、京都市は建物の高さとデザイン、屋外の広告の決まりを市全体で見直した「新景観政策」を始めた。京都の景観を50年後、100年後まで引き継ぐことをめざしている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "「新景観政策」時を超え光り輝く京都の景観づくり（https://www.city.kyoto.lg.jp/tokei/page/0000281600.html）"
+    }
+  ],
+  "status": "ok"
+}

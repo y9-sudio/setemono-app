@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-1945-umamachi-air-raid",
+  "date": "1945-01",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都市で初めての空襲（馬町）",
+  "summary": "1945年1月、東山区の馬町のあたりに京都市で初めての空襲があり、34人が亡くなった。京都市内には、そのあとも少なくとも5回の空襲があった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都の歴史年表 都市のすがた（https://www2.city.kyoto.lg.jp/somu/rekishi/fm/nenpyou/toshi_nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

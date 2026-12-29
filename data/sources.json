@@ -1719,6 +1719,114 @@
       }
     },
     {
+      "id": "jp-kobe-statistical-book",
+      "publisher": "兵庫県神戸市",
+      "title": "神戸市統計書（2 土地・人口）",
+      "url": "https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/toukeisho/index.html",
+      "license": {
+        "name": "神戸市ウェブサイト利用規約（政府標準利用規約 第2.0版に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.city.kobe.lg.jp/a57337/homepage/rule.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「神戸市統計書」（神戸市）（https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/toukeisho/index.html）",
+        "modificationNotice": "「神戸市統計書」（神戸市）を加工して作成",
+        "redistribution": "allowed"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_kobe_kyoto.py",
+        "keyRequired": false
+      },
+      "note": "人口・世帯数の長い期間の表（表2-10）を使う。"
+    },
+    {
+      "id": "jp-kyoto-population-estimates",
+      "publisher": "京都府京都市",
+      "title": "京都市統計ポータル 推計人口 長期時系列データ",
+      "url": "https://www2.city.kyoto.lg.jp/sogo/toukei/Rikatsuyou/Opendata/",
+      "license": {
+        "name": "クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）",
+        "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：京都市統計ポータル「推計人口 長期時系列データ」（https://www2.city.kyoto.lg.jp/sogo/toukei/Rikatsuyou/Opendata/）、CC BY 4.0",
+        "modificationNotice": "京都市統計ポータル「推計人口 長期時系列データ」を加工して作成",
+        "redistribution": "allowed",
+        "note": "サイトの各ページの下に、統計データは特に注釈があるものを除き CC BY 4.0 で提供すると書かれている。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_kobe_kyoto.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kobe-website",
+      "publisher": "兵庫県神戸市",
+      "title": "神戸市ホームページ（神戸港の歴史・神戸の戦災・長田区の歴史・神戸空港）",
+      "url": "https://www.city.kobe.lg.jp/",
+      "license": {
+        "name": "神戸市ウェブサイト利用規約（政府標準利用規約 第2.0版に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.city.kobe.lg.jp/a57337/homepage/rule.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：神戸市ホームページ（神戸港の歴史・神戸の戦災・長田区の歴史・神戸空港）（https://www.city.kobe.lg.jp/）",
+        "modificationNotice": "神戸市ホームページをもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kobe-transport-website",
+      "publisher": "神戸市交通局",
+      "title": "神戸市交通局ホームページ（交通局の沿革）",
+      "url": "https://kotsu.city.kobe.lg.jp/company/overview/enkaku/",
+      "license": {
+        "name": "神戸市交通局ホームページの掲載情報（このサイトには利用規約のページが見当たらない）",
+        "url": "https://kotsu.city.kobe.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：神戸市交通局ホームページ（交通局の沿革）（https://kotsu.city.kobe.lg.jp/company/overview/enkaku/）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kyoto-website",
+      "publisher": "京都府京都市",
+      "title": "京都市ホームページ（京都市のあゆみ・京都の歴史年表・交通局のあゆみ・新景観政策・右京区）",
+      "url": "https://www.city.kyoto.lg.jp/sogo/page/0000015599.html",
+      "license": {
+        "name": "京都市「著作権・リンク等」（無断での複製・転用は不可）",
+        "url": "https://www.city.kyoto.lg.jp/main/site_policy/0000000005.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：京都市ホームページ（京都市のあゆみ・京都の歴史年表・交通局のあゆみ・新景観政策・右京区）（https://www.city.kyoto.lg.jp/sogo/page/0000015599.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-osaka-city-website",
       "publisher": "大阪府大阪市",
       "title": "大阪市ホームページ（大阪市会「市会のあゆみ」）",

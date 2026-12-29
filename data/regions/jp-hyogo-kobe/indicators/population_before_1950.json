@@ -1,0 +1,52 @@
+{
+  "id": "jp-28100.population_before_1950",
+  "place": "JP-28100",
+  "title": "神戸市の人口（1947年まで、そのころの市の区域）",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1920,
+      "value": 608644.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1925,
+      "value": 644212.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1930,
+      "value": 787616.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1935,
+      "value": 912179.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1940,
+      "value": 967234.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1947,
+      "value": 607079.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-kobe-statistical-book",
+      "accessedOn": "2026-12-29",
+      "locator": "神戸市統計書（令和7年度）表2-10 人口の推移（全市）"
+    }
+  ],
+  "note": "国勢調査（1947年は臨時国勢調査）の人口。その年の市の区域の値で、区域は今よりずっとせまい。1929年・1941年・1947年にまわりの町や村が神戸市に入ったので、その分も増えている。1945年の国勢調査はない。1950年からの値は population にある。"
+}

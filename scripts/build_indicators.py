@@ -33,6 +33,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_hanshin_cities,
     fetch_jp_household_survey,
     fetch_jp_job_openings,
+    fetch_jp_kobe_kyoto,
     fetch_jp_ksj_land_price,
     fetch_jp_loan_rates,
     fetch_jp_mlit,
@@ -87,6 +88,7 @@ MODULES = {
     # P12・P13：宝塚市のほかの舞台の市町（人口・世帯数・普通会計の決算）
     "jp_hanshin_cities": fetch_jp_hanshin_cities,
     "jp_osaka_cities": fetch_jp_osaka_cities,
+    "jp_kobe_kyoto": fetch_jp_kobe_kyoto,  # P15：神戸市・京都市
     "jp_municipal_finance": fetch_jp_municipal_finance,
     # P14：舞台の市町の、2012年からの小売業の販売額（統計ダッシュボード）
     "jp_stat_dashboard": fetch_jp_stat_dashboard,

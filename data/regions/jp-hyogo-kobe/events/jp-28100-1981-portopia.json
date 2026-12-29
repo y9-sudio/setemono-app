@@ -1,0 +1,18 @@
+{
+  "id": "jp-28100-1981-portopia",
+  "date": "1981",
+  "layer": "local",
+  "place": "JP-28100",
+  "kind": "fact",
+  "title": "ポートアイランドが完成し、ポートピア’81が開かれる",
+  "summary": "1981年、15年かけて海を埋め立てた人工島ポートアイランドの工事が終わり、完成を記念する博覧会「ポートピア’81」が開かれた。同じ年に、三宮と島を結ぶポートライナーも開通した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kobe-website",
+      "accessedOn": "2026-12-29",
+      "locator": "神戸港の歴史（https://www.city.kobe.lg.jp/a74134/kurashi/access/harbor/rekishi.html）"
+    }
+  ],
+  "status": "ok"
+}

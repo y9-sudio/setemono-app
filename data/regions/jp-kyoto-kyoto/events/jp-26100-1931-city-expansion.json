@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-1931-city-expansion",
+  "date": "1931-04",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京都市が大きく広がる（伏見市などとの合併）",
+  "summary": "1931年4月、京都市は伏見市など27の市町村と合併し、右京区と伏見区ができて7つの区になった。翌1932年に、市の人口は100万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都の歴史年表 都市のすがた（https://www2.city.kyoto.lg.jp/somu/rekishi/fm/nenpyou/toshi_nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

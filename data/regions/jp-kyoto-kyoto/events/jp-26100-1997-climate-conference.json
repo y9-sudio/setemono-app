@@ -1,0 +1,18 @@
+{
+  "id": "jp-26100-1997-climate-conference",
+  "date": "1997",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "地球温暖化防止京都会議が開かれる",
+  "summary": "1997年、地球温暖化を防ぐための国際会議（地球温暖化防止京都会議）が京都市で開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都市のあらまし（京都市のあゆみ）（https://www.city.kyoto.lg.jp/sogo/page/0000015599.html）"
+    }
+  ],
+  "status": "ok"
+}
