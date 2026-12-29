@@ -1,6 +1,7 @@
 """地図ビュー（P6）の形のデータ：市区町村の境界、人口集中地区（DID）、背景地図のタイル。
 
-- 市区町村の境界：国土数値情報（行政区域データ）N03 2025年（令和7年1月1日時点）、関東・関西・九州の都府県。
+- 市区町村の境界：国土数値情報（行政区域データ）N03 2025年（令和7年1月1日時点）、関東・関西・九州の都府県と、
+  舞台のあるほかの8道県（P16）。
   地価の表（jp.residential_land_price_by_municipality、2025年の地価公示の行政区域コード）とコードをそろえる。
   1つの市区町村（政令指定都市は区）の面をまとめて MultiPolygon にする。所属未定地（コードのない面）は除く。
 - 人口集中地区：国土数値情報（人口集中地区データ）A16 の1995〜2020年（国勢調査の5年ごと）。
@@ -161,9 +162,10 @@ def _centroid(polygons: list[list[list[list[float]]]]) -> list[float]:
 # ---------------------------------------------------------------- Shapefile と dBASE を読む
 
 
-def _read_shp_polygons(body: bytes) -> list[list[list[list[tuple[float, float]]]]]:
+def _read_shp_polygons(body: bytes, shx: bytes) -> list[list[list[list[tuple[float, float]]]]]:
     """Shapefile（面、shape type 5）を読む。レコードごとに [外側, 穴...] の面の並びを返す。
 
+    レコードの位置は索引（.shx）で読む（2010年の広島県のファイルは、レコードのあいだに使われていない部分がある）。
     Shapefile の輪は外側が時計回り、穴が反時計回り。穴は直前の外側の輪に属するとする。
     """
     file_code, = struct.unpack(">i", body[0:4])
@@ -171,11 +173,12 @@ def _read_shp_polygons(body: bytes) -> list[list[list[list[tuple[float, float]]]
     if file_code != 9994 or shape_type not in (5, 15, 25):
         raise ValueError(f"面の Shapefile ではありません（file code {file_code}, shape type {shape_type}）")
     records: list[list[list[list[tuple[float, float]]]]] = []
-    offset = 100
-    while offset < len(body):
-        _number, length_words = struct.unpack(">ii", body[offset : offset + 8])
+    for position in range(100, len(shx), 8):
+        offset_words, length_words = struct.unpack(">ii", shx[position : position + 8])
+        offset = offset_words * 2
+        if struct.unpack(">i", body[offset + 4 : offset + 8]) != (length_words,):
+            raise ValueError("Shapefile の索引と、レコードの長さが合いません")
         content = body[offset + 8 : offset + 8 + length_words * 2]
-        offset += 8 + length_words * 2
         record_type, = struct.unpack("<i", content[0:4])
         if record_type == 0:
             records.append([])
@@ -294,7 +297,7 @@ def build_boundaries() -> dict[str, Any]:
         )
     return {
         "id": "jp.municipal_boundaries",
-        "title": "市区町村の境界（関東・関西・九州、2025年1月1日時点）",
+        "title": "市区町村の境界（関東・関西・九州とほかの8道県、2025年1月1日時点）",
         "kind": "fact",
         "referenceDate": BOUNDARY_DATE,
         "sources": refs,
@@ -339,7 +342,7 @@ def build_did(year: int) -> dict[str, Any]:
             encoding = "cp932"
             if cpg and archive.read(cpg[0]).decode("ascii").strip().upper().replace("-", "") == "UTF8":
                 encoding = "utf-8"
-            shapes = _read_shp_polygons(archive.read(shp_name))
+            shapes = _read_shp_polygons(archive.read(shp_name), archive.read(shp_name.removesuffix(".shp") + ".shx"))
             rows = _read_dbf(archive.read(dbf_name), encoding)
         if len(shapes) != len(rows):
             raise ValueError(f"A16-{yy}_{pref}：形と属性の数が合いません")
@@ -364,7 +367,7 @@ def build_did(year: int) -> dict[str, Any]:
         raise ValueError(f"{year}年の人口集中地区がありません")
     return {
         "id": f"jp.did_{year}",
-        "title": f"人口集中地区（{year}年国勢調査、関東・関西・九州）",
+        "title": f"人口集中地区（{year}年国勢調査、関東・関西・九州とほかの8道県）",
         "kind": "fact",
         "referenceDate": f"{year}-10-01",
         "sources": refs,

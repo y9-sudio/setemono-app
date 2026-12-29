@@ -16,12 +16,29 @@ import openpyxl
 import xlrd
 
 from . import documents
-from .common import HOME_PLACES, Series, download, make_points, source_ref
+from .common import FORMER_CODES, HOME_PLACES, Series, download, make_points, source_ref
 
 FINANCE = "jp-mic-municipal-finance"
 SURVEY = "jp-mic-local-finance-survey"
 PLACES = {place: name for place, name in HOME_PLACES.items() if place != "JP-28214"}
-CITIES = {place: name for place, name in PLACES.items() if name.endswith("市")}
+# 合併で新しくできた市は、できた年度から（さいたま市は2001年5月、合志市は2006年2月）。もとの市や町の決算は足さない
+FIRST_FISCAL_YEAR = {"JP-11100": 2001, "JP-43216": 2005}
+# 前のコード → 市町（市のコードが変わっただけのもの）
+SURVEY_CODES = {place.removeprefix("JP-"): place for place in PLACES} | {
+    codes[0]: place for place, codes in FORMER_CODES.items() if len(codes) == 1 and place in PLACES
+}
+SURVEY_CODES["11244"] = "JP-11100"  # 政令指定都市になる前のさいたま市（2001・2002年度）
+SURVEY_CODES["11244"] = "JP-11100"  # 政令指定都市になる前のさいたま市（2001・2002年度）
+FORMER_NAMES = {"26342": "田辺町"}
+# 次の年度の表で、あとから編入した町や村の分を足して直してある市。その年度の表の値（編入する前の市の決算）を使う
+RESTATED = {1989: {"JP-43100"}, 1990: {"JP-08201", "JP-22130"}, 1999: {"JP-15100"}}
+
+
+def _expected(year: int) -> set[str]:
+    return {place for place in PLACES if year >= FIRST_FISCAL_YEAR.get(place, 0)}
+
+
+CITIES = {place: name for place, name in PLACES.items() if name.endswith(("市", "区"))}  # 東京都の特別区は都市別の表にある
 TOWNS = {place: name for place, name in PLACES.items() if name.endswith("町")}
 
 _ZAISEI = "https://www.soumu.go.jp/iken/zaisei/xls/"
@@ -156,18 +173,19 @@ def _read_survey(year: int) -> tuple[dict[int, dict[str, tuple[float, float]]], 
     out: dict[int, dict[str, tuple[float, float]]] = {year: {}, year - 1: {}}
     for row in rows[1:]:
         # 団体コードは「都道府県2桁＋市区町村3桁＋検査数字」の6桁
-        place = f"JP-{row[code].strip()[:5]}"
-        if place not in PLACES or len(row[code].strip()) != 6:
+        code6 = row[code].strip().zfill(6)  # 北海道から栃木県までは、先頭の0が落ちている
+        place = SURVEY_CODES.get(code6[:5], "")
+        if not place or place not in _expected(year + 1 - int(row[line])):
             continue
-        if _text(row[name]) != PLACES[place] or int(row[fiscal]) != year:
+        if _text(row[name]).replace("繩", "縄") != FORMER_NAMES.get(code6[:5], PLACES[place]) or int(row[fiscal]) != year:
             raise ValueError(f"{year}年度の調査表の {place} の行が想定と違います: {row[:10]}")
         by_place = out[year + 1 - int(row[line])]
         if place in by_place:
             raise ValueError(f"{year}年度の調査表に {place} の行が2つあります")
         by_place[place] = (float(row[revenue]), float(row[expenditure]))
     for found_year, by_place in out.items():
-        if set(by_place) != set(PLACES):
-            raise ValueError(f"{year}年度の調査表の{found_year}年度に、市町がそろっていません")
+        if set(by_place) != _expected(found_year):
+            raise ValueError(f"{year}年度の調査表の{found_year}年度に、市町がそろっていません: {_expected(found_year) ^ set(by_place)}")
     return out, source_ref(SURVEY, got, f"地方財政状況調査 市町村分 {year}年度 表02「決算収支の状況」、{SURVEY_IDS[year]}")
 
 
@@ -178,8 +196,9 @@ def _survey() -> tuple[dict[int, dict[str, tuple[float, float]]], list[dict[str,
     for year in sorted(SURVEY_IDS):
         found, ref = _read_survey(year)
         if year - 1 in values and values[year - 1] != found[year - 1]:
-            different = [place for place in PLACES if values[year - 1][place] != found[year - 1][place]]
-            raise ValueError(f"{year - 1}年度の値が、次の年度の表と違います: {different}")
+            different = [place for place in found[year - 1] if values[year - 1].get(place) != found[year - 1][place]]
+            if set(different) != RESTATED.get(year - 1, set()):
+                raise ValueError(f"{year - 1}年度の値が、次の年度の表と違います: {different}")
         values = {**found, **values, year: found[year]}
         refs.append(ref)
     return values, refs
@@ -201,7 +220,7 @@ def build() -> list[Series]:
                 for place, value in values.items():
                     totals[label][place] |= value
         for label in LABELS:
-            missing_places = [place for place in names if year not in totals[label][place]]
+            missing_places = [place for place in names if place in _expected(year) and year not in totals[label][place]]
             if missing_places:
                 raise ValueError(f"{year}年度の表に、{label}のない市町があります: {missing_places}")
     survey, survey_refs = _survey()

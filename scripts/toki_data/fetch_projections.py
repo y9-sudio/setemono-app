@@ -262,7 +262,7 @@ EXTRAPOLATED_YEARS = (*TREND_YEARS, *NATIONAL_YEARS)
 def _regional_sheet(body: bytes, code: str) -> dict[int, tuple[float, float, float, float]]:
     """男女計の総数・0〜14歳・15〜64歳・65歳以上（人）を5年ごとに。"""
     book = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True)
-    sheet = next((ws for ws in book.worksheets if ws.title.startswith(code)), None)
+    sheet = next((ws for ws in book.worksheets if ws.title.startswith(f"{code.lstrip('0')}_")), None)  # 北海道〜栃木県は先頭の0がない
     if sheet is None:
         raise ValueError(f"地域別推計に {code} のシートがありません")
     rows = [tuple(row) for row in sheet.iter_rows(values_only=True)]
@@ -315,7 +315,7 @@ def _build_prefecture(pref: str) -> list[ProjectionSeries]:
     for place, name in places_in(pref).items():
         code = place.removeprefix("JP-")
         rows = _regional_sheet(downloaded.body, code)
-        ref = [source_ref(IPSS_REGIONAL, downloaded, f"男女・年齢（5歳）階級別の推計結果（{PREFECTURES[pref]}、{pref}.xlsx）シート {code}_{name}")]
+        ref = [source_ref(IPSS_REGIONAL, downloaded, f"男女・年齢（5歳）階級別の推計結果（{PREFECTURES[pref]}、{pref}.xlsx）シート {code.lstrip('0')}_{name}")]
         kinds = {year: "projection" for year in REGIONAL_YEARS} | {
             year: "extrapolation" for year in EXTRAPOLATED_YEARS
         }

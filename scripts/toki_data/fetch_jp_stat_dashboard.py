@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import urllib.parse
 
-from .common import HOME_PLACES, Downloaded, Series, download, make_points, source_ref
+from .common import FORMER_CODES, HOME_PLACES, Downloaded, Series, download, make_points, source_ref
 
 SOURCE_ID = "jp-stat-dashboard"
 API_URL = "https://dashboard.e-stat.go.jp/api/1.0/Json/getData"
@@ -38,6 +38,14 @@ SURVEYS = {
 RETAIL_FROM = 2012
 # 内閣府のデータは2014年の区域なので、そのあいだに合併した町の分も含む。統計ダッシュボードの町の値を足すと同じになる
 MERGED_LATER = {"JP-26100": "JP-26381"}  # 京都市 ← 京北町（2005年4月）
+# P16 で足した市のうち、2002年の調査より後に周りの町や村を編入した市。編入した町や村が多いので、1つずつは足さず、
+# 内閣府のデータ（2014年の区域）より少し少ないことだけを確かめる
+MERGED_MANY = {
+    *("JP-25201", "JP-27140", "JP-29201", "JP-43100", "JP-08201", "JP-09201", "JP-10201", "JP-11100", "JP-14150"),
+    *("JP-40203", "JP-01202", "JP-34100", "JP-15100", "JP-22100", "JP-22130", "JP-33100"),
+}
+# 統計ダッシュボードに、商業統計の年の値がない市
+NO_EARLY_RETAIL: dict[str, set[int]] = {"JP-11100": {2001}}  # さいたま市（もとの3つの市の値もない）
 
 Observations = dict[str, dict[int, float]]
 
@@ -65,6 +73,16 @@ def read(place: str) -> tuple[Observations, Downloaded]:
     return out, got
 
 
+def read_joined(place: str) -> tuple[Observations, list[tuple[str, Downloaded]]]:
+    """read と同じ。コードが変わった市と合併でできた市は、前のコードの値を足して、できる前の年に入れる。"""
+    observations, got = read(place)
+    former = [(f"JP-{code}", *read(f"JP-{code}")) for code in FORMER_CODES.get(place, ())]
+    for indicator, values in observations.items():
+        for year in set.intersection(*(set(found[indicator]) for _, found, _ in former)) if former else set():
+            values.setdefault(year, sum(found[indicator][year] for _, found, _ in former))
+    return observations, [(place, got), *((code, downloaded) for code, _, downloaded in former)]
+
+
 def read_retail_only(place: str) -> dict[int, float]:
     """いまはない町の、小売業の販売額だけ（合併した市の値を確かめるため）。"""
     region = place.removeprefix("JP-")
@@ -86,11 +104,17 @@ def build() -> list[Series]:
     earlier = {series.place: dict(series.points) for series in fetch_jp_cao_municipal.build()}
     out: list[Series] = []
     for place, name in HOME_PLACES.items():
-        observations, got = read(place)
+        observations, dashboards = read_joined(place)
         sales = observations[RETAIL]
-        if set(sales) != set(SAME_AS_COMMERCE_CENSUS) | set(SURVEYS):
+        if set(sales) | NO_EARLY_RETAIL.get(place, set()) != set(SAME_AS_COMMERCE_CENSUS) | set(SURVEYS):
             raise ValueError(f"{name}の小売業の販売額の年が想定と違います: {sorted(sales)}")
         for year, survey in SAME_AS_COMMERCE_CENSUS.items():
+            if year not in sales:
+                continue
+            if place in MERGED_MANY:  # あとで編入した町や村の分だけ、内閣府のデータより少ない
+                if not 0.7 * earlier[place][survey] <= sales[year] <= earlier[place][survey]:
+                    raise ValueError(f"{name}の{survey}年調査の販売額が、内閣府のデータと大きく違います")
+                continue
             town = read_retail_only(MERGED_LATER[place]).get(year, 0) if place in MERGED_LATER else 0
             if sales[year] + town != earlier[place][survey]:
                 raise ValueError(f"{name}の{survey}年調査の販売額が、内閣府のデータと違います")
@@ -114,7 +138,7 @@ def build() -> list[Series]:
                 aggregation="annual_flow",
                 price_basis={"kind": "nominal"},
                 points=points,
-                sources=[ref(got, RETAIL, place, "小売業年間商品販売額")],
+                sources=[ref(got, RETAIL, code, "小売業年間商品販売額") for code, got in dashboards],
                 note=f"調査のある年だけの値で、年は調査の年を表す。{surveys}。調査の方法と対象が、2007年までの"
                 "商業統計調査とも、調査どうしでも違うので、2007年までの値（retail_sales）とは別の指標にしてあり、"
                 f"増減をそのまま比べられない。{caution}",

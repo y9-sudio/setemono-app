@@ -1827,6 +1827,930 @@
       }
     },
     {
+      "id": "jp-uji-website",
+      "publisher": "京都府宇治市",
+      "title": "宇治市ホームページ（宇治市の歴史）",
+      "url": "https://www.city.uji.kyoto.jp/soshiki/3/4965.html",
+      "license": {
+        "name": "京都府宇治市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.uji.kyoto.jp/site/userguide/17036.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：宇治市ホームページ（宇治市の歴史）（https://www.city.uji.kyoto.jp/soshiki/3/4965.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kameoka-website",
+      "publisher": "京都府亀岡市",
+      "title": "亀岡市例規集・亀岡市文化資料館ホームページ",
+      "url": "https://www.city.kameoka.kyoto.jp/reiki_int/reiki_honbun/k108RG00000001.html",
+      "license": {
+        "name": "京都府亀岡市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.kameoka.kyoto.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：亀岡市例規集・亀岡市文化資料館ホームページ（https://www.city.kameoka.kyoto.jp/reiki_int/reiki_honbun/k108RG00000001.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-joyo-website",
+      "publisher": "京都府城陽市",
+      "title": "城陽市ホームページ（城陽市の概要）",
+      "url": "https://www.city.joyo.kyoto.jp/cmsfiles/contents/0000006/6957/Chapter_1.pdf",
+      "license": {
+        "name": "京都府城陽市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.joyo.kyoto.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：城陽市ホームページ（城陽市の概要）（https://www.city.joyo.kyoto.jp/cmsfiles/contents/0000006/6957/Chapter_1.pdf）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-muko-website",
+      "publisher": "京都府向日市",
+      "title": "向日市ホームページ（向日市の歴史）",
+      "url": "https://www.city.muko.kyoto.jp/site/rekishi/1303.html",
+      "license": {
+        "name": "京都府向日市ホームページ「サイト利用案内」（無断での複製・転載は不可）",
+        "url": "https://www.city.muko.kyoto.jp/soshiki/1/1320.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：向日市ホームページ（向日市の歴史）（https://www.city.muko.kyoto.jp/site/rekishi/1303.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nagaokakyo-website",
+      "publisher": "京都府長岡京市",
+      "title": "長岡京市ホームページ（長岡京市の概要）",
+      "url": "https://www.city.nagaokakyo.lg.jp/0000001986.html",
+      "license": {
+        "name": "京都府長岡京市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.nagaokakyo.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：長岡京市ホームページ（長岡京市の概要）（https://www.city.nagaokakyo.lg.jp/0000001986.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-yawata-website",
+      "publisher": "京都府八幡市",
+      "title": "八幡市ホームページ（八幡市のあゆみ・男山団地）",
+      "url": "https://www.city.yawata.kyoto.jp/0000003903.html",
+      "license": {
+        "name": "京都府八幡市ホームページ「著作権・リンク等」（無断での複製・転載は不可）",
+        "url": "https://www.city.yawata.kyoto.jp/site_policy/0000000033.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：八幡市ホームページ（八幡市のあゆみ・男山団地）（https://www.city.yawata.kyoto.jp/0000003903.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kyotanabe-website",
+      "publisher": "京都府京田辺市",
+      "title": "京田辺市ホームページ（京田辺市の誕生）",
+      "url": "https://www.city.kyotanabe.lg.jp/0000015948.html",
+      "license": {
+        "name": "京都府京田辺市ホームページ「サイトポリシー」（無断での複製・転載は不可）",
+        "url": "https://www.city.kyotanabe.lg.jp/site_policy/0000000003.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：京田辺市ホームページ（京田辺市の誕生）（https://www.city.kyotanabe.lg.jp/0000015948.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-otsu-website",
+      "publisher": "滋賀県大津市",
+      "title": "大津市ホームページ（市域の変遷）",
+      "url": "https://www.city.otsu.lg.jp/soshiki/005/1202/g/otsucity/1390612173798.html",
+      "license": {
+        "name": "滋賀県大津市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.otsu.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：大津市ホームページ（市域の変遷）（https://www.city.otsu.lg.jp/soshiki/005/1202/g/otsucity/1390612173798.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nara-website",
+      "publisher": "奈良県奈良市",
+      "title": "奈良市ホームページ（奈良市の沿革）",
+      "url": "https://www.city.nara.lg.jp/uploaded/attachment/150982.pdf",
+      "license": {
+        "name": "奈良県奈良市ホームページ「リンク・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.nara.lg.jp/site/userguide/8771.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：奈良市ホームページ（奈良市の沿革）（https://www.city.nara.lg.jp/uploaded/attachment/150982.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-wakayama-website",
+      "publisher": "和歌山県和歌山市",
+      "title": "和歌山市ホームページ（和歌山市について）",
+      "url": "https://www.city.wakayama.wakayama.jp/shisei/wakayama/index.html",
+      "license": {
+        "name": "和歌山県和歌山市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.wakayama.wakayama.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：和歌山市ホームページ（和歌山市について）（https://www.city.wakayama.wakayama.jp/shisei/wakayama/index.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kumamoto-website",
+      "publisher": "熊本県熊本市",
+      "title": "熊本市ホームページ（熊本市の市勢あらましと市域変遷）",
+      "url": "https://www.city.kumamoto.jp/kiji00361083/3_61083_up_2nj4kr2p.pdf",
+      "license": {
+        "name": "熊本県熊本市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.kumamoto.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：熊本市ホームページ（熊本市の市勢あらましと市域変遷）（https://www.city.kumamoto.jp/kiji00361083/3_61083_up_2nj4kr2p.pdf）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-ozu-town-kumamoto-website",
+      "publisher": "熊本県大津町",
+      "title": "大津町ホームページ（大津町のあゆみ）",
+      "url": "https://www.town.ozu.kumamoto.jp/page/2092.html",
+      "license": {
+        "name": "熊本県大津町ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.town.ozu.kumamoto.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：大津町ホームページ（大津町のあゆみ）（https://www.town.ozu.kumamoto.jp/page/2092.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kikuyo-website",
+      "publisher": "熊本県菊陽町",
+      "title": "菊陽町ホームページ（菊陽町の概要・半導体企業の進出による変化）",
+      "url": "https://www.town.kikuyo.lg.jp/kiji003757/index.html",
+      "license": {
+        "name": "熊本県菊陽町ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.town.kikuyo.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：菊陽町ホームページ（菊陽町の概要・半導体企業の進出による変化）（https://www.town.kikuyo.lg.jp/kiji003757/index.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-koshi-website",
+      "publisher": "熊本県合志市",
+      "title": "合志市ホームページ（合志市の概要）",
+      "url": "https://www.city.koshi.lg.jp/kiji0039632/3_9632_9_44_3662_11921_up_NXX0LYDE.pdf",
+      "license": {
+        "name": "熊本県合志市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.koshi.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：合志市ホームページ（合志市の概要）（https://www.city.koshi.lg.jp/kiji0039632/3_9632_9_44_3662_11921_up_NXX0LYDE.pdf）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mito-website",
+      "publisher": "茨城県水戸市",
+      "title": "水戸市ホームページ（水戸市の誕生・市町村合併の変遷）",
+      "url": "https://www.city.mito.lg.jp/site/education/3912.html",
+      "license": {
+        "name": "茨城県水戸市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.mito.lg.jp/page/18265.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：水戸市ホームページ（水戸市の誕生・市町村合併の変遷）（https://www.city.mito.lg.jp/site/education/3912.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-utsunomiya-website",
+      "publisher": "栃木県宇都宮市",
+      "title": "宇都宮市ホームページ（宇都宮の歩み）",
+      "url": "https://www.city.utsunomiya.lg.jp/shisei/gaiyo/aramashi/1007463.html",
+      "license": {
+        "name": "栃木県宇都宮市ホームページ「著作権・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.utsunomiya.lg.jp/about/1010747.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：宇都宮市ホームページ（宇都宮の歩み）（https://www.city.utsunomiya.lg.jp/shisei/gaiyo/aramashi/1007463.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-maebashi-website",
+      "publisher": "群馬県前橋市",
+      "title": "前橋市ホームページ（前橋市の歴史）",
+      "url": "https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html",
+      "license": {
+        "name": "群馬県前橋市ホームページ「ホームページについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.maebashi.gunma.jp/site/14135.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：前橋市ホームページ（前橋市の歴史）（https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-saitama-city-website",
+      "publisher": "埼玉県さいたま市",
+      "title": "さいたま市ホームページ（市の歴史）",
+      "url": "https://www.city.saitama.lg.jp/006/012/001/007/p015749.html",
+      "license": {
+        "name": "埼玉県さいたま市ホームページ「当サイトについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.saitama.lg.jp/006/014/007/p032557.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：さいたま市ホームページ（市の歴史）（https://www.city.saitama.lg.jp/006/012/001/007/p015749.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-chiba-website",
+      "publisher": "千葉県千葉市",
+      "title": "千葉市ホームページ（千葉市の年表）",
+      "url": "https://www.city.chiba.jp/sogoseisaku/shichokoshitsu/kohokocho/t_s_history.html",
+      "license": {
+        "name": "千葉県千葉市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.chiba.jp/front/link_copyright.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：千葉市ホームページ（千葉市の年表）（https://www.city.chiba.jp/sogoseisaku/shichokoshitsu/kohokocho/t_s_history.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-shinjuku-website",
+      "publisher": "東京都新宿区",
+      "title": "新宿区ホームページ（新宿区について）",
+      "url": "https://www.city.shinjuku.lg.jp/kanko/file02_00002.html",
+      "license": {
+        "name": "東京都新宿区ホームページ「本ホームページについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.shinjuku.lg.jp/kusei/about.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：新宿区ホームページ（新宿区について）（https://www.city.shinjuku.lg.jp/kanko/file02_00002.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-koto-website",
+      "publisher": "東京都江東区",
+      "title": "江東区ホームページ（江東区のおいたち）",
+      "url": "https://www.city.koto.lg.jp/011501/kuse/profile/shokai/5362.html",
+      "license": {
+        "name": "東京都江東区ホームページ「著作権・リンクについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.koto.lg.jp/011501/8787.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：江東区ホームページ（江東区のおいたち）（https://www.city.koto.lg.jp/011501/kuse/profile/shokai/5362.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-setagaya-website",
+      "publisher": "東京都世田谷区",
+      "title": "世田谷区ホームページ（市街地形成の沿革）",
+      "url": "https://www.city.setagaya.lg.jp/documents/5619/251108-8-4_1.pdf",
+      "license": {
+        "name": "東京都世田谷区ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.setagaya.lg.jp/02002/7723.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：世田谷区ホームページ（市街地形成の沿革）（https://www.city.setagaya.lg.jp/documents/5619/251108-8-4_1.pdf）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-yokohama-website",
+      "publisher": "神奈川県横浜市",
+      "title": "横浜市ホームページ（横浜市のあゆみ 略年表）",
+      "url": "https://www.city.yokohama.lg.jp/city-info/yokohamashi/gaiyo/ayumi/chronological-table.html",
+      "license": {
+        "name": "神奈川県横浜市ホームページ「サイトポリシー」（無断での複製・転載は不可）",
+        "url": "https://www.city.yokohama.lg.jp/aboutweb/sitepolicy.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：横浜市ホームページ（横浜市のあゆみ 略年表）（https://www.city.yokohama.lg.jp/city-info/yokohamashi/gaiyo/ayumi/chronological-table.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kawasaki-website",
+      "publisher": "神奈川県川崎市",
+      "title": "川崎市ホームページ（川崎市の歩み・川崎区のあゆみ）",
+      "url": "https://www.city.kawasaki.jp/170/cmsfiles/contents/0000179/179981/history/",
+      "license": {
+        "name": "神奈川県川崎市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.kawasaki.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：川崎市ホームページ（川崎市の歩み・川崎区のあゆみ）（https://www.city.kawasaki.jp/170/cmsfiles/contents/0000179/179981/history/）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sagamihara-website",
+      "publisher": "神奈川県相模原市",
+      "title": "相模原市ホームページ（さがみはらし プロフィール）",
+      "url": "https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012661.html",
+      "license": {
+        "name": "神奈川県相模原市ホームページ「このサイトについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.sagamihara.kanagawa.jp/about/index.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：相模原市ホームページ（さがみはらし プロフィール）（https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012661.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-fukuoka-website",
+      "publisher": "福岡県福岡市",
+      "title": "福岡市ホームページ（福岡市のあゆみ・市制施行・地下鉄の概要）",
+      "url": "https://www.city.fukuoka.lg.jp/shisei/profile/04.html",
+      "license": {
+        "name": "福岡県福岡市ホームページ「リンク・著作権等」（無断での複製・転載は不可）",
+        "url": "https://www.city.fukuoka.lg.jp/sub/tyosakuken.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：福岡市ホームページ（福岡市のあゆみ・市制施行・地下鉄の概要）（https://www.city.fukuoka.lg.jp/shisei/profile/04.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kitakyushu-website",
+      "publisher": "福岡県北九州市",
+      "title": "北九州市ホームページ（7区の紹介）",
+      "url": "https://www.city.kitakyushu.lg.jp/category/90000752.html",
+      "license": {
+        "name": "福岡県北九州市ホームページ「リンク・著作権」（無断での複製・転載は不可）",
+        "url": "https://www.city.kitakyushu.lg.jp/category/file_0003.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：北九州市ホームページ（7区の紹介）（https://www.city.kitakyushu.lg.jp/category/90000752.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kurume-website",
+      "publisher": "福岡県久留米市",
+      "title": "久留米市ホームページ（久留米市の変遷）",
+      "url": "https://www.city.kurume.fukuoka.jp/1050kurashi/2020zeikin/3100siori/files/shisei.pdf",
+      "license": {
+        "name": "福岡県久留米市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.kurume.fukuoka.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：久留米市ホームページ（久留米市の変遷）（https://www.city.kurume.fukuoka.jp/1050kurashi/2020zeikin/3100siori/files/shisei.pdf）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sapporo-website",
+      "publisher": "北海道札幌市",
+      "title": "札幌市ホームページ（中央区年表）",
+      "url": "https://www.city.sapporo.jp/chuo/gaiyo/nenpyo.html",
+      "license": {
+        "name": "北海道札幌市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.sapporo.jp/s014/4286.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：札幌市ホームページ（中央区年表）（https://www.city.sapporo.jp/chuo/gaiyo/nenpyo.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-hakodate-website",
+      "publisher": "北海道函館市",
+      "title": "函館市ホームページ（函館市の概要・函館大火）",
+      "url": "https://www.city.hakodate.hokkaido.jp/docs/2014012300506/",
+      "license": {
+        "name": "北海道函館市ホームページ「著作権・免責事項・リンク」（無断での複製・転載は不可）",
+        "url": "https://www.city.hakodate.hokkaido.jp/docs/2014021000114/",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：函館市ホームページ（函館市の概要・函館大火）（https://www.city.hakodate.hokkaido.jp/docs/2014012300506/）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-asahikawa-website",
+      "publisher": "北海道旭川市",
+      "title": "旭川市ホームページ（旭川市のあゆみ・旭川市民の日）",
+      "url": "https://www.city.asahikawa.hokkaido.jp/700/701/summary/p008252.html",
+      "license": {
+        "name": "北海道旭川市ホームページ「旭川市ホームページについて」（無断での複製・転載は不可）",
+        "url": "https://www.city.asahikawa.hokkaido.jp/700/723/728/d054673.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：旭川市ホームページ（旭川市のあゆみ・旭川市民の日）（https://www.city.asahikawa.hokkaido.jp/700/701/summary/p008252.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-naha-website",
+      "publisher": "沖縄県那覇市",
+      "title": "那覇市ホームページ（那覇市のあゆみ）",
+      "url": "https://www.city.naha.okinawa.jp/admin/cityhall/profile/history/ayumi.html",
+      "license": {
+        "name": "沖縄県那覇市ホームページ「ホームページ利用規約」（無断での複製・転載は不可）",
+        "url": "https://www.city.naha.okinawa.jp/about/1005983.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：那覇市ホームページ（那覇市のあゆみ）（https://www.city.naha.okinawa.jp/admin/cityhall/profile/history/ayumi.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-okinawa-city-website",
+      "publisher": "沖縄県沖縄市",
+      "title": "沖縄市ホームページ（広報おきなわ）",
+      "url": "https://www.city.okinawa.okinawa.jp/kouhou/H26/04/02.html",
+      "license": {
+        "name": "沖縄県沖縄市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.okinawa.okinawa.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：沖縄市ホームページ（広報おきなわ）（https://www.city.okinawa.okinawa.jp/kouhou/H26/04/02.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sendai-website",
+      "publisher": "宮城県仙台市",
+      "title": "仙台市ホームページ（仙台市のあゆみ）",
+      "url": "https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html",
+      "license": {
+        "name": "宮城県仙台市ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.sendai.jp/sesakukoho/chosakuken/index.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：仙台市ホームページ（仙台市のあゆみ）（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nagoya-website",
+      "publisher": "愛知県名古屋市",
+      "title": "名古屋市ホームページ（名古屋のあゆみ・略年表）",
+      "url": "https://www.city.nagoya.jp/shisei/gaiyou/1013729/1013736.html",
+      "license": {
+        "name": "愛知県名古屋市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.nagoya.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：名古屋市ホームページ（名古屋のあゆみ・略年表）（https://www.city.nagoya.jp/shisei/gaiyou/1013729/1013736.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-hiroshima-website",
+      "publisher": "広島県広島市",
+      "title": "広島市ホームページ（広島市勢要覧）",
+      "url": "https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html",
+      "license": {
+        "name": "広島県広島市ホームページ「免責事項」（無断での複製・転載は不可）",
+        "url": "https://www.city.hiroshima.lg.jp/about/1010662.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：広島市ホームページ（広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-niigata-website",
+      "publisher": "新潟県新潟市",
+      "title": "新潟市ホームページ（新潟歴史年表）",
+      "url": "https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html",
+      "license": {
+        "name": "新潟県新潟市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.niigata.lg.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：新潟市ホームページ（新潟歴史年表）（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-shizuoka-website",
+      "publisher": "静岡県静岡市",
+      "title": "静岡市ホームページ（静岡市の歴史・区政概要）",
+      "url": "https://www.city.shizuoka.lg.jp/s6725/s012153.html",
+      "license": {
+        "name": "静岡県静岡市ホームページ「著作権・リンク」（無断での複製・転載は不可）",
+        "url": "https://www.city.shizuoka.lg.jp/s009072.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：静岡市ホームページ（静岡市の歴史・区政概要）（https://www.city.shizuoka.lg.jp/s6725/s012153.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-hamamatsu-website",
+      "publisher": "静岡県浜松市",
+      "title": "浜松市ホームページ（浜松の歴史・市制記念日）",
+      "url": "https://www.city.hamamatsu.shizuoka.jp/koho2/intro/siseiyouran/p28_29.html",
+      "license": {
+        "name": "静岡県浜松市ホームページ「サイトポリシー」（無断での複製・転載は不可）",
+        "url": "https://www.city.hamamatsu.shizuoka.jp/policy/index.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：浜松市ホームページ（浜松の歴史・市制記念日）（https://www.city.hamamatsu.shizuoka.jp/koho2/intro/siseiyouran/p28_29.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-okayama-website",
+      "publisher": "岡山県岡山市",
+      "title": "岡山市ホームページ（沿革）",
+      "url": "https://www.city.okayama.jp/shisei/0000020678.html",
+      "license": {
+        "name": "岡山県岡山市ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.city.okayama.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：岡山市ホームページ（沿革）（https://www.city.okayama.jp/shisei/0000020678.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kyoto-pref-website",
+      "publisher": "京都府",
+      "title": "京都府ホームページ（山城の災害記録・学研都市のあゆみ・高速道路）",
+      "url": "https://www.pref.kyoto.jp/yamashiro/no-nourin/saigai01.html",
+      "license": {
+        "name": "京都府ホームページ「著作権・リンク等」（無断での複製・転載は不可）",
+        "url": "https://www.pref.kyoto.jp/copyright.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：京都府ホームページ（山城の災害記録・学研都市のあゆみ・高速道路）（https://www.pref.kyoto.jp/yamashiro/no-nourin/saigai01.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-shiga-pref-website",
+      "publisher": "滋賀県",
+      "title": "滋賀県ホームページ（「びわ湖の日」とは？）",
+      "url": "https://www.pref.shiga.lg.jp/biwakatsu/quiz/index.html",
+      "license": {
+        "name": "滋賀県ホームページ「著作権・リンクについて」（無断での複製・転載は不可）",
+        "url": "https://www.pref.shiga.lg.jp/ab00/9916.html",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：滋賀県ホームページ（「びわ湖の日」とは？）（https://www.pref.shiga.lg.jp/biwakatsu/quiz/index.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-okinawa-archives",
+      "publisher": "沖縄県公文書館",
+      "title": "沖縄県公文書館ホームページ（あの日の沖縄）",
+      "url": "https://www.archives.pref.okinawa.jp/news/that_day/4704",
+      "license": {
+        "name": "沖縄県公文書館ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.archives.pref.okinawa.jp/",
+        "checkedOn": "2026-12-29",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：沖縄県公文書館ホームページ（あの日の沖縄）（https://www.archives.pref.okinawa.jp/news/that_day/4704）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-tokyo-metro-website",
+      "publisher": "東京都",
+      "title": "東京都ホームページ（都政のしくみ：都と特別区）",
+      "url": "https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08",
+      "license": {
+        "name": "東京都ホームページ「著作権・リンクについて」（無断での複製・転載は不可）",
+        "url": "https://www.metro.tokyo.lg.jp/policy/chosakuken",
+        "checkedOn": "2026-12-29",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：東京都ホームページ（都政のしくみ：都と特別区）（https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-osaka-city-website",
       "publisher": "大阪府大阪市",
       "title": "大阪市ホームページ（大阪市会「市会のあゆみ」）",

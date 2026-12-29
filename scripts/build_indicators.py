@@ -25,6 +25,7 @@ from toki_data import (  # noqa: E402
     common,
     fetch_jp_boj,
     fetch_jp_cao_municipal,
+    fetch_jp_census_cities,
     fetch_jp_census_municipal,
     fetch_jp_early_years,
     fetch_jp_estat,
@@ -89,6 +90,7 @@ MODULES = {
     "jp_hanshin_cities": fetch_jp_hanshin_cities,
     "jp_osaka_cities": fetch_jp_osaka_cities,
     "jp_kobe_kyoto": fetch_jp_kobe_kyoto,  # P15：神戸市・京都市
+    "jp_census_cities": fetch_jp_census_cities,  # P16：全国に足した41市区町
     "jp_municipal_finance": fetch_jp_municipal_finance,
     # P14：舞台の市町の、2012年からの小売業の販売額（統計ダッシュボード）
     "jp_stat_dashboard": fetch_jp_stat_dashboard,
