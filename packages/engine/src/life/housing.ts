@@ -13,6 +13,7 @@ import { LIFE_PARAMS } from "./params";
 import type { ProtagonistState } from "./types";
 import { rulesOf } from "./rules-index";
 import { offsetsInYear, shiftByPercent } from "../region/influence";
+import { isInHomeTown } from "../region/place";
 
 /**
  * 住宅購入のズームイン（P5）。新築の一戸建てを、土地と建物に分けて買う。
@@ -61,7 +62,9 @@ export function landPriceAt(
   state?: GameState,
 ): IndicatorValue | undefined {
   const price = placeSeriesAt(ctx, LAND_PRICE_TABLE_ID, place, year);
-  if (price === undefined || state === undefined || place !== state.region.place) return price;
+  if (price === undefined || state === undefined || !isInHomeTown(place, state.region.place)) {
+    return price;
+  }
   return shiftByPercent(price, offsetsInYear(ctx, state, year)?.land_price ?? 0);
 }
 

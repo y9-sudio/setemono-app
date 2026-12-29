@@ -1,0 +1,18 @@
+{
+  "id": "jp-27301-1940-shimamoto-town-founded",
+  "date": "1940",
+  "layer": "local",
+  "place": "JP-27301",
+  "kind": "fact",
+  "title": "島本町が生まれる",
+  "summary": "ウイスキーの蒸溜所や紡績工場ができて工業地として育った島本村が、1940年に町になった。人口は6,056人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shimamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "第五次島本町総合計画（素案）序論（https://www.town.shimamoto.lg.jp/uploaded/attachment/3694.pdf）"
+    }
+  ],
+  "status": "ok"
+}

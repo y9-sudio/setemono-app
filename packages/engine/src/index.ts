@@ -29,7 +29,13 @@ export {
   type YearRecord,
 } from "./core/simulation";
 export type { MajorityComparison } from "./life/majority";
-export { appliesToRegion, concernsRegion } from "./region/place";
+export {
+  appliesToRegion,
+  concernsRegion,
+  isInHomeTown,
+  isTownOrVillage,
+  officeText,
+} from "./region/place";
 export { NO_PLUGINS, type EnginePlugin } from "./plugins";
 export {
   indexIndicators,

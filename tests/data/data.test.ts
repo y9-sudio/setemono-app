@@ -121,6 +121,28 @@ const P12_REGION_INDICATORS = P12_CITIES.flatMap((city) =>
   ),
 );
 
+/** P13 で足した13市町（三田市・猪名川町・北摂の7市3町・大阪市）の指標。震災の住宅の被害は、使える表がまだない。 */
+const P13_PLACES = [
+  "jp-27100",
+  "jp-27203",
+  "jp-27204",
+  "jp-27205",
+  "jp-27207",
+  "jp-27211",
+  "jp-27220",
+  "jp-27224",
+  "jp-27301",
+  "jp-27321",
+  "jp-27322",
+  "jp-28219",
+  "jp-28301",
+] as const;
+const P13_REGION_INDICATORS = P13_PLACES.flatMap((place) =>
+  P3_REGION_INDICATORS.filter((id) => !id.includes("earthquake")).map((id) =>
+    id.replace("jp-28214.", `${place}.`).replace(".general_account_", ".ordinary_account_"),
+  ),
+);
+
 /**
  * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
  * 鉄道のカードは確かめられる出典が見つかるまで作らない（data/TODO.md の todo-jp-28214-railway-cards）。
@@ -166,6 +188,10 @@ const FIRST_YEARS: Readonly<Record<string, number>> = {
   "jp-28214.households": 1955,
   ...Object.fromEntries(P12_CITIES.map((city) => [`${city}.population`, 1950])),
   "jp-28204.households": 1951,
+  ...Object.fromEntries(P13_PLACES.map((place) => [`${place}.population`, 1950])),
+  "jp-27100.households": 1950,
+  "jp-27203.households": 1955,
+  "jp-27224.households": 1950,
 };
 
 /** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
@@ -198,6 +224,7 @@ const P4_RULES = [
   "jp.employment_insurance",
   "jp.welfare_pension_insurance",
   "jp-28.health_insurance",
+  "jp-27.health_insurance",
   "jp.old_age_pension",
   // P11：生年月日ごとの経過措置
   "jp.old_age_pension_birth_cohort",
@@ -224,6 +251,7 @@ const APPROVED_INDICATORS = [
   ...P5_JOB_INDICATORS,
   ...P11_EARLY_INDICATORS,
   ...P12_REGION_INDICATORS,
+  ...P13_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -281,7 +309,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12 の隣の5市など）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12・P13 で足した市町など）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);

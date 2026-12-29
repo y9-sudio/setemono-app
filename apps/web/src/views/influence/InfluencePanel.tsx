@@ -5,6 +5,7 @@ import {
   influenceLimitsOf,
   livesInTown,
   nextBusinessMove,
+  officeText,
   POSITION_LABELS_JA,
   quoteBusinessMove,
   strengthFor,
@@ -195,7 +196,7 @@ export function InfluencePanel({
         ) : (
           <>
             <p className="small">
-              いまの立場：{roles.map((role) => ROLE_LABELS[role]).join("・")}
+              いまの立場：{roles.map((role) => officeText(ROLE_LABELS[role], place)).join("・")}
               。選んだ働きかけは毎年続き、街には翌年に表れます。
             </p>
             {!livesInTown(before, place) && (
@@ -230,7 +231,7 @@ export function InfluencePanel({
                         <>
                           <br />
                           <span className="influence">
-                            {ROLE_LABELS[strength.role]}として1年で{" "}
+                            {officeText(ROLE_LABELS[strength.role], place)}として1年で{" "}
                             {limits.limits
                               .filter((limit) => push[limit.target] !== 0)
                               .map(
@@ -247,7 +248,7 @@ export function InfluencePanel({
                           <span className="muted">
                             できる立場：
                             {INFLUENCE_PARAMS.actions[action].roles
-                              .map((role) => ROLE_LABELS[role])
+                              .map((role) => officeText(ROLE_LABELS[role], place))
                               .join("・")}
                           </span>
                         </>

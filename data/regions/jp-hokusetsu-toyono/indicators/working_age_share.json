@@ -1,0 +1,67 @@
+{
+  "id": "jp-27321.working_age_share",
+  "place": "JP-27321",
+  "title": "豊能町の生産年齢人口（15〜64歳）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 63.86,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 65.99,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 68.69,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 70.47,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 71.46,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 68.97,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 62.86,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 53.22,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 45.95,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）地域コード 27321"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

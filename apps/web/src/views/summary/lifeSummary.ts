@@ -2,6 +2,7 @@ import {
   BUSINESS_LABELS_JA,
   educationLabelFor,
   LIFE_EVENT_IDS,
+  officeText,
   POSITION_LABELS_JA,
   schoolNamesIn,
   type MajorityComparison,
@@ -62,7 +63,7 @@ export function milestones(records: readonly YearRecord[]): Milestone[] {
   for (const record of records) {
     const now = record.state.protagonist;
     if (now.age !== null) {
-      const texts = changes(before, now);
+      const texts = changes(before, now).map((text) => officeText(text, record.state.region.place));
       if (record.log.events.some((event) => event.id === LIFE_EVENT_IDS.illness)) {
         texts.push("病気をする");
       }

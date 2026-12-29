@@ -23,6 +23,42 @@ function isParentCode(parent: string, child: string): boolean {
   );
 }
 
+/**
+ * 政令指定都市の区のコードの範囲（全国地方公共団体コード）。舞台の市 → [最初, 最後]。
+ * 区のデータしかないもの（境界・家を買う場所）を、市のものとして扱うために使う（P13）。
+ * scripts/toki_data/fetch_jp_ksj_land_price.py の in_municipality と同じ範囲。
+ */
+const WARDS_OF_CITY: Readonly<Record<string, readonly [string, string]>> = {
+  "JP-27100": ["JP-27101", "JP-27139"],
+};
+
+/** その場所（市区町村）が、舞台の市町の中か。大阪市は、どの区でも市の中とする。 */
+export function isInHomeTown(place: string, homePlace: string): boolean {
+  if (place === homePlace) return true;
+  const wards = WARDS_OF_CITY[homePlace];
+  return (
+    wards !== undefined &&
+    place.length === homePlace.length &&
+    place >= wards[0] &&
+    place <= wards[1]
+  );
+}
+
+/** 市ではなく町や村か。全国地方公共団体コードの下3桁は、市が201〜299、町村が301から（P13）。 */
+export function isTownOrVillage(place: string): boolean {
+  const code = /^[A-Z]{2}-\d{2}(\d{3})$/.exec(place)?.[1];
+  return code !== undefined && Number(code) >= 301;
+}
+
+/** 「市議会議員」「市長」などの言い方を、舞台が町なら「町議会議員」「町長」にする（P13）。 */
+export function officeText(text: string, homePlace: string): string {
+  if (!isTownOrVillage(homePlace)) return text;
+  return text
+    .replaceAll("市議会", "町議会")
+    .replaceAll("市長", "町長")
+    .replaceAll("市役所", "町役場");
+}
+
 /** 舞台で起きた出来事として扱うカードの場所か（世界・国はどこでも、地域・市町村は舞台のものだけ。P12）。 */
 export function concernsRegion(cardPlace: string, regionPlace: string): boolean {
   return !cardPlace.includes("-") || appliesToRegion(cardPlace, regionPlace);

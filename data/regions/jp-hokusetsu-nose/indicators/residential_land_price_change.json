@@ -1,0 +1,147 @@
+{
+  "id": "jp-27322.residential_land_price_change",
+  "place": "JP-27322",
+  "title": "能勢町の住宅地の平均変動率（地価公示）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 2001,
+      "value": -3.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": -5.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": -6.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": -12.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": -14.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": -10.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": -7.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": -3.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": -4.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": -4.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": -3.1,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": -2.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": -1.8,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": -2.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": -0.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": -0.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": -1.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": -1.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": -1.7,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": -1.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": -2.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": -2.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": -2.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": -1.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": -1.9,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_27（大阪府）行政区域コード 27322、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 2000年 1地点、2025年 3地点。平均変動率は、前の年と今年の両方に価格のある標準地の、前年からの変化率（%）の単純平均。"
+}

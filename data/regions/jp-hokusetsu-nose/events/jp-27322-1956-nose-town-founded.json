@@ -1,0 +1,18 @@
+{
+  "id": "jp-27322-1956-nose-town-founded",
+  "date": "1956-09",
+  "layer": "local",
+  "place": "JP-27322",
+  "kind": "fact",
+  "title": "能勢町が生まれる",
+  "summary": "1956年9月、西能勢村・歌垣村・田尻村が合併して能勢町ができた。1959年5月には東郷村も加わった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "町村の将来のあり方に関する勉強会 能勢町 報告書（沿革）（https://www.pref.osaka.lg.jp/documents/15348/nosechohoukokusyo.pdf）"
+    }
+  ],
+  "status": "ok"
+}

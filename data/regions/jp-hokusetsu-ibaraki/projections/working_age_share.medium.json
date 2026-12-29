@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-27211.working_age_share",
+  "variant": "medium",
+  "series": {
+    "id": "jp-27211.working_age_share.proj_medium",
+    "place": "JP-27211",
+    "title": "茨木市の生産年齢人口（15～64歳）の割合（将来推計）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 62.09,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 61.84,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 59.98,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 56.85,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 55.1,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 54.52,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 53.94,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 53.36,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 53.06,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 52.68,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 52.14,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 51.52,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 51.29,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 51.62,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 51.8,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 51.69,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（大阪府、27.xlsx）シート 27211_茨木市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。割合は推計人口から計算した（延ばした年は割合の差を足した）。"
+  }
+}

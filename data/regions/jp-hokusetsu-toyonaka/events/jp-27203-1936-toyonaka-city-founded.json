@@ -1,0 +1,18 @@
+{
+  "id": "jp-27203-1936-toyonaka-city-founded",
+  "date": "1936-10-15",
+  "layer": "local",
+  "place": "JP-27203",
+  "kind": "fact",
+  "title": "豊中市が生まれる",
+  "summary": "1936年10月15日に市制がしかれ、豊中市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-toyonaka-statistical-book",
+      "accessedOn": "2026-12-29",
+      "locator": "豊中市統計書（令和7年版）6 人口の変遷（備考）（https://www.city.toyonaka.osaka.jp/joho/toukei_joho/toukeisho/tokei/R7_toukeisho.files/R7-02.xlsx）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-27100-1965-population-peak",
+  "date": "1965-10-01",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪市の人口が戦後で一番多くなる",
+  "summary": "1965年の国勢調査で、大阪市の人口は315万6,222人になった。戦後の国勢調査で一番多い数で、1970年には298万487人に減った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-census-trend",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市の国勢調査結果及び人口調査結果の推移（https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000683/683542/02_R7kokusei-kakuhou-toukeihyou2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

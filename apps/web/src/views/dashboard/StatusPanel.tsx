@@ -3,6 +3,7 @@ import {
   educationLabelFor,
   HOUSING_LABELS_JA,
   householdSize,
+  officeText,
   POSITION_LABELS_JA,
   stageLabelIn,
   type ProtagonistState,
@@ -22,9 +23,12 @@ const ABILITY_LABELS = {
 export function StatusPanel({
   protagonist,
   year,
+  homePlace,
 }: {
   readonly protagonist: ProtagonistState;
   readonly year: number;
+  /** 舞台の市町（町なら、市長を町長と書く） */
+  readonly homePlace: string;
 }) {
   const p = protagonist;
   if (p.deathYear !== null && p.age === null) {
@@ -54,7 +58,7 @@ export function StatusPanel({
         </dd>
         <dt>立場</dt>
         <dd>
-          {POSITION_LABELS_JA[p.position]}
+          {officeText(POSITION_LABELS_JA[p.position], homePlace)}
           {p.business !== null &&
             `・${BUSINESS_LABELS_JA[p.business.type]}（${String(p.business.since)}年から）`}
         </dd>

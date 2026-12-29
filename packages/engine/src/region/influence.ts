@@ -9,6 +9,7 @@ import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue, IndicatorValues } from "../core/state";
 import { effort } from "../life/events";
 import type { ProtagonistState } from "../life/types";
+import { isInHomeTown } from "./place";
 import { INFLUENCE_PARAMS, type Role, type TownActionRule } from "./params";
 
 /**
@@ -34,7 +35,7 @@ export function influenceLimitsOf(ctx: SimulationContext): InfluenceLimits | und
 
 /** 街に住んでいるか（別の市に家を買ったら、地域の立場では働きかけられない）。 */
 export function livesInTown(protagonist: ProtagonistState, place: string): boolean {
-  return protagonist.home === null || protagonist.home.purchase.place === place;
+  return protagonist.home === null || isInHomeTown(protagonist.home.purchase.place, place);
 }
 
 export interface RoleStrength {

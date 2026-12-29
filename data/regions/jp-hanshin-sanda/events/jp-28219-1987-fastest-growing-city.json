@@ -1,0 +1,18 @@
+{
+  "id": "jp-28219-1987-fastest-growing-city",
+  "date": "1987",
+  "layer": "local",
+  "place": "JP-28219",
+  "kind": "fact",
+  "title": "三田市が10年続けて人口増加率日本一になる",
+  "summary": "1969年に計画が発表された北摂三田ニュータウンなどの開発で人が増え、三田市は1987年から1996年まで10年続けて、人口の増える割合が日本一になった。2000年には人口が11万人に達した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sanda-website",
+      "accessedOn": "2026-12-29",
+      "locator": "三田市都市計画マスタープラン 1章 本市の特性と課題（https://www.city.sanda.lg.jp/material/files/group/35/02sandacity_tosikeikakumasterplan_chap1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

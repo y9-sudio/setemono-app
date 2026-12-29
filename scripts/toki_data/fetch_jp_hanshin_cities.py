@@ -1,4 +1,4 @@
-"""宝塚市の隣の5つの市（尼崎・西宮・芦屋・伊丹・川西）の人口・世帯数・決算・震災の被害を作る（P12）。
+"""宝塚市のほかの兵庫県の市町（P12：尼崎・西宮・芦屋・伊丹・川西、P13：三田・猪名川）の人口・世帯数を作る。
 
 宝塚市の値は市の統計書などから作っている（fetch_jp_takarazuka.py）。ほかの市は統計書の利用条件が市ごとに違うので、
 国と兵庫県の公開データを軸にし、CC BY で公開されている西宮市統計書だけを市の資料として使う。
@@ -9,10 +9,10 @@
     1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に組み替えた値（元の表の「組替」の列）。
   - 1970〜2005年（5年ごと）：兵庫県「市区町別主要統計指標」推移編（国勢調査）。
   - 2010〜2025年（毎年）：兵庫県「兵庫県推計人口」時系列（10月1日。国勢調査の年は国勢調査の値）。
+    三田市の1950・1955年は、合併前の町村の合計（面積の合計が今の三田市と同じことを確かめた）。
   - 西宮市の1951〜2009年（毎年）：西宮市統計書 表2-1。
 - 世帯数：1970年から（西宮市は1951年から）。1965年より前の市の世帯数は、使える表がまだ見つかっていない。
-- 普通会計の歳入・歳出（決算）：総務省「市町村別決算状況調」（2002〜2024年度）。
-- 震災の住宅の被害：fetch_jp_municipal_housing.py で作る。
+- 普通会計の決算は fetch_jp_municipal_finance.py、震災の住宅の被害は fetch_jp_municipal_housing.py で作る。
 
 値のない年は埋めない（ルール1）。data/TODO.md に書く。
 """
@@ -21,29 +21,26 @@ from __future__ import annotations
 
 import io
 import re
-from typing import Any
 
 import openpyxl
-import xlrd
 
 from . import documents
 from .common import (
-    HANSHIN_CITIES,
     Downloaded,
     Series,
     download,
     make_points,
+    places_in,
     source_ref,
     to_halfwidth_digits,
 )
 
-NEIGHBOURS = {place: name for place, name in HANSHIN_CITIES.items() if place != "JP-28214"}
+NEIGHBOURS = {place: name for place, name in places_in("28").items() if place != "JP-28214"}
 
 CENSUS = "jp-stat-census"
 HYOGO_TRENDS = "jp-hyogo-municipal-indicators"
 HYOGO_ESTIMATES = "jp-hyogo-population-estimates"
 NISHINOMIYA_BOOK = "jp-nishinomiya-statistical-book"
-FINANCE = "jp-mic-municipal-finance"
 
 HYOGO_TRENDS_URL = "https://web.pref.hyogo.lg.jp/kk11/documents/1-2jinkousetai.xlsx"
 HYOGO_ESTIMATES_URL = (
@@ -64,6 +61,7 @@ CENSUS_BOOKS: dict[tuple[int, int], tuple[str, str, dict[str, tuple[int, int, in
             "JP-28206": (50960, 42951, 8009),
             "JP-28207": (68982, 59838, 9144),
             "JP-28217": (35158, 32555, 2603),
+            "JP-28301": (7610, 7747, -137),
         },
     ),
     (1965, 1960): (
@@ -75,51 +73,29 @@ CENSUS_BOOKS: dict[tuple[int, int], tuple[str, str, dict[str, tuple[int, int, in
             "JP-28206": (63195, 57050, 6145),
             "JP-28207": (121380, 86455, 34925),
             "JP-28217": (61282, 41916, 19366),
+            "JP-28219": (32265, 32528, -263),
+            "JP-28301": (7038, 7178, -140),
         },
     ),
 }
 
-_ZAISEI = "https://www.soumu.go.jp/iken/zaisei/xls/"
-_MAIN = "https://www.soumu.go.jp/main_content/"
-# 年度 → 「都市別 概況」（歳入総額・歳出総額のある表）のファイル
-FINANCE_URLS = {
-    2002: _ZAISEI + "02_2.xls",
-    2003: _ZAISEI + "h15_shichouson_02.XLS",
-    2004: _ZAISEI + "h16_shichouson_02.xls",
-    2005: _ZAISEI + "h17_shichouson_02.xls",
-    2006: _ZAISEI + "h18_shichouson_02.xls",
-    2007: _ZAISEI + "h19_shichouson_02.xls",
-    2008: _ZAISEI + "h20_shichouson_02.xls",
-    2009: _ZAISEI + "h21_shichouson_01.xls",
-    2010: _ZAISEI + "h22_shichouson_01.xls",
-    2011: _ZAISEI + "h23_shichouson_01.xls",
-    2012: _MAIN + "000280101.XLS",
-    2013: _MAIN + "000348614.xls",
-    2014: _MAIN + "000402330.xls",
-    2015: _MAIN + "000473891.xls",
-    2016: _MAIN + "000539364.xls",
-    2017: _MAIN + "000607403.xlsx",
-    2018: _MAIN + "000676020.xlsx",
-    2019: _MAIN + "000738076.xlsx",
-    2020: _MAIN + "000800819.xlsx",
-    2021: _MAIN + "000871018.xlsx",
-    2022: _MAIN + "000937287.xlsx",
-    2023: _MAIN + "000999900.xlsx",
-    2024: _MAIN + "001061669.xlsx",
+# 三田市になる前の町村（1955年の表、有馬郡）：名前 → (1955年の人口, 1950年の人口（組替）, 増加数, 面積 km²)。
+# 面積の合計が1965年の三田市の面積（211.90 km²）と同じなので、合計を同じ区域の人口として使う
+SANDA = "JP-28219"
+SANDA_TOWNS = {
+    "三田町": (8005, 7981, 24, 13.10),
+    "三輪町": (8981, 8036, 945, 28.28),
+    "藍村": (3173, 3262, -89, 30.31),
+    "本庄村": (2841, 2912, -71, 24.67),
+    "広野村": (5086, 5096, -10, 38.27),
+    "小野村": (2191, 2281, -90, 43.24),
+    "高平村": (3390, 3643, -253, 34.03),
 }
+SANDA_AREA = 211.90
 
 FIRST_YEAR = 1950
 Values = dict[str, dict[int, float]]
 Refs = list[dict[str, str]]
-
-
-def _rows(body: bytes) -> list[list[Any]]:
-    """Excel（xls・xlsx）の最初のシートの行。"""
-    if body.startswith(b"PK"):
-        sheet = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True).worksheets[0]
-        return [list(row) for row in sheet.iter_rows(values_only=True)]
-    old = xlrd.open_workbook(file_contents=body).sheet_by_index(0)
-    return [old.row_values(r) for r in range(old.nrows)]
 
 
 def _text(cell: object) -> str:
@@ -137,7 +113,7 @@ def _census_books() -> tuple[Values, Refs]:
         )
         if not got.body.startswith(b"%PDF"):
             raise ValueError(f"{table} が PDF ではありません")
-        if set(cities) != set(NEIGHBOURS):
+        if set(cities) | ({SANDA} if year == 1955 else set()) != set(NEIGHBOURS):
             raise ValueError(f"{table} の市がそろっていません")
         for place, (value, value_before, increase) in cities.items():
             if value - value_before != increase:
@@ -145,6 +121,13 @@ def _census_books() -> tuple[Values, Refs]:
             population[place][year] = float(value)
             population[place][before] = float(value_before)
         refs.append(source_ref(CENSUS, got, f"{table}、{stat_id}"))
+    for name, (value, value_before, increase, _) in SANDA_TOWNS.items():
+        if value - value_before != increase:
+            raise ValueError(f"{name} の増加数が合いません（読み間違い）")
+    if abs(sum(row[3] for row in SANDA_TOWNS.values()) - SANDA_AREA) > 0.005:
+        raise ValueError("三田市になる前の町村の面積の合計が、三田市の面積と合いません")
+    population[SANDA][1955] = float(sum(row[0] for row in SANDA_TOWNS.values()))
+    population[SANDA][1950] = float(sum(row[1] for row in SANDA_TOWNS.values()))
     return population, refs
 
 
@@ -285,6 +268,12 @@ def _population_series() -> list[Series]:
                 "2005年までは国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、"
                 "1960年は1965年10月1日の区域に組み替えた値。"
             )
+            if place == SANDA:
+                before = before.replace(
+                    "1950年は1955年10月1日の区域に、",
+                    "1950・1955年は、合併して三田市になる前の7つの町村（三田町・三輪町・藍村・本庄村・広野村・小野村・"
+                    "高平村）の合計（面積の合計が今の三田市と同じことを確かめた）。",
+                )
             refs = [*old_refs, trends_ref, estimates_ref]
             household_note = "2005年までは国勢調査の年（5年ごと）だけの値。1965年より前の値はまだない。"
             household_refs = [trends_ref, estimates_ref]
@@ -312,55 +301,5 @@ def _population_series() -> list[Series]:
     return out
 
 
-def _finance_series() -> list[Series]:
-    revenue: Values = {place: {} for place in NEIGHBOURS}
-    expenditure: Values = {place: {} for place in NEIGHBOURS}
-    refs: Refs = []
-    for year, url in FINANCE_URLS.items():
-        extension = url.rsplit(".", 1)[1].lower()
-        got = download(url, FINANCE, f"{year}_cities.{extension}")
-        rows = _rows(got.body)
-        head = [[_text(cell) for cell in row] for row in rows[:12]]
-        if not any("単位千円" in cell for row in head for cell in row):
-            raise ValueError(f"{year}年度の表に単位（千円）の表記がありません")
-        header = next(row for row in head if "歳入総額" in row and "歳出総額" in row)
-        revenue_column, expenditure_column = header.index("歳入総額"), header.index("歳出総額")
-        by_name: dict[str, list[list[Any]]] = {}
-        for row in rows:
-            for cell in row:
-                if _text(cell) in NEIGHBOURS.values():
-                    by_name.setdefault(_text(cell), []).append(row)
-        for place, name in NEIGHBOURS.items():
-            [row] = by_name[name]  # 同じ名前の市はほかの県にない。2行あれば止まる
-            revenue[place][year] = float(row[revenue_column])
-            expenditure[place][year] = float(row[expenditure_column])
-        refs.append(source_ref(FINANCE, got, f"{year}年度 市町村別決算状況調 都市別 概況（{url}）"))
-    out: list[Series] = []
-    for place, name in NEIGHBOURS.items():
-        for key, label, values in (
-            ("ordinary_account_revenue", "歳入", revenue[place]),
-            ("ordinary_account_expenditure", "歳出", expenditure[place]),
-        ):
-            points, missing = make_points(values)
-            out.append(
-                Series(
-                    id=f"{place.lower()}.{key}",
-                    place=place,
-                    title=f"{name}の普通会計の{label}（決算）",
-                    unit="千円",
-                    period="fiscal_year",
-                    aggregation="annual_flow",
-                    price_basis={"kind": "nominal"},
-                    points=points,
-                    sources=refs,
-                    note="総務省「市町村別決算状況調」の普通会計の決算額（年度、名目、千円）。普通会計は、市どうしを"
-                    "比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは"
-                    "範囲が少し違う。",
-                    missing_years=missing,
-                )
-            )
-    return out
-
-
 def build() -> list[Series]:
-    return [*_population_series(), *_finance_series()]
+    return _population_series()

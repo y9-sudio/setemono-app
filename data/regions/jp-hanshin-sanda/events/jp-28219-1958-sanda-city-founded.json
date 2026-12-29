@@ -1,0 +1,18 @@
+{
+  "id": "jp-28219-1958-sanda-city-founded",
+  "date": "1958-07-01",
+  "layer": "local",
+  "place": "JP-28219",
+  "kind": "fact",
+  "title": "三田市が生まれる",
+  "summary": "1958年7月1日、三田町が市になって三田市ができた。その前の2年ほどのあいだに、まわりの町や村の合併が続いていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sanda-website",
+      "accessedOn": "2026-12-29",
+      "locator": "三田市ができるまで（https://www.city.sanda.lg.jp/soshiki/2/gyomu/kids/135.html）"
+    }
+  ],
+  "status": "ok"
+}

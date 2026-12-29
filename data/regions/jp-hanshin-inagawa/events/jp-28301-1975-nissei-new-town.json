@@ -1,0 +1,18 @@
+{
+  "id": "jp-28301-1975-nissei-new-town",
+  "date": "1975-05",
+  "layer": "local",
+  "place": "JP-28301",
+  "kind": "fact",
+  "title": "阪急日生ニュータウンの入居が始まる",
+  "summary": "1967年に計画が発表され、1970年に工事が始まった阪急日生ニュータウンで、1975年5月に入居が始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-inagawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "猪名川町の歴史年表（https://www.town.inagawa.lg.jp/soshiki/1004/gyomu/10/1321.html）"
+    }
+  ],
+  "status": "ok"
+}

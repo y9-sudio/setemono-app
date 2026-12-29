@@ -1,0 +1,18 @@
+{
+  "id": "jp-27203-1945-toyonaka-air-raids",
+  "date": "1945-06-07",
+  "layer": "local",
+  "place": "JP-27203",
+  "kind": "fact",
+  "title": "豊中市の空襲",
+  "summary": "1945年6月7日から7月30日までに、豊中市は6回の空襲を受けた。575人が亡くなり、3,540の家屋が被害を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-29",
+      "locator": "豊中市における戦災の状況（大阪府）（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_03.html）"
+    }
+  ],
+  "status": "ok"
+}

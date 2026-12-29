@@ -1,0 +1,18 @@
+{
+  "id": "jp-28301-1955-inagawa-town-founded",
+  "date": "1955-04-10",
+  "layer": "local",
+  "place": "JP-28301",
+  "kind": "fact",
+  "title": "猪名川町が生まれる",
+  "summary": "1955年4月10日、中谷村と六瀬村が合併して猪名川町ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-inagawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "位置・沿革・地域（面積）（https://www.town.inagawa.lg.jp/soshiki/1004/gyomu/10/894.html）"
+    }
+  ],
+  "status": "ok"
+}

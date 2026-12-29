@@ -1,0 +1,18 @@
+{
+  "id": "jp-27211-1948-ibaraki-city-founded",
+  "date": "1948-01-01",
+  "layer": "local",
+  "place": "JP-27211",
+  "kind": "fact",
+  "title": "茨木市が生まれる",
+  "summary": "1948年1月1日、茨木町・三島村・春日村・玉櫛村が合併して茨木市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ibaraki-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市のあゆみ（https://www.city.ibaraki.osaka.jp/kikou/kikaku/machimiryoku/menu/ibarakicity/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

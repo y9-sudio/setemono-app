@@ -1,0 +1,23 @@
+{
+  "id": "jp-27-1962-senri-new-town",
+  "date": "1962",
+  "layer": "region",
+  "place": "JP-27",
+  "kind": "fact",
+  "title": "千里ニュータウンの入居が始まる",
+  "summary": "1962年、吹田市の佐竹台で千里ニュータウンの入居が始まった。吹田市と豊中市にまたがる丘に、計画された大きな住宅のまちがつくられていった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-suita-website",
+      "accessedOn": "2026-12-29",
+      "locator": "吹田市の沿革（https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html）"
+    },
+    {
+      "sourceId": "jp-osaka-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "千里ニュータウンの再生について（https://www.pref.osaka.lg.jp/jumachi/senri/index.html）"
+    }
+  ],
+  "status": "ok"
+}

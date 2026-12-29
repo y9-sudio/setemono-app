@@ -1,0 +1,67 @@
+{
+  "id": "jp-27321.aging_rate",
+  "place": "JP-27321",
+  "title": "豊能町の高齢化率（65歳以上の人口の割合）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 7.06,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 8.08,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 8.52,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 10.97,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 14.17,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 19.38,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 27.58,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 38.89,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 47.47,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）地域コード 27321"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

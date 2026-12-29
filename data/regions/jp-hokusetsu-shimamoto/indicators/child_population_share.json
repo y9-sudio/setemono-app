@@ -1,0 +1,67 @@
+{
+  "id": "jp-27301.child_population_share",
+  "place": "JP-27301",
+  "title": "島本町の年少人口（15歳未満）の割合",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 26.78,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 25.94,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 21.76,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 18.64,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 16.47,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 14.88,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 14.27,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 14.68,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 14.89,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）地域コード 27301"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値（2015・2020年は不詳を補完していない原数値）。1975年以前の市区町村の値は、このファイルにはない。"
+}

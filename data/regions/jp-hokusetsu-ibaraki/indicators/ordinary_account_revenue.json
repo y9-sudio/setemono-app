@@ -1,0 +1,246 @@
+{
+  "id": "jp-27211.ordinary_account_revenue",
+  "place": "JP-27211",
+  "title": "茨木市の普通会計の歳入（決算）",
+  "unit": "千円",
+  "period": "fiscal_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 2002,
+      "value": 73703822.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 74390113.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 76405719.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 73996853.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 72879816.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 72669780.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 73851448.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 80335489.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 81480466.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 84809309.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 81642213.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 86679390.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 86998255.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 85870224.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 85966859.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 88073697.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 88164917.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 92519744.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 126961282.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 112299867.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 115482657.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 119721525.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 117124287.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2002年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/02_2.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2003年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h15_shichouson_02.XLS）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2004年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h16_shichouson_02.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2005年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h17_shichouson_02.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2006年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h18_shichouson_02.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2007年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h19_shichouson_02.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2008年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h20_shichouson_02.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2009年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h21_shichouson_01.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2010年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h22_shichouson_01.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2011年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/h23_shichouson_01.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2012年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000280101.XLS）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2013年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000348614.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2014年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000402330.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2015年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000473891.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2016年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000539364.xls）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2017年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000607403.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2018年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000676020.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2019年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000738076.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2020年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000800819.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2021年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000871018.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2022年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000937287.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2023年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/000999900.xlsx）"
+    },
+    {
+      "sourceId": "jp-mic-municipal-finance",
+      "accessedOn": "2026-12-28",
+      "locator": "2024年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/001061669.xlsx）"
+    }
+  ],
+  "note": "総務省「市町村別決算状況調」の普通会計の決算額（年度、名目、千円）。普通会計は、市どうしを比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは範囲が少し違う。"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-27207-1973-takatsuki-population-boom",
+  "date": "1973",
+  "layer": "local",
+  "place": "JP-27207",
+  "kind": "fact",
+  "title": "高槻市の人口が30万人をこえる",
+  "summary": "宅地の開発で人口が急に増え、1969年に20万人、1973年に30万人をこえた。学校などを急いで建てる必要があり、市の財政は深刻な危機になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takatsuki-website",
+      "accessedOn": "2026-12-29",
+      "locator": "沿革（https://www.city.takatsuki.osaka.jp/uploaded/attachment/58620.pdf）"
+    }
+  ],
+  "status": "ok"
+}

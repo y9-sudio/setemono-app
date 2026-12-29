@@ -2,7 +2,7 @@
 
 形は packages/schema の InstitutionRuleTableSchema（CLAUDE.md 5.4）。出典の文書（HTML・PDF）は実際に取得して
 data/raw/ に保存し、値の根拠になる言葉が本文にあることを確かめてから書き出す（ルール1）。確かめられなければ止まる。
-厚生年金と協会けんぽ（兵庫支部）の料率は、文書の表から読み取る。
+厚生年金と協会けんぽ（兵庫支部・大阪支部）の料率は、文書の表から読み取る。
 
 出典の取れる版だけを入れる（2026-12-06 承認）。施行日が出典で確かめられず、ある年に有効だったことだけが
 確かめられた版は、その年を effectiveFrom にして note にそう書く（それより前の年は「制度データなし」になる）。
@@ -618,8 +618,8 @@ PERCENT = re.compile(r"^(\d+\.\d+)%$")
 YEAR_LABEL = re.compile(r"^(平成|令和)\d+年度$")
 
 
-def _hyogo_rate(text: str, heading: str) -> float:
-    """料率のページの本文から、兵庫県のその年度（heading。例："令和7年度"）の料率（%）を読む。
+def _prefecture_rate(text: str, heading: str, prefecture: str) -> float:
+    """料率のページの本文から、都道府県（prefecture）のその年度（heading。例："令和7年度"）の料率（%）を読む。
 
     前年度と並べた表は、年度によって列の順（今年度が先か後か）が違うので、表の見出しの順で決める。
     """
@@ -634,7 +634,7 @@ def _hyogo_rate(text: str, heading: str) -> float:
         if titles
         else []
     )
-    start = lines.index("兵庫県")
+    start = lines.index(prefecture)
     values: list[float] = []
     changed_to = False  # 平成24年度の表は「旧料率 ⇒ 新料率」
     for line in lines[start + 1 : start + 8]:
@@ -648,7 +648,7 @@ def _hyogo_rate(text: str, heading: str) -> float:
     if changed_to and len(values) == 2:
         return values[1]
     if not values:
-        raise SystemExit(f"{heading}：兵庫県の料率を読み取れませんでした")
+        raise SystemExit(f"{heading}：{prefecture}の料率を読み取れませんでした")
     if len(values) == 1:
         return values[0]  # 1列の表、または据え置き
     if heading not in order:
@@ -656,7 +656,10 @@ def _hyogo_rate(text: str, heading: str) -> float:
     return values[order.index(heading)]
 
 
-def health_insurance_hyogo() -> Table:
+def health_insurance(pref: str) -> Table:
+    """協会けんぽの都道府県の支部の保険料率。"""
+    prefecture = common.PREFECTURES[pref]
+    branch = f"{prefecture[:-1]}支部"
     split_evidence = Evidence(
         KYOUKAI,
         KYOUKAI_RATES.format(key="h24"),
@@ -670,13 +673,13 @@ def health_insurance_hyogo() -> Table:
         _, text = documents.fetch(probe)
         era = f"平成{fiscal_year - 1988}年度" if fiscal_year <= 2018 else f"令和{fiscal_year - 2018}年度"
         heading = era if fiscal_year != 2019 else "平成31年度"
-        rate = _hyogo_rate(text, heading)
+        rate = _prefecture_rate(text, heading, prefecture)
         march = "3月分" in unicodedata.normalize("NFKC", text)
         evidence = Evidence(
             KYOUKAI,
             url,
-            f"協会けんぽ「{heading}の都道府県単位保険料率」の兵庫県",
-            (f"{heading}", "兵庫県", f"{rate:.2f}%"),
+            f"協会けんぽ「{heading}の都道府県単位保険料率」の{prefecture}",
+            (f"{heading}", prefecture, f"{rate:.2f}%"),
         )
         versions.append(
             Version(
@@ -684,16 +687,16 @@ def health_insurance_hyogo() -> Table:
                 {"rate": round(rate / 100, 5), "employee_share": 0.5},
                 (evidence, split_evidence),
                 note=(
-                    f"{heading}の兵庫支部の健康保険料率（介護保険料を含まない）。"
+                    f"{heading}の{branch}の健康保険料率（介護保険料を含まない）。"
                     + ("3月分（4月納付分）から適用。" if march else "ページに適用月の記載がないので、年度の始まり（4月）からとする。")
                 ),
             )
         )
     return Table(
-        id="jp-28.health_insurance",
-        place="JP-28",
+        id=f"jp-{pref}.health_insurance",
+        place=f"JP-{pref}",
         category="social_insurance",
-        title="健康保険料率（協会けんぽ 兵庫支部）",
+        title=f"健康保険料率（協会けんぽ {branch}）",
         param_units={
             "rate": "割合（標準報酬に対して、労使の合計）",
             "employee_share": "割合（被保険者の負担分）",
@@ -1810,7 +1813,7 @@ def main() -> int:
         RESIDENT_BASIC_DEDUCTION,
         EMPLOYMENT_INSURANCE,
         welfare_pension(),
-        health_insurance_hyogo(),
+        *(health_insurance(pref) for pref in common.PREFECTURES),
         old_age_pension(),
         old_age_pension_birth_cohort(),
         HOUSING_LOAN_DEDUCTION,

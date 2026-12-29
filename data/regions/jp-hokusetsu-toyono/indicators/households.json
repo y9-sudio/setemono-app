@@ -1,0 +1,82 @@
+{
+  "id": "jp-27321.households",
+  "place": "JP-27321",
+  "title": "豊能町の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1995,
+      "value": 7472.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 7886.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 7925.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 7871.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 7760.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 7580.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 7332.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成7年国勢調査 確定人口及び世帯数 大阪府（https://www.stat.go.jp/data/kokusei/1995/zuhyou/051327.xls）"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成12年国勢調査 第2表「男女別人口及び世帯の種類別世帯数」大阪府、000000030DDD"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2010年国勢調査 都道府県・市区町村別の主な結果、000012777573"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2015年国勢調査 都道府県・市区町村別の主な結果、000031594311"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2020年国勢調査 都道府県・市区町村別の主な結果、000032143614"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年（5年ごと）だけの値で、間の年は値がない。1990年より前の値はまだない。"
+}

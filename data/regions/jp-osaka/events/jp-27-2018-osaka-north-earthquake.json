@@ -1,0 +1,18 @@
+{
+  "id": "jp-27-2018-osaka-north-earthquake",
+  "date": "2018-06-18",
+  "layer": "region",
+  "place": "JP-27",
+  "kind": "fact",
+  "title": "大阪府北部の地震",
+  "summary": "2018年6月18日の朝7時58分、大阪府北部でマグニチュード6.1の地震が起き、大阪市北区・高槻市・枚方市・茨木市・箕面市で震度6弱を観測した。7月29日の時点で、5人が亡くなり、435人がけがをし、12棟の住宅が全壊した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-reports",
+      "accessedOn": "2026-12-29",
+      "locator": "災害時地震報告 平成30年6月18日大阪府北部の地震（https://www.jma.go.jp/jma/kishou/books/saigaiji/saigaiji_201804.pdf）"
+    }
+  ],
+  "status": "ok"
+}

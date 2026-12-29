@@ -11,7 +11,15 @@ from __future__ import annotations
 
 import xlrd
 
-from .common import HANSHIN_CITIES, Series, download, make_points, source_ref
+from .common import (
+    HOME_PLACES,
+    PREFECTURES,
+    Series,
+    download,
+    make_points,
+    prefecture_code,
+    source_ref,
+)
 
 SOURCE_ID = "jp-cao-municipal-economy-data"
 URL = "https://www5.cao.go.jp/keizai-shimon/kaigi/special/future/keizai-jinkou_data/file06.xls"
@@ -25,8 +33,24 @@ CODES = {
     "JP-28206": "282065",
     "JP-28207": "282073",
     "JP-28217": "282171",
+    "JP-28219": "282197",
+    "JP-28301": "283011",
+    "JP-27100": "271004",
+    "JP-27203": "272035",
+    "JP-27204": "272043",
+    "JP-27205": "272051",
+    "JP-27207": "272078",
+    "JP-27211": "272116",
+    "JP-27220": "272205",
+    "JP-27224": "272248",
+    "JP-27301": "273015",
+    "JP-27321": "273210",
+    "JP-27322": "273228",
 }
-MUNICIPALITIES = {place: (code, f"兵庫県 {HANSHIN_CITIES[place]}") for place, code in CODES.items()}
+MUNICIPALITIES = {
+    place: (code, f"{PREFECTURES[prefecture_code(place)]} {HOME_PLACES[place]}")
+    for place, code in CODES.items()
+}
 
 
 def build() -> list[Series]:
@@ -61,7 +85,7 @@ def build() -> list[Series]:
             Series(
                 id=f"{place.lower()}.retail_sales",
                 place=place,
-                title=f"{HANSHIN_CITIES[place]}の小売業の年間商品販売額",
+                title=f"{HOME_PLACES[place]}の小売業の年間商品販売額",
                 unit="百万円",
                 period="calendar_year",
                 aggregation="annual_flow",

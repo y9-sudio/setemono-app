@@ -1,0 +1,18 @@
+{
+  "id": "jp-27205-1940-suita-city-founded",
+  "date": "1940-04-01",
+  "layer": "local",
+  "place": "JP-27205",
+  "kind": "fact",
+  "title": "吹田市が生まれる",
+  "summary": "1940年4月1日、吹田町・千里村・岸部村・豊津村が合併して吹田市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-suita-website",
+      "accessedOn": "2026-12-29",
+      "locator": "吹田市の沿革（https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html）"
+    }
+  ],
+  "status": "ok"
+}

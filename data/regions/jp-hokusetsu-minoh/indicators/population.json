@@ -1,0 +1,112 @@
+{
+  "id": "jp-27220.population",
+  "place": "JP-27220",
+  "title": "箕面市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 34249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 43851.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 57414.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 79621.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 104112.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 114770.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 122120.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 127542.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 124898.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 127135.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 129895.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 133411.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 136868.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 140736.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」大阪府（143〜144ページ）、000007914624"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」大阪府（146ページ）、000007917097"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」大阪府（118ページ）、000007915401"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（大阪府、da0627.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "各年10月1日現在。国勢調査の年（5年ごと）だけの値で、間の年は値がない。1955年より前は、合併前の町村の区域が今と違うので入れていない。"
+}
