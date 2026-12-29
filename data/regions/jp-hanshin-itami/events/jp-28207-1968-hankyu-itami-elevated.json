@@ -1,0 +1,18 @@
+{
+  "id": "jp-28207-1968-hankyu-itami-elevated",
+  "date": "1968-11",
+  "layer": "local",
+  "place": "JP-28207",
+  "kind": "fact",
+  "title": "阪急伊丹駅が高架になる",
+  "summary": "1968年11月、阪急伊丹駅を高架に移す工事が終わった。この高架の駅は1995年の阪神・淡路大震災のあと、1998年11月に新しい駅ビルとして3年10か月ぶりに再開した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "歴史（年表）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）"
+    }
+  ],
+  "status": "ok"
+}

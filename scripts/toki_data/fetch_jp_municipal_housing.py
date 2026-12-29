@@ -16,6 +16,7 @@ import csv
 import functools
 import io
 import json
+import re
 from collections.abc import Callable, Sequence
 
 import openpyxl
@@ -262,7 +263,7 @@ LARGE_CITIES_2000 = {
 
 DAMAGE_YEAR = 1995
 DAMAGE_LABELS = {"destroyed": "全壊", "half_destroyed": "半壊"}
-# この表に三田市・猪名川町と大阪府の市町は載っていないので、被害の数はまだない（data/TODO.md）
+# 大阪府の市町はこの表に載っていないので、被害の数はまだない（data/TODO.md）。三田市・猪名川町は、県の表（HYOGO_DAMAGE_URL）から取る
 # 市 → （表の行：死者（率）・全壊・半壊・計、全壊、半壊）
 DAMAGE = {
     "JP-28214": ("宝塚市117（1.83）3,5599,31312,872", 3559, 9313),
@@ -274,7 +275,43 @@ DAMAGE = {
 }
 
 
+HYOGO_DAMAGE_URL = "https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html"
+# 県の表の列：市町名、死者、行方不明者、負傷者（重傷・軽傷・計）、全壊（棟・世帯）、半壊（棟・世帯）、一部損壊（棟）
+HYOGO_DAMAGE_COLUMNS = {"destroyed": 6, "half_destroyed": 8}
+HYOGO_DAMAGE_PLACES = ("JP-28219", "JP-28301")
+
+
+def _hyogo_damage() -> tuple[dict[str, list[int]], dict[str, str]]:
+    """兵庫県の「市町被害数値」の、三田市・猪名川町の全壊・半壊の棟数。
+
+    被害のなかった欄は空白になっている。どの列も、空白を0として足した41市町の合計が県の計と同じことを確かめて、
+    空白を0として使う（値がないのではなく、被害がなかった）。
+    """
+    label = "阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定）"
+    evidence = documents.Evidence("jp-hyogo-website", HYOGO_DAMAGE_URL, label, ("平成18年5月19日消防庁確定",))
+    registry = json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
+    ref = documents.verify(evidence, {record["id"] for record in registry["sources"]}, label)
+    body = documents.fetch(evidence)[0].body.decode("utf-8")
+    rows = [
+        [documents.normalize(documents.html_text(cell.encode())) for cell in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+        for row in re.findall(r"<tr.*?</tr>", body, re.S)
+    ]
+    if rows[0] != ["市町名", "死者", "行方不明者", "負傷者", "全壊", "半壊", "一部損壊"]:
+        raise ValueError(f"{label}の列が想定と違います: {rows[0]}")
+    counts = {row[0]: [int(cell.replace(",", "") or 0) for cell in row[1:]] for row in rows if len(row) == 11}
+    total = counts.pop("合計")
+    if len(counts) != 41 or [sum(column) for column in zip(*counts.values(), strict=True)] != total:
+        raise ValueError(f"{label}の市町の合計が、県の計と合いません")
+    return {
+        place: [counts[HOME_PLACES[place]][column - 1] for column in HYOGO_DAMAGE_COLUMNS.values()]
+        for place in HYOGO_DAMAGE_PLACES
+    }, ref
+
+
 def _damage_series(place: str, city: str) -> list[Series]:
+    if place in HYOGO_DAMAGE_PLACES:
+        by_place, ref = _hyogo_damage()
+        return _damage_points(place, city, by_place[place], ref, "被害のなかった欄は元の表で空白になっている。")
     row, *counts = DAMAGE[place]
     if not row.endswith(f"{sum(counts):,}"):
         raise ValueError(f"{city}の全壊と半壊の合計が、表の計と合いません")
@@ -290,6 +327,10 @@ def _damage_series(place: str, city: str) -> list[Series]:
         {record["id"] for record in registry["sources"]},
         f"{city}の震災の被害",
     )
+    return _damage_points(place, city, counts, ref, "")
+
+
+def _damage_points(place: str, city: str, counts: list[int], ref: dict[str, str], extra: str) -> list[Series]:
     out: list[Series] = []
     for (key, label), value in zip(DAMAGE_LABELS.items(), counts, strict=True):
         points, missing = make_points({DAMAGE_YEAR: float(value)})
@@ -304,7 +345,7 @@ def _damage_series(place: str, city: str) -> list[Series]:
                 price_basis={"kind": "not_applicable"},
                 points=points,
                 sources=[ref],
-                note="1995年1月17日の地震の被害。棟の数で、世帯の数とは違う。",
+                note="1995年1月17日の地震の被害。棟の数で、世帯の数とは違う。" + extra,
                 missing_years=missing,
             )
         )
@@ -317,6 +358,6 @@ def build() -> list[Series]:
         for place, city in HOME_PLACES.items()
         for series in (
             *_housing_series(place, city),
-            *(_damage_series(place, city) if place in DAMAGE else ()),
+            *(_damage_series(place, city) if place in DAMAGE or place in HYOGO_DAMAGE_PLACES else ()),
         )
     ]

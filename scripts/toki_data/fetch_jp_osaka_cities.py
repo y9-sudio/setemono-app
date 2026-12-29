@@ -10,7 +10,8 @@
   - 2025年：国勢調査「都道府県・市区町村別の主な結果」。
   - 豊中市の1955年からの毎年：豊中市統計書。
 - 世帯数：1995・2000年と、2005年からの国勢調査。大阪市は1950年から、豊中市は1955年から、摂津市は1950年から
-  （それぞれ市の資料）。ほかの市町の1990年より前の世帯数は、使える表がまだ見つかっていない（data/TODO.md）。
+  （それぞれ市の資料）。ほかの8市町の1980〜1990年は、統計ダッシュボードの国勢調査の値（P14）。1975年より前の世帯数は、
+  使える表がまだ見つかっていない（data/TODO.md）。
 
 値のない年は埋めない（ルール1）。
 """
@@ -25,6 +26,7 @@ import openpyxl
 import xlrd
 
 from . import documents
+from . import fetch_jp_stat_dashboard as dashboard
 from .common import Downloaded, Series, download, make_points, places_in, source_ref
 from .fetch_jp_census_municipal import fetch_file
 
@@ -330,6 +332,16 @@ def _same(label: str, a: dict[int, float], b: dict[int, float], years: tuple[int
             raise ValueError(f"{label} の{year}年の値が、市の資料（{a[year]}）と国勢調査（{b[year]}）で違います")
 
 
+def _dashboard_households(place: str, census: dict[int, float]) -> tuple[dict[int, float], dict[str, str]]:
+    """統計ダッシュボードの国勢調査の世帯数の1980〜1990年。1995年からの値が、今の値と同じことを確かめる。"""
+    observations, got = dashboard.read(place)
+    values = observations[dashboard.HOUSEHOLDS]
+    _same(f"{place} の世帯数", values, census, tuple(range(1995, 2026, 5)))
+    return {year: values[year] for year in (1980, 1985, 1990)}, dashboard.ref(
+        got, dashboard.HOUSEHOLDS, place, "世帯数"
+    )
+
+
 BEFORE_NOTES = {
     "JP-27204": "1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。",
     TOYONO: "1960〜1975年は、豊能町になる前の東能勢村の値。1955年より前は、合併前の村の区域が今と違うので入れていない。",
@@ -375,7 +387,10 @@ def build() -> list[Series]:
             "1955年は、そのあとの合併より前の区域。",
         )
         population_note = every_five + areas
-        household_note = every_five + "1990年より前の値はまだない。"
+        household_note = (
+            every_five + "1980〜1990年は統計ダッシュボードの値。1980年は、市の資料と比べられるほかの市では"
+            "市の資料より最大1%ほど少ないので、数え方が少し違うとみられる。1975年より前の値はまだない。"
+        )
         if place == OSAKA:
             population, households = osaka_population, osaka_households
             population_refs = household_refs = [osaka_ref]
@@ -402,6 +417,10 @@ def build() -> list[Series]:
             before = "1950・1955年は、合併前の3つの村（味舌・味生・鳥飼）の合計。1960・1965年は、摂津市になる前の三島町の値。"
             population_note = every_five + before + "1970年は1975年10月1日の区域に組み替えた値。"
             household_note = every_five + before
+        else:
+            earlier, earlier_ref = _dashboard_households(place, households)
+            households = {**earlier, **households}
+            household_refs = [earlier_ref, *household_refs]
         for key, title, unit, values, note, sources in (
             ("population", f"{name}の人口", "人", population, population_note, population_refs),
             ("households", f"{name}の世帯数", "世帯", households, household_note, household_refs),

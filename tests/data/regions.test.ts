@@ -71,13 +71,11 @@ describe("舞台に選べる19市町（P12・P13）", () => {
           Object.entries(state.region.indicators).filter(([, value]) => value.kind === "fact"),
         );
         expect(actual, String(year)).toStrictEqual(Object.fromEntries(expected));
-        // 確定値がまだない2025年の年齢の割合だけ、公式推計が入る
+        // 2025年までは国勢調査などの値だけで、公式推計は入らない（2025年の年齢の割合も P14 で史実になった）
         const others = Object.entries(state.region.indicators).filter(
           ([, value]) => value.kind !== "fact",
         );
-        expect(others.every(([, value]) => value.kind === "projection" && year === 2025)).toBe(
-          true,
-        );
+        expect(others, String(year)).toStrictEqual([]);
         expect(state.region.deviation).toBe(0);
       }
     });

@@ -1,0 +1,26 @@
+{
+  "id": "jp-28301.earthquake_houses_half_destroyed",
+  "place": "JP-28301",
+  "title": "阪神・淡路大震災で半壊した猪名川町の住宅",
+  "unit": "棟",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1995,
+      "value": 0.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-hyogo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "阪神・淡路大震災の市町被害数値（平成18年5月19日消防庁確定）（https://web.pref.hyogo.lg.jp/kk42/pa20_000000006.html）"
+    }
+  ],
+  "note": "1995年1月17日の地震の被害。棟の数で、世帯の数とは違う。被害のなかった欄は元の表で空白になっている。"
+}

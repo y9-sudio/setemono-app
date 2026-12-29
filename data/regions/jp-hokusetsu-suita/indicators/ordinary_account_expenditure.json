@@ -10,6 +10,76 @@
   },
   "points": [
     {
+      "year": 1988,
+      "value": 73581567.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 86527215.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 91100384.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 117456721.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 118441173.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 108160527.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 104055671.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 106654158.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 111549345.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 101020913.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 103397825.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 109147467.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 100574407.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 100717105.0,
+      "kind": "fact"
+    },
+    {
       "year": 2002,
       "value": 100276982.0,
       "kind": "fact"
@@ -127,6 +197,76 @@
   ],
   "sources": [
     {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1989年度 表02「決算収支の状況」、000031446963"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1990年度 表02「決算収支の状況」、000031447010"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1991年度 表02「決算収支の状況」、000031446381"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1992年度 表02「決算収支の状況」、000031445996"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1993年度 表02「決算収支の状況」、000031445839"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1994年度 表02「決算収支の状況」、000031445614"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1995年度 表02「決算収支の状況」、000031443593"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1996年度 表02「決算収支の状況」、000031442884"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1997年度 表02「決算収支の状況」、000031442518"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1998年度 表02「決算収支の状況」、000031443754"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 1999年度 表02「決算収支の状況」、000031444074"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 2000年度 表02「決算収支の状況」、000031442719"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 2001年度 表02「決算収支の状況」、000031442472"
+    },
+    {
+      "sourceId": "jp-mic-local-finance-survey",
+      "accessedOn": "2026-12-29",
+      "locator": "地方財政状況調査 市町村分 2002年度 表02「決算収支の状況」、000031442197"
+    },
+    {
       "sourceId": "jp-mic-municipal-finance",
       "accessedOn": "2026-12-28",
       "locator": "2002年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/iken/zaisei/xls/02_2.xls）"
@@ -242,5 +382,5 @@
       "locator": "2024年度 市町村別決算状況調 都市別 歳入総額・歳出総額（https://www.soumu.go.jp/main_content/001061669.xlsx）"
     }
   ],
-  "note": "総務省「市町村別決算状況調」の普通会計の決算額（年度、名目、千円）。普通会計は、市どうしを比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは範囲が少し違う。"
+  "note": "総務省「市町村別決算状況調」（1988〜2001年度と町の2002年度は「地方財政状況調査」）の普通会計の決算額（年度、名目、千円）。普通会計は、市どうしを比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは範囲が少し違う。"
 }

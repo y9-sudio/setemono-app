@@ -1,0 +1,23 @@
+{
+  "id": "jp-27100-1933-midosuji-line",
+  "date": "1933-05-20",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪市の地下鉄が走り始める",
+  "summary": "1933年5月20日、大阪市の地下鉄の梅田〜心斎橋が開業した。今の御堂筋線で、大阪市の地下鉄の始まりになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-29",
+      "locator": "地下鉄・空港アクセス鉄道等開業一覧（平成25年4月1日現在）（https://www.mlit.go.jp/common/001000724.pdf）"
+    },
+    {
+      "sourceId": "jp-osaka-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪市会の年表（https://www.city.osaka.lg.jp/shikai/page/0000001377.html）"
+    }
+  ],
+  "status": "ok"
+}

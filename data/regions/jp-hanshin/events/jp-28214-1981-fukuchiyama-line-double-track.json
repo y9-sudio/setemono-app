@@ -1,0 +1,23 @@
+{
+  "id": "jp-28214-1981-fukuchiyama-line-double-track",
+  "date": "1981-04",
+  "layer": "local",
+  "place": "JP-28214",
+  "kind": "fact",
+  "title": "福知山線の塚口〜宝塚が複線・電化される",
+  "summary": "1981年4月、国鉄福知山線（今のJR宝塚線）の塚口〜宝塚の複線化と電化の工事が終わった。宝塚から先の篠山口までの工事は、1979年12月のトンネルの起工式から進められていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-itami-website",
+      "accessedOn": "2026-12-28",
+      "locator": "歴史（年表）（https://www.city.itami.lg.jp/mirai/sinosyoukai/21181.html）"
+    },
+    {
+      "sourceId": "jp-nishinomiya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "国鉄(JR)西宮名塩駅開業（昭和61年11月1日）（https://www.nishi.or.jp/bunka/rekishitobunkazai/mukashiphoto/JRnasioekikaigyou.html）"
+    }
+  ],
+  "status": "ok"
+}

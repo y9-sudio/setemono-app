@@ -1,0 +1,28 @@
+{
+  "id": "jp-27205-1970-midosuji-line-esaka",
+  "date": "1970-02-24",
+  "layer": "local",
+  "place": "JP-27205",
+  "kind": "fact",
+  "title": "地下鉄の御堂筋線が江坂までのびる",
+  "summary": "1970年2月24日、地下鉄御堂筋線の新大阪〜江坂（2.9km）が開業し、大阪市の地下鉄が吹田市まで届いた。市内では翌3月に日本万国博覧会が始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-29",
+      "locator": "地下鉄・空港アクセス鉄道等開業一覧（平成25年4月1日現在）（https://www.mlit.go.jp/common/001000724.pdf）"
+    },
+    {
+      "sourceId": "jp-minoh-website",
+      "accessedOn": "2026-12-29",
+      "locator": "北大阪急行線の延伸と関連まちづくり（https://www.city.minoh.lg.jp/kitakyu/kitakyu-enshin.html）"
+    },
+    {
+      "sourceId": "jp-suita-website",
+      "accessedOn": "2026-12-29",
+      "locator": "吹田市の沿革（https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html）"
+    }
+  ],
+  "status": "ok"
+}

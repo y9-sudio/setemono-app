@@ -1,0 +1,23 @@
+{
+  "id": "jp-27211-2007-saito-monorail",
+  "date": "2007-03-19",
+  "layer": "local",
+  "place": "JP-27211",
+  "kind": "fact",
+  "title": "大阪モノレールが彩都までのびる",
+  "summary": "2007年3月19日、大阪モノレール彩都線の阪大病院前〜彩都西が開業した。丘陵に開かれている国際文化公園都市（彩都）と、市街地やほかの鉄道を結ぶ路線である。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大阪モノレールとは（開業している区間の経緯）（https://www.pref.osaka.lg.jp/o130090/toshikotsu/monorail/osakamonorailtoha.html）"
+    },
+    {
+      "sourceId": "jp-osaka-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "国際文化公園都市モノレールの事業の評価（https://www.pref.osaka.lg.jp/documents/8374/0720saitomono.pdf）"
+    }
+  ],
+  "status": "ok"
+}
