@@ -1,0 +1,19 @@
+{
+  "id": "jp-1995-hollowing-out",
+  "date": "1995",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "円高で「産業の空洞化」が心配される",
+  "summary": "急な円高で輸出が減り、輸入が増え、工場が海外へ移ることで、国内の製造業と雇用が失われるのではないかと心配された。この年の経済白書は、名目・実質・雇用のどれで見ても、製造業が縮む意味での空洞化はまだ見られないと書いた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-annual-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成7年 年次経済報告 第2章第4節（https://www5.cao.go.jp/keizai3/keizaiwp/wp-je95/wp-je95-00204.html）"
+    }
+  ],
+  "status": "ok"
+}

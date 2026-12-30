@@ -1,0 +1,24 @@
+{
+  "id": "jp-2002-factory-limits-abolished",
+  "date": "2002-07-12",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "大都市の工場の制限がなくなる",
+  "summary": "首都圏と近畿圏の中心の市街地で、工場や大学を新しく建てることを制限してきた2つの法律が廃止された。製造業からサービス業への移り変わりや少子化で、制限を続ける意味が問い直されていた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shugiin-laws",
+      "accessedOn": "2026-12-30",
+      "locator": "首都圏整備法及び近畿圏整備法の一部を改正する等の法律（平成14年法律第83号）（https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/15420020712083.htm）"
+    },
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "国土審議会 近畿圏整備分科会 資料2（https://www.mlit.go.jp/singikai/kokudosin/kinki/4/images/shiryou2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

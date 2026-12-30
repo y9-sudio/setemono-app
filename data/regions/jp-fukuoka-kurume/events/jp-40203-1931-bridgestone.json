@@ -1,0 +1,19 @@
+{
+  "id": "jp-40203-1931-bridgestone",
+  "date": "1931",
+  "layer": "local",
+  "place": "JP-40203",
+  "kind": "fact",
+  "title": "足袋の会社から、ブリヂストンが生まれる",
+  "summary": "日本足袋のタイヤ部が独立して、ブリッヂストンタイヤ（いまのブリヂストン）ができた。足袋と靴で育った久留米は、ゴム産業を柱とするまちになった。1934年には久留米工場ができ、本社は東京に移った。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kurume-website",
+      "accessedOn": "2026-12-30",
+      "locator": "久留米のゴム産業の歩み（https://www.city.kurume.fukuoka.jp/1080kankou/2015bunkazai/3050kurumeshishi/files/storysheet9-1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

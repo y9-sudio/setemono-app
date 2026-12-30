@@ -1,0 +1,19 @@
+{
+  "id": "jp-27204-1981-ricoh-chips",
+  "date": "1981",
+  "layer": "local",
+  "place": "JP-27204",
+  "kind": "fact",
+  "title": "池田で半導体づくりが始まる",
+  "summary": "リコーの電子技術開発センターができて、半導体の生産が始まった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ikeda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "池田市歴史文化基本構想（https://www.city.ikeda.osaka.jp/material/files/group/29/h29_rekishibunkakihonkousou_all.pdf）"
+    }
+  ],
+  "status": "ok"
+}

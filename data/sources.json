@@ -3677,6 +3677,405 @@
         "script": "scripts/toki_data/open_city_series.py",
         "keyRequired": false
       }
+    },
+    {
+      "id": "jp-shugiin-laws",
+      "publisher": "衆議院",
+      "title": "制定法律情報",
+      "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/menu.htm",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.shugiin.go.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：衆議院「制定法律情報」（https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/menu.htm）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。法律の本文は、著作権法第13条により著作権の対象にならない。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-moe-ground-subsidence",
+      "publisher": "環境省",
+      "title": "全国地盤環境情報ディレクトリ",
+      "url": "https://www.env.go.jp/water/jiban/directory/index.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.env.go.jp/mail.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：環境省「全国地盤環境情報ディレクトリ」（https://www.env.go.jp/water/jiban/directory/index.html）",
+        "redistribution": "allowed",
+        "note": "出典を記載すれば、複製・編集・加工して利用できる。加工したときは、そのことと主体を書く。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-fukuoka-pref-website",
+      "publisher": "福岡県",
+      "title": "福岡県庁ホームページ",
+      "url": "https://www.pref.fukuoka.lg.jp/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.pref.fukuoka.lg.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：福岡県「福岡県庁ホームページ」（https://www.pref.fukuoka.lg.jp/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-shizuoka-pref-website",
+      "publisher": "静岡県",
+      "title": "静岡県公式ホームページ",
+      "url": "https://www.pref.shizuoka.jp/",
+      "license": {
+        "name": "静岡県「著作権・リンクについて」",
+        "url": "https://www.pref.shizuoka.jp/about/link.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：静岡県「静岡県公式ホームページ」（https://www.pref.shizuoka.jp/）",
+        "redistribution": "not_allowed",
+        "note": "私的な利用など著作権法で認められた範囲を超える複製・転用は禁止。個別のページへのリンクは拒まれていない（県はトップページへのリンクを勧め、リンクしたときの連絡を求めている）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-asahikawa-city-centre-plan",
+      "publisher": "北海道旭川市",
+      "title": "旭川市中心市街地活性化基本計画（内閣府 地方創生推進事務局のサイトに掲載）",
+      "url": "https://www.chisou.go.jp/tiiki/chukatu/pdf_nintei/105_asahikawa_full.pdf",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.chisou.go.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：北海道旭川市「旭川市中心市街地活性化基本計画（内閣府 地方創生推進事務局のサイトに掲載）」（https://www.chisou.go.jp/tiiki/chukatu/pdf_nintei/105_asahikawa_full.pdf）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-hokudai-repository",
+      "publisher": "北海道大学",
+      "title": "北海道大学学術成果コレクション（HUSCAP）「構造不況地域における労働市場の変貌」",
+      "url": "https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/88042/1/vol_28.pdf",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://eprints.lib.hokudai.ac.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：北海道大学「北海道大学学術成果コレクション（HUSCAP）「構造不況地域における労働市場の変貌」」（https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/88042/1/vol_28.pdf）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。論文の著作権は著者などにある。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-revic-website",
+      "publisher": "株式会社地域経済活性化支援機構",
+      "title": "ニュースリリース",
+      "url": "https://www.revic.co.jp/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.revic.co.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：株式会社地域経済活性化支援機構「ニュースリリース」（https://www.revic.co.jp/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mhi-website",
+      "publisher": "三菱重工業株式会社",
+      "title": "事業所の紹介・沿革",
+      "url": "https://www.mhi.com/jp/company/location",
+      "license": {
+        "name": "三菱重工「サイトのご利用条件」",
+        "url": "https://www.mhi.com/jp/conditions.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：三菱重工業株式会社「事業所の紹介・沿革」（https://www.mhi.com/jp/company/location）",
+        "redistribution": "not_allowed",
+        "note": "私的な利用など著作権法で認められた範囲を超える複製・転用は禁止。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kobelco-website",
+      "publisher": "株式会社神戸製鋼所",
+      "title": "歴史・あゆみ／決算説明資料",
+      "url": "https://www.kobelco.co.jp/about_kobelco/outline/history/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.kobelco.co.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：株式会社神戸製鋼所「歴史・あゆみ／決算説明資料」（https://www.kobelco.co.jp/about_kobelco/outline/history/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-sharp-website",
+      "publisher": "シャープ株式会社",
+      "title": "ニュースリリース",
+      "url": "https://corporate.jp.sharp/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://corporate.jp.sharp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：シャープ株式会社「ニュースリリース」（https://corporate.jp.sharp/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-honda-newsroom",
+      "publisher": "本田技研工業株式会社",
+      "title": "ニュースリリース",
+      "url": "https://global.honda/jp/news/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://global.honda/jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：本田技研工業株式会社「ニュースリリース」（https://global.honda/jp/news/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nissan-newsroom",
+      "publisher": "日産自動車株式会社",
+      "title": "日産自動車ニュースルーム",
+      "url": "https://global.nissannews.com/ja-JP/",
+      "license": {
+        "name": "日産自動車ニュースルーム「利用規約」",
+        "url": "https://global.nissannews.com/ja-JP/pages/terms-of-use-jp",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：日産自動車株式会社「日産自動車ニュースルーム」（https://global.nissannews.com/ja-JP/）",
+        "redistribution": "not_allowed",
+        "note": "画像・動画などの営利目的の利用は禁止（使っていない）。リンクはトップページにする。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-toyota-kyushu",
+      "publisher": "トヨタ自動車九州株式会社",
+      "title": "会社案内",
+      "url": "https://www.toyota-kyushu.com/",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.toyota-kyushu.com/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：トヨタ自動車九州株式会社「会社案内」（https://www.toyota-kyushu.com/）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nidec-website",
+      "publisher": "ニデック株式会社",
+      "title": "ニュースリリース",
+      "url": "https://www.nidec.com/jp/",
+      "license": {
+        "name": "ニデック「このサイトについて」",
+        "url": "https://www.nidec.com/jp/sitepolicy/",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：ニデック株式会社「ニュースリリース」（https://www.nidec.com/jp/）",
+        "redistribution": "not_allowed",
+        "note": "閲覧・印刷・ダウンロードは、私的または非商用の目的に限る。内容の改変・頒布は禁止。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mitsubishi-electric-website",
+      "publisher": "三菱電機株式会社",
+      "title": "Our Stories（シリコンアイランドの記事）",
+      "url": "https://www.mitsubishielectric.co.jp/our-stories/articles/focus/silicon-island/",
+      "license": {
+        "name": "三菱電機「ウェブサイト利用規約」",
+        "url": "https://www.mitsubishielectric.co.jp/ja/terms/",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：三菱電機株式会社「Our Stories（シリコンアイランドの記事）」（https://www.mitsubishielectric.co.jp/our-stories/articles/focus/silicon-island/）",
+        "redistribution": "not_allowed",
+        "note": "私的な利用など著作権法で認められた範囲を超える複製・転用は禁止。リンクは条件つきで認められている（フレームの中に表示しない、三菱電機のサイトだと分かるようにする、など）。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-wakayama-pref-assembly",
+      "publisher": "和歌山県議会",
+      "title": "和歌山県議会 会議録",
+      "url": "https://www.pref.wakayama.lg.jp/gijiroku/p042248.html",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.pref.wakayama.lg.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：和歌山県議会「和歌山県議会 会議録」（https://www.pref.wakayama.lg.jp/gijiroku/p042248.html）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。会議での議員の発言の記録なので、発言に出てくる年と数だけを使う。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-komazawa-steelworks",
+      "publisher": "駒澤大学（小林正人）",
+      "title": "日本の製鉄所の資料（新日本製鐵 堺製鉄所 1981年）",
+      "url": "https://www.komazawa-u.ac.jp/~kobamasa/lecture/japaneco/steelplant/sns81.pdf",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.komazawa-u.ac.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：駒澤大学（小林正人）「日本の製鉄所の資料（新日本製鐵 堺製鉄所 1981年）」（https://www.komazawa-u.ac.jp/~kobamasa/lecture/japaneco/steelplant/sns81.pdf）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。高炉が止まった時期の注記（1983年以降）は、ほかの資料（1990年）と合わないので使わない。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jstage-tetsu-to-hagane",
+      "publisher": "一般社団法人日本鉄鋼協会",
+      "title": "鉄と鋼 100巻1号「製銑技術の100年」（J-STAGE）",
+      "url": "https://www.jstage.jst.go.jp/article/tetsutohagane/100/1/100_100_TETSU-2013-081/_html/-char/ja",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.jstage.jst.go.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：一般社団法人日本鉄鋼協会「鉄と鋼 100巻1号「製銑技術の100年」（J-STAGE）」（https://www.jstage.jst.go.jp/article/tetsutohagane/100/1/100_100_TETSU-2013-081/_html/-char/ja）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。論文の著作権は学会などにある。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jstage-steel-restructuring",
+      "publisher": "J-STAGE（学会誌の論文）",
+      "title": "日本の大手鉄鋼産業の再編についての論文（2025年）",
+      "url": "https://www.jstage.jst.go.jp/article/sisj/2025/40/2025_177/_pdf/-char/ja",
+      "license": {
+        "name": "要確認（規約のページを見つけられていない）",
+        "url": "https://www.jstage.jst.go.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：J-STAGE（学会誌の論文）「日本の大手鉄鋼産業の再編についての論文（2025年）」（https://www.jstage.jst.go.jp/article/sisj/2025/40/2025_177/_pdf/-char/ja）",
+        "redistribution": "unknown",
+        "note": "利用規約のページを自動では見つけられず、本文を読めていない（2026-12-30）。論文の著作権は学会などにある。事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
     }
   ]
 }

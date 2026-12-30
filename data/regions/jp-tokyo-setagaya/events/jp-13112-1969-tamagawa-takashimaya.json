@@ -1,0 +1,19 @@
+{
+  "id": "jp-13112-1969-tamagawa-takashimaya",
+  "date": "1969",
+  "layer": "local",
+  "place": "JP-13112",
+  "kind": "fact",
+  "title": "玉川高島屋が開業する",
+  "summary": "二子玉川に、玉川高島屋が開業した。その後、駅の東側でも大きな再開発が行われ、2015年に2期目の工事が終わった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-setagaya-website",
+      "accessedOn": "2026-12-30",
+      "locator": "二子玉川地区のまちづくりの経緯（https://www.city.setagaya.lg.jp/documents/5612/260829-5-3.pdf）"
+    }
+  ],
+  "status": "ok"
+}

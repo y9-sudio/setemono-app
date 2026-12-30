@@ -1,0 +1,19 @@
+{
+  "id": "jp-28214-2003-familyland-closed",
+  "date": "2003",
+  "layer": "local",
+  "place": "JP-28214",
+  "kind": "fact",
+  "title": "宝塚ファミリーランドが閉園する",
+  "summary": "1911年に「宝塚新温泉」として始まり、1960年にいまの名前になった遊園地が、92年の歴史を閉じた。高度成長の時代には、関西を代表する遊び場として多くの人を集めた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hyogo-website",
+      "accessedOn": "2026-12-30",
+      "locator": "ヒョーゴアーカイブス 思い出の遊園地（https://web.pref.hyogo.lg.jp/0225-01/theme01.html）"
+    }
+  ],
+  "status": "ok"
+}

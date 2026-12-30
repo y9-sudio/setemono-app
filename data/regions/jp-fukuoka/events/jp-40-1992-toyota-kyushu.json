@@ -1,0 +1,24 @@
+{
+  "id": "jp-40-1992-toyota-kyushu",
+  "date": "1992-12-22",
+  "layer": "region",
+  "place": "JP-40",
+  "kind": "fact",
+  "title": "トヨタの九州の工場が動き始める",
+  "summary": "宮田町（いまの宮若市）で、トヨタ自動車九州の宮田工場が車をつくり始めた。北部九州には、いまでは4つの自動車メーカーの工場があり、年に150万台をつくれる産地になっている。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-toyota-kyushu",
+      "accessedOn": "2026-12-30",
+      "locator": "会社案内（2026年6月）（https://www.toyota-kyushu.com/assets/pdf/companyprofile202606.pdf）"
+    },
+    {
+      "sourceId": "jp-fukuoka-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "北部九州自動車産業グリーン先進拠点プロジェクト（https://www.pref.fukuoka.lg.jp/contents/car-project.html）"
+    }
+  ],
+  "status": "ok"
+}

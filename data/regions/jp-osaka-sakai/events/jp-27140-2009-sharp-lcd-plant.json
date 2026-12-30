@@ -1,0 +1,19 @@
+{
+  "id": "jp-27140-2009-sharp-lcd-plant",
+  "date": "2009-10-01",
+  "layer": "local",
+  "place": "JP-27140",
+  "kind": "fact",
+  "title": "シャープの大きな液晶パネル工場が動き始める",
+  "summary": "堺区の海沿いのおよそ127万平方メートルの土地で、シャープの液晶パネル工場が動き始めた。世界で初めて「第10世代」の大きなガラスを使い、40型以上の画面のパネルをつくった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sharp-website",
+      "accessedOn": "2026-12-30",
+      "locator": "2009年10月1日 ニュースリリース（https://corporate.jp.sharp/ir/pdf/2009/091001.pdf）"
+    }
+  ],
+  "status": "ok"
+}

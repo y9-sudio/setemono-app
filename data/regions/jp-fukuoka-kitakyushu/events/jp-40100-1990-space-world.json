@@ -1,0 +1,19 @@
+{
+  "id": "jp-40100-1990-space-world",
+  "date": "1990",
+  "layer": "local",
+  "place": "JP-40100",
+  "kind": "fact",
+  "title": "製鉄のまちに、宇宙のテーマパークができる",
+  "summary": "八幡東区に、宇宙を体験するテーマパーク「スペースワールド」が開業した。1996年には、近くの東田第一高炉が市の史跡になった。テーマパークは2017年に閉園した。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kitakyushu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "八幡東区の年表（https://www.city.kitakyushu.lg.jp/yahatahigashi/file_0010.html）"
+    }
+  ],
+  "status": "ok"
+}

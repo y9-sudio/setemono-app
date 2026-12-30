@@ -1,0 +1,19 @@
+{
+  "id": "jp-22100-1939-nippon-light-metal",
+  "date": "1939",
+  "layer": "local",
+  "place": "JP-22100",
+  "kind": "fact",
+  "title": "清水の三保に、アルミの工場ができる",
+  "summary": "清水市（いまの静岡市清水区）の三保に、日本軽金属の工場ができた。この工場などに水を送るため、安倍川の水を使う工業用の水道が、1941年から動き始めた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shizuoka-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "静清工業用水道事業の紹介（https://www.pref.shizuoka.jp/kurashikankyo/suido/kogyoyosui/1040824/1040833/1003710/index.html）"
+    }
+  ],
+  "status": "ok"
+}

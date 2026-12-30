@@ -1,0 +1,19 @@
+{
+  "id": "jp-09201-1960-industrial-parks",
+  "date": "1960",
+  "layer": "local",
+  "place": "JP-09201",
+  "kind": "fact",
+  "title": "大きな工業団地づくりが始まる",
+  "summary": "1960年から、宇都宮工業団地（293ヘクタール）や、内陸で最大の規模の清原工業団地（388ヘクタール）などがつくられていった。商業のまちだった宇都宮は、工業のまちとしても大きくなった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-utsunomiya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "宇都宮の歩み（https://www.city.utsunomiya.lg.jp/shisei/gaiyo/aramashi/1007463.html）"
+    }
+  ],
+  "status": "ok"
+}

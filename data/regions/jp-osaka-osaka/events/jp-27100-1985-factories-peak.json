@@ -1,0 +1,19 @@
+{
+  "id": "jp-27100-1985-factories-peak",
+  "date": "1985",
+  "layer": "local",
+  "place": "JP-27100",
+  "kind": "fact",
+  "title": "大阪市の工場の数が、いちばん多くなる",
+  "summary": "市内の製造業の事業所は、1985年ごろに約3万6千か所でいちばん多くなり、そのあと減っていった。働く人は、それより早く1970年から減り続けていて、約52万人から、2015年には約13万人になった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-osaka-city-website",
+      "accessedOn": "2026-12-30",
+      "locator": "大阪の経済 2022年版 第4章 大阪市の工業（https://www.city.osaka.lg.jp/keizaisenryaku/cmsfiles/contents/0000568/568249/04_oosaka2022.pdf）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "jp-26204-2005-venture-factory",
+  "date": "2005-04",
+  "layer": "local",
+  "place": "JP-26204",
+  "kind": "fact",
+  "title": "新しい会社を育てるための工場ができる",
+  "summary": "産業振興センターと、新しい会社を育てるための「宇治ベンチャー企業育成工場」ができた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-uji-website",
+      "accessedOn": "2026-12-30",
+      "locator": "宇治市の沿革（https://www.city.uji.kyoto.jp/uploaded/attachment/45992.pdf）"
+    }
+  ],
+  "status": "ok"
+}

@@ -55,7 +55,7 @@ git push origin main
 .venv/bin/python scripts/build_indicators.py --only us_bls
 .venv/bin/python scripts/build_indicators.py --only worldbank_pink_sheet pwt  # マクロモデルの入力（原油価格・PWT。P2）
 python3 scripts/build_sources_md.py                    # data/sources.json から data/SOURCES.md を作る
-.venv/bin/python scripts/build_event_cards.py           # 事実カード（マクロモデルの出来事）を書き出す。出典のページに根拠があるか確かめる（P2）
+.venv/bin/python scripts/build_event_cards.py           # 事実カード（マクロモデルの出来事）を書き出す。出典のページに根拠があるか確かめる（P2）。産業の出来事には topics=("industry",) を付け、「街の産業のうつりかわり」に出す（P22）
 .venv/bin/python scripts/build_indicators.py --only jp_esri_gdp  # 日本の実質GDP（内閣府の国民経済計算を伸び率でつなぐ。P2）
 .venv/bin/python scripts/build_indicators.py --only jp_takarazuka jp_census_municipal jp_ksj_land_price jp_cao_municipal  # 宝塚市の指標（P3。data/regions/jp-hanshin/）。国勢調査・地価・商業は舞台に選べる62の市区町を作る（P12・P13）
 .venv/bin/python scripts/build_indicators.py --only jp_hanshin_cities jp_osaka_cities jp_municipal_finance  # 兵庫県・大阪府の市町の人口・世帯数と、総務省の決算（P12・P13。data/regions/jp-hanshin-*/、jp-hokusetsu-*/、jp-osaka-osaka/）

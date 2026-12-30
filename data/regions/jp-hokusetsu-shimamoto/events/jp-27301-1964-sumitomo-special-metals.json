@@ -1,0 +1,19 @@
+{
+  "id": "jp-27301-1964-sumitomo-special-metals",
+  "date": "1964",
+  "layer": "local",
+  "place": "JP-27301",
+  "kind": "fact",
+  "title": "住友特殊金属の山崎製作所ができる",
+  "summary": "江川に、住友特殊金属（のちの日立金属）の山崎製作所ができた。同じ年に、東海道新幹線も開通した。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shimamoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "島本町の年表（https://www.town.shimamoto.lg.jp/uploaded/life/17094_23908_misc.pdf）"
+    }
+  ],
+  "status": "ok"
+}

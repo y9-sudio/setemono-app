@@ -1,0 +1,19 @@
+{
+  "id": "jp-23100-1963-factory-workers-peak",
+  "date": "1963",
+  "layer": "local",
+  "place": "JP-23100",
+  "kind": "fact",
+  "title": "名古屋の工場で働く人が、いちばん多くなる",
+  "summary": "高度成長で増え続けた、市内の製造業で働く人が、約32万4千人になった。これをさかいに減り始め、2007年には約12万1千人になった。とくに、300人以上の大きな工場で働く人が大きく減った。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-website",
+      "accessedOn": "2026-12-30",
+      "locator": "統計レポート「名古屋の製造業の推移」（平成21年1月）（https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/003/966/nagoyanoseizougyounosuii.pdf）"
+    }
+  ],
+  "status": "ok"
+}

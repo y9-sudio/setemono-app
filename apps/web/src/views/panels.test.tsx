@@ -6,6 +6,8 @@ import { loadSpilloverRules } from "../data/geoData";
 import { loadLeadLags, loadSources, loadWorldData } from "../data/worldData";
 import { EraNotice, LockedNotice } from "./dashboard/EraNotice";
 import { IndicatorsPanel } from "./dashboard/IndicatorsPanel";
+import { TownIndustryPanel } from "./dashboard/TownIndustryPanel";
+import { markRows, townIndustryCards, workerPoints, workerRuns } from "./dashboard/townIndustry";
 import { CreditsPanel } from "./dashboard/InfoPanels";
 import { OverseasNewsPanel } from "./news/OverseasNewsPanel";
 import { usCounterpart } from "./news/spillover";
@@ -131,6 +133,52 @@ describe("画面の各欄（P6）", () => {
     expect(html).toContain("この年の出来事");
     expect(html).toContain("出典：");
     expect(html).not.toContain("世界金融危機");
+  });
+
+  it("街の産業：工場で働く人のグラフと、産業の出来事のカードを、その年までの分だけ並べる（P22）", () => {
+    const sources: ReadonlyMap<string, SourceRecord> = new Map(SOURCES.map((s) => [s.id, s]));
+    const show = (year: number) =>
+      renderToString(
+        <TownIndustryPanel
+          homePlace="JP-28214"
+          year={year}
+          cards={WORLD.eventCards}
+          meta={META}
+          sources={sources}
+        />,
+      ).replaceAll("<!-- -->", "");
+    const later = show(2005);
+    expect(later).toContain("宝塚市の工場などで働く人");
+    expect(later).toContain("[1] 宝塚ファミリーランドが閉園する");
+    expect(later).toContain("出典：");
+    expect(later).toContain("大型店の出店の決まりが変わる");
+    expect(later).toContain("とは限りません");
+    const before = show(2002);
+    expect(before).not.toContain("宝塚ファミリーランドが閉園する");
+    expect(before).toContain("産業の出来事のカードはありません");
+    // 統計が始まる前の年は、グラフの代わりに理由を書く
+    expect(show(1970)).not.toContain("<svg");
+    expect(show(1970)).toContain("1980年から");
+  });
+
+  it("街の産業：カードは古い順で、街と県のものと、全国のものに分ける。働く人の数は実績だけを使う（P22）", () => {
+    const { local, national } = townIndustryCards(WORLD.eventCards, "JP-27140", 2025);
+    expect(local.map(({ date }) => date)).toStrictEqual(local.map(({ date }) => date).toSorted());
+    expect(local.map(({ id }) => id)).toContain("jp-27140-1990-sakai-blast-furnace-stopped");
+    expect(local.every(({ place }) => ["JP-27140", "JP-27"].includes(place))).toBe(true);
+    expect(national.every(({ place }) => place === "JP")).toBe(true);
+    const points = workerPoints(META.get("jp-28214.manufacturing_workers"), 1990);
+    expect(points.at(0)?.year).toBe(1980);
+    expect(points.at(-1)?.year).toBe(1990);
+    expect(workerPoints(undefined, 1990)).toStrictEqual([]);
+    // 値のない年が2年以上続くところで、線を分ける
+    const runs = workerRuns([2000, 2001, 2003, 2006].map((year) => ({ year, value: 1 })));
+    expect(runs.map((run) => run.map(({ year }) => year))).toStrictEqual([
+      [2000, 2001, 2003],
+      [2006],
+    ]);
+    // 近い番号は下の段へ
+    expect(markRows([0, 10, 40], 22)).toStrictEqual([0, 1, 0]);
   });
 
   it("事実カード：場所は、コードではなく名前で出す（世界・国・すべての都道府県・市区町。P17）", () => {

@@ -552,6 +552,18 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
     }
   });
 
+  it("産業の出来事のカード（P22）は74枚あり、47の市区町・福岡県と熊本県・全国にある", () => {
+    const industry = cards.filter((card) => card.topics?.includes("industry") === true);
+    expect(industry).toHaveLength(74);
+    const places = new Set(industry.map(({ place }) => place));
+    expect([...places].filter((place) => /^JP-\d{5}$/.test(place))).toHaveLength(47);
+    expect(industry.filter(({ place }) => place === "JP")).toHaveLength(7);
+    for (const card of industry) {
+      expect(card, card.id).toMatchObject({ kind: "fact", status: "ok" });
+      expect(card.sources.length, card.id).toBeGreaterThan(0);
+    }
+  });
+
   it("史実のカードは2025年まで（2026年からは予測の期間）", () => {
     for (const card of cards.filter(({ kind }) => kind === "fact")) {
       expect(Number(card.date.slice(0, 4)), card.id).toBeLessThanOrEqual(2025);

@@ -1,0 +1,19 @@
+{
+  "id": "jp-43100-1949-aircraft-factory-to-farm-machines",
+  "date": "1949-10-01",
+  "layer": "local",
+  "place": "JP-43100",
+  "kind": "fact",
+  "title": "飛行機の工場の跡で、農業機械づくりが始まる",
+  "summary": "戦争中に飛行機をつくっていた三菱の工場は、戦後に農機具をつくり始めたが、1949年に閉じた。その土地と建物、働く人200名を農業機械の会社の井関農機が引き継ぎ、熊本製作所として動き始めた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kumamoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "秋津公民館主催講座の資料（三菱の熊本航空機製作所）（https://www.city.kumamoto.jp/kiji00311960/5_11960_361018_up_1DGV0UTZ.pdf）"
+    }
+  ],
+  "status": "ok"
+}

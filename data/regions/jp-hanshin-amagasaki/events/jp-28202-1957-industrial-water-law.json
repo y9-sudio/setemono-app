@@ -1,0 +1,19 @@
+{
+  "id": "jp-28202-1957-industrial-water-law",
+  "date": "1957-07",
+  "layer": "local",
+  "place": "JP-28202",
+  "kind": "fact",
+  "title": "工場が地下水をくむことが制限される",
+  "summary": "工場などが地下水をくみ上げて地面が沈む被害が激しくなり、市の一部が工業用水法の地域に指定された。このころは1年に20cmほど沈む年もあった。制限が進むと、1965年ごろから沈み方は急に小さくなった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-moe-ground-subsidence",
+      "accessedOn": "2026-12-30",
+      "locator": "兵庫県 大阪平野（令和6年度）（https://www.env.go.jp/water/jiban/directory/28oosaka.html）"
+    }
+  ],
+  "status": "ok"
+}

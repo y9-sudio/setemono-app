@@ -1,0 +1,19 @@
+{
+  "id": "jp-15100-1963-new-industrial-city",
+  "date": "1963",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "新潟を新産業都市にする計画が決まる",
+  "summary": "新潟の地区を、地方の産業の中心になる「新産業都市」にする計画が、国の閣議で決まった。翌年、関係する21の市町村が指定された。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}

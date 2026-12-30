@@ -1,0 +1,24 @@
+{
+  "id": "jp-28219-1987-technopark",
+  "date": "1987",
+  "layer": "local",
+  "place": "JP-28219",
+  "kind": "fact",
+  "title": "北摂三田テクノパークで、工場が動き始める",
+  "summary": "ニュータウンの入居が進むなか、136ヘクタールの工業団地「北摂三田テクノパーク」の一部で操業が始まった。工場用の土地は、いまはすべて分譲・賃貸が済んでいる。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sanda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "三田市が誕生した後（https://www.city.sanda.lg.jp/soshiki/2/gyomu/kids/136.html）"
+    },
+    {
+      "sourceId": "jp-sanda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "北摂三田テクノパーク（https://www.city.sanda.lg.jp/soshiki/18/gyomu/sangyo_shinko/kigyoyuchi_ricchi/1692.html）"
+    }
+  ],
+  "status": "ok"
+}

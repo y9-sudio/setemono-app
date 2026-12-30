@@ -1,0 +1,19 @@
+{
+  "id": "jp-28204-2019-factories-closed",
+  "date": "2019",
+  "layer": "local",
+  "place": "JP-28204",
+  "kind": "fact",
+  "title": "大きな工場が、相次いで止まる",
+  "summary": "2019年から、津門飯田町と甲子園口6丁目にあった森永乳業の近畿工場、ニッカウヰスキーの西宮工場、アサヒビールの配送センターが、相次いで動きを止めた。およそ12ヘクタールの跡地をどう使うか、市がまちづくりの方針をまとめた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nishinomiya-website",
+      "accessedOn": "2026-12-30",
+      "locator": "津門飯田町外工場等跡地のまちづくり方針について（https://www.nishi.or.jp/kotsu/toshikeikaku/tsutoiiden/tsutomachizukuri.html）"
+    }
+  ],
+  "status": "ok"
+}

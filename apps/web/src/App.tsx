@@ -49,6 +49,7 @@ import { IndicatorsPanel } from "./views/dashboard/IndicatorsPanel";
 import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
 import { StatusPanel } from "./views/dashboard/StatusPanel";
+import { TownIndustryPanel } from "./views/dashboard/TownIndustryPanel";
 import { TownWorkPanel } from "./views/dashboard/TownWorkPanel";
 import { InfluencePanel } from "./views/influence/InfluencePanel";
 import { LifeSummaryPanel } from "./views/summary/LifeSummaryPanel";
@@ -627,6 +628,13 @@ export function Game({ firstWorld }: { readonly firstWorld: WorldData }) {
     indicators: (
       <>
         <TownWorkPanel ctx={ctx} state={record.state} year={record.year} />
+        <TownIndustryPanel
+          homePlace={initial.homePlace}
+          year={record.year}
+          cards={world.eventCards}
+          meta={indicatorMeta}
+          sources={SOURCE_BY_ID}
+        />
         <IndicatorsPanel
           year={record.year}
           placeName={placeName}

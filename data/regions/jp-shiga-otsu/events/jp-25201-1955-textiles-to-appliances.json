@@ -1,0 +1,19 @@
+{
+  "id": "jp-25201-1955-textiles-to-appliances",
+  "date": "1955",
+  "layer": "local",
+  "place": "JP-25201",
+  "kind": "fact",
+  "title": "大津の工業が、繊維から電気製品へ移っていく",
+  "summary": "昭和30年代、家庭に電気製品が広まるにつれて、大津の工業の中心は、琵琶湖の水を使う化学・繊維から、電気器具をつくる工場へと移っていった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-otsu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "大津市の歴史文化（https://www.city.otsu.lg.jp/material/files/group/67/rekibun_h_3.pdf）"
+    }
+  ],
+  "status": "ok"
+}

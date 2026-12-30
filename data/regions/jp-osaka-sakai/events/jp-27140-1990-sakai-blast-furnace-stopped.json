@@ -1,0 +1,19 @@
+{
+  "id": "jp-27140-1990-sakai-blast-furnace-stopped",
+  "date": "1990",
+  "layer": "local",
+  "place": "JP-27140",
+  "kind": "fact",
+  "title": "堺の製鉄所の高炉が止まる",
+  "summary": "急な円高で輸出が苦しくなり、新日鉄は、1989年に釜石、1990年に堺、1993年に広畑の高炉を止めた。全国で40基あった高炉は、1994年には31基に減った。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jstage-tetsu-to-hagane",
+      "accessedOn": "2026-12-30",
+      "locator": "製銑技術の100年（鉄と鋼 100巻1号、2014年）（https://www.jstage.jst.go.jp/article/tetsutohagane/100/1/100_100_TETSU-2013-081/_html/-char/ja）"
+    }
+  ],
+  "status": "ok"
+}

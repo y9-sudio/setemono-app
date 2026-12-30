@@ -1,0 +1,19 @@
+{
+  "id": "jp-28100-2017-kobe-works-consolidation",
+  "date": "2017-10-30",
+  "layer": "local",
+  "place": "JP-28100",
+  "kind": "fact",
+  "title": "神戸の高炉を止め、加古川に集める計画が最後の段階に入る",
+  "summary": "神戸製鋼は、神戸製鉄所の高炉などを休ませ、鉄を取り出す工程を加古川製鉄所に集める計画について、予定どおり11月から新しい体制に移ると説明した。線材や棒鋼をつくる工程は、神戸に残すとした。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kobelco-website",
+      "accessedOn": "2026-12-30",
+      "locator": "2017年度 第2四半期決算及び業績見通しについて（https://www.kobelco.co.jp/ir/results/pdf/171030_ir_des.pdf）"
+    }
+  ],
+  "status": "ok"
+}

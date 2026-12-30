@@ -1,0 +1,19 @@
+{
+  "id": "jp-1964-kinki-factory-limits-law",
+  "date": "1964",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "近畿の大都市で、大きな工場を建てることが制限される",
+  "summary": "近畿圏の中心の市街地に人と産業が集まりすぎるのを防ぐため、大きな工場や大学を新しく建てたり広げたりすることを制限する法律ができた。首都圏では、1959年に同じような法律ができていた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "国土審議会 近畿圏整備分科会 資料2（https://www.mlit.go.jp/singikai/kokudosin/kinki/4/images/shiryou2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

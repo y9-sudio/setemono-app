@@ -692,6 +692,13 @@ button.link {
   font-weight: 600;
 }
 
+/* 縦の線の上に置く番号。線と重なっても読めるように、白く縁取る */
+.chart-mark {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
 .chart-divergence {
   stroke: #52606d;
   stroke-width: 1;

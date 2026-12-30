@@ -1,0 +1,19 @@
+{
+  "id": "jp-26209-1959-factories-arrive",
+  "date": "1959",
+  "layer": "local",
+  "place": "JP-26209",
+  "kind": "fact",
+  "title": "工場の進出で、田園の町が変わり始める",
+  "summary": "1959年ごろから、京都と大阪の間にある便利さを生かして、長岡町（いまの長岡京市）に工場が進出し、人も移り住んで、急に都市になっていった。1970年には人口が5万人をこえた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagaokakyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市の沿革（https://www.city.nagaokakyo.lg.jp/0000001986.html）"
+    }
+  ],
+  "status": "ok"
+}

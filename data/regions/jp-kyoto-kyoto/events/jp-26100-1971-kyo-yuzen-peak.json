@@ -1,0 +1,19 @@
+{
+  "id": "jp-26100-1971-kyo-yuzen-peak",
+  "date": "1971",
+  "layer": "local",
+  "place": "JP-26100",
+  "kind": "fact",
+  "title": "京友禅の生産がいちばん多くなる",
+  "summary": "この年、京友禅の生産は約1,652万反で、いちばん多くなった。その後は急に減り、2006年度には1971年の4.5％になった。市の資料は、繊維の産業の全体が縮んだ理由に、景気や暮らし方の変化をあげている。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "京都市の繊維産業（https://www.city.kyoto.lg.jp/sankan/cmsfiles/contents/0000060/60247/06.pdf）"
+    }
+  ],
+  "status": "ok"
+}

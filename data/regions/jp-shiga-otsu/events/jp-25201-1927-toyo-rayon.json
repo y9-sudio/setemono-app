@@ -1,0 +1,19 @@
+{
+  "id": "jp-25201-1927-toyo-rayon",
+  "date": "1927",
+  "layer": "local",
+  "place": "JP-25201",
+  "kind": "fact",
+  "title": "東洋レーヨンの工場が動き始める",
+  "summary": "石山で、東洋レーヨン（いまの東レ）の滋賀工場が動き始めた。大津には琵琶湖の豊かな水を使うレーヨン（人絹）の工場が集まり、昭和の初めには、全国の半分近くが滋賀県でつくられた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-otsu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "大津の歴史の副読本（https://www.city.otsu.lg.jp/material/files/group/67/fukudokuhon6.pdf）"
+    }
+  ],
+  "status": "ok"
+}

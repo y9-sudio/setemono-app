@@ -1,0 +1,24 @@
+{
+  "id": "jp-22130-2008-honda-motorcycles-moved",
+  "date": "2008",
+  "layer": "local",
+  "place": "JP-22130",
+  "kind": "fact",
+  "title": "ホンダの大型バイクづくりが、浜松から熊本へ移る",
+  "summary": "ホンダが、浜松製作所でつくっていた大型バイクの国内生産を、熊本製作所に移した。浜松は、車の自動変速機（オートマチックトランスミッション）をつくる工場として強めるとした。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-honda-newsroom",
+      "accessedOn": "2026-12-30",
+      "locator": "2023年5月16日 熊本製作所が二輪車生産累計2000万台を達成（https://global.honda/jp/news/2023/c230516.html）"
+    },
+    {
+      "sourceId": "jp-honda-newsroom",
+      "accessedOn": "2026-12-30",
+      "locator": "2006年9月20日 Honda、国内の生産体制を強化（https://global.honda/jp/news/2006/c060920.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -302,6 +302,7 @@ export {
 export {
   exportFactor,
   exportRelianceOf,
+  MANUFACTURING_WORKERS,
   overseasImpactAt,
   residenceOf,
   townExportFactor,

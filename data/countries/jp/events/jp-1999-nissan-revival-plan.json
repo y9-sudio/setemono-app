@@ -1,0 +1,19 @@
+{
+  "id": "jp-1999-nissan-revival-plan",
+  "date": "1999-10-18",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "日産が、5つの工場の生産をやめる計画を発表する",
+  "summary": "日産自動車が、立て直しの計画「日産リバイバル・プラン」を発表した。村山工場、日産車体の京都工場、愛知機械の港工場での車の組み立てを2001年3月に、ほかの2つの工場での部品の生産を2002年3月にやめ、働く人をグループ全体で2万1千人減らすとした。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nissan-newsroom",
+      "accessedOn": "2026-12-30",
+      "locator": "1999年10月18日 ニュースリリース（https://global.nissannews.com/ja-JP/releases/nissan-unveils-revival-plan-j）"
+    }
+  ],
+  "status": "ok"
+}

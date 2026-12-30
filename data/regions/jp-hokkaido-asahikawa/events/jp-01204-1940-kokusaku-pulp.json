@@ -1,0 +1,19 @@
+{
+  "id": "jp-01204-1940-kokusaku-pulp",
+  "date": "1940",
+  "layer": "local",
+  "place": "JP-01204",
+  "kind": "fact",
+  "title": "国策パルプの旭川工場が動き始める",
+  "summary": "国策パルプ工業（いまの日本製紙）の旭川工場が動き始めた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-asahikawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "旭川市のあゆみ（https://www.city.asahikawa.hokkaido.jp/700/701/summary/p008252.html）"
+    }
+  ],
+  "status": "ok"
+}
