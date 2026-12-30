@@ -1,0 +1,18 @@
+{
+  "id": "jp-34-1999-june-heavy-rain",
+  "date": "1999-06",
+  "layer": "region",
+  "place": "JP-34",
+  "kind": "fact",
+  "title": "広島県の土砂災害（1999年6月）",
+  "summary": "1999年6月の終わりの大雨で、広島県では土石流やがけ崩れが起き、31人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1999/19990623/19990623.html）"
+    }
+  ],
+  "status": "ok"
+}

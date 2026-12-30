@@ -1,0 +1,18 @@
+{
+  "id": "jp-23-1959-isewan-typhoon",
+  "date": "1959-09-26",
+  "layer": "region",
+  "place": "JP-23",
+  "kind": "fact",
+  "title": "伊勢湾台風の愛知県の被害",
+  "summary": "1959年9月26日、伊勢湾台風の高潮が、名古屋市や弥富町、知多半島に押し寄せた。短い時間で広い範囲が水に浸かり、愛知県の死者と行方不明者は3,300人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1959/19590926/19590926.html）"
+    }
+  ],
+  "status": "ok"
+}

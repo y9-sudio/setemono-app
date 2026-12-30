@@ -1,0 +1,18 @@
+{
+  "id": "jp-09-1998-nasu-flood",
+  "date": "1998-08",
+  "layer": "region",
+  "place": "JP-09",
+  "kind": "fact",
+  "title": "那須の豪雨",
+  "summary": "1998年8月の終わり、栃木県と福島県の境のあたりで豪雨になった。那須町では、27日の1日だけで607mmの雨がふり、土砂崩れや浸水の被害が広がった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1998/19980826/19980826.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-04-2008-iwate-miyagi-earthquake",
+  "date": "2008-06-14",
+  "layer": "region",
+  "place": "JP-04",
+  "kind": "fact",
+  "title": "岩手・宮城内陸地震",
+  "summary": "2008年6月14日、岩手県の内陸南部で、マグニチュード7.2の地震が起きた。死者は17人、行方不明者は6人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "日本付近で発生した主な被害地震（平成8年以降）（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）"
+    }
+  ],
+  "status": "ok"
+}

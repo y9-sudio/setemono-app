@@ -1,0 +1,18 @@
+{
+  "id": "jp-01202-1945-air-raid",
+  "date": "1945-07-14",
+  "layer": "local",
+  "place": "JP-01202",
+  "kind": "fact",
+  "title": "函館空襲",
+  "summary": "1945年7月14日と15日、アメリカ海軍の飛行機が函館や津軽海峡の船をおそった。青函連絡船が次々に沈み、本州と北海道を結ぶ輸送は大きな打撃を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "函館市における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/hokkaido_01.html）"
+    }
+  ],
+  "status": "ok"
+}

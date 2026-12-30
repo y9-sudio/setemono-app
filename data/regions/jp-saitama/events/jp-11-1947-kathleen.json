@@ -1,0 +1,18 @@
+{
+  "id": "jp-11-1947-kathleen",
+  "date": "1947-09",
+  "layer": "region",
+  "place": "JP-11",
+  "kind": "fact",
+  "title": "カスリーン台風の埼玉県の被害",
+  "summary": "1947年9月、カスリーン台風の大雨で、利根川と荒川の堤防が切れた。水は埼玉県の東部から東京まで広がり、多くの家が浸かった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1947/19470914/19470914.html）"
+    }
+  ],
+  "status": "ok"
+}

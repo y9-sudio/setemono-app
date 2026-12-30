@@ -1,0 +1,18 @@
+{
+  "id": "jp-40-2005-fukuoka-west-offshore-earthquake",
+  "date": "2005-03-20",
+  "layer": "region",
+  "place": "JP-40",
+  "kind": "fact",
+  "title": "福岡県西方沖地震",
+  "summary": "2005年3月20日、福岡県の西の沖で、マグニチュード7.0、最大震度6弱の地震が起きた。1人が亡くなり、144棟の住宅が全壊した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "日本付近で発生した主な被害地震（平成8年以降）（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）"
+    }
+  ],
+  "status": "ok"
+}

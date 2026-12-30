@@ -1,0 +1,18 @@
+{
+  "id": "jp-14-2006-second-largest-population",
+  "date": "2006-05",
+  "layer": "region",
+  "place": "JP-14",
+  "kind": "fact",
+  "title": "神奈川県の人口が全国2位になる",
+  "summary": "2006年5月、神奈川県の人口が大阪府をぬき、東京都に次いで全国で2番目に多くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kanagawa-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "神奈川の人口動向と今後の政策展開について（https://www.pref.kanagawa.jp/documents/22023/22544.pdf）"
+    }
+  ],
+  "status": "ok"
+}

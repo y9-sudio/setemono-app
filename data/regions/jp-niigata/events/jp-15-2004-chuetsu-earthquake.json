@@ -1,0 +1,18 @@
+{
+  "id": "jp-15-2004-chuetsu-earthquake",
+  "date": "2004-10-23",
+  "layer": "region",
+  "place": "JP-15",
+  "kind": "fact",
+  "title": "新潟県中越地震",
+  "summary": "2004年10月23日、新潟県の中越地方で、マグニチュード6.8、最大震度7の地震が起きた。68人が亡くなり、3,175棟の住宅が全壊した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "日本付近で発生した主な被害地震（平成8年以降）（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）"
+    }
+  ],
+  "status": "ok"
+}

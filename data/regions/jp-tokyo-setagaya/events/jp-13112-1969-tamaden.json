@@ -1,0 +1,18 @@
+{
+  "id": "jp-13112-1969-tamaden",
+  "date": "1969",
+  "layer": "local",
+  "place": "JP-13112",
+  "kind": "fact",
+  "title": "世田谷の玉電がなくなる",
+  "summary": "1969年、首都高速3号線の建設にともない、渋谷から二子玉川園などを走っていた路面電車「玉電」の多くの区間がなくなった。1977年に、代わりの新玉川線（いまの田園都市線）が開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-setagaya-website",
+      "accessedOn": "2026-12-30",
+      "locator": "玉川電気鉄道（玉電）（https://www.city.setagaya.lg.jp/02212/10489.html）"
+    }
+  ],
+  "status": "ok"
+}

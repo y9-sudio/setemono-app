@@ -1,0 +1,18 @@
+{
+  "id": "jp-23100-1945-air-raid",
+  "date": "1945-05-14",
+  "layer": "local",
+  "place": "JP-23100",
+  "kind": "fact",
+  "title": "名古屋空襲と名古屋城の焼失",
+  "summary": "1945年5月14日、名古屋市の北部の市街地が空襲を受け、名古屋城が焼けた。名古屋への空襲は何度もくり返され、あわせて7,858人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "名古屋市における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/tokai_06.html）"
+    }
+  ],
+  "status": "ok"
+}

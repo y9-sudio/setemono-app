@@ -1,0 +1,18 @@
+{
+  "id": "jp-01-1993-southwest-offshore-earthquake",
+  "date": "1993-07-12",
+  "layer": "region",
+  "place": "JP-01",
+  "kind": "fact",
+  "title": "北海道南西沖地震",
+  "summary": "1993年7月12日、北海道の南西の沖で、マグニチュード7.8の地震が起きた。死者は202人、行方不明者は28人にのぼった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "過去の地震津波災害（〜1995年）（https://www.data.jma.go.jp/eqev/data/higai/higai-1995.html）"
+    }
+  ],
+  "status": "ok"
+}

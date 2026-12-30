@@ -1,0 +1,18 @@
+{
+  "id": "jp-26208-1967-mukodai",
+  "date": "1967-11",
+  "layer": "local",
+  "place": "JP-26208",
+  "kind": "fact",
+  "title": "向日台団地の入居が始まる",
+  "summary": "1967年11月、京都府営の向日台団地の一部ができ、入居が始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-muko-website",
+      "accessedOn": "2026-12-30",
+      "locator": "向日市の年表（https://www.city.muko.kyoto.jp/uploaded/attachment/13354.pdf）"
+    }
+  ],
+  "status": "ok"
+}

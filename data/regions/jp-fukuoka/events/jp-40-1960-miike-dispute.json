@@ -1,0 +1,18 @@
+{
+  "id": "jp-40-1960-miike-dispute",
+  "date": "1960",
+  "layer": "region",
+  "place": "JP-40",
+  "kind": "fact",
+  "title": "三池争議",
+  "summary": "1960年、福岡県大牟田市などにあった三井三池炭鉱で、戦後で一番大きいといわれる労働争議が起きた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-omuta-miike-coalmines",
+      "accessedOn": "2026-12-30",
+      "locator": "三池炭鉱の年表（https://www.miike-coalmines.jp/chronology.html）"
+    }
+  ],
+  "status": "ok"
+}

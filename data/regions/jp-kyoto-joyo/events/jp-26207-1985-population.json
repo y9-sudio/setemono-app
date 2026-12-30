@@ -1,0 +1,18 @@
+{
+  "id": "jp-26207-1985-population",
+  "date": "1985",
+  "layer": "local",
+  "place": "JP-26207",
+  "kind": "fact",
+  "title": "城陽市の人口が8万人をこえる",
+  "summary": "京都と大阪のベッドタウンとして住宅地がつくられ、1960年に1万5千人だった城陽市の人口は、1985年には8万2千人になった。人口は1996年が一番多く、そのあとは少しずつ減っている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-joyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "城陽市の概要（沿革・人口）（https://www.city.joyo.kyoto.jp/cmsfiles/contents/0000006/6957/Chapter_1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

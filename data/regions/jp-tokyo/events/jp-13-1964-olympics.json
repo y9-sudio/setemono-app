@@ -1,0 +1,18 @@
+{
+  "id": "jp-13-1964-olympics",
+  "date": "1964-10-10",
+  "layer": "region",
+  "place": "JP-13",
+  "kind": "fact",
+  "title": "東京オリンピックが開かれる",
+  "summary": "1964年10月10日、オリンピック東京大会が開会した。この年は、8月に首都高速道路の一部、10月1日に東海道新幹線が開通し、街の姿も大きく変わった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-tokyo-metro-website",
+      "accessedOn": "2026-12-30",
+      "locator": "東京アルバム「オリンピックと東京 1964年」（https://www.koho.metro.tokyo.lg.jp/photo/tokyoarchive/sports/1964.html）"
+    }
+  ],
+  "status": "ok"
+}

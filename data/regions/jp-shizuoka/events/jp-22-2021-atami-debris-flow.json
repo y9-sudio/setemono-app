@@ -1,0 +1,18 @@
+{
+  "id": "jp-22-2021-atami-debris-flow",
+  "date": "2021-07-03",
+  "layer": "region",
+  "place": "JP-22",
+  "kind": "fact",
+  "title": "熱海の土石流",
+  "summary": "2021年7月のはじめ、梅雨の前線で東海地方と関東地方の南部に雨がふり続き、静岡県熱海市で土石流が起きた。県内では、72時間の雨の量が観測史上1位になった地点が複数あった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/2021/20210708/20210708.html）"
+    }
+  ],
+  "status": "ok"
+}

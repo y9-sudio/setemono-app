@@ -1,0 +1,18 @@
+{
+  "id": "jp-10201-2004-merger",
+  "date": "2004-12-05",
+  "layer": "local",
+  "place": "JP-10201",
+  "kind": "fact",
+  "title": "前橋市が3つの町村と合併する",
+  "summary": "2004年12月5日、前橋市が大胡町・宮城村・粕川村と合併した。2009年4月に群馬県で初めての中核市になり、5月には富士見村も加わった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-maebashi-website",
+      "accessedOn": "2026-12-29",
+      "locator": "前橋市の沿革（https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html）"
+    }
+  ],
+  "status": "ok"
+}

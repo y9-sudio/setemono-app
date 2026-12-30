@@ -1,0 +1,18 @@
+{
+  "id": "jp-26208-1950-keirin",
+  "date": "1950",
+  "layer": "local",
+  "place": "JP-26208",
+  "kind": "fact",
+  "title": "向日町に競輪場ができる",
+  "summary": "1950年、向日町（いまの向日市）に京都府営の競輪場ができ、初めての競輪が開かれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-muko-website",
+      "accessedOn": "2026-12-30",
+      "locator": "向日市の年表（https://www.city.muko.kyoto.jp/uploaded/attachment/13354.pdf）"
+    }
+  ],
+  "status": "ok"
+}

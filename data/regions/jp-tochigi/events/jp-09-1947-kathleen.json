@@ -1,0 +1,18 @@
+{
+  "id": "jp-09-1947-kathleen",
+  "date": "1947-09",
+  "layer": "region",
+  "place": "JP-09",
+  "kind": "fact",
+  "title": "カスリーン台風の栃木県の被害",
+  "summary": "1947年9月、カスリーン台風の大雨で、栃木県と群馬県では土石流や川の氾濫が次々に起きた。亡くなった人と行方不明の人は、2つの県で1,100人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1947/19470914/19470914.html）"
+    }
+  ],
+  "status": "ok"
+}

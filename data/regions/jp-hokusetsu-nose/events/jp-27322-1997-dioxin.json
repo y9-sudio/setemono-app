@@ -1,0 +1,18 @@
+{
+  "id": "jp-27322-1997-dioxin",
+  "date": "1997",
+  "layer": "local",
+  "place": "JP-27322",
+  "kind": "fact",
+  "title": "能勢町のダイオキシン問題",
+  "summary": "1997年、能勢町にあるごみの処理施設「豊能郡美化センター」で、有害なダイオキシンの問題が起きた。施設は、この年までで使われなくなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nose-website",
+      "accessedOn": "2026-12-30",
+      "locator": "能勢町のあゆみ（https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-23-2000-tokai-heavy-rain",
+  "date": "2000-09-11",
+  "layer": "region",
+  "place": "JP-23",
+  "kind": "fact",
+  "title": "東海豪雨",
+  "summary": "2000年9月11日から12日にかけて、愛知県など東海地方に記録的な大雨がふった。名古屋では、1日だけで428mmと、ふだんの9月1か月分の2倍の雨になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/2000/20000908/20000908.html）"
+    }
+  ],
+  "status": "ok"
+}

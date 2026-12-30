@@ -1,0 +1,18 @@
+{
+  "id": "jp-26206-2021-plastic-bag-ban",
+  "date": "2021-01-01",
+  "layer": "local",
+  "place": "JP-26206",
+  "kind": "fact",
+  "title": "亀岡市でプラスチックのレジ袋が禁止になる",
+  "summary": "2021年1月1日、亀岡市で、店がプラスチックのレジ袋を客にわたすことを、有料でも無料でも禁止する条例が始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kameoka-website",
+      "accessedOn": "2026-12-30",
+      "locator": "プラスチック製レジ袋の提供禁止に関する条例（https://www.city.kameoka.kyoto.jp/site/kankyou/2789.html）"
+    }
+  ],
+  "status": "ok"
+}

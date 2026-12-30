@@ -1,0 +1,18 @@
+{
+  "id": "jp-09-1999-nikko-world-heritage",
+  "date": "1999",
+  "layer": "region",
+  "place": "JP-09",
+  "kind": "fact",
+  "title": "「日光の社寺」が世界遺産になる",
+  "summary": "1999年、栃木県の「日光の社寺」が、文化遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

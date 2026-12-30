@@ -1,0 +1,18 @@
+{
+  "id": "jp-13108-1971-garbage-war",
+  "date": "1971",
+  "layer": "local",
+  "place": "JP-13108",
+  "kind": "fact",
+  "title": "東京の「ごみ戦争」",
+  "summary": "江東区の海ぞいは、江戸時代から東京のごみの処分場になってきた。1971年、ごみの問題が深刻になり、東京都知事が「ごみ戦争」を宣言した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "「ごみ戦争」宣言（https://www.city.koto.lg.jp/promotion/kotocity/gomi.html）"
+    }
+  ],
+  "status": "ok"
+}

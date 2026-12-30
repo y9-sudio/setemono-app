@@ -1,0 +1,18 @@
+{
+  "id": "jp-26207-2017-shin-meishin",
+  "date": "2017-04",
+  "layer": "local",
+  "place": "JP-26207",
+  "kind": "fact",
+  "title": "城陽市に新名神高速道路が通る",
+  "summary": "2017年4月、新名神高速道路の城陽〜八幡京田辺が開通し、城陽市に初めて高速道路が通った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "新名神高速道路の全線開通を見据えた交通整備（https://www.pref.kyoto.jp/yamashiro/kensetu/2020yamakita-jigyou.html）"
+    }
+  ],
+  "status": "ok"
+}

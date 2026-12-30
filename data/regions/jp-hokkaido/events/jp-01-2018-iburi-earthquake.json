@@ -1,0 +1,18 @@
+{
+  "id": "jp-01-2018-iburi-earthquake",
+  "date": "2018-09-06",
+  "layer": "region",
+  "place": "JP-01",
+  "kind": "fact",
+  "title": "北海道胆振東部地震",
+  "summary": "2018年9月6日、胆振地方で最大震度7の地震が起きた。43人が亡くなり、469棟の住宅が全壊した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "日本付近で発生した主な被害地震（平成8年以降）（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）"
+    }
+  ],
+  "status": "ok"
+}

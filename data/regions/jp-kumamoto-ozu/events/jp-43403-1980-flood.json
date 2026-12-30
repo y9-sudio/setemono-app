@@ -1,0 +1,18 @@
+{
+  "id": "jp-43403-1980-flood",
+  "date": "1980-08-30",
+  "layer": "local",
+  "place": "JP-43403",
+  "kind": "fact",
+  "title": "大津町の大水害",
+  "summary": "1980年8月30日、大津町で大きな水害が起きた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ozu-town-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大津町の年表（https://www.town.ozu.kumamoto.jp/page/2092.html）"
+    }
+  ],
+  "status": "ok"
+}

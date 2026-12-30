@@ -1,0 +1,18 @@
+{
+  "id": "jp-25-1964-biwako-bridge",
+  "date": "1964-09-28",
+  "layer": "region",
+  "place": "JP-25",
+  "kind": "fact",
+  "title": "琵琶湖大橋が開通する",
+  "summary": "1964年9月28日、琵琶湖の東と西を結ぶ琵琶湖大橋が、県の有料道路として開通した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shiga-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "琵琶湖大橋有料道路の事業経緯（https://www.pref.shiga.lg.jp/documents/614/1014898.pdf）"
+    }
+  ],
+  "status": "ok"
+}

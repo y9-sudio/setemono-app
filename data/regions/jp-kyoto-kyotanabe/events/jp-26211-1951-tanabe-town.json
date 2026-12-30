@@ -1,0 +1,18 @@
+{
+  "id": "jp-26211-1951-tanabe-town",
+  "date": "1951-04-01",
+  "layer": "local",
+  "place": "JP-26211",
+  "kind": "fact",
+  "title": "田辺町が5つの町村の合併で広がる",
+  "summary": "1951年4月1日、田辺・大住・草内・三山木・普賢寺の5つの町村が合併して、新しい田辺町（いまの京田辺市）ができた。人口は15,391人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyotanabe-website",
+      "accessedOn": "2026-12-30",
+      "locator": "京田辺市の教育の年表（https://www.city.kyotanabe.lg.jp/cmsfiles/contents/0000014/14471/kyouiku_6.pdf）"
+    }
+  ],
+  "status": "ok"
+}

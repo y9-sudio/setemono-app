@@ -1,0 +1,18 @@
+{
+  "id": "jp-29201-1950-cultural-tourism-city",
+  "date": "1950",
+  "layer": "local",
+  "place": "JP-29201",
+  "kind": "fact",
+  "title": "奈良市が国際文化観光都市になる",
+  "summary": "1950年、奈良市が国際文化観光都市を宣言した。近くの町村と合併しながら、観光の街として、また大阪や京都などに通う人の街として広がっていった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "奈良市の概要（https://www.city.nara.lg.jp/uploaded/attachment/150982.pdf）"
+    }
+  ],
+  "status": "ok"
+}

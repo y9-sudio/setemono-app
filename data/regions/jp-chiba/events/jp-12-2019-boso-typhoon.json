@@ -1,0 +1,18 @@
+{
+  "id": "jp-12-2019-boso-typhoon",
+  "date": "2019-09-09",
+  "layer": "region",
+  "place": "JP-12",
+  "kind": "fact",
+  "title": "令和元年房総半島台風",
+  "summary": "2019年9月9日の朝早く、台風第15号が千葉市の近くに上陸した。千葉県では電柱や木が次々に倒れ、一番多いときで約93万戸が停電した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.jma.go.jp/jma/kishou/books/saigaiji/saigaiji_202002.pdf）"
+    }
+  ],
+  "status": "ok"
+}

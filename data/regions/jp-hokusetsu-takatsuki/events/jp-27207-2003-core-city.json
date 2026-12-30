@@ -1,0 +1,18 @@
+{
+  "id": "jp-27207-2003-core-city",
+  "date": "2003",
+  "layer": "local",
+  "place": "JP-27207",
+  "kind": "fact",
+  "title": "高槻市が中核市になる",
+  "summary": "2003年、高槻市が、大阪府で2番目の中核市になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-takatsuki-website",
+      "accessedOn": "2026-12-30",
+      "locator": "年表（https://www.city.takatsuki.osaka.jp/site/history/34269.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-04-2011-great-east-japan-earthquake",
+  "date": "2011-03-11",
+  "layer": "region",
+  "place": "JP-04",
+  "kind": "fact",
+  "title": "東日本大震災の宮城県の被害",
+  "summary": "2011年3月11日、マグニチュード9.0の地震と津波が東日本をおそった。栗原市で震度7を観測し、宮城県では、災害関連死を含めて1万人をこえる人が亡くなった。全国の死者の半分以上にあたる。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-miyagi-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "東日本大震災の概要（https://www.pref.miyagi.jp/site/miyagifukkounotabi/overview/index.html）"
+    }
+  ],
+  "status": "ok"
+}

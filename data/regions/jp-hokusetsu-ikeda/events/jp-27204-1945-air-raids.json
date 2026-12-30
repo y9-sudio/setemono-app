@@ -1,0 +1,18 @@
+{
+  "id": "jp-27204-1945-air-raids",
+  "date": "1945",
+  "layer": "local",
+  "place": "JP-27204",
+  "kind": "fact",
+  "title": "池田市の空襲と建物の取り壊し",
+  "summary": "1945年3月から、池田市にも空襲がおよんだ。火が広がるのを防ぐために、市街地の一部の家が強制的に取り壊され、そのときに広がった通りが、いまも残っている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ikeda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "池田市歴史文化基本構想（https://www.city.ikeda.osaka.jp/material/files/group/29/h29_rekishibunkakihonkousou_all.pdf）"
+    }
+  ],
+  "status": "ok"
+}

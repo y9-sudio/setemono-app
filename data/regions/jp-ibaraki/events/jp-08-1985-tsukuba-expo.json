@@ -1,0 +1,18 @@
+{
+  "id": "jp-08-1985-tsukuba-expo",
+  "date": "1985",
+  "layer": "region",
+  "place": "JP-08",
+  "kind": "fact",
+  "title": "つくばで国際科学技術博覧会が開かれる",
+  "summary": "1985年、筑波研究学園都市で国際科学技術博覧会が開かれ、「つくば」の名が世界に知られた。1980年3月までに、国の43の研究・教育機関が移り終えていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-tsukuba-website",
+      "accessedOn": "2026-12-30",
+      "locator": "筑波研究学園都市のあゆみ（https://www.city.tsukuba.lg.jp/soshikikarasagasu/toshikeikakubutoshikeikakuka/gyomuannai/4/3/1002136.html）"
+    }
+  ],
+  "status": "ok"
+}

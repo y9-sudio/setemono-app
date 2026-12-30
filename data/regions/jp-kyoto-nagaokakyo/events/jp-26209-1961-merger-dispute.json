@@ -1,0 +1,18 @@
+{
+  "id": "jp-26209-1961-merger-dispute",
+  "date": "1961-09-03",
+  "layer": "local",
+  "place": "JP-26209",
+  "kind": "fact",
+  "title": "京都市との合併をめぐり、長岡町の議会が解散する",
+  "summary": "1958年に京都市が、長岡町など乙訓郡の町村に合併を申し入れた。この問題で、1961年9月3日、長岡町の議会が解散した。長岡町は、合併せずに1972年に長岡京市になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagaokakyo-website",
+      "accessedOn": "2026-12-30",
+      "locator": "長岡京市の年表（https://www.city.nagaokakyo.lg.jp/0000001946.html）"
+    }
+  ],
+  "status": "ok"
+}

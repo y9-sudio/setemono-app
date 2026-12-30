@@ -1,0 +1,18 @@
+{
+  "id": "jp-25201-2006-shiga-merger",
+  "date": "2006-03-20",
+  "layer": "local",
+  "place": "JP-25201",
+  "kind": "fact",
+  "title": "大津市が志賀町と合併する",
+  "summary": "2006年3月20日、大津市が志賀町と合併し、市の面積は302.33平方キロメートルから374.06平方キロメートルに広がった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-otsu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市の面積・市域の変遷（https://www.city.otsu.lg.jp/soshiki/005/1202/g/otsucity/1390612173798.html）"
+    }
+  ],
+  "status": "ok"
+}

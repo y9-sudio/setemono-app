@@ -1,0 +1,18 @@
+{
+  "id": "jp-27211-1970-expo-gateway",
+  "date": "1970",
+  "layer": "local",
+  "place": "JP-27211",
+  "kind": "fact",
+  "title": "茨木市が万博の東の玄関になる",
+  "summary": "1970年の万国博覧会で、国鉄の茨木駅と、この年にできた阪急の南茨木駅が、会場の東の玄関口になった。市の人口は、前の年に15万人をこえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ibaraki-website",
+      "accessedOn": "2026-12-30",
+      "locator": "広報いばらき「70年のあゆみ」（https://www.city.ibaraki.osaka.jp/koho/kohohtml/1805/05/01.html）"
+    }
+  ],
+  "status": "ok"
+}

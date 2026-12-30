@@ -1,0 +1,18 @@
+{
+  "id": "jp-43216-2016-earthquake",
+  "date": "2016-04-16",
+  "layer": "local",
+  "place": "JP-43216",
+  "kind": "fact",
+  "title": "熊本地震の合志市の被害",
+  "summary": "2016年4月16日の熊本地震の本震で、合志市は震度6強のゆれにあった。住宅の被害は8,088件で、そのうち全壊は48件だった。7人が、地震のあとの災害関連死で亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koshi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "熊本地震の記憶と教訓（https://www.city.koshi.lg.jp/kiji00325277/3_25277_up_vbejw0wd.pdf）"
+    }
+  ],
+  "status": "ok"
+}

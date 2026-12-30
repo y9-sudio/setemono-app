@@ -1,0 +1,18 @@
+{
+  "id": "jp-26204-1953-flood",
+  "date": "1953",
+  "layer": "local",
+  "place": "JP-26204",
+  "kind": "fact",
+  "title": "宇治市の1953年の水害",
+  "summary": "1953年は宇治市で水害が続いた。8月の南山城水害で隠元橋が流され、9月の台風第13号では災害救助法が使われた。被害の総額は21億円にのぼった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-uji-website",
+      "accessedOn": "2026-12-30",
+      "locator": "宇治市の沿革（https://www.city.uji.kyoto.jp/uploaded/attachment/45992.pdf）"
+    }
+  ],
+  "status": "ok"
+}

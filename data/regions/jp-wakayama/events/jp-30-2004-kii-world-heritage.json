@@ -1,0 +1,18 @@
+{
+  "id": "jp-30-2004-kii-world-heritage",
+  "date": "2004",
+  "layer": "region",
+  "place": "JP-30",
+  "kind": "fact",
+  "title": "「紀伊山地の霊場と参詣道」が世界遺産になる",
+  "summary": "2004年、和歌山県・奈良県・三重県にまたがる「紀伊山地の霊場と参詣道」が、文化遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

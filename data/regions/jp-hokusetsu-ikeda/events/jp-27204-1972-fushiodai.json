@@ -1,0 +1,18 @@
+{
+  "id": "jp-27204-1972-fushiodai",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-27204",
+  "kind": "fact",
+  "title": "伏尾台の住宅地の入居が始まる",
+  "summary": "1972年、池田市に新しくつくられた住宅地、伏尾台で入居が始まった。大きな団地や住宅地が次々にでき、市の人口は1975年に10万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ikeda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "池田市歴史文化基本構想（https://www.city.ikeda.osaka.jp/material/files/group/29/h29_rekishibunkakihonkousou_all.pdf）"
+    }
+  ],
+  "status": "ok"
+}

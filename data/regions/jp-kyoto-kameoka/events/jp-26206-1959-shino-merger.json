@@ -1,0 +1,18 @@
+{
+  "id": "jp-26206-1959-shino-merger",
+  "date": "1959",
+  "layer": "local",
+  "place": "JP-26206",
+  "kind": "fact",
+  "title": "亀岡市が篠村と合併する",
+  "summary": "1959年、亀岡市が篠村と合併し、いまの市の範囲になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kameoka-website",
+      "accessedOn": "2026-12-30",
+      "locator": "市の概要（交通・沿革）（https://www.city.kameoka.kyoto.jp/uploaded/attachment/15535.pdf）"
+    }
+  ],
+  "status": "ok"
+}

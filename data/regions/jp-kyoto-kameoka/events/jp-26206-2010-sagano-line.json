@@ -1,0 +1,18 @@
+{
+  "id": "jp-26206-2010-sagano-line",
+  "date": "2010-03",
+  "layer": "local",
+  "place": "JP-26206",
+  "kind": "fact",
+  "title": "亀岡を通るJR山陰本線が複線になる",
+  "summary": "2010年3月、JR山陰本線の京都駅〜園部駅の複線化が終わり、亀岡から京都の中心部に出やすくなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kameoka-website",
+      "accessedOn": "2026-12-30",
+      "locator": "市の概要（交通・沿革）（https://www.city.kameoka.kyoto.jp/uploaded/attachment/15535.pdf）"
+    }
+  ],
+  "status": "ok"
+}

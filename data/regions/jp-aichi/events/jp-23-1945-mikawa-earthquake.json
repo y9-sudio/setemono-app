@@ -1,0 +1,18 @@
+{
+  "id": "jp-23-1945-mikawa-earthquake",
+  "date": "1945-01-13",
+  "layer": "region",
+  "place": "JP-23",
+  "kind": "fact",
+  "title": "三河地震",
+  "summary": "1945年1月13日、愛知県の三河地方で、マグニチュード6.8の地震が起きた。戦争の終わりごろの地震で、1,961人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "過去の地震津波災害（〜1995年）（https://www.data.jma.go.jp/eqev/data/higai/higai-1995.html）"
+    }
+  ],
+  "status": "ok"
+}

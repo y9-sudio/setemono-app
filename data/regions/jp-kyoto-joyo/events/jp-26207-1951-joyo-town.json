@@ -1,0 +1,18 @@
+{
+  "id": "jp-26207-1951-joyo-town",
+  "date": "1951",
+  "layer": "local",
+  "place": "JP-26207",
+  "kind": "fact",
+  "title": "城陽町が生まれる",
+  "summary": "1951年、久津川・寺田・富野荘・青谷の4つの村が合併して城陽町ができた。人口は約1万3千人で、このあともしばらくは農村だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-joyo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "城陽市の概要（沿革・人口）（https://www.city.joyo.kyoto.jp/cmsfiles/contents/0000006/6957/Chapter_1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-30-1946-nankai-earthquake",
+  "date": "1946-12-21",
+  "layer": "region",
+  "place": "JP-30",
+  "kind": "fact",
+  "title": "昭和南海地震",
+  "summary": "1946年12月21日、紀伊半島の沖を震源とする、マグニチュード8.0の南海地震が起きた。死者と行方不明者は、あわせて1,443人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-earthquake-table",
+      "accessedOn": "2026-12-30",
+      "locator": "過去の地震津波災害（〜1995年）（https://www.data.jma.go.jp/eqev/data/higai/higai-1995.html）"
+    }
+  ],
+  "status": "ok"
+}

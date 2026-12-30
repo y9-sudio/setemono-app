@@ -1,0 +1,18 @@
+{
+  "id": "jp-34-1945-makurazaki-typhoon",
+  "date": "1945-09-17",
+  "layer": "region",
+  "place": "JP-34",
+  "kind": "fact",
+  "title": "枕崎台風の広島県の被害",
+  "summary": "1945年9月17日、終戦から1か月ほどの日本を、枕崎台風がおそった。気象の情報も災害への備えも足りず、広島県の死者と行方不明者は2,000人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1945/19450917/19450917.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-26204-1964-amagase-dam",
+  "date": "1964-11",
+  "layer": "local",
+  "place": "JP-26204",
+  "kind": "fact",
+  "title": "天ヶ瀬ダムが完成する",
+  "summary": "1964年11月、宇治川に天ヶ瀬ダムが完成した。同じころ、府営の浄水場もできた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-uji-website",
+      "accessedOn": "2026-12-30",
+      "locator": "宇治市の沿革（https://www.city.uji.kyoto.jp/uploaded/attachment/45992.pdf）"
+    }
+  ],
+  "status": "ok"
+}
