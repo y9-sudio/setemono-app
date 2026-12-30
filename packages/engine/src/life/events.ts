@@ -1,8 +1,8 @@
 import type { Allocation, LifeCategory } from "@toki/schema";
 import type { LifeEventRule } from "../core/context";
 import type { GameState } from "../core/state";
+import { residenceOf, unemploymentIn } from "../region/labour";
 import { isInHomeTown, isSpecialWard } from "../region/place";
-import { indicatorAt, LIFE_INDICATORS } from "./economy";
 import { deathProbability } from "./mortality";
 import { LIFE_PARAMS } from "./params";
 import {
@@ -15,7 +15,7 @@ import {
 
 /**
  * 人生の節目（割り込みイベント）の規則（手順4）。起きる確率はゲームの決まり（params.ts）で、
- * 失業だけはその年の完全失業率（統計）をもとにする。選択肢のある節目は、回答がなければ既定の選び方をする。
+ * 失業だけはその年の完全失業率（統計）と、住む街・業種による違い（P21）をもとにする。選択肢のある節目は、回答がなければ既定の選び方をする。
  * 確率は前の年を終えた主人公の状態（年齢はその年の満年齢）から計算する。
  */
 
@@ -186,7 +186,9 @@ const jobLoss: LifeEventRule = {
   id: LIFE_EVENT_IDS.jobLoss,
   probability: (state, year, ctx) => {
     if (!isWorkingAge(state, year) || state.protagonist.stage !== "working") return 0;
-    const rate = indicatorAt(ctx, LIFE_INDICATORS.unemploymentRate, year, "level", state);
+    const { protagonist } = state;
+    const place = residenceOf(ctx, protagonist);
+    const rate = unemploymentIn(ctx, place, year, protagonist.job?.industry);
     if (rate === undefined) return 0;
     const { jobLossSkillHigh, jobLossSkillSlope } = LIFE_PARAMS.events;
     return clamp01(

@@ -184,10 +184,21 @@ export const EMPLOYMENT_TYPE_LABELS_JA: Readonly<Record<EmploymentType, string>>
   non_regular: "正社員・正職員以外",
 };
 
+/** 業種（P21）。輸出の増減が届く強さと、年収が違う。 */
+export const JOB_INDUSTRIES = ["manufacturing", "other"] as const;
+export const JobIndustrySchema = z.enum(JOB_INDUSTRIES);
+export type JobIndustry = z.infer<typeof JobIndustrySchema>;
+export const JOB_INDUSTRY_LABELS_JA: Readonly<Record<JobIndustry, string>> = {
+  manufacturing: "製造業",
+  other: "製造業以外",
+};
+
 /** 就職のズームインで応募する仕事（働き始める年、失業中、転職したい年に選べる）。 */
 export const JobApplicationSchema = z.strictObject({
   firmSize: FirmSizeSchema,
   employment: EmploymentTypeSchema,
+  /** 省略すると、業種を決めない（住む街の産業の平均として計算する） */
+  industry: JobIndustrySchema.optional(),
 });
 export type JobApplication = z.infer<typeof JobApplicationSchema>;
 

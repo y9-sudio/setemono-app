@@ -35,9 +35,11 @@ import {
   exportShareId,
   overseasDemand,
   overseasDemandId,
+  overseasImpact,
   repeatedShocks,
   totalOverseasDemand,
   type OverseasDemand,
+  type OverseasImpact,
 } from "../macro/overseas-demand";
 import { DEFAULT_MACRO_PARAMS, type MacroParams } from "../macro/params";
 import { HISTORICAL_MACRO_SHOCKS } from "../macro/shocks";
@@ -84,6 +86,8 @@ export interface WorldTrack {
   readonly macroDataEndYear: number | undefined;
   /** 改変世界モードで、値が史実と変わり始める年（史実モードでは null） */
   readonly branchYear: number | null;
+  /** 年 → 海外の「もしも」が日本の需要と失業率を変えた分（P21。変えていない年はない） */
+  readonly overseas: ReadonlyMap<number, OverseasImpact>;
 }
 
 const cache = new WeakMap<SimulationContext, WorldTrack>();
@@ -405,6 +409,7 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
 
   // 4. 改変世界：分岐した年から先は、史実（未来はシナリオ）の値 ＋（改変した計算 − 改変しない計算）
   let branchYear: number | null = null;
+  let overseas: ReadonlyMap<number, OverseasImpact> = new Map();
   if (ctx.initial.mode === "counterfactual") {
     const changes = resolveChanges(ctx);
     if (changes.length === 0) {
@@ -477,6 +482,15 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
       const a = altered[i];
       return a !== undefined && b.year >= branch ? [{ year: b.year, base: b, altered: a }] : [];
     });
+    overseas = overseasImpact(
+      pairs.map(({ year, base: b, altered: a }) => ({
+        year,
+        usGap: a.outputs.US.outputGap - b.outputs.US.outputGap,
+        exports:
+          totalOverseasDemand(alteredRun.demand, year) - totalOverseasDemand(baseRun.demand, year),
+      })),
+      paramsFor,
+    );
     const counterfactual = (value: number): IndicatorValue => ({ value, kind: "counterfactual" });
     for (const [id, rate] of Object.entries(RATE_IDS)) {
       for (const pair of pairs) {
@@ -560,6 +574,7 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
 
   // 6. 舞台の市区町村の未来
   const region = regionFuture(ctx, seriesById, projections, variants.JP);
+  addTownEconomyFuture(ctx, region, factValue, seriesById, (year) => get(year, "jp.cpi")?.value);
 
   return {
     layers,
@@ -568,6 +583,7 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     scenario,
     macroDataEndYear: dataEnd,
     branchYear,
+    overseas,
   };
 }
 
@@ -669,4 +685,61 @@ function regionFuture(
     }
   }
   return out;
+}
+
+/**
+ * 舞台の街の、工場で働く人の数と小売の売り上げの未来（P21。種類は scenario）。人口の推計のある年だけ。
+ * - 工場で働く人：生産年齢人口（15〜64歳）1人あたりの数が、最後の実績のまま続くとする
+ * - 小売の売り上げ：住民1人あたりの売り上げが、物価と同じ率で動くとする
+ */
+function addTownEconomyFuture(
+  ctx: SimulationContext,
+  region: Map<number, Record<string, IndicatorValue>>,
+  factValue: (id: string, year: number) => number | undefined,
+  seriesById: ReadonlyMap<string, IndicatorSeries>,
+  cpi: (year: number) => number | undefined,
+): void {
+  const prefix = ctx.initial.homePlace.toLowerCase();
+  const id = (key: string): string => `${prefix}.${key}`;
+  const workersId = id("manufacturing_workers");
+  const retailId = id("retail_sales_since_2012");
+  const workersYear = lastFactYear(seriesById.get(workersId));
+  const retailYear = lastFactYear(seriesById.get(retailId));
+  const censusYear = lastFactYear(seriesById.get(id("working_age_share")));
+  const workingAge = (population?: number, share?: number): number | undefined =>
+    population === undefined || share === undefined ? undefined : population * share;
+  const workers = workersYear === undefined ? undefined : factValue(workersId, workersYear);
+  const workersBase =
+    censusYear === undefined
+      ? undefined
+      : workingAge(
+          factValue(id("population"), censusYear),
+          factValue(id("working_age_share"), censusYear),
+        );
+  // 調査の年の前の年の、1年間の売り上げ（2021年の調査は2020年の分）
+  const salesYear = retailYear === undefined ? undefined : retailYear - 1;
+  const retail = retailYear === undefined ? undefined : factValue(retailId, retailYear);
+  const retailPopulation =
+    salesYear === undefined ? undefined : factValue(id("population"), salesYear);
+  const retailCpi = salesYear === undefined ? undefined : factValue("jp.cpi", salesYear);
+  for (const [year, values] of region) {
+    const population = values[id("population")]?.value;
+    const now = workingAge(population, values[id("working_age_share")]?.value);
+    if (workers !== undefined && workersBase !== undefined && now !== undefined) {
+      values[workersId] = { value: (workers * now) / workersBase, kind: "scenario" };
+    }
+    const price = cpi(year);
+    if (
+      retail !== undefined &&
+      retailPopulation !== undefined &&
+      retailCpi !== undefined &&
+      population !== undefined &&
+      price !== undefined
+    ) {
+      values[retailId] = {
+        value: (retail * population * price) / (retailPopulation * retailCpi),
+        kind: "scenario",
+      };
+    }
+  }
 }
