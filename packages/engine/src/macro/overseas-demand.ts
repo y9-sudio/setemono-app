@@ -1,6 +1,7 @@
 import type { BranchChange } from "@toki/schema";
 import { SimulationInputError } from "../core/context";
 import type { IndicatorTable } from "./inputs";
+import type { MacroParams } from "./params";
 import {
   OTHER_COUNTRIES,
   type OtherCountry,
@@ -130,4 +131,40 @@ export function repeatedShocks(
     const { untilYear: _until, ...once } = source;
     return [{ ...once, year: change.year, size: source.size * strength }];
   });
+}
+
+/** 海外の「もしも」が、日本の需要（需給のずれ、%）と失業率（ポイント）を変えた分（P21）。 */
+export interface OverseasImpact {
+  readonly demand: number;
+  readonly unemployment: number;
+}
+
+/**
+ * 改変した計算と改変しない計算の差のうち、海外の需要から来た分だけを取り出す（P21）。
+ * アメリカの需給のずれの差（model.ts の foreignGapEffect）と、3か国から輸出で届く幅の差を、日本のモデルと同じ
+ * 残り方（gapPersistence）・失業率への伝わり方（okunCoefficient・hysteresis）で積み上げる。
+ * 日本の金利の変更など、国内の「もしも」の分は入らない。
+ */
+export function overseasImpact(
+  years: readonly {
+    readonly year: number;
+    /** アメリカの需給のずれの差（%） */
+    readonly usGap: number;
+    /** 3か国から届く幅の差（%） */
+    readonly exports: number;
+  }[],
+  params: (year: number) => MacroParams,
+): ReadonlyMap<number, OverseasImpact> {
+  const out = new Map<number, OverseasImpact>();
+  let demand = 0;
+  let unemployment = 0;
+  let structural = 0;
+  for (const { year, usGap, exports } of years) {
+    const p = params(year).JP;
+    demand = p.gapPersistence * demand + p.foreignGapEffect * usGap + exports;
+    structural += p.hysteresis * (unemployment - structural);
+    unemployment = structural - p.okunCoefficient * demand;
+    if (demand !== 0 || unemployment !== 0) out.set(year, { demand, unemployment });
+  }
+  return out;
 }

@@ -4,6 +4,7 @@ import type {
   EmploymentType,
   FirmSize,
   JobApplication,
+  JobIndustry,
 } from "@toki/schema";
 import type { SimulationContext } from "../core/context";
 import type { GameState } from "../core/state";
@@ -15,11 +16,12 @@ import { ageBand, EARNINGS_TABLE_ID } from "./wages";
 /**
  * 就職のズームイン（P5）。企業規模・雇用形態ごとの年収の差は、賃金構造基本統計調査（2025年）の
  * 「その企業規模・雇用形態の年収 ÷ 全体（企業規模計・雇用形態計）の年収」を年齢階級ごとに求め、
- * 毎月の給与と賞与に分けて学歴別の年収にかける。採用されるかどうかは、有効求人倍率と仕事の力で決まる
+ * 毎月の給与と賞与に分けて学歴別の年収にかける。業種（製造業・それ以外。P21）の差も同じやり方でかける。採用されるかどうかは、有効求人倍率と仕事の力で決まる
  * （確率の式はゲームの決まり）。
  */
 
 export const EMPLOYMENT_EARNINGS_TABLE_ID = "jp.annual_earnings_by_age_employment_firm_size";
+export const INDUSTRY_EARNINGS_TABLE_ID = "jp.annual_earnings_by_age_industry";
 export const JOB_OPENINGS_RATIO_ID = "jp.job_openings_ratio";
 export const JOB_APPLICATION_OUTCOME_ID = "job-application";
 
@@ -27,6 +29,8 @@ export const JOB_APPLICATION_OUTCOME_ID = "job-application";
 export interface JobPosition {
   readonly firmSize: FirmSize;
   readonly employment: EmploymentType;
+  /** 業種（P21）。決めずに応募したときはない */
+  readonly industry?: JobIndustry | undefined;
   /** 採用された年 */
   readonly since: number;
 }
@@ -63,7 +67,7 @@ function value(
 /** 勤め先による年収の倍率。job が null なら1倍。表に値がない年齢階級は undefined。 */
 export function jobPayFactor(
   ctx: SimulationContext,
-  job: Pick<JobPosition, "firmSize" | "employment"> | null,
+  job: Pick<JobPosition, "firmSize" | "employment" | "industry"> | null,
   age: number,
 ): PayFactor | undefined {
   if (job === null) return { scheduled: 1, bonus: 1 };
@@ -71,6 +75,17 @@ export function jobPayFactor(
   const total = tableById(ctx, EARNINGS_TABLE_ID);
   if (detail === undefined || total === undefined) return undefined;
   const age5 = ageBand(age);
+  const { industry } = job;
+  const industryTable =
+    industry === undefined ? undefined : tableById(ctx, INDUSTRY_EARNINGS_TABLE_ID);
+  /** 業種の年収 ÷ 全業種の年収。業種を決めていなければ1倍 */
+  const industryFactor = (component: string): number | undefined => {
+    if (industry === undefined) return 1;
+    if (industryTable === undefined) return undefined;
+    const mine = value(industryTable, { industry, age: age5, component });
+    const all = value(industryTable, { industry: "all", age: age5, component });
+    return mine === undefined || all === undefined || all <= 0 ? undefined : mine / all;
+  };
   const factor = (component: string): number | undefined => {
     const mine = value(detail, {
       employment: job.employment,
@@ -79,7 +94,10 @@ export function jobPayFactor(
       component,
     });
     const all = value(total, { education: "all", age: age5, component });
-    return mine === undefined || all === undefined || all <= 0 ? undefined : mine / all;
+    const byIndustry = industryFactor(component);
+    return mine === undefined || all === undefined || all <= 0 || byIndustry === undefined
+      ? undefined
+      : (mine / all) * byIndustry;
   };
   const scheduled = factor("scheduled");
   const bonus = factor("bonus");

@@ -94,8 +94,10 @@ export {
   exportShareAt,
   exportShareId,
   overseasDemandId,
+  overseasImpact,
   totalOverseasDemand,
   type OverseasDemand,
+  type OverseasImpact,
   type OverseasStrength,
 } from "./macro/overseas-demand";
 export {
@@ -243,6 +245,7 @@ export {
 export {
   EMPLOYMENT_EARNINGS_TABLE_ID,
   hiringProbability,
+  INDUSTRY_EARNINGS_TABLE_ID,
   JOB_OPENINGS_RATIO_ID,
   jobPayFactor,
   openingsRatioAt,
@@ -296,6 +299,18 @@ export {
   type InfluenceOffsets,
   type RoleStrength,
 } from "./region/influence";
+export {
+  exportFactor,
+  exportRelianceOf,
+  overseasImpactAt,
+  residenceOf,
+  townExportFactor,
+  townOverseasChange,
+  townUnemploymentRatio,
+  unemploymentIn,
+  VALUE_ADDED_TABLE_ID,
+  type ExportReliance,
+} from "./region/labour";
 export {
   INFLUENCE_PARAMS,
   INFLUENCE_RULE_EXPLANATIONS,

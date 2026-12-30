@@ -1,0 +1,952 @@
+{
+  "id": "jp.secondary_industry_share_by_municipality",
+  "place": "JP",
+  "title": "市区町村の第2次産業で働く人の割合（国勢調査）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "places": {
+    "JP-01100": {
+      "name": "札幌市",
+      "parent": "北海道",
+      "points": [
+        { "year": 1980, "value": 23.9, "kind": "fact" },
+        { "year": 1985, "value": 21.99, "kind": "fact" },
+        { "year": 1990, "value": 21.3, "kind": "fact" },
+        { "year": 1995, "value": 20.57, "kind": "fact" },
+        { "year": 2000, "value": 18.94, "kind": "fact" },
+        { "year": 2005, "value": 16.48, "kind": "fact" },
+        { "year": 2010, "value": 15.22, "kind": "fact" },
+        { "year": 2015, "value": 15.43, "kind": "fact" },
+        { "year": 2020, "value": 14.17, "kind": "fact" }
+      ]
+    },
+    "JP-01202": {
+      "name": "函館市",
+      "parent": "北海道",
+      "points": [
+        { "year": 1980, "value": 22.54, "kind": "fact" },
+        { "year": 1985, "value": 20.74, "kind": "fact" },
+        { "year": 1990, "value": 21.54, "kind": "fact" },
+        { "year": 1995, "value": 21.9, "kind": "fact" },
+        { "year": 2000, "value": 20.97, "kind": "fact" },
+        { "year": 2005, "value": 18.84, "kind": "fact" },
+        { "year": 2010, "value": 17.77, "kind": "fact" },
+        { "year": 2015, "value": 17.7, "kind": "fact" },
+        { "year": 2020, "value": 16.73, "kind": "fact" }
+      ]
+    },
+    "JP-01204": {
+      "name": "旭川市",
+      "parent": "北海道",
+      "points": [
+        { "year": 1980, "value": 25.45, "kind": "fact" },
+        { "year": 1985, "value": 23.31, "kind": "fact" },
+        { "year": 1990, "value": 24.2, "kind": "fact" },
+        { "year": 1995, "value": 25.25, "kind": "fact" },
+        { "year": 2000, "value": 23.85, "kind": "fact" },
+        { "year": 2005, "value": 19.85, "kind": "fact" },
+        { "year": 2010, "value": 17.71, "kind": "fact" },
+        { "year": 2015, "value": 17.8, "kind": "fact" },
+        { "year": 2020, "value": 16.96, "kind": "fact" }
+      ]
+    },
+    "JP-04100": {
+      "name": "仙台市",
+      "parent": "宮城県",
+      "points": [
+        { "year": 1980, "value": 22.08, "kind": "fact" },
+        { "year": 1985, "value": 18.63, "kind": "fact" },
+        { "year": 1990, "value": 20.65, "kind": "fact" },
+        { "year": 1995, "value": 18.84, "kind": "fact" },
+        { "year": 2000, "value": 18.03, "kind": "fact" },
+        { "year": 2005, "value": 15.57, "kind": "fact" },
+        { "year": 2010, "value": 15.12, "kind": "fact" },
+        { "year": 2015, "value": 16.5, "kind": "fact" },
+        { "year": 2020, "value": 15.91, "kind": "fact" }
+      ]
+    },
+    "JP-08201": {
+      "name": "水戸市",
+      "parent": "茨城県",
+      "points": [
+        { "year": 1980, "value": 21.54, "kind": "fact" },
+        { "year": 1985, "value": 21.44, "kind": "fact" },
+        { "year": 1990, "value": 21.72, "kind": "fact" },
+        { "year": 1995, "value": 20.92, "kind": "fact" },
+        { "year": 2000, "value": 20.56, "kind": "fact" },
+        { "year": 2005, "value": 18.6, "kind": "fact" },
+        { "year": 2010, "value": 18.6, "kind": "fact" },
+        { "year": 2015, "value": 19.37, "kind": "fact" },
+        { "year": 2020, "value": 18.65, "kind": "fact" }
+      ]
+    },
+    "JP-09201": {
+      "name": "宇都宮市",
+      "parent": "栃木県",
+      "points": [
+        { "year": 1980, "value": 30.07, "kind": "fact" },
+        { "year": 1985, "value": 31.28, "kind": "fact" },
+        { "year": 1990, "value": 31.47, "kind": "fact" },
+        { "year": 1995, "value": 29.44, "kind": "fact" },
+        { "year": 2000, "value": 28.57, "kind": "fact" },
+        { "year": 2005, "value": 26.07, "kind": "fact" },
+        { "year": 2010, "value": 26.12, "kind": "fact" },
+        { "year": 2015, "value": 26.79, "kind": "fact" },
+        { "year": 2020, "value": 26.4, "kind": "fact" }
+      ]
+    },
+    "JP-10201": {
+      "name": "前橋市",
+      "parent": "群馬県",
+      "points": [
+        { "year": 1980, "value": 29.81, "kind": "fact" },
+        { "year": 1985, "value": 30.23, "kind": "fact" },
+        { "year": 1990, "value": 30.41, "kind": "fact" },
+        { "year": 1995, "value": 28.5, "kind": "fact" },
+        { "year": 2000, "value": 26.54, "kind": "fact" },
+        { "year": 2005, "value": 24.53, "kind": "fact" },
+        { "year": 2010, "value": 23.91, "kind": "fact" },
+        { "year": 2015, "value": 23.79, "kind": "fact" },
+        { "year": 2020, "value": 23.25, "kind": "fact" }
+      ]
+    },
+    "JP-11100": {
+      "name": "さいたま市",
+      "parent": "埼玉県",
+      "points": [
+        { "year": 1980, "value": 33.44, "kind": "fact" },
+        { "year": 1985, "value": 31.27, "kind": "fact" },
+        { "year": 1990, "value": 30.04, "kind": "fact" },
+        { "year": 1995, "value": 27.38, "kind": "fact" },
+        { "year": 2000, "value": 24.32, "kind": "fact" },
+        { "year": 2005, "value": 22.0, "kind": "fact" },
+        { "year": 2010, "value": 19.94, "kind": "fact" },
+        { "year": 2015, "value": 20.21, "kind": "fact" },
+        { "year": 2020, "value": 18.23, "kind": "fact" }
+      ]
+    },
+    "JP-12100": {
+      "name": "千葉市",
+      "parent": "千葉県",
+      "points": [
+        { "year": 1980, "value": 30.25, "kind": "fact" },
+        { "year": 1985, "value": 28.01, "kind": "fact" },
+        { "year": 1990, "value": 27.43, "kind": "fact" },
+        { "year": 1995, "value": 25.01, "kind": "fact" },
+        { "year": 2000, "value": 21.79, "kind": "fact" },
+        { "year": 2005, "value": 19.88, "kind": "fact" },
+        { "year": 2010, "value": 18.09, "kind": "fact" },
+        { "year": 2015, "value": 18.83, "kind": "fact" },
+        { "year": 2020, "value": 17.23, "kind": "fact" }
+      ]
+    },
+    "JP-13104": {
+      "name": "新宿区",
+      "parent": "東京都",
+      "points": [
+        { "year": 1980, "value": 22.51, "kind": "fact" },
+        { "year": 1985, "value": 20.63, "kind": "fact" },
+        { "year": 1990, "value": 20.2, "kind": "fact" },
+        { "year": 1995, "value": 18.36, "kind": "fact" },
+        { "year": 2000, "value": 15.32, "kind": "fact" },
+        { "year": 2005, "value": 12.1, "kind": "fact" },
+        { "year": 2010, "value": 10.87, "kind": "fact" },
+        { "year": 2015, "value": 11.22, "kind": "fact" },
+        { "year": 2020, "value": 9.72, "kind": "fact" }
+      ]
+    },
+    "JP-13108": {
+      "name": "江東区",
+      "parent": "東京都",
+      "points": [
+        { "year": 1980, "value": 36.08, "kind": "fact" },
+        { "year": 1985, "value": 32.3, "kind": "fact" },
+        { "year": 1990, "value": 30.79, "kind": "fact" },
+        { "year": 1995, "value": 27.56, "kind": "fact" },
+        { "year": 2000, "value": 23.88, "kind": "fact" },
+        { "year": 2005, "value": 19.41, "kind": "fact" },
+        { "year": 2010, "value": 16.52, "kind": "fact" },
+        { "year": 2015, "value": 16.9, "kind": "fact" },
+        { "year": 2020, "value": 15.16, "kind": "fact" }
+      ]
+    },
+    "JP-13112": {
+      "name": "世田谷区",
+      "parent": "東京都",
+      "points": [
+        { "year": 1980, "value": 24.8, "kind": "fact" },
+        { "year": 1985, "value": 22.25, "kind": "fact" },
+        { "year": 1990, "value": 21.3, "kind": "fact" },
+        { "year": 1995, "value": 18.88, "kind": "fact" },
+        { "year": 2000, "value": 17.06, "kind": "fact" },
+        { "year": 2005, "value": 13.37, "kind": "fact" },
+        { "year": 2010, "value": 12.48, "kind": "fact" },
+        { "year": 2015, "value": 12.99, "kind": "fact" },
+        { "year": 2020, "value": 11.03, "kind": "fact" }
+      ]
+    },
+    "JP-14100": {
+      "name": "横浜市",
+      "parent": "神奈川県",
+      "points": [
+        { "year": 1980, "value": 37.1, "kind": "fact" },
+        { "year": 1985, "value": 35.22, "kind": "fact" },
+        { "year": 1990, "value": 32.71, "kind": "fact" },
+        { "year": 1995, "value": 29.56, "kind": "fact" },
+        { "year": 2000, "value": 25.62, "kind": "fact" },
+        { "year": 2005, "value": 22.44, "kind": "fact" },
+        { "year": 2010, "value": 20.67, "kind": "fact" },
+        { "year": 2015, "value": 20.71, "kind": "fact" },
+        { "year": 2020, "value": 18.45, "kind": "fact" }
+      ]
+    },
+    "JP-14130": {
+      "name": "川崎市",
+      "parent": "神奈川県",
+      "points": [
+        { "year": 1980, "value": 40.98, "kind": "fact" },
+        { "year": 1985, "value": 38.73, "kind": "fact" },
+        { "year": 1990, "value": 35.38, "kind": "fact" },
+        { "year": 1995, "value": 31.81, "kind": "fact" },
+        { "year": 2000, "value": 27.86, "kind": "fact" },
+        { "year": 2005, "value": 22.64, "kind": "fact" },
+        { "year": 2010, "value": 21.15, "kind": "fact" },
+        { "year": 2015, "value": 21.29, "kind": "fact" },
+        { "year": 2020, "value": 18.27, "kind": "fact" }
+      ]
+    },
+    "JP-14150": {
+      "name": "相模原市",
+      "parent": "神奈川県",
+      "points": [
+        { "year": 1980, "value": 41.96, "kind": "fact" },
+        { "year": 1985, "value": 41.13, "kind": "fact" },
+        { "year": 1990, "value": 38.81, "kind": "fact" },
+        { "year": 1995, "value": 35.23, "kind": "fact" },
+        { "year": 2000, "value": 31.86, "kind": "fact" },
+        { "year": 2005, "value": 27.94, "kind": "fact" },
+        { "year": 2010, "value": 25.44, "kind": "fact" },
+        { "year": 2015, "value": 24.43, "kind": "fact" },
+        { "year": 2020, "value": 22.57, "kind": "fact" }
+      ]
+    },
+    "JP-15100": {
+      "name": "新潟市",
+      "parent": "新潟県",
+      "points": [
+        { "year": 1980, "value": 25.43, "kind": "fact" },
+        { "year": 1985, "value": 24.23, "kind": "fact" },
+        { "year": 1990, "value": 24.62, "kind": "fact" },
+        { "year": 1995, "value": 24.07, "kind": "fact" },
+        { "year": 2000, "value": 22.55, "kind": "fact" },
+        { "year": 2005, "value": 23.14, "kind": "fact" },
+        { "year": 2010, "value": 22.21, "kind": "fact" },
+        { "year": 2015, "value": 22.14, "kind": "fact" },
+        { "year": 2020, "value": 21.47, "kind": "fact" }
+      ]
+    },
+    "JP-22100": {
+      "name": "静岡市",
+      "parent": "静岡県",
+      "points": [
+        { "year": 1980, "value": 33.47, "kind": "fact" },
+        { "year": 1985, "value": 32.29, "kind": "fact" },
+        { "year": 1990, "value": 31.81, "kind": "fact" },
+        { "year": 1995, "value": 29.51, "kind": "fact" },
+        { "year": 2000, "value": 27.78, "kind": "fact" },
+        { "year": 2005, "value": 27.54, "kind": "fact" },
+        { "year": 2010, "value": 26.61, "kind": "fact" },
+        { "year": 2015, "value": 26.32, "kind": "fact" },
+        { "year": 2020, "value": 25.39, "kind": "fact" }
+      ]
+    },
+    "JP-22130": {
+      "name": "浜松市",
+      "parent": "静岡県",
+      "points": [
+        { "year": 1980, "value": 44.42, "kind": "fact" },
+        { "year": 1985, "value": 43.85, "kind": "fact" },
+        { "year": 1990, "value": 42.9, "kind": "fact" },
+        { "year": 1995, "value": 40.5, "kind": "fact" },
+        { "year": 2000, "value": 39.57, "kind": "fact" },
+        { "year": 2005, "value": 37.53, "kind": "fact" },
+        { "year": 2010, "value": 35.18, "kind": "fact" },
+        { "year": 2015, "value": 34.42, "kind": "fact" },
+        { "year": 2020, "value": 33.88, "kind": "fact" }
+      ]
+    },
+    "JP-23100": {
+      "name": "名古屋市",
+      "parent": "愛知県",
+      "points": [
+        { "year": 1980, "value": 34.2, "kind": "fact" },
+        { "year": 1985, "value": 33.03, "kind": "fact" },
+        { "year": 1990, "value": 33.09, "kind": "fact" },
+        { "year": 1995, "value": 30.06, "kind": "fact" },
+        { "year": 2000, "value": 28.09, "kind": "fact" },
+        { "year": 2005, "value": 25.6, "kind": "fact" },
+        { "year": 2010, "value": 24.28, "kind": "fact" },
+        { "year": 2015, "value": 24.64, "kind": "fact" },
+        { "year": 2020, "value": 22.95, "kind": "fact" }
+      ]
+    },
+    "JP-25201": {
+      "name": "大津市",
+      "parent": "滋賀県",
+      "points": [
+        { "year": 1980, "value": 34.35, "kind": "fact" },
+        { "year": 1985, "value": 33.53, "kind": "fact" },
+        { "year": 1990, "value": 33.27, "kind": "fact" },
+        { "year": 1995, "value": 31.52, "kind": "fact" },
+        { "year": 2000, "value": 28.85, "kind": "fact" },
+        { "year": 2005, "value": 25.37, "kind": "fact" },
+        { "year": 2010, "value": 24.13, "kind": "fact" },
+        { "year": 2015, "value": 23.72, "kind": "fact" },
+        { "year": 2020, "value": 22.44, "kind": "fact" }
+      ]
+    },
+    "JP-26100": {
+      "name": "京都市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 33.98, "kind": "fact" },
+        { "year": 1985, "value": 31.96, "kind": "fact" },
+        { "year": 1990, "value": 31.62, "kind": "fact" },
+        { "year": 1995, "value": 28.51, "kind": "fact" },
+        { "year": 2000, "value": 26.74, "kind": "fact" },
+        { "year": 2005, "value": 23.36, "kind": "fact" },
+        { "year": 2010, "value": 21.65, "kind": "fact" },
+        { "year": 2015, "value": 21.55, "kind": "fact" },
+        { "year": 2020, "value": 20.01, "kind": "fact" }
+      ]
+    },
+    "JP-26204": {
+      "name": "宇治市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 38.04, "kind": "fact" },
+        { "year": 1985, "value": 36.97, "kind": "fact" },
+        { "year": 1990, "value": 35.26, "kind": "fact" },
+        { "year": 1995, "value": 33.37, "kind": "fact" },
+        { "year": 2000, "value": 31.8, "kind": "fact" },
+        { "year": 2005, "value": 28.73, "kind": "fact" },
+        { "year": 2010, "value": 26.62, "kind": "fact" },
+        { "year": 2015, "value": 25.65, "kind": "fact" },
+        { "year": 2020, "value": 24.8, "kind": "fact" }
+      ]
+    },
+    "JP-26206": {
+      "name": "亀岡市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 35.5, "kind": "fact" },
+        { "year": 1985, "value": 34.9, "kind": "fact" },
+        { "year": 1990, "value": 35.9, "kind": "fact" },
+        { "year": 1995, "value": 33.8, "kind": "fact" },
+        { "year": 2000, "value": 33.21, "kind": "fact" },
+        { "year": 2005, "value": 29.19, "kind": "fact" },
+        { "year": 2010, "value": 27.63, "kind": "fact" },
+        { "year": 2015, "value": 26.66, "kind": "fact" },
+        { "year": 2020, "value": 25.35, "kind": "fact" }
+      ]
+    },
+    "JP-26207": {
+      "name": "城陽市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 39.86, "kind": "fact" },
+        { "year": 1985, "value": 39.22, "kind": "fact" },
+        { "year": 1990, "value": 38.78, "kind": "fact" },
+        { "year": 1995, "value": 35.34, "kind": "fact" },
+        { "year": 2000, "value": 33.75, "kind": "fact" },
+        { "year": 2005, "value": 29.87, "kind": "fact" },
+        { "year": 2010, "value": 28.04, "kind": "fact" },
+        { "year": 2015, "value": 27.24, "kind": "fact" },
+        { "year": 2020, "value": 25.71, "kind": "fact" }
+      ]
+    },
+    "JP-26208": {
+      "name": "向日市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 36.07, "kind": "fact" },
+        { "year": 1985, "value": 34.88, "kind": "fact" },
+        { "year": 1990, "value": 34.66, "kind": "fact" },
+        { "year": 1995, "value": 31.72, "kind": "fact" },
+        { "year": 2000, "value": 30.32, "kind": "fact" },
+        { "year": 2005, "value": 27.36, "kind": "fact" },
+        { "year": 2010, "value": 26.28, "kind": "fact" },
+        { "year": 2015, "value": 25.9, "kind": "fact" },
+        { "year": 2020, "value": 25.06, "kind": "fact" }
+      ]
+    },
+    "JP-26209": {
+      "name": "長岡京市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 38.02, "kind": "fact" },
+        { "year": 1985, "value": 36.6, "kind": "fact" },
+        { "year": 1990, "value": 36.51, "kind": "fact" },
+        { "year": 1995, "value": 34.2, "kind": "fact" },
+        { "year": 2000, "value": 31.09, "kind": "fact" },
+        { "year": 2005, "value": 27.65, "kind": "fact" },
+        { "year": 2010, "value": 27.12, "kind": "fact" },
+        { "year": 2015, "value": 27.45, "kind": "fact" },
+        { "year": 2020, "value": 26.22, "kind": "fact" }
+      ]
+    },
+    "JP-26210": {
+      "name": "八幡市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 34.63, "kind": "fact" },
+        { "year": 1985, "value": 33.33, "kind": "fact" },
+        { "year": 1990, "value": 33.49, "kind": "fact" },
+        { "year": 1995, "value": 31.29, "kind": "fact" },
+        { "year": 2000, "value": 31.28, "kind": "fact" },
+        { "year": 2005, "value": 26.41, "kind": "fact" },
+        { "year": 2010, "value": 24.67, "kind": "fact" },
+        { "year": 2015, "value": 24.04, "kind": "fact" },
+        { "year": 2020, "value": 24.12, "kind": "fact" }
+      ]
+    },
+    "JP-26211": {
+      "name": "京田辺市",
+      "parent": "京都府",
+      "points": [
+        { "year": 1980, "value": 33.28, "kind": "fact" },
+        { "year": 1985, "value": 33.99, "kind": "fact" },
+        { "year": 1990, "value": 33.08, "kind": "fact" },
+        { "year": 1995, "value": 29.86, "kind": "fact" },
+        { "year": 2000, "value": 29.43, "kind": "fact" },
+        { "year": 2005, "value": 25.54, "kind": "fact" },
+        { "year": 2010, "value": 24.19, "kind": "fact" },
+        { "year": 2015, "value": 24.39, "kind": "fact" },
+        { "year": 2020, "value": 23.16, "kind": "fact" }
+      ]
+    },
+    "JP-27100": {
+      "name": "大阪市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 37.73, "kind": "fact" },
+        { "year": 1985, "value": 36.25, "kind": "fact" },
+        { "year": 1990, "value": 35.77, "kind": "fact" },
+        { "year": 1995, "value": 32.45, "kind": "fact" },
+        { "year": 2000, "value": 29.45, "kind": "fact" },
+        { "year": 2005, "value": 25.5, "kind": "fact" },
+        { "year": 2010, "value": 23.02, "kind": "fact" },
+        { "year": 2015, "value": 22.68, "kind": "fact" },
+        { "year": 2020, "value": 20.74, "kind": "fact" }
+      ]
+    },
+    "JP-27140": {
+      "name": "堺市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 37.74, "kind": "fact" },
+        { "year": 1985, "value": 35.49, "kind": "fact" },
+        { "year": 1990, "value": 35.05, "kind": "fact" },
+        { "year": 1995, "value": 32.57, "kind": "fact" },
+        { "year": 2000, "value": 29.48, "kind": "fact" },
+        { "year": 2005, "value": 26.68, "kind": "fact" },
+        { "year": 2010, "value": 24.72, "kind": "fact" },
+        { "year": 2015, "value": 24.37, "kind": "fact" },
+        { "year": 2020, "value": 23.24, "kind": "fact" }
+      ]
+    },
+    "JP-27203": {
+      "name": "豊中市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 32.64, "kind": "fact" },
+        { "year": 1985, "value": 29.59, "kind": "fact" },
+        { "year": 1990, "value": 30.37, "kind": "fact" },
+        { "year": 1995, "value": 27.43, "kind": "fact" },
+        { "year": 2000, "value": 25.38, "kind": "fact" },
+        { "year": 2005, "value": 22.03, "kind": "fact" },
+        { "year": 2010, "value": 20.74, "kind": "fact" },
+        { "year": 2015, "value": 21.04, "kind": "fact" },
+        { "year": 2020, "value": 19.2, "kind": "fact" }
+      ]
+    },
+    "JP-27204": {
+      "name": "池田市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 29.14, "kind": "fact" },
+        { "year": 1985, "value": 27.45, "kind": "fact" },
+        { "year": 1990, "value": 28.26, "kind": "fact" },
+        { "year": 1995, "value": 25.81, "kind": "fact" },
+        { "year": 2000, "value": 25.11, "kind": "fact" },
+        { "year": 2005, "value": 22.36, "kind": "fact" },
+        { "year": 2010, "value": 21.53, "kind": "fact" },
+        { "year": 2015, "value": 20.46, "kind": "fact" },
+        { "year": 2020, "value": 19.69, "kind": "fact" }
+      ]
+    },
+    "JP-27205": {
+      "name": "吹田市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 30.39, "kind": "fact" },
+        { "year": 1985, "value": 27.47, "kind": "fact" },
+        { "year": 1990, "value": 27.52, "kind": "fact" },
+        { "year": 1995, "value": 23.56, "kind": "fact" },
+        { "year": 2000, "value": 22.27, "kind": "fact" },
+        { "year": 2005, "value": 19.08, "kind": "fact" },
+        { "year": 2010, "value": 18.93, "kind": "fact" },
+        { "year": 2015, "value": 20.12, "kind": "fact" },
+        { "year": 2020, "value": 18.46, "kind": "fact" }
+      ]
+    },
+    "JP-27207": {
+      "name": "高槻市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 38.44, "kind": "fact" },
+        { "year": 1985, "value": 35.6, "kind": "fact" },
+        { "year": 1990, "value": 35.62, "kind": "fact" },
+        { "year": 1995, "value": 34.13, "kind": "fact" },
+        { "year": 2000, "value": 30.26, "kind": "fact" },
+        { "year": 2005, "value": 26.28, "kind": "fact" },
+        { "year": 2010, "value": 24.09, "kind": "fact" },
+        { "year": 2015, "value": 23.15, "kind": "fact" },
+        { "year": 2020, "value": 21.38, "kind": "fact" }
+      ]
+    },
+    "JP-27211": {
+      "name": "茨木市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 35.37, "kind": "fact" },
+        { "year": 1985, "value": 31.78, "kind": "fact" },
+        { "year": 1990, "value": 32.65, "kind": "fact" },
+        { "year": 1995, "value": 30.09, "kind": "fact" },
+        { "year": 2000, "value": 27.0, "kind": "fact" },
+        { "year": 2005, "value": 23.54, "kind": "fact" },
+        { "year": 2010, "value": 22.69, "kind": "fact" },
+        { "year": 2015, "value": 22.84, "kind": "fact" },
+        { "year": 2020, "value": 20.49, "kind": "fact" }
+      ]
+    },
+    "JP-27220": {
+      "name": "箕面市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 27.81, "kind": "fact" },
+        { "year": 1985, "value": 25.45, "kind": "fact" },
+        { "year": 1990, "value": 25.42, "kind": "fact" },
+        { "year": 1995, "value": 22.88, "kind": "fact" },
+        { "year": 2000, "value": 20.89, "kind": "fact" },
+        { "year": 2005, "value": 19.11, "kind": "fact" },
+        { "year": 2010, "value": 16.47, "kind": "fact" },
+        { "year": 2015, "value": 17.62, "kind": "fact" },
+        { "year": 2020, "value": 15.94, "kind": "fact" }
+      ]
+    },
+    "JP-27224": {
+      "name": "摂津市",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 39.74, "kind": "fact" },
+        { "year": 1985, "value": 38.69, "kind": "fact" },
+        { "year": 1990, "value": 38.72, "kind": "fact" },
+        { "year": 1995, "value": 36.63, "kind": "fact" },
+        { "year": 2000, "value": 34.44, "kind": "fact" },
+        { "year": 2005, "value": 31.61, "kind": "fact" },
+        { "year": 2010, "value": 29.22, "kind": "fact" },
+        { "year": 2015, "value": 28.55, "kind": "fact" },
+        { "year": 2020, "value": 26.22, "kind": "fact" }
+      ]
+    },
+    "JP-27301": {
+      "name": "島本町",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 35.07, "kind": "fact" },
+        { "year": 1985, "value": 31.57, "kind": "fact" },
+        { "year": 1990, "value": 31.83, "kind": "fact" },
+        { "year": 1995, "value": 31.09, "kind": "fact" },
+        { "year": 2000, "value": 28.17, "kind": "fact" },
+        { "year": 2005, "value": 24.7, "kind": "fact" },
+        { "year": 2010, "value": 23.93, "kind": "fact" },
+        { "year": 2015, "value": 23.77, "kind": "fact" },
+        { "year": 2020, "value": 21.54, "kind": "fact" }
+      ]
+    },
+    "JP-27321": {
+      "name": "豊能町",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 32.72, "kind": "fact" },
+        { "year": 1985, "value": 28.49, "kind": "fact" },
+        { "year": 1990, "value": 29.16, "kind": "fact" },
+        { "year": 1995, "value": 28.09, "kind": "fact" },
+        { "year": 2000, "value": 23.96, "kind": "fact" },
+        { "year": 2005, "value": 20.68, "kind": "fact" },
+        { "year": 2010, "value": 18.41, "kind": "fact" },
+        { "year": 2015, "value": 18.3, "kind": "fact" },
+        { "year": 2020, "value": 17.25, "kind": "fact" }
+      ]
+    },
+    "JP-27322": {
+      "name": "能勢町",
+      "parent": "大阪府",
+      "points": [
+        { "year": 1980, "value": 23.89, "kind": "fact" },
+        { "year": 1985, "value": 26.08, "kind": "fact" },
+        { "year": 1990, "value": 29.21, "kind": "fact" },
+        { "year": 1995, "value": 29.71, "kind": "fact" },
+        { "year": 2000, "value": 28.06, "kind": "fact" },
+        { "year": 2005, "value": 24.18, "kind": "fact" },
+        { "year": 2010, "value": 20.83, "kind": "fact" },
+        { "year": 2015, "value": 21.64, "kind": "fact" },
+        { "year": 2020, "value": 21.37, "kind": "fact" }
+      ]
+    },
+    "JP-28100": {
+      "name": "神戸市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 30.23, "kind": "fact" },
+        { "year": 1985, "value": 28.75, "kind": "fact" },
+        { "year": 1990, "value": 28.21, "kind": "fact" },
+        { "year": 1995, "value": 27.36, "kind": "fact" },
+        { "year": 2000, "value": 24.2, "kind": "fact" },
+        { "year": 2005, "value": 20.84, "kind": "fact" },
+        { "year": 2010, "value": 20.12, "kind": "fact" },
+        { "year": 2015, "value": 19.96, "kind": "fact" },
+        { "year": 2020, "value": 19.38, "kind": "fact" }
+      ]
+    },
+    "JP-28202": {
+      "name": "尼崎市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 41.36, "kind": "fact" },
+        { "year": 1985, "value": 40.14, "kind": "fact" },
+        { "year": 1990, "value": 39.18, "kind": "fact" },
+        { "year": 1995, "value": 37.45, "kind": "fact" },
+        { "year": 2000, "value": 34.08, "kind": "fact" },
+        { "year": 2005, "value": 29.49, "kind": "fact" },
+        { "year": 2010, "value": 27.2, "kind": "fact" },
+        { "year": 2015, "value": 26.91, "kind": "fact" },
+        { "year": 2020, "value": 25.17, "kind": "fact" }
+      ]
+    },
+    "JP-28204": {
+      "name": "西宮市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 29.21, "kind": "fact" },
+        { "year": 1985, "value": 26.76, "kind": "fact" },
+        { "year": 1990, "value": 26.4, "kind": "fact" },
+        { "year": 1995, "value": 25.91, "kind": "fact" },
+        { "year": 2000, "value": 23.65, "kind": "fact" },
+        { "year": 2005, "value": 20.86, "kind": "fact" },
+        { "year": 2010, "value": 19.28, "kind": "fact" },
+        { "year": 2015, "value": 19.65, "kind": "fact" },
+        { "year": 2020, "value": 18.25, "kind": "fact" }
+      ]
+    },
+    "JP-28206": {
+      "name": "芦屋市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 24.3, "kind": "fact" },
+        { "year": 1985, "value": 21.7, "kind": "fact" },
+        { "year": 1990, "value": 21.67, "kind": "fact" },
+        { "year": 1995, "value": 21.47, "kind": "fact" },
+        { "year": 2000, "value": 20.55, "kind": "fact" },
+        { "year": 2005, "value": 18.47, "kind": "fact" },
+        { "year": 2010, "value": 16.19, "kind": "fact" },
+        { "year": 2015, "value": 17.41, "kind": "fact" },
+        { "year": 2020, "value": 15.89, "kind": "fact" }
+      ]
+    },
+    "JP-28207": {
+      "name": "伊丹市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 42.85, "kind": "fact" },
+        { "year": 1985, "value": 41.06, "kind": "fact" },
+        { "year": 1990, "value": 39.58, "kind": "fact" },
+        { "year": 1995, "value": 38.16, "kind": "fact" },
+        { "year": 2000, "value": 34.25, "kind": "fact" },
+        { "year": 2005, "value": 30.6, "kind": "fact" },
+        { "year": 2010, "value": 27.84, "kind": "fact" },
+        { "year": 2015, "value": 26.34, "kind": "fact" },
+        { "year": 2020, "value": 24.15, "kind": "fact" }
+      ]
+    },
+    "JP-28214": {
+      "name": "宝塚市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 30.1, "kind": "fact" },
+        { "year": 1985, "value": 28.12, "kind": "fact" },
+        { "year": 1990, "value": 27.75, "kind": "fact" },
+        { "year": 1995, "value": 26.48, "kind": "fact" },
+        { "year": 2000, "value": 23.92, "kind": "fact" },
+        { "year": 2005, "value": 21.83, "kind": "fact" },
+        { "year": 2010, "value": 20.01, "kind": "fact" },
+        { "year": 2015, "value": 19.79, "kind": "fact" },
+        { "year": 2020, "value": 18.56, "kind": "fact" }
+      ]
+    },
+    "JP-28217": {
+      "name": "川西市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 37.25, "kind": "fact" },
+        { "year": 1985, "value": 33.94, "kind": "fact" },
+        { "year": 1990, "value": 33.41, "kind": "fact" },
+        { "year": 1995, "value": 30.71, "kind": "fact" },
+        { "year": 2000, "value": 27.32, "kind": "fact" },
+        { "year": 2005, "value": 24.52, "kind": "fact" },
+        { "year": 2010, "value": 21.76, "kind": "fact" },
+        { "year": 2015, "value": 22.11, "kind": "fact" },
+        { "year": 2020, "value": 19.61, "kind": "fact" }
+      ]
+    },
+    "JP-28219": {
+      "name": "三田市",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 27.25, "kind": "fact" },
+        { "year": 1985, "value": 29.01, "kind": "fact" },
+        { "year": 1990, "value": 33.7, "kind": "fact" },
+        { "year": 1995, "value": 32.92, "kind": "fact" },
+        { "year": 2000, "value": 29.54, "kind": "fact" },
+        { "year": 2005, "value": 26.67, "kind": "fact" },
+        { "year": 2010, "value": 25.16, "kind": "fact" },
+        { "year": 2015, "value": 24.82, "kind": "fact" },
+        { "year": 2020, "value": 23.53, "kind": "fact" }
+      ]
+    },
+    "JP-28301": {
+      "name": "猪名川町",
+      "parent": "兵庫県",
+      "points": [
+        { "year": 1980, "value": 26.15, "kind": "fact" },
+        { "year": 1985, "value": 24.97, "kind": "fact" },
+        { "year": 1990, "value": 26.8, "kind": "fact" },
+        { "year": 1995, "value": 25.8, "kind": "fact" },
+        { "year": 2000, "value": 24.35, "kind": "fact" },
+        { "year": 2005, "value": 21.85, "kind": "fact" },
+        { "year": 2010, "value": 20.34, "kind": "fact" },
+        { "year": 2015, "value": 20.64, "kind": "fact" },
+        { "year": 2020, "value": 19.02, "kind": "fact" }
+      ]
+    },
+    "JP-29201": {
+      "name": "奈良市",
+      "parent": "奈良県",
+      "points": [
+        { "year": 1980, "value": 26.73, "kind": "fact" },
+        { "year": 1985, "value": 26.42, "kind": "fact" },
+        { "year": 1990, "value": 26.22, "kind": "fact" },
+        { "year": 1995, "value": 24.95, "kind": "fact" },
+        { "year": 2000, "value": 23.79, "kind": "fact" },
+        { "year": 2005, "value": 20.18, "kind": "fact" },
+        { "year": 2010, "value": 19.08, "kind": "fact" },
+        { "year": 2015, "value": 18.61, "kind": "fact" },
+        { "year": 2020, "value": 17.29, "kind": "fact" }
+      ]
+    },
+    "JP-30201": {
+      "name": "和歌山市",
+      "parent": "和歌山県",
+      "points": [
+        { "year": 1980, "value": 34.63, "kind": "fact" },
+        { "year": 1985, "value": 32.63, "kind": "fact" },
+        { "year": 1990, "value": 32.3, "kind": "fact" },
+        { "year": 1995, "value": 30.86, "kind": "fact" },
+        { "year": 2000, "value": 28.48, "kind": "fact" },
+        { "year": 2005, "value": 25.19, "kind": "fact" },
+        { "year": 2010, "value": 24.24, "kind": "fact" },
+        { "year": 2015, "value": 23.98, "kind": "fact" },
+        { "year": 2020, "value": 23.56, "kind": "fact" }
+      ]
+    },
+    "JP-33100": {
+      "name": "岡山市",
+      "parent": "岡山県",
+      "points": [
+        { "year": 1980, "value": 28.14, "kind": "fact" },
+        { "year": 1985, "value": 27.12, "kind": "fact" },
+        { "year": 1990, "value": 27.63, "kind": "fact" },
+        { "year": 1995, "value": 26.56, "kind": "fact" },
+        { "year": 2000, "value": 24.89, "kind": "fact" },
+        { "year": 2005, "value": 22.92, "kind": "fact" },
+        { "year": 2010, "value": 21.74, "kind": "fact" },
+        { "year": 2015, "value": 21.98, "kind": "fact" },
+        { "year": 2020, "value": 21.47, "kind": "fact" }
+      ]
+    },
+    "JP-34100": {
+      "name": "広島市",
+      "parent": "広島県",
+      "points": [
+        { "year": 1980, "value": 29.68, "kind": "fact" },
+        { "year": 1985, "value": 28.45, "kind": "fact" },
+        { "year": 1990, "value": 28.88, "kind": "fact" },
+        { "year": 1995, "value": 26.22, "kind": "fact" },
+        { "year": 2000, "value": 24.64, "kind": "fact" },
+        { "year": 2005, "value": 22.5, "kind": "fact" },
+        { "year": 2010, "value": 21.67, "kind": "fact" },
+        { "year": 2015, "value": 22.61, "kind": "fact" },
+        { "year": 2020, "value": 21.59, "kind": "fact" }
+      ]
+    },
+    "JP-40100": {
+      "name": "北九州市",
+      "parent": "福岡県",
+      "points": [
+        { "year": 1980, "value": 33.61, "kind": "fact" },
+        { "year": 1985, "value": 31.69, "kind": "fact" },
+        { "year": 1990, "value": 30.92, "kind": "fact" },
+        { "year": 1995, "value": 30.27, "kind": "fact" },
+        { "year": 2000, "value": 28.35, "kind": "fact" },
+        { "year": 2005, "value": 25.39, "kind": "fact" },
+        { "year": 2010, "value": 24.9, "kind": "fact" },
+        { "year": 2015, "value": 24.63, "kind": "fact" },
+        { "year": 2020, "value": 24.09, "kind": "fact" }
+      ]
+    },
+    "JP-40130": {
+      "name": "福岡市",
+      "parent": "福岡県",
+      "points": [
+        { "year": 1980, "value": 21.79, "kind": "fact" },
+        { "year": 1985, "value": 19.29, "kind": "fact" },
+        { "year": 1990, "value": 20.39, "kind": "fact" },
+        { "year": 1995, "value": 17.73, "kind": "fact" },
+        { "year": 2000, "value": 17.0, "kind": "fact" },
+        { "year": 2005, "value": 14.97, "kind": "fact" },
+        { "year": 2010, "value": 13.9, "kind": "fact" },
+        { "year": 2015, "value": 15.02, "kind": "fact" },
+        { "year": 2020, "value": 13.42, "kind": "fact" }
+      ]
+    },
+    "JP-40203": {
+      "name": "久留米市",
+      "parent": "福岡県",
+      "points": [
+        { "year": 1980, "value": 24.3, "kind": "fact" },
+        { "year": 1985, "value": 22.81, "kind": "fact" },
+        { "year": 1990, "value": 23.1, "kind": "fact" },
+        { "year": 1995, "value": 22.43, "kind": "fact" },
+        { "year": 2000, "value": 21.29, "kind": "fact" },
+        { "year": 2005, "value": 20.72, "kind": "fact" },
+        { "year": 2010, "value": 19.78, "kind": "fact" },
+        { "year": 2015, "value": 20.45, "kind": "fact" },
+        { "year": 2020, "value": 19.82, "kind": "fact" }
+      ]
+    },
+    "JP-43100": {
+      "name": "熊本市",
+      "parent": "熊本県",
+      "points": [
+        { "year": 1980, "value": 20.25, "kind": "fact" },
+        { "year": 1985, "value": 19.45, "kind": "fact" },
+        { "year": 1990, "value": 20.22, "kind": "fact" },
+        { "year": 1995, "value": 19.69, "kind": "fact" },
+        { "year": 2000, "value": 18.92, "kind": "fact" },
+        { "year": 2005, "value": 17.04, "kind": "fact" },
+        { "year": 2010, "value": 16.81, "kind": "fact" },
+        { "year": 2015, "value": 17.03, "kind": "fact" },
+        { "year": 2020, "value": 16.88, "kind": "fact" }
+      ]
+    },
+    "JP-43216": {
+      "name": "合志市",
+      "parent": "熊本県",
+      "points": [
+        { "year": 1980, "value": 24.12, "kind": "fact" },
+        { "year": 1985, "value": 25.85, "kind": "fact" },
+        { "year": 1990, "value": 26.64, "kind": "fact" },
+        { "year": 1995, "value": 27.78, "kind": "fact" },
+        { "year": 2000, "value": 27.17, "kind": "fact" },
+        { "year": 2005, "value": 26.11, "kind": "fact" },
+        { "year": 2010, "value": 26.22, "kind": "fact" },
+        { "year": 2015, "value": 26.6, "kind": "fact" },
+        { "year": 2020, "value": 27.1, "kind": "fact" }
+      ]
+    },
+    "JP-43403": {
+      "name": "大津町",
+      "parent": "熊本県",
+      "points": [
+        { "year": 1980, "value": 29.44, "kind": "fact" },
+        { "year": 1985, "value": 34.21, "kind": "fact" },
+        { "year": 1990, "value": 35.67, "kind": "fact" },
+        { "year": 1995, "value": 35.74, "kind": "fact" },
+        { "year": 2000, "value": 35.73, "kind": "fact" },
+        { "year": 2005, "value": 33.72, "kind": "fact" },
+        { "year": 2010, "value": 34.68, "kind": "fact" },
+        { "year": 2015, "value": 33.71, "kind": "fact" },
+        { "year": 2020, "value": 35.85, "kind": "fact" }
+      ]
+    },
+    "JP-43404": {
+      "name": "菊陽町",
+      "parent": "熊本県",
+      "points": [
+        { "year": 1980, "value": 25.98, "kind": "fact" },
+        { "year": 1985, "value": 27.66, "kind": "fact" },
+        { "year": 1990, "value": 29.86, "kind": "fact" },
+        { "year": 1995, "value": 30.0, "kind": "fact" },
+        { "year": 2000, "value": 29.71, "kind": "fact" },
+        { "year": 2005, "value": 29.41, "kind": "fact" },
+        { "year": 2010, "value": 30.11, "kind": "fact" },
+        { "year": 2015, "value": 30.81, "kind": "fact" },
+        { "year": 2020, "value": 31.48, "kind": "fact" }
+      ]
+    },
+    "JP-47201": {
+      "name": "那覇市",
+      "parent": "沖縄県",
+      "points": [
+        { "year": 1980, "value": 18.52, "kind": "fact" },
+        { "year": 1985, "value": 17.81, "kind": "fact" },
+        { "year": 1990, "value": 16.19, "kind": "fact" },
+        { "year": 1995, "value": 15.53, "kind": "fact" },
+        { "year": 2000, "value": 14.06, "kind": "fact" },
+        { "year": 2005, "value": 12.01, "kind": "fact" },
+        { "year": 2010, "value": 11.32, "kind": "fact" },
+        { "year": 2015, "value": 10.9, "kind": "fact" },
+        { "year": 2020, "value": 10.15, "kind": "fact" }
+      ]
+    },
+    "JP-47211": {
+      "name": "沖縄市",
+      "parent": "沖縄県",
+      "points": [
+        { "year": 1980, "value": 21.66, "kind": "fact" },
+        { "year": 1985, "value": 22.31, "kind": "fact" },
+        { "year": 1990, "value": 21.07, "kind": "fact" },
+        { "year": 1995, "value": 20.32, "kind": "fact" },
+        { "year": 2000, "value": 20.24, "kind": "fact" },
+        { "year": 2005, "value": 18.07, "kind": "fact" },
+        { "year": 2010, "value": 16.85, "kind": "fact" },
+        { "year": 2015, "value": 16.62, "kind": "fact" },
+        { "year": 2020, "value": 16.17, "kind": "fact" }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010110000・0301108000010210000・0301108000010310000（地域コードごとの出典は、各市区町村の指標に書いた）"
+    }
+  ],
+  "note": "舞台に選べる62の市区町村の secondary_industry_share と同じ値を、1つの表にまとめたもの。"
+}

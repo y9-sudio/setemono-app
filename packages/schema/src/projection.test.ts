@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BranchChangeSchema, ScenarioDefinitionSchema } from "./projection";
-import { InitialConditionsSchema, SaveSlotSchema } from "./save-data";
+import { InitialConditionsSchema, JobApplicationSchema, SaveSlotSchema } from "./save-data";
 import { testSaveData } from "./test-fixtures";
 
 const base = testSaveData().initial;
@@ -52,6 +52,18 @@ describe("初期条件の世界の設定（P7）", () => {
     expect(ok({ CN: 0, DE: 3 })).toBe(true);
     expect(ok({ CN: 3.5 })).toBe(false);
     expect(ok({ US: 1 })).toBe(false);
+  });
+
+  it("就職の応募の業種は、製造業か製造業以外。省略もできる（P21）", () => {
+    const ok = (industry?: string) =>
+      JobApplicationSchema.safeParse({ firmSize: "small", employment: "regular", industry })
+        .success;
+    expect([ok(), ok("manufacturing"), ok("other"), ok("mining")]).toStrictEqual([
+      true,
+      true,
+      true,
+      false,
+    ]);
   });
 
   it("跳ねを外す変更は、from が to より前", () => {

@@ -1,0 +1,227 @@
+{
+  "id": "jp.value_added_by_industry_and_demand",
+  "place": "JP",
+  "title": "産業別の、輸出とすべての需要が生んだ付加価値（産業連関表）",
+  "unit": "10億円",
+  "year": 2020,
+  "kind": "fact",
+  "dimensions": {
+    "industry": {
+      "title": "産業",
+      "values": {
+        "agriculture": "農林漁業",
+        "mining": "鉱業",
+        "manufacturing": "製造業",
+        "construction": "建設",
+        "utilities": "電気・ガス・水道",
+        "commerce": "商業",
+        "finance": "金融・保険",
+        "real_estate": "不動産",
+        "transport": "運輸・郵便",
+        "information": "情報通信",
+        "public_administration": "公務",
+        "services": "サービス",
+        "unclassified": "分類不明"
+      }
+    },
+    "demand": {
+      "title": "需要",
+      "values": {
+        "exports": "輸出",
+        "all": "すべての需要"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dims": {
+        "industry": "agriculture",
+        "demand": "exports"
+      },
+      "value": 1186.7
+    },
+    {
+      "dims": {
+        "industry": "agriculture",
+        "demand": "all"
+      },
+      "value": 5757.6
+    },
+    {
+      "dims": {
+        "industry": "mining",
+        "demand": "exports"
+      },
+      "value": 79.8
+    },
+    {
+      "dims": {
+        "industry": "mining",
+        "demand": "all"
+      },
+      "value": 285.8
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "demand": "exports"
+      },
+      "value": 32488.5
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "demand": "all"
+      },
+      "value": 99647.9
+    },
+    {
+      "dims": {
+        "industry": "construction",
+        "demand": "exports"
+      },
+      "value": 325.0
+    },
+    {
+      "dims": {
+        "industry": "construction",
+        "demand": "all"
+      },
+      "value": 33553.5
+    },
+    {
+      "dims": {
+        "industry": "utilities",
+        "demand": "exports"
+      },
+      "value": 1446.5
+    },
+    {
+      "dims": {
+        "industry": "utilities",
+        "demand": "all"
+      },
+      "value": 12364.4
+    },
+    {
+      "dims": {
+        "industry": "commerce",
+        "demand": "exports"
+      },
+      "value": 8409.0
+    },
+    {
+      "dims": {
+        "industry": "commerce",
+        "demand": "all"
+      },
+      "value": 65255.0
+    },
+    {
+      "dims": {
+        "industry": "finance",
+        "demand": "exports"
+      },
+      "value": 2494.0
+    },
+    {
+      "dims": {
+        "industry": "finance",
+        "demand": "all"
+      },
+      "value": 23039.9
+    },
+    {
+      "dims": {
+        "industry": "real_estate",
+        "demand": "exports"
+      },
+      "value": 1318.6
+    },
+    {
+      "dims": {
+        "industry": "real_estate",
+        "demand": "all"
+      },
+      "value": 72993.1
+    },
+    {
+      "dims": {
+        "industry": "transport",
+        "demand": "exports"
+      },
+      "value": 5687.7
+    },
+    {
+      "dims": {
+        "industry": "transport",
+        "demand": "all"
+      },
+      "value": 25255.2
+    },
+    {
+      "dims": {
+        "industry": "information",
+        "demand": "exports"
+      },
+      "value": 2228.1
+    },
+    {
+      "dims": {
+        "industry": "information",
+        "demand": "all"
+      },
+      "value": 34537.0
+    },
+    {
+      "dims": {
+        "industry": "public_administration",
+        "demand": "exports"
+      },
+      "value": 338.7
+    },
+    {
+      "dims": {
+        "industry": "public_administration",
+        "demand": "all"
+      },
+      "value": 30260.4
+    },
+    {
+      "dims": {
+        "industry": "services",
+        "demand": "exports"
+      },
+      "value": 9085.1
+    },
+    {
+      "dims": {
+        "industry": "services",
+        "demand": "all"
+      },
+      "value": 153523.1
+    },
+    {
+      "dims": {
+        "industry": "unclassified",
+        "demand": "exports"
+      },
+      "value": 3056.1
+    },
+    {
+      "dims": {
+        "industry": "unclassified",
+        "demand": "all"
+      },
+      "value": 5028.2
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mic-input-output-table",
+      "accessedOn": "2026-12-30",
+      "locator": "令和2年（2020年）産業連関表 最終需要項目別粗付加価値誘発額（ひな型分類表、statInfId=000040187049）"
+    }
+  ],
+  "note": "直接の輸出だけでなく、部品や運送などの取引を通して間接に生まれた分も含む。2020年は新型コロナウイルス感染症の年で、輸出がふだんより少ない。輸出には、サービスの輸出も含む。"
+}

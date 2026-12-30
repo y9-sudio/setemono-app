@@ -101,9 +101,15 @@ describe("模型の街（第2段階）", () => {
     expect(row(town(2012), "shops")?.basis?.year).toBe(2012);
     expect(town(2012).shopsLook).toBe("fact");
     expect(row(town(2012), "shops")?.note).toContain("調査の方法が違う");
-    expect(town(2030).shops).toBe(town(2021).shops);
-    expect(town(2030).shopsLook).toBe("stale");
-    expect(row(town(2030), "shops")?.basis?.year).toBe(2021);
+    expect(town(2029).shops).toBe(town(2021).shops);
+    expect(town(2029).shopsLook).toBe("stale");
+    expect(row(town(2029), "shops")?.basis?.year).toBe(2021);
+    // 人口の推計のある年からは、住民1人あたりの販売額が変わらないとした仮定（P21）
+    expect(town(2030).shopsLook).toBe("future");
+    expect(row(town(2030), "shops")?.basis).toMatchObject({ year: 2030, kind: "scenario" });
+    expect(town(2030).shops).toBeGreaterThan(0);
+    expect(row(town(2030), "shops")?.note).toContain("仮定");
+    expect(town(2060).shops).toBeLessThan(town(2021).shops);
   });
 
   it("金額は2020年の物価に直して比べる（1974年の名目367億円をそのまま使わない）", () => {

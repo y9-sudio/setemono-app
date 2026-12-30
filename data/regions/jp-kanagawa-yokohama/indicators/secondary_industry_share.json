@@ -1,0 +1,77 @@
+{
+  "id": "jp-14100.secondary_industry_share",
+  "place": "JP-14100",
+  "title": "横浜市の第2次産業で働く人の割合（国勢調査）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 37.1,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 35.22,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 32.71,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 29.56,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 25.62,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 22.44,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 20.67,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 20.71,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 18.45,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010110000（第１次産業就業者数）地域コード 14100"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010210000（第２次産業就業者数）地域コード 14100"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010310000（第３次産業就業者数）地域コード 14100"
+    }
+  ],
+  "note": "第2次産業（鉱業・建設業・製造業）の就業者数 ÷ 第1次・第2次・第3次産業の就業者数の合計（計算。産業を分類できない人を除く）。働く場所ではなく、住んでいる場所で数える。"
+}

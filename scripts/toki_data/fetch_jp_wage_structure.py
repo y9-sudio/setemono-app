@@ -81,6 +81,7 @@ COMPONENT_TITLES = {
 
 # 列（0始まり）：2 区分、3 年齢、7 きまって支給する現金給与額（千円）、9 年間賞与その他特別給与額（千円）
 LABEL_COL, MONTHLY_COL, BONUS_COL = 2, 7, 9
+WORKERS_COL = 10  # 労働者数（十人）
 
 
 def _key(text: object) -> str:
@@ -88,7 +89,7 @@ def _key(text: object) -> str:
 
 
 def build_tables() -> list[dict[str, Any]]:
-    return [_education_table(), _employment_table()]
+    return [_education_table(), _employment_table(), _industry_table()]
 
 
 def _education_table() -> dict[str, Any]:
@@ -288,5 +289,70 @@ def _employment_table() -> dict[str, Any]:
             "年収の組み合わせ方は jp.annual_earnings_by_age_education と同じ（6月分のきまって支給する現金給与額×12 と、"
             "前年1年間の賞与）。一般労働者（短時間労働者を除く）なので、正社員・正職員以外にはパートタイムの人は入らない。"
             "該当者のいない組み合わせは行がない。"
+        ),
+    }
+
+
+# 業種別（P21）。同じファイルの「産業計」と「Ｅ製造業」のシートを使う
+INDUSTRY_SHEETS = {"all": "産業計", "manufacturing": "Ｅ製造業"}
+INDUSTRY_TITLES = {"all": "産業計", "manufacturing": "製造業", "other": "製造業以外"}
+
+
+def rest_average(total: float, total_workers: float, part: float, part_workers: float) -> float:
+    """全体の平均から一部を除いた、残りの人の平均（労働者数で重みづけ）。"""
+    if not 0 < part_workers < total_workers:
+        raise ValueError(f"労働者数が想定と違います: 全体 {total_workers}、一部 {part_workers}")
+    return (total * total_workers - part * part_workers) / (total_workers - part_workers)
+
+
+def _industry_table() -> dict[str, Any]:
+    got = download(URL, SOURCE_ID, "chingin_r07_sangyo_daibunrui_01.xlsx")
+    book = openpyxl.load_workbook(io.BytesIO(got.body), read_only=True, data_only=True)
+    ages: dict[str, dict[str, tuple[Any, ...]]] = {}
+    for industry, sheet in INDUSTRY_SHEETS.items():
+        rows = [tuple(row) for row in book[sheet].iter_rows(values_only=True)]
+        head = _key("".join(str(c) for row in rows[:12] for c in row if c))
+        for phrase in ("令和7年賃金構造基本統計調査", "民営事業所", sheet, "企業規模計(10人以上)", "十人"):
+            if _key(phrase) not in head:
+                raise ValueError(f"{sheet}: 表の見出しに「{phrase}」が見つかりません")
+        ages[industry] = _age_rows(rows, LABEL_COL)
+
+    out_rows: list[dict[str, Any]] = []
+    for age in AGE_TITLES:
+        everyone, factory = ages["all"][age], ages["manufacturing"][age]
+        for component, col, months in (("scheduled", MONTHLY_COL, 12), ("bonus", BONUS_COL, 1)):
+            total, part = float(everyone[col]) * months, float(factory[col]) * months
+            rest = rest_average(total, float(everyone[WORKERS_COL]), part, float(factory[WORKERS_COL]))
+            for industry, value in (("all", total), ("manufacturing", part), ("other", rest)):
+                out_rows.append(
+                    {
+                        "dims": {"industry": industry, "age": age, "component": component},
+                        "value": round_value(value, 1),
+                    }
+                )
+    return {
+        "id": "jp.annual_earnings_by_age_industry",
+        "place": "JP",
+        "title": "年齢・業種別の年収（一般労働者、男女計・学歴計、製造業とそれ以外）",
+        "unit": "千円/年",
+        "year": SURVEY_YEAR,
+        "kind": "fact",
+        "dimensions": {
+            "industry": {"title": "業種", "values": INDUSTRY_TITLES},
+            "age": {"title": "年齢階級", "values": AGE_TITLES},
+            "component": {"title": "内訳", "values": COMPONENT_TITLES},
+        },
+        "rows": out_rows,
+        "sources": [
+            source_ref(
+                SOURCE_ID,
+                got,
+                "令和7年 一般労働者 産業大分類 第1表 年齢階級別きまって支給する現金給与額、所定内給与額及び"
+                "年間賞与その他特別給与額（産業計・Ｅ製造業、民営事業所、企業規模計（10人以上）、男女計・学歴計）",
+            )
+        ],
+        "note": (
+            "年収の組み合わせ方は jp.annual_earnings_by_age_education と同じ。「製造業以外」は表にない区分で、産業計から"
+            "製造業を労働者数で重みづけして除いた値（計算）。産業計には、農林漁業と公務で働く人は入っていない。"
         ),
     }

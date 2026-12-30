@@ -1,0 +1,628 @@
+{
+  "id": "jp.annual_earnings_by_age_industry",
+  "place": "JP",
+  "title": "年齢・業種別の年収（一般労働者、男女計・学歴計、製造業とそれ以外）",
+  "unit": "千円/年",
+  "year": 2025,
+  "kind": "fact",
+  "dimensions": {
+    "industry": {
+      "title": "業種",
+      "values": {
+        "all": "産業計",
+        "manufacturing": "製造業",
+        "other": "製造業以外"
+      }
+    },
+    "age": {
+      "title": "年齢階級",
+      "values": {
+        "15_19": "19歳以下",
+        "20_24": "20〜24歳",
+        "25_29": "25〜29歳",
+        "30_34": "30〜34歳",
+        "35_39": "35〜39歳",
+        "40_44": "40〜44歳",
+        "45_49": "45〜49歳",
+        "50_54": "50〜54歳",
+        "55_59": "55〜59歳",
+        "60_64": "60〜64歳",
+        "65_69": "65〜69歳",
+        "70_plus": "70歳以上"
+      }
+    },
+    "component": {
+      "title": "内訳",
+      "values": {
+        "scheduled": "きまって支給する現金給与額×12",
+        "bonus": "年間賞与その他特別給与額"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dims": {
+        "industry": "all",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2703.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2757.6
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "15_19",
+        "component": "scheduled"
+      },
+      "value": 2653.8
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 149.8
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 174.4
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "15_19",
+        "component": "bonus"
+      },
+      "value": 127.1
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3201.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3124.8
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "20_24",
+        "component": "scheduled"
+      },
+      "value": 3223.1
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 412.1
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 539.5
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "20_24",
+        "component": "bonus"
+      },
+      "value": 376.5
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3754.8
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3602.4
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "25_29",
+        "component": "scheduled"
+      },
+      "value": 3790.0
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 727.2
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 772.0
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "25_29",
+        "component": "bonus"
+      },
+      "value": 716.9
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4178.4
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4039.2
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "30_34",
+        "component": "scheduled"
+      },
+      "value": 4214.1
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 894.4
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 972.3
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "30_34",
+        "component": "bonus"
+      },
+      "value": 874.4
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4520.4
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4467.6
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "35_39",
+        "component": "scheduled"
+      },
+      "value": 4535.8
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1046.7
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1161.8
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "35_39",
+        "component": "bonus"
+      },
+      "value": 1013.1
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4779.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4744.8
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "40_44",
+        "component": "scheduled"
+      },
+      "value": 4789.2
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1167.2
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1305.2
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "40_44",
+        "component": "bonus"
+      },
+      "value": 1129.0
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 4912.8
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 4934.4
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "45_49",
+        "component": "scheduled"
+      },
+      "value": 4906.8
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1223.4
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1391.6
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "45_49",
+        "component": "bonus"
+      },
+      "value": 1176.7
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 5022.0
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 5043.6
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "50_54",
+        "component": "scheduled"
+      },
+      "value": 5015.9
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 1316.5
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 1460.1
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "50_54",
+        "component": "bonus"
+      },
+      "value": 1276.2
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 5083.2
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 5146.8
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "55_59",
+        "component": "scheduled"
+      },
+      "value": 5064.7
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 1330.3
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 1513.3
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "55_59",
+        "component": "bonus"
+      },
+      "value": 1277.1
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 4201.2
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 3871.2
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "60_64",
+        "component": "scheduled"
+      },
+      "value": 4286.0
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 861.5
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 919.9
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "60_64",
+        "component": "bonus"
+      },
+      "value": 846.5
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3603.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3271.2
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "65_69",
+        "component": "scheduled"
+      },
+      "value": 3667.3
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 413.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 413.0
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "65_69",
+        "component": "bonus"
+      },
+      "value": 413.7
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3267.6
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 2889.6
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "70_plus",
+        "component": "scheduled"
+      },
+      "value": 3328.9
+    },
+    {
+      "dims": {
+        "industry": "all",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 260.9
+    },
+    {
+      "dims": {
+        "industry": "manufacturing",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 280.7
+    },
+    {
+      "dims": {
+        "industry": "other",
+        "age": "70_plus",
+        "component": "bonus"
+      },
+      "value": 257.7
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mhlw-wage-structure-survey",
+      "accessedOn": "2026-12-06",
+      "locator": "令和7年 一般労働者 産業大分類 第1表 年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（産業計・Ｅ製造業、民営事業所、企業規模計（10人以上）、男女計・学歴計）"
+    }
+  ],
+  "note": "年収の組み合わせ方は jp.annual_earnings_by_age_education と同じ。「製造業以外」は表にない区分で、産業計から製造業を労働者数で重みづけして除いた値（計算）。産業計には、農林漁業と公務で働く人は入っていない。"
+}

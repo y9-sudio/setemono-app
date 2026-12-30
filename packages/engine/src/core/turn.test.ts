@@ -149,12 +149,11 @@ describe("runSimulation", () => {
     expect(() => simulateFromSave({ ...save, engineVersion: "9.9.9" }, data)).toThrow(
       SaveCompatibilityError,
     );
-    // 0.7.0 は、史実モードなら同じ結果になるので読める（P20）
-    const old = { ...save, engineVersion: "0.7.0" };
-    expect(simulateFromSave(old, data)).toStrictEqual(simulateFromSave(save, data));
-    expect(isReproducible({ ...old, initial: { ...old.initial, mode: "counterfactual" } })).toBe(
-      false,
-    );
+    // 0.8.0 までは失業の確率が違うので、史実モードでも読まない（P21）
+    expect(isReproducible(save)).toBe(true);
+    for (const engineVersion of ["0.7.0", "0.8.0"]) {
+      expect(isReproducible({ ...save, engineVersion })).toBe(false);
+    }
     expect(() => simulateFromSave(save, { ...data, version: "other" })).toThrow(
       SaveCompatibilityError,
     );

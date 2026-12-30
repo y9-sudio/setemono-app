@@ -53,6 +53,7 @@ import type {
 import { loanYear, purchaseHouse, type HomeLoan, type OwnedHome } from "./housing";
 import {
   EMPLOYMENT_EARNINGS_TABLE_ID,
+  INDUSTRY_EARNINGS_TABLE_ID,
   jobPayFactor,
   resolveJobApplication,
   type JobPosition,
@@ -192,6 +193,7 @@ function computeMoney(
           "jp.annual_earnings_by_age_education",
           LIFE_INDICATORS.wageIndex,
           ...(job === null ? [] : [EMPLOYMENT_EARNINGS_TABLE_ID]),
+          ...(job?.industry === undefined ? [] : [INDUSTRY_EARNINGS_TABLE_ID]),
         ],
       };
     }

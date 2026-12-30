@@ -1,0 +1,72 @@
+{
+  "id": "jp-14130.census_unemployment_rate",
+  "place": "JP-14130",
+  "title": "川崎市の完全失業率（国勢調査）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 2.8,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 3.68,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 3.59,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 4.89,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 5.01,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 5.45,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 5.19,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 3.65,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 3.26,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000020010010（完全失業者数（国勢調査））地域コード 14130"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000000010010（労働力人口（国勢調査））地域コード 14130"
+    }
+  ],
+  "note": "完全失業者数 ÷ 労働力人口（計算）。5年ごとの10月1日の調査で、住んでいる場所で数える。毎月の労働力調査の完全失業率（jp.unemployment_rate）とは調べ方が違い、少し高めに出るので、そのまま比べない。"
+}

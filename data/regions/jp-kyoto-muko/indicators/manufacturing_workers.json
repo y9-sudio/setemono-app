@@ -1,0 +1,242 @@
+{
+  "id": "jp-26208.manufacturing_workers",
+  "place": "JP-26208",
+  "title": "向日市の工場などの製造業で働く人の数",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "12-31",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 1599.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 1458.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 1385.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 1441.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 1530.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 1571.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 1500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 1521.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 1556.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 2045.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2063.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 2000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 2029.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 2064.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 2023.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 2071.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 2057.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 2131.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 2194.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 2050.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 2280.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 1603.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 1294.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 1392.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 1590.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 1403.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 1410.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 1533.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 1596.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 1538.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 1257.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 1203.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 1418.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 1377.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 1317.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 1912.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 1846.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 1657.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 1575.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 1435.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 1610.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 1704.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 1788.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 2142.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0502040000000010010（製造業従業者数）地域コード 26208"
+    }
+  ],
+  "note": "製造業の事業所の従業者数。働く場所で数えるので、ほかの市から通う人を含む。工業統計調査・経済センサス‐活動調査・経済構造実態調査をつないだもので、調べ方と調べる日（年末か6月1日）が年によって違い、2020年より後はとくに前の年とそのまま比べられない。値のない年は埋めない。"
+}

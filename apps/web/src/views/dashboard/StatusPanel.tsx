@@ -8,7 +8,12 @@ import {
   stageLabelIn,
   type ProtagonistState,
 } from "@toki/engine";
-import { EMPLOYMENT_TYPE_LABELS_JA, FIRM_SIZE_LABELS_JA, MVP_LIMITS } from "@toki/schema";
+import {
+  EMPLOYMENT_TYPE_LABELS_JA,
+  FIRM_SIZE_LABELS_JA,
+  JOB_INDUSTRY_LABELS_JA,
+  MVP_LIMITS,
+} from "@toki/schema";
 import { GameRuleBadge } from "./badges";
 import { yen } from "./format";
 
@@ -78,7 +83,7 @@ export function StatusPanel({
         <dd>
           {p.job === null
             ? "統計の平均の働き方"
-            : `${FIRM_SIZE_LABELS_JA[p.job.firmSize]}・${EMPLOYMENT_TYPE_LABELS_JA[p.job.employment]}`}
+            : `${p.job.industry === undefined ? "" : `${JOB_INDUSTRY_LABELS_JA[p.job.industry]}・`}${FIRM_SIZE_LABELS_JA[p.job.firmSize]}・${EMPLOYMENT_TYPE_LABELS_JA[p.job.employment]}`}
         </dd>
         {p.home !== null && (
           <>

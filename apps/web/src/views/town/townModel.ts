@@ -293,10 +293,16 @@ function influenceText(basis: Basis | null, format: (value: number) => string): 
   return `${percent >= 0 ? "+" : "−"}${Math.abs(percent).toFixed(1)}%（影響がなければ ${format(basis.original)}）`;
 }
 
-/** 名目の金額を2020年の物価に直す（消費者物価指数の史実の値で割る）。 */
-function toRealPrice(basis: Basis | null, cpi: IndicatorSeries | undefined): Basis | null {
+/** 名目の金額を2020年の物価に直す（消費者物価指数の史実の値で割る。未来は、計算した物価の値）。 */
+function toRealPrice(
+  basis: Basis | null,
+  cpi: IndicatorSeries | undefined,
+  records: readonly YearRecord[],
+): Basis | null {
   if (basis === null) return null;
-  const at = (year: number) => cpi?.points.find((point) => point.year === year)?.value;
+  const at = (year: number) =>
+    cpi?.points.find((point) => point.year === year)?.value ??
+    records.find((record) => record.year === year)?.state.countries.JP.indicators["jp.cpi"]?.value;
   const base = at(REAL_PRICE_YEAR);
   const own = at(basis.year);
   if (base === undefined || own === undefined) return null;
@@ -501,7 +507,10 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
   // 店（元の単位は百万円）と市役所（千円）
   // 2012年からは調査の方法が違う別の指標（P14）。値があるときは新しいほうを使う
   const newSales = latest("retail_sales_since_2012");
-  const sales = toRealPrice(scaled(newSales ?? latest("retail_sales"), 1_000_000), cpi);
+  const sales = toRealPrice(scaled(newSales ?? latest("retail_sales"), 1_000_000), cpi, records);
+  // 改変世界の未来も、史実の物価のない年なら未来の仮定
+  const salesInFuture =
+    sales !== null && cpi?.points.every(({ year: known }) => known < sales.year) === true;
   const shopCount = (yen: number | undefined) =>
     Math.min(Math.round((yen ?? 0) / scale.salesPerShop), layout.shops.length);
   const shops = shopCount(sales?.value);
@@ -518,16 +527,18 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
         ? `${dataFrom("小売業", "retail_sales")}（店がなかったのではない）`
         : sales.look === "stale"
           ? "最後のデータのまま（灰色）。今の販売額ではない"
-          : newSales === null
-            ? null
-            : "2012年からは調査の方法が違うので、2007年までの店の数とそのまま比べられない",
+          : salesInFuture
+            ? "未来は、住民1人あたりの販売額（物価の分を除く）が変わらないとした仮定"
+            : newSales === null
+              ? null
+              : "2012年からは調査の方法が違うので、2007年までの店の数とそのまま比べられない",
   });
   // 宝塚市は市の統計書の一般会計、ほかの市町は総務省の普通会計（範囲が少し違う。P12）
   const account =
     firstYear("general_account_expenditure") === null
       ? { name: "ordinary_account_expenditure", label: "普通会計" }
       : { name: "general_account_expenditure", label: "一般会計" };
-  const spending = toRealPrice(scaled(latest(account.name), 1_000), cpi);
+  const spending = toRealPrice(scaled(latest(account.name), 1_000), cpi, records);
   const hallFloors =
     spending === null ? 0 : Math.max(1, Math.round(spending.value / scale.spendingPerHallFloor));
   rows.push({

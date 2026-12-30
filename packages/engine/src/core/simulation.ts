@@ -14,13 +14,13 @@ import { runTurn, type YearLog } from "./turn";
  * エンジンの版。計算結果が変わる変更をしたら上げる。
  * セーブデータに記録し、読み込み時に照合する。
  */
-export const ENGINE_VERSION = "0.8.0";
+export const ENGINE_VERSION = "0.9.0";
 
 /**
- * 前の版で、史実モードなら今の版と同じ結果になるもの。0.8.0（P20）で変わったのは、改変世界モードの計算
- * （中国・韓国・ドイツの出来事が日本に届くようになった）だけ。
+ * 前の版で、史実モードなら今の版と同じ結果になるもの。0.9.0（P21）で、失業の確率が住む街で変わるように
+ * なったので、いまはない。
  */
-const SAME_IN_HISTORICAL_MODE: readonly string[] = ["0.7.0"];
+const SAME_IN_HISTORICAL_MODE: readonly string[] = [];
 
 /** そのセーブデータを、今のエンジンで計算し直しても同じ結果になるか。 */
 export function isReproducible(save: Pick<SaveData, "engineVersion" | "initial">): boolean {

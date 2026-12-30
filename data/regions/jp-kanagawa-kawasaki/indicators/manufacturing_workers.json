@@ -1,0 +1,242 @@
+{
+  "id": "jp-14130.manufacturing_workers",
+  "place": "JP-14130",
+  "title": "川崎市の工場などの製造業で働く人の数",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "12-31",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 152019.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 151927.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 150864.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 151249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 148733.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 146891.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 146607.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 142964.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 141051.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 137011.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 135317.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 134866.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 129430.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 124253.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 116977.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 112908.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 107676.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 99425.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 96408.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 90463.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 76298.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 68784.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 61557.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 59866.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 55627.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 56232.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 53540.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 57053.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 56668.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 53182.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 51990.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 48415.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 50449.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 48816.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 48120.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 46535.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 47240.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 46734.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 46236.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 47621.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 47466.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 49831.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 50062.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 53635.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0502040000000010010（製造業従業者数）地域コード 14130"
+    }
+  ],
+  "note": "製造業の事業所の従業者数。働く場所で数えるので、ほかの市から通う人を含む。工業統計調査・経済センサス‐活動調査・経済構造実態調査をつないだもので、調べ方と調べる日（年末か6月1日）が年によって違い、2020年より後はとくに前の年とそのまま比べられない。値のない年は埋めない。"
+}

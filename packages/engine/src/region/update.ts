@@ -3,6 +3,7 @@ import type { SimulationContext } from "../core/context";
 import type { GameState, IndicatorValue } from "../core/state";
 import { worldTrackOf } from "../scenario/track";
 import { applyInfluence, deviationOf, influenceLimitsOf, stepInfluence } from "./influence";
+import { applyOverseasToTown } from "./labour";
 import { appliesToRegion, cachedByRegion } from "./place";
 
 export { appliesToRegion };
@@ -38,7 +39,9 @@ export function updateRegion(state: GameState, year: number, ctx: SimulationCont
   const limits = influenceLimitsOf(ctx);
   const previous = state.region.offsets;
   const offsets = stepInfluence(previous, state.protagonist, limits);
-  const influenced = applyInfluence(indicators, state.region.place, offsets, previous);
+  // 海外の「もしも」が届いた分（P21）。主人公の影響は、そのうえにかける
+  const reached = applyOverseasToTown(indicators, ctx, state.region.place, year);
+  const influenced = applyInfluence(reached, state.region.place, offsets, previous);
   const deviation = deviationOf(offsets, limits);
   return { ...state, region: { ...state.region, ...influenced, offsets, deviation } };
 }
