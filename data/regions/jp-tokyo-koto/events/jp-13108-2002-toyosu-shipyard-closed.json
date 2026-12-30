@@ -1,0 +1,19 @@
+{
+  "id": "jp-13108-2002-toyosu-shipyard-closed",
+  "date": "2002-03",
+  "layer": "local",
+  "place": "JP-13108",
+  "kind": "fact",
+  "title": "豊洲の造船所が役目を終える",
+  "summary": "豊洲にあったIHIの造船所の役目が終わった。およそ60ヘクタールの跡地には、住宅・オフィス・大学などがつくられ、2006年3月に「まち開き」を迎えた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "江東区内の大規模開発計画について（https://www.city.koto.lg.jp/650102/documents/080625boumachi_siryou8.pdf）"
+    }
+  ],
+  "status": "ok"
+}

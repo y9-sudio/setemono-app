@@ -1,0 +1,19 @@
+{
+  "id": "jp-43403-1988-chukaku-industrial-park",
+  "date": "1988-06",
+  "layer": "local",
+  "place": "JP-43403",
+  "kind": "fact",
+  "title": "熊本中核工業団地の工事が始まる",
+  "summary": "大津町で、熊本中核工業団地をつくる工事が始まった。6年後の1994年5月に、すべての土地が売り切れた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ozu-town-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大津町のあゆみ（https://www.town.ozu.kumamoto.jp/page/2092.html）"
+    }
+  ],
+  "status": "ok"
+}

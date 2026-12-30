@@ -1,0 +1,19 @@
+{
+  "id": "jp-33100-1953-factory-ordinance",
+  "date": "1953",
+  "layer": "local",
+  "place": "JP-33100",
+  "kind": "fact",
+  "title": "工場を呼びこむ条例ができる",
+  "summary": "岡山市が、工場を建てる会社を助ける条例をつくった。岡山港の改修や道路づくりも急ぎ、海沿いの岡南地区が工業の土地に変わっていった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okayama-website",
+      "accessedOn": "2026-12-30",
+      "locator": "岡山市の工業の概要（https://www.city.okayama.jp/jigyosha/0000009585.html）"
+    }
+  ],
+  "status": "ok"
+}

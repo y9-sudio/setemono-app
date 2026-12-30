@@ -1,0 +1,19 @@
+{
+  "id": "jp-22130-1946-motorcycles",
+  "date": "1946",
+  "layer": "local",
+  "place": "JP-22130",
+  "kind": "fact",
+  "title": "浜松でバイクづくりが始まる",
+  "summary": "本田宗一郎が、軍の無線に使っていた小さなエンジンを直して自転車に付けた。これが浜松のバイクづくりの始まりになり、一時は30をこえるメーカーが競い合った。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hamamatsu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "広報はままつ 2025年10月号（https://www.city.hamamatsu.shizuoka.jp/documents/169663/202510-p06.pdf）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "jp-30201-1961-wakayama-steelworks",
+  "date": "1961-03-15",
+  "layer": "local",
+  "place": "JP-30201",
+  "kind": "fact",
+  "title": "和歌山の製鉄所で、最初の高炉に火が入る",
+  "summary": "住友金属の和歌山製鉄所で、最初の高炉（鉄鉱石から鉄を取り出す炉）に火が入った。1969年までに5つの高炉が動き始めた。鋼の生産は、1960年の約80万トンから1968年には約615万トンに増え、働く人も3千人あまりから1万数千人になった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-wakayama-pref-assembly",
+      "accessedOn": "2026-12-30",
+      "locator": "平成5年2月定例会 会議録 第7号（https://www.pref.wakayama.lg.jp/gijiroku/p042248.html）"
+    },
+    {
+      "sourceId": "jp-wakayama-pref-assembly",
+      "accessedOn": "2026-12-30",
+      "locator": "平成3年2月定例会 会議録 第2号（https://www.pref.wakayama.lg.jp/gijiroku/p042062.html）"
+    }
+  ],
+  "status": "ok"
+}

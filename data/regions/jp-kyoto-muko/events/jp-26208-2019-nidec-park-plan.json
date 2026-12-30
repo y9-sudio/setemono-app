@@ -1,0 +1,19 @@
+{
+  "id": "jp-26208-2019-nidec-park-plan",
+  "date": "2019-01-08",
+  "layer": "local",
+  "place": "JP-26208",
+  "kind": "fact",
+  "title": "日本電産が、向日市に大きな拠点をつくると発表する",
+  "summary": "日本電産（いまのニデック）が、JR向日町駅の東側のおよそ6万平方メートルの土地に、グループの会社を集める拠点をつくる構想を発表した。予定する投資は約2,000億円で、2030年までに3期に分けて建てるとした。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nidec-website",
+      "accessedOn": "2026-12-30",
+      "locator": "2019年1月8日 日本電産グループ新拠点の建設構想について（https://nidec.com/v=1732860614/files/topics/7021_ext_5_0.pdf）"
+    }
+  ],
+  "status": "ok"
+}

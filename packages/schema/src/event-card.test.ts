@@ -12,6 +12,15 @@ describe("EventCardSchema", () => {
     expect(EventCardSchema.safeParse(testEventCard()).success).toBe(true);
   });
 
+  it("分類（topics）は、決めた言葉だけを、重ならないように付ける（P22）", () => {
+    expect(issuePaths(testEventCard({ topics: ["industry"] }))).toStrictEqual([]);
+    expect(issuePaths(testEventCard({ topics: ["industry", "industry"] })).join()).toContain(
+      "topics",
+    );
+    expect(issuePaths(testEventCard({ topics: [] }))).toContain("topics");
+    expect(issuePaths({ ...testEventCard(), topics: ["unknown"] })).toContain("topics.0");
+  });
+
   it("出典のない fact カードは弾かれる（ルール1）", () => {
     const result = EventCardSchema.safeParse(testEventCard({ sources: [] }));
     expect(result.success).toBe(false);

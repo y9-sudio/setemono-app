@@ -1,0 +1,19 @@
+{
+  "id": "jp-40100-1997-eco-town",
+  "date": "1997-07",
+  "layer": "local",
+  "place": "JP-40100",
+  "kind": "fact",
+  "title": "公害を乗りこえた力で、リサイクルの産業を育てる",
+  "summary": "北九州市が、国からエコタウンの認定を受けた。公害を乗りこえるなかで育った人と技術を生かして、ごみを新しい資源に変える産業を集めている。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kitakyushu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "北九州エコタウン事業について（https://www.city.kitakyushu.lg.jp/contents/924_11330.html）"
+    }
+  ],
+  "status": "ok"
+}

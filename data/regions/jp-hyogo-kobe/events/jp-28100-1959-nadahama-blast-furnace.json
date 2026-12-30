@@ -1,0 +1,19 @@
+{
+  "id": "jp-28100-1959-nadahama-blast-furnace",
+  "date": "1959",
+  "layer": "local",
+  "place": "JP-28100",
+  "kind": "fact",
+  "title": "神戸製鋼が、鉄を一からつくれるようになる",
+  "summary": "神戸製鋼の灘浜の高炉（鉄鉱石から鉄を取り出す炉）の1号機ができた。鉄を取り出すところから鋼の製品にするところまでを、続けてできるようになった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kobelco-website",
+      "accessedOn": "2026-12-30",
+      "locator": "歴史・あゆみ（https://www.kobelco.co.jp/about_kobelco/outline/history/）"
+    }
+  ],
+  "status": "ok"
+}

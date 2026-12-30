@@ -1,0 +1,19 @@
+{
+  "id": "jp-10201-1960-factory-attraction",
+  "date": "1960",
+  "layer": "local",
+  "place": "JP-10201",
+  "kind": "fact",
+  "title": "「消費のまち」から「つくるまち」へ、工場を呼びこむ",
+  "summary": "前橋市が、首都圏の都市開発区域の指定を受けて、工場を呼びこみ始めた。物を使うまちから、つくるまちに変わることを目標にした。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-maebashi-website",
+      "accessedOn": "2026-12-29",
+      "locator": "前橋市の歴史（https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html）"
+    }
+  ],
+  "status": "ok"
+}

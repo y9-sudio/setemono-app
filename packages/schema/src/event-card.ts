@@ -50,6 +50,11 @@ export const ChoiceSetSchema = z
   });
 export type ChoiceSet = z.infer<typeof ChoiceSetSchema>;
 
+/** 事実カードの分類（P22）。industry：街の産業と仕事の出来事（工場の進出と閉鎖、産業の移り変わり）。 */
+export const EVENT_TOPICS = ["industry"] as const;
+export const EventTopicSchema = z.enum(EVENT_TOPICS);
+export type EventTopic = z.infer<typeof EventTopicSchema>;
+
 /** 事実カード（CLAUDE.md 5.1）。 */
 export const EventCardSchema = z
   .strictObject({
@@ -61,12 +66,15 @@ export const EventCardSchema = z
     title: NonEmptyStringSchema,
     /** 短い解説（自分の言葉で書く。引用は最小限） */
     summary: NonEmptyStringSchema,
+    /** 分類（P22）。付いていないカードも多い */
+    topics: z.array(EventTopicSchema).min(1).optional(),
     effects: z.array(EffectSchema),
     choices: ChoiceSetSchema.optional(),
     sources: z.array(SourceRefSchema),
     status: DataStatusSchema,
   })
   .superRefine((card, ctx) => {
+    addDuplicateIssues(card.topics ?? [], ["topics"], "分類が重複しています", ctx);
     // ルール1：出典のない事実は入れない。予測（projection）も出典が必須（P1 で承認された決定1）
     if (requiresSources(card.kind) && card.sources.length === 0) {
       ctx.addIssue({

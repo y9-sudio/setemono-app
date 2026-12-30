@@ -1,0 +1,19 @@
+{
+  "id": "jp-27220-1968-semba-textile-wholesalers",
+  "date": "1968",
+  "layer": "local",
+  "place": "JP-27220",
+  "kind": "fact",
+  "title": "繊維の卸売りの団地づくりが進む",
+  "summary": "1968年度からの市の総合計画の時期に、大阪の船場の繊維の卸売りの会社が集まる団地（コムアートヒル）の開発が進められた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-minoh-website",
+      "accessedOn": "2026-12-30",
+      "locator": "基本構想 第2章 総合計画策定の背景（https://www.city.minoh.lg.jp/soukei/fourth-plan/soukei-kousou2.html）"
+    }
+  ],
+  "status": "ok"
+}

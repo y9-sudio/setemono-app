@@ -1,0 +1,24 @@
+{
+  "id": "jp-04100-1964-new-industrial-city",
+  "date": "1964",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "仙台湾の海沿いが、新産業都市に指定される",
+  "summary": "仙台湾の臨海地域が、地方に産業の中心をつくる国の制度「新産業都市」に指定された。港や工業用地づくりが進み、1971年に仙台港が開港した。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    },
+    {
+      "sourceId": "jp-miyagi-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "みやぎ県政だより 令和3年7月・8月号（https://www.pref.miyagi.jp/documents/31299/860652.pdf）"
+    }
+  ],
+  "status": "ok"
+}

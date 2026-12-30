@@ -1,0 +1,19 @@
+{
+  "id": "jp-26210-1999-iwata-industrial-park",
+  "date": "1999-12",
+  "layer": "local",
+  "place": "JP-26210",
+  "kind": "fact",
+  "title": "工業団地が次々にできる",
+  "summary": "1999年12月に岩田工業団地、翌月に上津屋工業団地が完成した。その後も、上津屋北部や上奈良の工業団地が続いた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yawata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "八幡市のあゆみ（https://www.city.yawata.kyoto.jp/0000003903.html）"
+    }
+  ],
+  "status": "ok"
+}

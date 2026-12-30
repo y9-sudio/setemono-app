@@ -1,0 +1,19 @@
+{
+  "id": "jp-43-1967-first-chip-plant-in-kyushu",
+  "date": "1967",
+  "layer": "region",
+  "place": "JP-43",
+  "kind": "fact",
+  "title": "九州で最初の半導体工場ができる",
+  "summary": "三菱電機が熊本に、九州で最初の半導体の工場をつくった。九州はやがて「シリコンアイランド」と呼ばれ、世界の半導体のおよそ1割をつくる産地になった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mitsubishi-electric-website",
+      "accessedOn": "2026-12-30",
+      "locator": "シリコンアイランド再興へ三菱電機のパワー半導体が貢献する（https://www.mitsubishielectric.co.jp/our-stories/articles/focus/silicon-island/）"
+    }
+  ],
+  "status": "ok"
+}

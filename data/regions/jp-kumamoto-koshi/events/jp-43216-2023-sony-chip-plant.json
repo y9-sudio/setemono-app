@@ -1,0 +1,19 @@
+{
+  "id": "jp-43216-2023-sony-chip-plant",
+  "date": "2023",
+  "layer": "local",
+  "place": "JP-43216",
+  "kind": "fact",
+  "title": "ソニーグループの半導体工場の計画が発表される",
+  "summary": "合志市に、ソニーグループが半導体の工場を建てることが発表された。隣の菊陽町でも、台湾の会社の子会社JASMの工場が建てられていて、「シリコンアイランド九州」の復活が期待された。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koshi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "合志市総合計画（素案）（https://www.city.koshi.lg.jp/kiji00323598/3_23598_31022_up_d110ovkr.pdf）"
+    }
+  ],
+  "status": "ok"
+}

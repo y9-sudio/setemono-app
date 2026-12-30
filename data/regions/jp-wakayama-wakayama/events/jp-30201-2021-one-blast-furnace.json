@@ -1,0 +1,24 @@
+{
+  "id": "jp-30201-2021-one-blast-furnace",
+  "date": "2021-03",
+  "layer": "local",
+  "place": "JP-30201",
+  "kind": "fact",
+  "title": "和歌山の製鉄所の高炉を1つ減らす計画が決まる",
+  "summary": "日本製鉄が、鉄を使う量が減るのに合わせて、全国の設備を減らす計画をつくった。和歌山の2つの高炉のうち、1つを止めることが入った。1969年には5つの高炉があった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jstage-steel-restructuring",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の大手鉄鋼産業の再編についての論文（2025年）（https://www.jstage.jst.go.jp/article/sisj/2025/40/2025_177/_pdf/-char/ja）"
+    },
+    {
+      "sourceId": "jp-wakayama-pref-assembly",
+      "accessedOn": "2026-12-30",
+      "locator": "平成5年2月定例会 会議録 第7号（https://www.pref.wakayama.lg.jp/gijiroku/p042248.html）"
+    }
+  ],
+  "status": "ok"
+}

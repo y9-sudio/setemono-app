@@ -1,0 +1,19 @@
+{
+  "id": "jp-01204-2009-marui-imai-closed",
+  "date": "2009-07",
+  "layer": "local",
+  "place": "JP-01204",
+  "kind": "fact",
+  "title": "中心街の百貨店、丸井今井が閉店する",
+  "summary": "買物公園の通りの中心だった百貨店、丸井今井旭川店が閉店した。郊外に大きな店が増えるなか、中心街には空き店舗が増えていた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-asahikawa-city-centre-plan",
+      "accessedOn": "2026-12-30",
+      "locator": "旭川市中心市街地活性化基本計画（平成23年3月）（https://www.chisou.go.jp/tiiki/chukatu/pdf_nintei/105_asahikawa_full.pdf）"
+    }
+  ],
+  "status": "ok"
+}

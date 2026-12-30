@@ -1,0 +1,24 @@
+{
+  "id": "jp-1962-new-industrial-cities-law",
+  "date": "1962-05-10",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "新産業都市建設促進法ができる",
+  "summary": "大都市に人と工場が集まりすぎるのを防ぎ、地域の差を小さくするため、地方に産業の中心になる都市をつくる法律ができた。このあと、全国の15か所が新産業都市に指定され、港や工業用地が整えられた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shugiin-laws",
+      "accessedOn": "2026-12-30",
+      "locator": "新産業都市建設促進法（昭和37年法律第117号）（https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/04019620510117.htm）"
+    },
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "平成21年度 国土政策関係研究支援事業 研究成果報告書（https://www.mlit.go.jp/common/000218338.pdf）"
+    }
+  ],
+  "status": "ok"
+}

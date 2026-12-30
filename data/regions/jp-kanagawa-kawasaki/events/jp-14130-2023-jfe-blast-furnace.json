@@ -1,0 +1,19 @@
+{
+  "id": "jp-14130-2023-jfe-blast-furnace",
+  "date": "2023-09",
+  "layer": "local",
+  "place": "JP-14130",
+  "kind": "fact",
+  "title": "京浜の製鉄所の高炉が止まる",
+  "summary": "JFEスチールが、川崎の臨海部の扇島にある製鉄所の高炉を止めた。2020年に計画が発表されたとき、市は、数千人の雇用が失われるかもしれないと心配した。扇島の南側だけで、およそ222ヘクタールの使いみちを考え直すことになった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kawasaki-website",
+      "accessedOn": "2026-12-30",
+      "locator": "政策情報かわさき vol.44（https://www.city.kawasaki.jp/170/cmsfiles/contents/0000185/185658/kawasaki44_p2_9_tokushu1.pdf）"
+    }
+  ],
+  "status": "ok"
+}

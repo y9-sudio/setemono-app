@@ -1,0 +1,24 @@
+{
+  "id": "jp-2000-large-store-law-abolished",
+  "date": "2000-06-01",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "大型店の出店の決まりが変わる",
+  "summary": "大きな店を出すときに、地元の小さな店との間を調整してきた「大店法」が廃止された。同じ日から、駐車場や騒音など、まわりの暮らしへの影響に気を配る「大店立地法」に替わった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-website",
+      "accessedOn": "2026-12-30",
+      "locator": "大規模小売店舗立地法の制度のあらまし（https://www.city.nagoya.jp/jigyou/sangyou/1026356/1026717/1026480/1026481.html）"
+    },
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "中心市街地活性化のまちづくり 概要（https://www.mlit.go.jp/crd/index/outline/index.html）"
+    }
+  ],
+  "status": "ok"
+}

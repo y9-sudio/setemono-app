@@ -1,0 +1,19 @@
+{
+  "id": "jp-27204-1961-ricoh-daihatsu-plants",
+  "date": "1961",
+  "layer": "local",
+  "place": "JP-27204",
+  "kind": "fact",
+  "title": "リコーとダイハツの新しい工場ができる",
+  "summary": "理研光学工業（いまのリコー）の大阪工場と、ダイハツ工業の池田第二工場ができた。池田市は、商いのまちに加えて、工業のまちとしての色を強めていった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ikeda-website",
+      "accessedOn": "2026-12-30",
+      "locator": "池田市歴史文化基本構想（https://www.city.ikeda.osaka.jp/material/files/group/29/h29_rekishibunkakihonkousou_all.pdf）"
+    }
+  ],
+  "status": "ok"
+}

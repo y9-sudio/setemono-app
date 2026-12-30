@@ -1,0 +1,19 @@
+{
+  "id": "jp-01202-1978-depressed-region",
+  "date": "1978",
+  "layer": "local",
+  "place": "JP-01202",
+  "kind": "fact",
+  "title": "造船と漁業の不況で、国の支援の地域に指定される",
+  "summary": "造船の深刻な不況と、各国が200海里の漁業の水域を設けたことによる北洋漁業の縮小が重なり、函館市は「特定不況地域」に指定された。働く場は、工場から建設やサービスの仕事へ移っていった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hokudai-repository",
+      "accessedOn": "2026-12-30",
+      "locator": "北海道大学「構造不況地域における労働市場の変貌」（https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/88042/1/vol_28.pdf）"
+    }
+  ],
+  "status": "ok"
+}

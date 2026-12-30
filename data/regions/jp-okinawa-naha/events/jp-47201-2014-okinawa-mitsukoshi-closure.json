@@ -1,0 +1,19 @@
+{
+  "id": "jp-47201-2014-okinawa-mitsukoshi-closure",
+  "date": "2014-08-01",
+  "layer": "local",
+  "place": "JP-47201",
+  "kind": "fact",
+  "title": "国際通りの百貨店、沖縄三越の閉店が決まる",
+  "summary": "1957年にできた沖縄三越が、9月21日で百貨店の営業を終えると発表された。通りの客が観光客や若い人に変わり、新都心のおもろまちに新しい店が増えて、売り上げが減っていた。跡地は、観光客向けの施設にする計画になった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-revic-website",
+      "accessedOn": "2026-12-30",
+      "locator": "2014年8月1日 株式会社沖縄三越に対する再生支援決定について（https://www.revic.co.jp/pdf/news/2014/140801newsrelease-2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

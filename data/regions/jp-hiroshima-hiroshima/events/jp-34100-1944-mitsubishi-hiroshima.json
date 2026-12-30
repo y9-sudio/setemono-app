@@ -1,0 +1,24 @@
+{
+  "id": "jp-34100-1944-mitsubishi-hiroshima",
+  "date": "1944",
+  "layer": "local",
+  "place": "JP-34100",
+  "kind": "fact",
+  "title": "観音と江波の埋め立て地に、三菱の工場ができる",
+  "summary": "広島県が海を埋め立ててつくった工業用の土地に、三菱重工業の機械工場（観音）と造船所（江波）ができた。船を増やしたい海軍の強い求めもあった。いまも、機械や飛行機の胴体をつくっている。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-30",
+      "locator": "観音新町地区における造成経緯（https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/017/916/20383.pdf）"
+    },
+    {
+      "sourceId": "jp-mhi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "広島製作所 事業所概要（https://www.mhi.com/jp/company/location/hiroshimaw）"
+    }
+  ],
+  "status": "ok"
+}

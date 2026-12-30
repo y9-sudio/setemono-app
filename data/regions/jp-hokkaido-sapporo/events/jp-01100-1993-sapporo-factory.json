@@ -1,0 +1,19 @@
+{
+  "id": "jp-01100-1993-sapporo-factory",
+  "date": "1993-03",
+  "layer": "local",
+  "place": "JP-01100",
+  "kind": "fact",
+  "title": "ビール工場の跡地の再開発が終わる",
+  "summary": "都心のとなりにあった大きなビール工場の跡地で、店・事務所・ホテルをつくる工事が終わった。1989年に始まった事業で、広さは5.45ヘクタール。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sapporo-website",
+      "accessedOn": "2026-12-30",
+      "locator": "ビール工場跡地地区（https://www.city.sapporo.jp/toshi/saikaihatsu/redevelopment/jigyo/chuo/betterbuilding/beer.html）"
+    }
+  ],
+  "status": "ok"
+}

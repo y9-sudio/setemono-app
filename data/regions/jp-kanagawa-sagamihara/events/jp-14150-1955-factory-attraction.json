@@ -1,0 +1,19 @@
+{
+  "id": "jp-14150-1955-factory-attraction",
+  "date": "1955",
+  "layer": "local",
+  "place": "JP-14150",
+  "kind": "fact",
+  "title": "工場を呼びこむ「内陸の工業都市」づくり",
+  "summary": "市になった翌年の1955年から、相模原市は、海から離れた土地に工場を集める「内陸工業都市」を目指して、会社や工場を積極的に呼びこんだ。産業の中心は、農業から工業へ移っていった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sagamihara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "町から市へ「相模原市の誕生」と人口の増加（https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012660.html）"
+    }
+  ],
+  "status": "ok"
+}

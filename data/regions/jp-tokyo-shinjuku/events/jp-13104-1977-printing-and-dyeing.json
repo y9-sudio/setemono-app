@@ -1,0 +1,19 @@
+{
+  "id": "jp-13104-1977-printing-and-dyeing",
+  "date": "1977",
+  "layer": "local",
+  "place": "JP-13104",
+  "kind": "fact",
+  "title": "印刷と染色を、区の地場産業とする",
+  "summary": "新宿区が、「印刷・製本関連業」と「染色業」を区の地場産業と位置づけた。印刷は、明治時代に市谷に大きな印刷工場ができたことから、染色は、高田馬場や落合に職人が集まったことから広がった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shinjuku-website",
+      "accessedOn": "2026-12-30",
+      "locator": "新宿区の地場産業とAzaléeプロジェクト（https://www.city.shinjuku.lg.jp/jigyo/azaleeproject.html）"
+    }
+  ],
+  "status": "ok"
+}

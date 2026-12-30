@@ -1,0 +1,19 @@
+{
+  "id": "jp-28217-2005-leather-industry-ends",
+  "date": "2005-12-28",
+  "layer": "local",
+  "place": "JP-28217",
+  "kind": "fact",
+  "title": "川西の皮革づくりが終わる",
+  "summary": "皮をなめす工場から出る汚れた水を処理していた、市の火打前処理場が止まった。最盛期に100を超えた皮革の工場は、震災や円高で苦しくなり、市の事業で店じまいや移転をした。跡地は新しい街（キセラ川西）になった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kawanishi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "まちの歴史と転換（キセラ川西の事業誌）（https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/014/965/zigyoushi2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

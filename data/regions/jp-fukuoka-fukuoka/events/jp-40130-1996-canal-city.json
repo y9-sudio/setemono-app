@@ -1,0 +1,19 @@
+{
+  "id": "jp-40130-1996-canal-city",
+  "date": "1996-04-20",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "紡績工場の跡地が、キャナルシティ博多になる",
+  "summary": "1959年に閉じた鐘淵紡績（カネボウ）の工場の跡地に、店・ホテル・映画館・劇場が集まるキャナルシティ博多がオープンした。天神と博多駅の間を人が歩いてめぐる流れが生まれた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-30",
+      "locator": "住吉地区第一種市街地再開発事業（https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/chikeihp/03/02/canalcity.html）"
+    }
+  ],
+  "status": "ok"
+}

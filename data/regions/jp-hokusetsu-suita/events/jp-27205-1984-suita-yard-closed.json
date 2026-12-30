@@ -1,0 +1,19 @@
+{
+  "id": "jp-27205-1984-suita-yard-closed",
+  "date": "1984",
+  "layer": "local",
+  "place": "JP-27205",
+  "kind": "fact",
+  "title": "吹田操車場の役目が終わる",
+  "summary": "1923年に動き始めた吹田操車場が、貨物列車を組み替える役目を終え、信号場になった。およそ60年の間、東洋一といわれる規模で物の流れを支えた。跡地には、2013年に吹田貨物ターミナル駅が開業した。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-suita-website",
+      "accessedOn": "2026-12-30",
+      "locator": "吹田操車場跡地のまちづくりの現状（https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/016/148/03suitasoushajou.pdf）"
+    }
+  ],
+  "status": "ok"
+}

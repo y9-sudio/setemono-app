@@ -1,0 +1,19 @@
+{
+  "id": "jp-1978-depressed-industries-law",
+  "date": "1978-05-15",
+  "layer": "country",
+  "place": "JP",
+  "kind": "fact",
+  "title": "不況の重い産業の設備を減らす法律ができる",
+  "summary": "造船・アルミニウムの製錬・合成繊維・電気炉の鉄鋼などの不況を乗りこえるため、計画を立てて設備を減らす法律ができた。働く人の雇用や、関わりのある中小企業の安定にも気を配ることが書かれた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shugiin-laws",
+      "accessedOn": "2026-12-30",
+      "locator": "特定不況産業安定臨時措置法（昭和53年法律第44号）（https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/08419780515044.htm）"
+    }
+  ],
+  "status": "ok"
+}

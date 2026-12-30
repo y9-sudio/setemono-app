@@ -1,0 +1,19 @@
+{
+  "id": "jp-14100-1983-yokohama-shipyard-moved",
+  "date": "1983",
+  "layer": "local",
+  "place": "JP-14100",
+  "kind": "fact",
+  "title": "港の造船所が、街の中心から移る",
+  "summary": "三菱重工の横浜の造船所が、本牧と金沢の工場に移り、もとの工場は閉じた。1979年に、ここでつくった最後の船が海に出ていた。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mhi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "横浜製作所の沿革（https://www.mhi.com/jp/company/location/yokohamaw/history）"
+    }
+  ],
+  "status": "ok"
+}

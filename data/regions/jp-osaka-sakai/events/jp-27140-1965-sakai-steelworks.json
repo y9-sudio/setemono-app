@@ -1,0 +1,19 @@
+{
+  "id": "jp-27140-1965-sakai-steelworks",
+  "date": "1965-06",
+  "layer": "local",
+  "place": "JP-27140",
+  "kind": "fact",
+  "title": "堺の海辺で、鉄づくりが始まる",
+  "summary": "1961年にできた八幡製鐵の堺製鉄所で、最初の高炉（鉄鉱石から鉄を取り出す炉）に火が入った。2年後には2つ目の高炉も動き、海辺の埋め立て地に大きな製鉄所ができあがった。",
+  "topics": ["industry"],
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-komazawa-steelworks",
+      "accessedOn": "2026-12-30",
+      "locator": "新日本製鐵 堺製鉄所 1981年（https://www.komazawa-u.ac.jp/~kobamasa/lecture/japaneco/steelplant/sns81.pdf）"
+    }
+  ],
+  "status": "ok"
+}
