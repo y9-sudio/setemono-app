@@ -215,6 +215,11 @@ const P16_REGION_INDICATORS = P16_PLACES.flatMap((place) => [
   `${place}.retail_sales_since_2012`,
 ]);
 
+/** P18 で足した、1983年より前の住宅地の地価（調べた地点が違うので、1983年からの指標とは別の指標）。 */
+const P18_REGION_INDICATORS = ["jp-14100", "jp-14130", "jp-14150", "jp-23100"].map(
+  (place) => `${place}.residential_land_price_before_1983`,
+);
+
 /** P16 で足した府県（健康保険料率は都道府県ごとに違う）。 */
 const P16_PREFECTURES = [
   "01",
@@ -295,9 +300,28 @@ const FIRST_YEARS: Readonly<Record<string, number>> = {
       [`${place}.population_before_1950`, 1920],
     ]),
   ),
-  // 沖縄県の市は、この資料に1965年までの値がない（data/TODO.md）
+  // P18：国勢調査の報告書や市の表で埋めた、1960年より前の世帯数と年齢の割合
+  "jp-14100.households": 1950,
+  "jp-23100.households": 1955,
+  "jp-26209.households": 1950,
+  "jp-47211.households": 1955,
   ...Object.fromEntries(
-    P16_PLACES.filter((place) => !place.startsWith("jp-47")).map((place) => [
+    (
+      [
+        ["jp-13104", 1950],
+        ["jp-14100", 1950],
+        ["jp-23100", 1955],
+      ] as const
+    ).flatMap(([place, year]) =>
+      ["child_population_share", "working_age_share", "aging_rate"].map((key) => [
+        `${place}.${key}`,
+        year,
+      ]),
+    ),
+  ),
+  // 那覇市は、いまの区域の1950・1955年の値がない（data/TODO.md）
+  ...Object.fromEntries(
+    P16_PLACES.filter((place) => place !== "jp-47201").map((place) => [
       `${place}.population`,
       1950,
     ]),
@@ -367,6 +391,7 @@ const APPROVED_INDICATORS = [
   ...P14_REGION_INDICATORS,
   ...P15_REGION_INDICATORS,
   ...P16_REGION_INDICATORS,
+  ...P18_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {

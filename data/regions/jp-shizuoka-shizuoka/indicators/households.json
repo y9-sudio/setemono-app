@@ -11,8 +11,108 @@
   },
   "points": [
     {
+      "year": 1960,
+      "value": 70054.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 87557.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 91583.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 96182.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 99614.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 106257.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 109349.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 113170.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 115939.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 119895.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 123323.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 126134.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 129064.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 129797.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 130798.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 132221.0,
+      "kind": "fact"
+    },
+    {
       "year": 1980,
       "value": 137639.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 138919.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 141216.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 144039.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 146275.0,
       "kind": "fact"
     },
     {
@@ -21,8 +121,48 @@
       "kind": "fact"
     },
     {
+      "year": 1986,
+      "value": 146652.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 148679.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 150701.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 152666.0,
+      "kind": "fact"
+    },
+    {
       "year": 1990,
       "value": 154837.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 157137.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 159253.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 161046.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 162752.0,
       "kind": "fact"
     },
     {
@@ -31,8 +171,43 @@
       "kind": "fact"
     },
     {
+      "year": 1996,
+      "value": 167315.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 169278.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 171110.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 172918.0,
+      "kind": "fact"
+    },
+    {
       "year": 2000,
       "value": 171496.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 173027.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 175087.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 265372.0,
       "kind": "fact"
     },
     {
@@ -41,8 +216,48 @@
       "kind": "fact"
     },
     {
+      "year": 2006,
+      "value": 270996.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 273645.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 276467.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 281879.0,
+      "kind": "fact"
+    },
+    {
       "year": 2010,
       "value": 279019.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 281222.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 283013.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 285618.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 288098.0,
       "kind": "fact"
     },
     {
@@ -51,8 +266,48 @@
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 288249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 290561.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 292718.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 294796.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 297421.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 299073.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 300633.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 301672.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 304470.0,
       "kind": "fact"
     },
     {
@@ -91,7 +346,12 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-shizuoka-city-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "静岡市統計書 2-5「人口の推移」(1)静岡市（2004年〜）・(2)旧静岡市（1960〜2002年）"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（1966〜2002・2004〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1980年より前の値があるのは1960・1965・1970・1975年など。1975年までの国勢調査は会社の独身寮などを1棟で1世帯と数え、1980年からは1人を1世帯と数えるので、1975年と1980年は同じ数え方ではない。"
 }

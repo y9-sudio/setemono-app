@@ -3,6 +3,7 @@
 総務省「市町村別決算状況調」の「都市別 概況」（市）と「町村別 概況」（町）の2002〜2024年度（町は2003年度から）。
 それより前の1988〜2001年度（町は2002年度まで）は、同じ総務省の「地方財政状況調査」の調査表（e-Stat の CSV）の
 「決算収支の状況」から取る（P14）。同じ年度の値が両方の資料で同じことを確かめる。
+名古屋市だけは、市が公開している普通会計の長い表から1965・1970・1975・1980〜1987年度も足す（P18）。
 宝塚市は市の統計書の一般会計を使っている（fetch_jp_takarazuka.py）ので、ここでは作らない。
 """
 
@@ -16,6 +17,7 @@ import openpyxl
 import xlrd
 
 from . import documents
+from .census_age_books import NAGOYA
 from .common import FORMER_CODES, HOME_PLACES, Series, download, make_points, source_ref
 
 FINANCE = "jp-mic-municipal-finance"
@@ -27,7 +29,6 @@ FIRST_FISCAL_YEAR = {"JP-11100": 2001, "JP-43216": 2005}
 SURVEY_CODES = {place.removeprefix("JP-"): place for place in PLACES} | {
     codes[0]: place for place, codes in FORMER_CODES.items() if len(codes) == 1 and place in PLACES
 }
-SURVEY_CODES["11244"] = "JP-11100"  # 政令指定都市になる前のさいたま市（2001・2002年度）
 SURVEY_CODES["11244"] = "JP-11100"  # 政令指定都市になる前のさいたま市（2001・2002年度）
 FORMER_NAMES = {"26342": "田辺町"}
 # 次の年度の表で、あとから編入した町や村の分を足して直してある市。その年度の表の値（編入する前の市の決算）を使う
@@ -204,6 +205,26 @@ def _survey() -> tuple[dict[int, dict[str, tuple[float, float]]], list[dict[str,
     return values, refs
 
 
+NAGOYA_URL = "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/004/088/r6hutuu-suii.xls"
+FIRST_SURVEY_YEAR = 1988
+
+
+def _nagoya() -> tuple[dict[str, dict[int, float]], dict[str, str]]:
+    """名古屋市の普通会計の歳入総額・歳出総額（1965年度〜）。決算状況調などと重なる年度は、同じ値になる。"""
+    got = download(NAGOYA_URL, NAGOYA, "ordinary_account.xls")
+    rows = _rows(got.body)
+    header = next(row for row in rows if 1965.0 in row and 1970.0 in row)
+    out: dict[str, dict[int, float]] = {}
+    for label in LABELS:
+        row = next(row for row in rows if label in [_text(cell) for cell in row[:3]])
+        out[label] = {
+            int(year): value
+            for year, value in zip(header, row, strict=True)
+            if isinstance(year, float) and year >= 1965 and isinstance(value, float)
+        }
+    return out, source_ref(NAGOYA, got, "普通会計の歳入・歳出の推移（決算額）の歳入総額・歳出総額")
+
+
 def build() -> list[Series]:
     totals: dict[str, Values] = {label: {place: {} for place in PLACES} for label in LABELS}
     city_refs: list[dict[str, str]] = []
@@ -229,8 +250,16 @@ def build() -> list[Series]:
             for label, value in zip(LABELS, pair, strict=True):
                 if totals[label][place].setdefault(year, value) != value:
                     raise ValueError(f"{place} の{year}年度の{label}が、2つの資料で違います")
+    nagoya, nagoya_ref = _nagoya()
+    for label, by_year in nagoya.items():
+        ours = totals[label]["JP-23100"]
+        for year in range(FIRST_SURVEY_YEAR, 2003):  # 調査の表と重なる年度で、同じ会計・同じ単位であることを確かめる
+            if by_year.get(year, ours[year]) != ours[year]:
+                raise ValueError(f"名古屋市の{year}年度の{label}が、市の表と違います")
+        ours |= {year: value for year, value in by_year.items() if year < FIRST_SURVEY_YEAR}
     out: list[Series] = []
     for place, name in PLACES.items():
+        early = place == "JP-23100"
         for key, label, values in (
             ("ordinary_account_revenue", "歳入", totals["歳入総額"][place]),
             ("ordinary_account_expenditure", "歳出", totals["歳出総額"][place]),
@@ -246,11 +275,12 @@ def build() -> list[Series]:
                     aggregation="annual_flow",
                     price_basis={"kind": "nominal"},
                     points=points,
-                    sources=[*survey_refs, *(city_refs if place in CITIES else town_refs)],
+                    sources=[*survey_refs, *(city_refs if place in CITIES else town_refs), *([nagoya_ref] if early else [])],
                     note="総務省「市町村別決算状況調」（1988〜2001年度と町の2002年度は「地方財政状況調査」）の普通会計の"
                     "決算額（年度、名目、千円）。普通会計は、市どうしを"
                     "比べるために一般会計と一部の特別会計をまとめ直したもので、宝塚市の指標に使っている一般会計とは"
-                    "範囲が少し違う。",
+                    "範囲が少し違う。"
+                    + ("1965・1970・1975・1980〜1987年度は、名古屋市が公開している普通会計の表の値。" if early else ""),
                     missing_years=missing,
                 )
             )

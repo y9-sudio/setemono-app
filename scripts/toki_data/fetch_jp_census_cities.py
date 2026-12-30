@@ -1,7 +1,7 @@
 """国勢調査だけから、舞台の市区町の人口・世帯数を作る（P16）。
 
-関西の11市・熊本県の4市町・関東の11市区・福岡県と北海道と沖縄県の8市・ほかの大都市圏の7市に使う。市や県の統計の
-ページは、使える条件も表の形もばらばらなので使わず、どの市区町も同じ全国の表から作る。
+関西の11市・熊本県の4市町・関東の11市区・福岡県と北海道と沖縄県の8市・ほかの大都市圏の7市に使う。国勢調査の年の値は、
+どの市区町も同じ全国の表から作る。
 
 - 人口：
   - 1950〜1975年：国勢調査の報告書（e-Stat の PDF）。スキャンした画像で文字を取り出せないので、表を目で読んだ値を
@@ -9,6 +9,8 @@
   - 1980〜2020年：国勢調査 時系列データ 第6表（fetch_jp_census_municipal.py と同じファイル）。
   - 2025年：国勢調査「都道府県・市区町村別の主な結果」。
 - 世帯数：統計ダッシュボードの国勢調査の値（1980〜2025年）。2010年からは「主な結果」と同じことを確かめる。
+- P18 で足した値：市や県が公開している推計人口による、国勢調査の間の年の人口・世帯数（open_city_series.py）と、
+  国勢調査の報告書などによる1980年より前の世帯数（census_age_books.py）。見つかった市だけで、ほかの市は5年ごとのまま。
 
 合併で新しくできた市（さいたま市・合志市・北九州市）の、できる前の値は、もとの市や町の合計（common.FORMER_CODES）。
 沖縄県の1965年より前は、この報告書に載っていない（アメリカの統治のもとにあったため）。値のない年は埋めない（ルール1）。
@@ -21,6 +23,7 @@ import io
 import openpyxl
 
 from . import fetch_jp_stat_dashboard as dashboard
+from .census_age_books import DORMITORY_NOTE, early_households
 from .common import (
     FORMER_CODES,
     HOME_PLACES,
@@ -33,7 +36,9 @@ from .common import (
     source_ref,
 )
 from .fetch_jp_census_municipal import FILES, fetch_file
-from .fetch_jp_osaka_cities import ESTAT, MAIN_TABLES, _sheet_rows, _text
+from .fetch_jp_osaka_cities import MAIN_TABLES
+from .open_city_series import extend
+from .tables import ESTAT, _sheet_rows, _text
 
 CENSUS = "jp-stat-census"
 FIRST_YEAR = 1950
@@ -196,9 +201,27 @@ FORMER_NOTES = {
     "JP-11100": "2000年より前は、合併前の浦和市・大宮市・与野市（1955年は与野町）の合計。",
     "JP-43216": "2005年より前は、合併前の合志町・西合志町（1965年より前は村）の合計。",
     "JP-40100": "1955年より前は、合併前の門司・小倉・若松・八幡・戸畑の5つの市の合計。",
-    "JP-47201": "1965年より前の値は、アメリカの統治のもとにあったためこの報告書に載っておらず、まだない。",
-    "JP-47211": "1965年より前の値は、アメリカの統治のもとにあったためこの報告書に載っておらず、まだない。",
+    "JP-47201": "1960年は琉球政府の国勢調査（12月1日現在）の値。1950・1955・1965年の値はまだない"
+    "（アメリカの統治のもとにあったため、日本の国勢調査の報告書に載っていない）。",
+    "JP-47211": "1965年までは沖縄市統計書の値（合併前のコザ市と美里村の合計。1950〜1960年の琉球の国勢調査は12月1日現在）。",
 }
+
+
+# 那覇市の、琉球政府の1960年国勢調査の人口と世帯数。報告書のスキャンした画像を目で読んだ値。同じ表のコザ市と美里村の合計が
+# 沖縄市統計書の値と同じことを open_city_series.py で確かめている
+NAHA_1960 = (223047, 57897)
+RYUKYU_1960 = ("000008196643", "1960年国勢調査報告（琉球政府）の市町村別の人口と世帯数")
+
+
+def _year_list(values: Values) -> str:
+    """「1951〜1959・1966〜1974年」のような、年の一覧。間に国勢調査の年だけがあるときは続きとして書く。"""
+    groups: list[list[int]] = []
+    for year in sorted(values):
+        if groups and (year - groups[-1][1] == 1 or (year - groups[-1][1] == 2 and (year - 1) % 5 == 0)):
+            groups[-1][1] = year
+        else:
+            groups.append([year, year])
+    return "・".join(f"{a}〜{b}" if a != b else str(a) for a, b in groups) + "年"
 
 
 def build() -> list[Series]:
@@ -218,7 +241,23 @@ def build() -> list[Series]:
                 raise ValueError(f"{place} の{year}年の人口が、2つの表で違います")
             if houses[year] != main_households[place][year]:
                 raise ValueError(f"{place} の{year}年の世帯数が、2つの資料で違います")
-        population = {**books, **trend, 2025: main_population[place][2025]}
+        census = {**books, **trend, 2025: main_population[place][2025]}
+        extra_people, extra_houses, people_refs, house_refs = extend(place, census, houses)
+        book_houses, book_house_refs = early_households(place)
+        for year, value in book_houses.items():
+            if extra_houses.get(year, value) != value:
+                raise ValueError(f"{place} の{year}年の世帯数が、市の表と報告書で違います")
+        if place == "JP-47201":
+            stat_id, ryukyu_title = RYUKYU_1960
+            got = download(ESTAT.format(stat_id, 2), CENSUS, f"1960_ryukyu_{stat_id}.pdf")
+            ref = source_ref(CENSUS, got, f"{ryukyu_title}、{stat_id}")
+            extra_people, extra_houses = {1960: float(NAHA_1960[0]), **extra_people}, {1960: float(NAHA_1960[1]), **extra_houses}
+            people_refs, house_refs = [ref, *people_refs], [ref, *house_refs]
+        early_houses = {year: value for year, value in {**extra_houses, **book_houses}.items() if year < 1980}
+        population = {**extra_people, **census}
+        all_houses = {**early_houses, **extra_houses, **houses}
+        between = {year: value for year, value in extra_people.items() if year % 5}
+        houses_between = {year: value for year, value in extra_houses.items() if year % 5}
         former = FORMER_NOTES.get(place, "")
         for key, title, unit, values, refs, note in (
             (
@@ -232,6 +271,7 @@ def build() -> list[Series]:
                         CENSUS, trend_got, f"国勢調査 時系列データ 第6表（{PREFECTURES[pref]}、{FILES[pref][1]}）の総人口"
                     ),
                     main_refs[-1],
+                    *people_refs,
                 ],
                 "1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。"
                 "ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。",
@@ -240,15 +280,29 @@ def build() -> list[Series]:
                 "households",
                 "世帯数",
                 "世帯",
-                houses,
+                all_houses,
                 [
                     *(dashboard.ref(got, dashboard.HOUSEHOLDS, code, "世帯数") for code, got in dashboards),
                     *main_refs,
+                    *house_refs,
+                    *book_house_refs,
                 ],
                 "統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、"
-                "周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。",
+                "周りの市町村を編入したあとの年は、その分も増える。"
+                + (
+                    f"1980年より前の値があるのは{'・'.join(str(y) for y in sorted(early_houses) if y % 5 == 0)}年など。" + DORMITORY_NOTE
+                    if early_houses
+                    else "1975年より前の値はまだない。"
+                ),
             ),
         ):
+            filled = between if key == "population" else houses_between
+            lead = (
+                f"国勢調査の年（5年ごと）の値と、市や県が公開している間の年（{_year_list(filled)}）の値"
+                "（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。"
+                if filled
+                else "国勢調査の年（5年ごと）だけの値で、間の年は値がない。"
+            )
             points, missing = make_points(values, year_from=FIRST_YEAR)
             extra = former if key == "population" or place in ("JP-11100", "JP-43216") else ""
             out.append(
@@ -263,7 +317,7 @@ def build() -> list[Series]:
                     price_basis={"kind": "not_applicable"},
                     points=points,
                     sources=refs,
-                    note="国勢調査の年（5年ごと）だけの値で、間の年は値がない。" + note + extra,
+                    note=lead + note + extra,
                     missing_years=missing,
                 )
             )

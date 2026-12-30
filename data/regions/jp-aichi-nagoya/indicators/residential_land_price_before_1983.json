@@ -1,0 +1,37 @@
+{
+  "id": "jp-23100.residential_land_price_before_1983",
+  "place": "JP-23100",
+  "title": "名古屋市の住宅地の平均価格（1983年より前）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 80600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 93800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 113500.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "地価公示 用途別平均価格の推移の住宅地、名古屋市"
+    }
+  ],
+  "note": "名古屋市が公開している地価公示（各年1月1日）の住宅地の平均価格。1983年からの地価の指標は、2025年に残っている標準地だけの平均で、調べた地点が違うので、別の指標にしている（1983年の値の差は5%くらいまで）。住宅購入の計算には使わない。"
+}

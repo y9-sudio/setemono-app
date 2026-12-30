@@ -48,7 +48,8 @@ const ELECTIONS_FROM: Readonly<Record<string, number>> = {
 };
 
 /** 国勢調査の人口が1960年からではない市。沖縄県の市は、この資料に1965年までの値がない（data/TODO.md、P16）。 */
-const POPULATION_FROM: Readonly<Record<string, number>> = { "JP-47201": 1970, "JP-47211": 1970 };
+/** 国勢調査の年なのに、人口の値がない市と年（data/TODO.md）。 */
+const NO_POPULATION: Readonly<Record<string, readonly number[]>> = { "JP-47201": [1965] };
 
 /** 府県の出来事カード（P16 までにあるもの）。ここにない府県には、まだない。 */
 const REGIONAL_CARDS: Readonly<Record<string, readonly string[]>> = {
@@ -118,9 +119,9 @@ describe("舞台に選べる62の市区町（P12・P13・P15・P16）", () => {
         records.find((record) => record.year === year)?.state.region.indicators[
           `${prefix}population`
         ];
-      const from = POPULATION_FROM[place] ?? 1960;
+      const none = NO_POPULATION[place] ?? [];
       for (let year = 1960; year <= 2025; year += 5) {
-        expect(at(year)?.kind, String(year)).toBe(year < from ? undefined : "fact");
+        expect(at(year)?.kind, String(year)).toBe(none.includes(year) ? undefined : "fact");
       }
       expect(at(2050)?.kind).toBe("projection");
       expect(at(2060)?.kind).toBe("extrapolation");

@@ -1,0 +1,67 @@
+{
+  "id": "jp-14150.residential_land_price_before_1983",
+  "place": "JP-14150",
+  "title": "相模原市の住宅地の平均価格（1983年より前）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "07-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1974,
+      "value": 53600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 47800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 47900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 49200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 52200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 62500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 80700.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 92800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 105700.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-kanagawa-land-price-survey",
+      "accessedOn": "2026-12-30",
+      "locator": "住宅地の市区町村別の平均価格の推移"
+    }
+  ],
+  "note": "神奈川県地価調査（各年7月1日、都道府県が行う調査）の住宅地の平均価格。もとの表は千円/m²。1983年からの地価の指標は、2025年に残っている標準地だけの平均で、調べた地点が違うので、別の指標にしている（1983年の値の差は5%くらいまで）。住宅購入の計算には使わない。"
+}

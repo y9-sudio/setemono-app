@@ -56,8 +56,43 @@
       "kind": "fact"
     },
     {
+      "year": 1992,
+      "value": 76249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 76360.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 76334.0,
+      "kind": "fact"
+    },
+    {
       "year": 1995,
       "value": 75779.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 75007.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 74202.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 73966.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 73669.0,
       "kind": "fact"
     },
     {
@@ -66,8 +101,48 @@
       "kind": "fact"
     },
     {
+      "year": 2001,
+      "value": 73408.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 74365.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 74252.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 74348.0,
+      "kind": "fact"
+    },
+    {
       "year": 2005,
       "value": 74252.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 73957.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 73848.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 73983.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 74229.0,
       "kind": "fact"
     },
     {
@@ -76,13 +151,73 @@
       "kind": "fact"
     },
     {
+      "year": 2011,
+      "value": 74222.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 73785.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 73593.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 73179.0,
+      "kind": "fact"
+    },
+    {
       "year": 2015,
       "value": 72664.0,
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 72265.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 71775.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 71420.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 70931.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 70433.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 69977.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 69624.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 69222.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 68753.0,
       "kind": "fact"
     },
     {
@@ -116,7 +251,17 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-kyoto-pref-statistical-yearbook",
+      "accessedOn": "2026-12-30",
+      "locator": "市区町村別推計人口（時系列、各年10月1日現在）の地域コード 26210"
+    },
+    {
+      "sourceId": "jp-kyoto-pref-statistical-yearbook",
+      "accessedOn": "2026-12-30",
+      "locator": "令和6年京都府統計書 2-5表「市区町村別推計人口」の八幡市"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（1992〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
 }
