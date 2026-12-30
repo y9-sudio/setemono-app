@@ -8,6 +8,7 @@ export function formatIndicator(value: number, unit: string): string {
   const abs = Math.abs(value);
   if (abs >= 1e12) return `${formatIndicator(value / 1e12, "").trim()}兆${unit}`;
   const digits = abs >= 1000 ? 0 : abs >= 10 ? 1 : 2;
-  const text = value.toLocaleString("ja-JP", { maximumFractionDigits: digits });
+  const rounded = value.toLocaleString("ja-JP", { maximumFractionDigits: digits });
+  const text = rounded === "-0" ? "0" : rounded;
   return unit === "%" ? `${text}%` : `${text} ${unit}`;
 }

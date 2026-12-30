@@ -1,6 +1,7 @@
 import {
   createSaveData,
   ENGINE_VERSION,
+  isReproducible,
   type GameState,
   type SimulationInput,
   type YearRecord,
@@ -33,7 +34,12 @@ export function describeSession(initial: InitialConditions): string {
     `${String(initial.birthYear)}年生まれ`,
   ];
   if (initial.playFromYear !== undefined) parts.push(`${String(initial.playFromYear)}年から選ぶ`);
-  if ((initial.world?.spillover ?? []).length > 0) parts.push("架空波及あり");
+  if (
+    (initial.world?.spillover ?? []).length > 0 ||
+    initial.world?.overseasStrength !== undefined
+  ) {
+    parts.push("架空波及あり");
+  }
   return parts.join("・");
 }
 
@@ -91,7 +97,7 @@ export function newSlot(
 
 /** セーブの枠が、いまのエンジン・データで計算し直せるか（違えば理由）。 */
 export function slotCompatibility(slot: SaveSlot, dataVersion: string): string | null {
-  if (slot.save.engineVersion !== ENGINE_VERSION) {
+  if (!isReproducible(slot.save)) {
     return `エンジンの版が違います（セーブ ${slot.save.engineVersion}、いま ${ENGINE_VERSION}）`;
   }
   if (slot.save.dataVersion !== dataVersion) {
