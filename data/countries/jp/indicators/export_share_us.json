@@ -1,0 +1,261 @@
+{
+  "id": "jp.export_share_us",
+  "place": "JP",
+  "title": "アメリカへの輸出額（日本の名目GDPに対する割合）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1979,
+      "value": 2.393,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 2.722,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 3.038,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 3.059,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 3.303,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 4.357,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 4.483,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 3.718,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 3.187,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 2.809,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 2.926,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2.772,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 2.456,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 2.355,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 2.278,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 2.307,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 2.136,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 2.229,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 2.557,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 2.847,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 2.735,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 2.826,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 2.727,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 2.794,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 2.53,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 2.568,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 2.755,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 3.133,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 3.103,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 2.665,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 1.749,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 2.034,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 1.999,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 2.214,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 2.513,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 2.584,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 2.774,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 2.544,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 2.674,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 2.718,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 2.668,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 2.276,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 2.586,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 3.121,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 3.289,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 3.358,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 3.07,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mof-trade-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "d42ca003.csv の Exp-304（USA、暦年、千円）"
+    },
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "NY.GDP.MKTP.CN（JPN、円）"
+    }
+  ],
+  "note": "アメリカへの輸出額（財務省貿易統計）÷ 日本の名目GDP（世界銀行）を計算した値（小数第3位まで）。物の輸出だけで、サービスは含まない。"
+}

@@ -163,6 +163,17 @@ export const BranchChangeSchema = z.discriminatedUnion("kind", [
     .refine((change) => change.from < change.to, { error: "from は to より前の年にしてください" }),
   /** その出来事による一時的なずれ（packages/engine/src/macro/shocks.ts）を外す */
   z.strictObject({ kind: z.literal("remove_shocks"), eventCardIds: z.array(SlugSchema).min(1) }),
+  /**
+   * 過去の出来事と同じ大きさの一時的なずれが、year の年に中国・韓国・ドイツでもう一度起きることにする（P20）。
+   * 大きさは packages/engine/src/macro/others-params.ts の値を使い、ここには書かない。
+   */
+  z.strictObject({
+    kind: z.literal("repeat_shock"),
+    eventCardId: SlugSchema,
+    country: z.enum(["CN", "KR", "DE"]),
+    target: z.enum(["demand", "price"]),
+    year: YearSchema,
+  }),
 ]);
 export type BranchChange = z.infer<typeof BranchChangeSchema>;
 

@@ -1,0 +1,261 @@
+{
+  "id": "jp.export_share_kr",
+  "place": "JP",
+  "title": "韓国への輸出額（日本の名目GDPに対する割合）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1979,
+      "value": 0.564,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 0.469,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 0.444,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 0.412,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 0.463,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 0.524,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 0.487,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 0.483,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 0.504,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 0.484,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 0.521,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 0.535,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 0.539,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 0.438,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 0.412,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 0.477,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 0.552,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 0.584,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 0.569,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 0.369,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 0.488,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 0.609,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 0.569,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 0.671,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 0.759,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 0.895,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 0.958,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 1.082,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 1.172,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 1.157,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 0.883,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 1.07,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 1.051,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 0.972,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 1.071,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 1.033,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 0.97,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 0.903,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 1.057,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 1.018,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 0.882,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 0.86,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 1.006,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 1.215,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 1.068,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 1.108,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 1.048,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mof-trade-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "d42ca001.csv の Exp-103（R KOREA、暦年、千円）"
+    },
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "NY.GDP.MKTP.CN（JPN、円）"
+    }
+  ],
+  "note": "韓国への輸出額（財務省貿易統計）÷ 日本の名目GDP（世界銀行）を計算した値（小数第3位まで）。物の輸出だけで、サービスは含まない。"
+}

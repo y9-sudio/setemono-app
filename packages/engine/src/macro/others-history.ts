@@ -1,6 +1,7 @@
 import { requireValue, MACRO_INPUT_INDICATORS, optionalValue, type IndicatorTable } from "./inputs";
 import type { MacroState } from "./model";
 import {
+  OTHER_COUNTRIES,
   otherCountryIds,
   otherStateAt,
   otherWorkingAge,
@@ -10,6 +11,7 @@ import {
   type OtherCountryRunYear,
 } from "./others";
 import { OTHER_COUNTRY_SETTINGS, OTHER_HISTORICAL_SHOCKS } from "./others-params";
+import { overseasDemand, type OverseasDemand } from "./overseas-demand";
 import type { MacroRunYear } from "./run";
 
 /** 日本・アメリカの通しの計算（run.ts）から、3か国が受け取るアメリカの値を作る。 */
@@ -51,4 +53,26 @@ export function runOtherCountryHistory(
       return leader;
     },
   });
+}
+
+/**
+ * 史実の期間に、3か国の景気が日本の需給のずれに足す幅（史実再現テスト。P20）。
+ * アメリカの計算は日本に左右されないので、幅を足す前の通しの計算 run からそのまま作れる。
+ */
+export function overseasDemandHistory(
+  table: IndicatorTable,
+  start: MacroState,
+  run: readonly MacroRunYear[],
+): OverseasDemand {
+  const leaders = leaderFromRun(start, run);
+  const endYear = run.at(-1)?.year ?? start.year;
+  return overseasDemand(
+    table,
+    Object.fromEntries(
+      OTHER_COUNTRIES.map((country) => [
+        country,
+        runOtherCountryHistory(table, country, leaders, endYear),
+      ]),
+    ),
+  );
 }

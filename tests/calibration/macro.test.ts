@@ -4,7 +4,7 @@
  * 主人公が何もしないベースラインで、1960年のデータから始めて2025年までマクロモデルを通しで計算し、
  * 日米の実質成長率・物価上昇率・失業率・長期金利を tests/calibration/tolerances.json の2段の基準で比べる
  * （2026-12-05 承認）。1段目：毎年の誤差が上限に収まる。2段目：全期間の RMSE が上限に収まる。
- * データのない年は比べない。
+ * データのない年は比べない。中国・韓国・ドイツの出来事が輸出を通して届く分（P20）も入れて計算する。
  */
 import {
   DEFAULT_INITIAL_ASSUMPTIONS,
@@ -12,7 +12,9 @@ import {
   HISTORICAL_MACRO_SHOCKS,
   indexIndicators,
   macroStateFromData,
+  overseasDemandHistory,
   runMacro,
+  totalOverseasDemand,
 } from "@toki/engine";
 import { describe, expect, it } from "vitest";
 import { loadCountryIndicators, loadEventCards } from "../support/load-data";
@@ -22,13 +24,15 @@ import { loadTolerances } from "./tolerances";
 const tolerances = loadTolerances();
 const table = indexIndicators(loadCountryIndicators());
 const START_YEAR = tolerances.period.from - 1;
-const run = runMacro(
-  macroStateFromData(table, START_YEAR, DEFAULT_INITIAL_ASSUMPTIONS),
-  tolerances.period.to,
-  DEFAULT_MACRO_PARAMS,
-  table,
-  { shocks: HISTORICAL_MACRO_SHOCKS },
-);
+const start = macroStateFromData(table, START_YEAR, DEFAULT_INITIAL_ASSUMPTIONS);
+const runWith = (overseasDemand: (year: number) => number) =>
+  runMacro(start, tolerances.period.to, DEFAULT_MACRO_PARAMS, table, {
+    shocks: HISTORICAL_MACRO_SHOCKS,
+    overseasDemand,
+  });
+const without = runWith(() => 0);
+const demand = overseasDemandHistory(table, start, without);
+const run = runWith((year) => totalOverseasDemand(demand, year));
 
 describe("史実再現テスト（1960年から2025年まで通しで計算）", () => {
   it("tolerances.json に、比べる指標がすべて定義されている", () => {
@@ -68,6 +72,15 @@ describe("史実再現テスト（1960年から2025年まで通しで計算）",
         expect(year, id).toBeGreaterThanOrEqual(tolerances.period.from);
         expect(year, id).toBeLessThanOrEqual(tolerances.period.to);
       }
+    }
+  });
+
+  it("海外から届く分（P20）は、輸出の統計のある1979年からで、日本だけを動かす", () => {
+    expect(Math.min(...demand.keys())).toBe(1979);
+    expect(totalOverseasDemand(demand, 1998)).toBeLessThan(0); // 韓国の通貨危機
+    for (const [index, { year, outputs }] of run.entries()) {
+      expect(outputs.US).toStrictEqual(without[index]?.outputs.US);
+      if (year < 1979) expect(outputs.JP).toStrictEqual(without[index]?.outputs.JP);
     }
   });
 

@@ -92,6 +92,9 @@ describe("画面の各欄（P6）", () => {
     expect(korea).toContain("日本が約24年先行");
     expect(korea).toContain("861.6兆ウォン");
     expect(korea).toContain("1973年：");
+    expect(korea).toContain("韓国の景気が日本に届く道");
+    expect(korea).toContain("0.57%");
+    expect(korea).toContain("計算しません");
     expect(korea).toContain("確かめられませんでした");
     expect(korea).not.toContain("アメリカから日本への波及");
     expect(show("DE", 2020)).toContain("ほぼ同時");
@@ -227,6 +230,7 @@ describe("世界の設定と分岐の比較（P7）", () => {
       "史実モード",
       "改変世界モード",
       "架空波及シミュレーション",
+      "海外の景気が日本に届く強さ",
     ]) {
       expect(html).toContain(text);
     }
@@ -242,6 +246,8 @@ describe("世界の設定と分岐の比較（P7）", () => {
       />,
     );
     expect(cf).toContain("プラザ合意がない");
+    expect(cf).toContain("中国で大きな不況が起きる");
+    expect(cf).toContain("手本にした出来事");
     expect(cf).toContain("強さ <!-- -->50<!-- -->%");
     expect(cf).toContain("入力の書き換え");
   });

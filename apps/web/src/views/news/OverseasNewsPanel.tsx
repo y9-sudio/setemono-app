@@ -1,4 +1,10 @@
-import { OTHER_COUNTRIES, type GameState, type OtherCountry, type YearRecord } from "@toki/engine";
+import {
+  OTHER_COUNTRIES,
+  overseasDemandId,
+  type GameState,
+  type OtherCountry,
+  type YearRecord,
+} from "@toki/engine";
 import type { EventCard, IndicatorSeries, LeadLag, SpilloverRule } from "@toki/schema";
 import { useState } from "react";
 import { cardPlaceName } from "../../game/homePlaces";
@@ -10,6 +16,7 @@ import { usCounterpart } from "./spillover";
  * 海外ニュース（P6、D11）。その年の世界と海外の国の出来事と、選んだ国の主な指標の動き。
  * - アメリカ：日本への波及ルール（遅れ年数・強さ・検証の有無）と、遅れをずらして並べた両国の値
  * - 中国・韓国・ドイツ（P19）：日本との先行・遅れ。比べて学ぶための値で、日本の計算には使わない
+ * - どの国も、日本からの輸出の割合。中国・韓国・ドイツは、その国の出来事が輸出を通して日本に届く幅も出す（P20）
  */
 
 type OverseasCountry = "US" | OtherCountry;
@@ -153,6 +160,7 @@ export function OverseasNewsPanel({
         </table>
       )}
 
+      <ExportLink country={country} state={state} meta={meta} />
       {country === "US" ? (
         <SpilloverTable year={year} state={state} records={records} rules={rules} meta={meta} />
       ) : (
@@ -165,6 +173,64 @@ export function OverseasNewsPanel({
         />
       )}
     </section>
+  );
+}
+
+/** 日本からの輸出の割合と、その国の出来事が日本に届く幅（P20）。 */
+function ExportLink({
+  country,
+  state,
+  meta,
+}: {
+  readonly country: OverseasCountry;
+  readonly state: GameState;
+  readonly meta: ReadonlyMap<string, IndicatorSeries>;
+}) {
+  const name = cardPlaceName(country);
+  const shareId = `jp.export_share_${country.toLowerCase()}`;
+  const share = state.countries.JP.indicators[shareId];
+  const effect =
+    country === "US" ? undefined : state.countries.JP.indicators[overseasDemandId(country)];
+  return (
+    <>
+      <h3>{name}の景気が日本に届く道（輸出）</h3>
+      <table className="compare">
+        <tbody>
+          <tr>
+            <th>{meta.get(shareId)?.title ?? `${name}への輸出額`}</th>
+            <td>
+              {share === undefined ? (
+                <span className="muted">—（使える統計は1979年から）</span>
+              ) : (
+                <>
+                  {formatIndicator(share.value, "%")} <KindBadge kind={share.kind} />
+                </>
+              )}
+            </td>
+          </tr>
+          {country !== "US" && (
+            <tr>
+              <th>{name}の出来事が日本の需要を動かす幅</th>
+              <td>
+                {effect === undefined ? (
+                  <span className="muted">—（史実の年は実績の数字なので、計算しません）</span>
+                ) : (
+                  <>
+                    {effect.value > 0 ? "+" : ""}
+                    {formatIndicator(effect.value, "%")} <KindBadge kind={effect.kind} />
+                  </>
+                )}
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+      <p className="small muted">
+        {country === "US"
+          ? "アメリカの景気は、史実に当てはめた強さで日本に直接届きます。輸出の割合よりずっと強いのは、アメリカの景気が世界全体の景気と一緒に動くためです。"
+          : `${name}で起きた出来事による需要の増減に、輸出の割合を掛けた分だけ日本に届きます。アメリカの景気や原油から来た分は、日本に直接届いているので入れません。「世界の設定」の改変世界モードで「もしも」を選ぶと動き、選ばないときの未来は0です。`}
+      </p>
+    </>
   );
 }
 
@@ -283,9 +349,7 @@ function LeadLagTable({
     <>
       <h3>日本と{name}の先行・遅れ</h3>
       <p className="small muted">
-        過去のデータをずらして重ね、いちばんよく合う年数を調べたものです。右の2つの列は、その年数だけずらした年の値です。比べて学ぶためのもので、
-        {name}の動きは日本の計算には入れていません。{name}
-        の過去の値は、改変世界モードでも史実のままです。金利と為替は、くらべられる長い統計がないため扱っていません。
+        過去のデータをずらして重ね、いちばんよく合う年数を調べたものです。右の2つの列は、その年数だけずらした年の値です。比べて学ぶためのもので、日本の計算には使いません。金利と為替は、くらべられる長い統計がないため扱っていません。
       </p>
       <table className="compare">
         <thead>

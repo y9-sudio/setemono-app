@@ -12,6 +12,7 @@ import {
   indexIndicators,
   macroInputsFromData,
   MACRO_INPUT_INDICATORS,
+  optionalValue,
   requireValue,
   type MacroYearInputs,
 } from "../macro/inputs";
@@ -25,8 +26,19 @@ import {
   otherWorkingAge,
   runOtherCountry,
   type OtherCountry,
+  type OtherCountryRunYear,
+  type OtherMacroShock,
 } from "../macro/others";
-import { OTHER_COUNTRY_SETTINGS } from "../macro/others-params";
+import { OTHER_COUNTRY_SETTINGS, OTHER_HISTORICAL_SHOCKS } from "../macro/others-params";
+import {
+  exportShareAt,
+  exportShareId,
+  overseasDemand,
+  overseasDemandId,
+  repeatedShocks,
+  totalOverseasDemand,
+  type OverseasDemand,
+} from "../macro/overseas-demand";
 import { DEFAULT_MACRO_PARAMS, type MacroParams } from "../macro/params";
 import { HISTORICAL_MACRO_SHOCKS } from "../macro/shocks";
 import { effectiveSpillover, spilloverValues } from "../spillover/rules";
@@ -51,6 +63,8 @@ import {
  * - 過去（データのある年）：史実の値（fact）。改変世界モードでは、分岐した年から先の国の経済の指標を
  *   「史実の値 ＋（改変した計算 − 史実の入力の計算）」にする（counterfactual）
  * - 未来：人口は公式推計（projection・extrapolation）、経済はシナリオの仮定でマクロモデルを動かした値（scenario）
+ * - 中国・韓国・ドイツの出来事は、輸出を通して日本に届く（P20）。アメリカと3か国の計算は日本に左右されないので、
+ *   「日本・アメリカ → 3か国 → 届いた分を足して日本をもう一度」の順に計算する
  * - 波及：検証済みの波及ルール（または架空波及の設定）で、日本の指標の未来を計算する（scenario）
  */
 
@@ -90,6 +104,9 @@ function layerOf(place: string): LayerName | undefined {
 }
 
 const COUNTRY_LAYERS: readonly (Country | OtherCountry)[] = [...COUNTRIES, ...OTHER_COUNTRIES];
+
+/** 中国・韓国・ドイツの通しの計算（データがそろわない国はない）。 */
+type OtherRuns = Readonly<Partial<Record<OtherCountry, readonly OtherCountryRunYear[]>>>;
 
 type MutableLayers = Record<LayerName, Record<string, IndicatorValue>>;
 
@@ -247,14 +264,85 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     );
   };
 
+  /** 中国・韓国・ドイツを、日本・アメリカの計算 path のアメリカと原油を受け取って動かす（P19）。 */
+  const runOthers = (
+    start: MacroState,
+    path: readonly PathYear[],
+    shocks: readonly OtherMacroShock[],
+  ): OtherRuns => {
+    const last = path.at(-1)?.year;
+    const out: Partial<Record<OtherCountry, readonly OtherCountryRunYear[]>> = {};
+    if (last === undefined || dataEnd === undefined) return out;
+    const byYear = new Map(path.map((year) => [year.year, year]));
+    const pathAt = (year: number): PathYear => {
+      const found = byYear.get(year);
+      if (found === undefined) throw new SimulationInputError(`${year} 年の計算がありません`);
+      return found;
+    };
+    for (const country of OTHER_COUNTRIES) {
+      // 3か国の実績が、日本・アメリカと同じ年まであるときだけ動かす（推測でつながない。ルール1）
+      if (otherDataEndYear(table, country) !== dataEnd) continue;
+      if (last > dataEnd && workingAgePath(country, last) === undefined) continue;
+      const settings = OTHER_COUNTRY_SETTINGS[country];
+      const startYear = Math.max(start.year, settings.startYear);
+      if (startYear >= last) continue;
+      const anchor = scenario?.macro.inflationAnchor[country] ?? settings.params.inflationAnchor;
+      out[country] = runOtherCountry({
+        country,
+        startYear,
+        start: otherStateAt(table, country, startYear, settings.initialInflation),
+        endYear: last,
+        params: (year) =>
+          year > dataEnd ? { ...settings.params, inflationAnchor: anchor } : settings.params,
+        shocks,
+        workingAge: (year) =>
+          (year <= dataEnd
+            ? otherWorkingAge(table, country, year)
+            : workingAgePath(country, year)) ?? Number.NaN,
+        oilPrice: (year) => (year === start.year ? start : pathAt(year)).inputs.oilPriceUsd,
+        leader: (year) => ({
+          previousProductivityLog: (year - 1 === start.year ? start : pathAt(year - 1).state).US
+            .productivityLog,
+          productivityGrowth: pathAt(year).outputs.US.productivityGrowth,
+          outputGap: pathAt(year).outputs.US.outputGap,
+        }),
+        unemploymentAt: (year) => optionalValue(table, otherCountryIds(country).unemployment, year),
+      });
+    }
+    return out;
+  };
+  const strength = ctx.initial.world?.overseasStrength ?? {};
+  /**
+   * 3か国の景気が日本に届いた計算（P20）。run は、届く幅を受け取って日本・アメリカを通しで計算する関数。
+   * アメリカと原油は日本に左右されないので、1回目の計算から3か国を動かし、届く幅を足して計算し直せばよい。
+   */
+  const withOverseas = (
+    start: MacroState,
+    run: (demand: (year: number) => number) => PathYear[],
+    shocks: readonly OtherMacroShock[],
+    baseRuns?: OtherRuns,
+  ): { path: PathYear[]; others: OtherRuns; demand: OverseasDemand } => {
+    const first = run(() => 0);
+    const others = runOthers(start, first, shocks);
+    const demand = overseasDemand(table, others, strength, baseRuns);
+    const path = demand.size === 0 ? first : run((year) => totalOverseasDemand(demand, year));
+    return { path, others, demand };
+  };
+
   if (canRunFuture) {
     const dataEndState = macroStateAt(table, dataEnd);
-    const path = runPath(
+    const { path, others, demand } = withOverseas(
       dataEndState,
-      endYear,
-      paramsFor,
-      HISTORICAL_MACRO_SHOCKS,
-      scenarioInputsFor,
+      (added) =>
+        runPath(
+          dataEndState,
+          endYear,
+          paramsFor,
+          HISTORICAL_MACRO_SHOCKS,
+          scenarioInputsFor,
+          added,
+        ),
+      OTHER_HISTORICAL_SHOCKS,
     );
     // 長期金利は、最後の実績の年のモデルの値との差（期間のプレミアムのずれ）をそのまま足して、実績の水準につなぐ
     const longRateOffset = {
@@ -291,51 +379,25 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
       }
     }
 
-    // 中国・韓国・ドイツ（P19）：上の計算のアメリカと原油を受け取って動かす。日本・アメリカには何も返さない
-    const byYear = new Map(path.map((year) => [year.year, year]));
-    const pathAt = (year: number): PathYear => {
-      const found = byYear.get(year);
-      if (found === undefined) throw new SimulationInputError(`${year} 年の計算がありません`);
-      return found;
-    };
+    // 中国・韓国・ドイツ（P19）と、日本に届く幅（P20）
     for (const country of OTHER_COUNTRIES) {
-      // 3か国の実績が、日本・アメリカと同じ年まであるときだけ動かす（推測でつながない。ルール1）
-      if (otherDataEndYear(table, country) !== dataEnd) continue;
-      if (workingAgePath(country, endYear) === undefined) continue;
-      const run = runOtherCountry({
-        country,
-        startYear: dataEnd,
-        start: otherStateAt(table, country, dataEnd),
-        endYear,
-        params: {
-          ...OTHER_COUNTRY_SETTINGS[country].params,
-          inflationAnchor: scenario.macro.inflationAnchor[country],
-        },
-        workingAge: (year) =>
-          (year === dataEnd
-            ? otherWorkingAge(table, country, year)
-            : workingAgePath(country, year)) ?? Number.NaN,
-        oilPrice: (year) =>
-          year === dataEnd
-            ? requireValue(table, MACRO_INPUT_INDICATORS.oilPrice, year)
-            : pathAt(year).inputs.oilPriceUsd,
-        leader: (year) => ({
-          previousProductivityLog: (year - 1 === dataEnd ? dataEndState : pathAt(year - 1).state).US
-            .productivityLog,
-          productivityGrowth: pathAt(year).outputs.US.productivityGrowth,
-          outputGap: pathAt(year).outputs.US.outputGap,
-        }),
-      });
       const ids = otherCountryIds(country);
-      let gdp = requireValue(table, ids.gdp, dataEnd);
-      let cpi = requireValue(table, ids.cpi, dataEnd);
-      for (const { year, outputs } of run) {
+      let gdp = factValue(ids.gdp, dataEnd) ?? Number.NaN;
+      let cpi = factValue(ids.cpi, dataEnd) ?? Number.NaN;
+      for (const { year, outputs } of others[country] ?? []) {
         gdp *= Math.exp(outputs.realGrowth / 100);
         cpi *= Math.exp(outputs.inflation / 100);
         set(year, ids.gdp, { value: gdp, kind: "scenario" });
         set(year, ids.cpi, { value: cpi, kind: "scenario" });
         if (outputs.unemployment !== undefined) {
           set(year, ids.unemployment, { value: outputs.unemployment, kind: "scenario" });
+        }
+        const effect = demand.get(year)?.[country];
+        const share = exportShareAt(table, country, year);
+        if (effect === undefined || share === undefined) continue;
+        set(year, overseasDemandId(country), { value: effect, kind: "scenario" });
+        if (factValue(exportShareId(country), year) === undefined) {
+          set(year, exportShareId(country), { value: share, kind: "scenario" });
         }
       }
     }
@@ -362,7 +424,12 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     const baseInputs = (year: number, prev: MacroState): MacroYearInputs =>
       year <= dataEnd ? macroInputsFromData(table, year) : scenarioInputsFor(year, prev);
     const weighted = changes.map((c) => c.weighted);
-    const base = runPath(start, last, paramsFor, HISTORICAL_MACRO_SHOCKS, baseInputs);
+    const baseRun = withOverseas(
+      start,
+      (added) => runPath(start, last, paramsFor, HISTORICAL_MACRO_SHOCKS, baseInputs, added),
+      OTHER_HISTORICAL_SHOCKS,
+    );
+    const base = baseRun.path;
     const baseStates = new Map(base.map((y) => [y.year, y.state]));
     baseStates.set(start.year, start);
     // 書き換えた年の政策金利には、反応を足さない（書き換えた値をそのまま使う）
@@ -394,13 +461,17 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
         US: { ...inputs.US, policyRate: respond("US") },
       };
     };
-    const altered = runPath(
+    const alteredShocks = applyShockChanges(HISTORICAL_MACRO_SHOCKS, weighted);
+    const alteredRun = withOverseas(
       start,
-      last,
-      paramsFor,
-      applyShockChanges(HISTORICAL_MACRO_SHOCKS, weighted),
-      alteredInputs,
+      (added) => runPath(start, last, paramsFor, alteredShocks, alteredInputs, added),
+      [
+        ...applyShockChanges(OTHER_HISTORICAL_SHOCKS, weighted),
+        ...repeatedShocks(OTHER_HISTORICAL_SHOCKS, weighted),
+      ],
+      baseRun.others,
     );
+    const altered = alteredRun.path;
     // 分岐した年から先の、2本の計算の組（分岐の年が計算の範囲より後なら空：何も変わらない）
     const pairs = base.flatMap((b, i) => {
       const a = altered[i];
@@ -432,6 +503,37 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
         const ref = get(pair.year, id);
         if (ref === undefined) continue;
         set(pair.year, id, counterfactual(ref.value * Math.exp(gap / 100)));
+      }
+    }
+    // 中国・韓国・ドイツ（P20）：計算が変わった最初の年から先だけを改変の値にする（それより前は史実・シナリオのまま）
+    for (const country of OTHER_COUNTRIES) {
+      const ids = otherCountryIds(country);
+      const baseYears = new Map((baseRun.others[country] ?? []).map((y) => [y.year, y.outputs]));
+      let changed = false;
+      let gdpGap = 0;
+      let cpiGap = 0;
+      for (const { year, outputs } of alteredRun.others[country] ?? []) {
+        const before = baseYears.get(year);
+        if (before === undefined || year < branch) continue;
+        changed ||=
+          outputs.realGrowth !== before.realGrowth || outputs.inflation !== before.inflation;
+        if (!changed) continue;
+        gdpGap += outputs.realGrowth - before.realGrowth;
+        cpiGap += outputs.inflation - before.inflation;
+        const change = (id: string, apply: (value: number) => number): void => {
+          const ref = get(year, id);
+          if (ref !== undefined) set(year, id, counterfactual(apply(ref.value)));
+        };
+        change(ids.gdp, (value) => value * Math.exp(gdpGap / 100));
+        change(ids.cpi, (value) => value * Math.exp(cpiGap / 100));
+        const { min, max } = RATE_LIMITS.unemployment;
+        const now = outputs.unemployment;
+        const then = before.unemployment;
+        if (now !== undefined && then !== undefined) {
+          change(ids.unemployment, (value) => clamp(value + now - then, min, max));
+        }
+        const effect = alteredRun.demand.get(year)?.[country];
+        if (effect !== undefined) set(year, overseasDemandId(country), counterfactual(effect));
       }
     }
   }

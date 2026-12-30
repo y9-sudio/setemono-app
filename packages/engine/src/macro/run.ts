@@ -94,6 +94,8 @@ export interface MacroRunOptions {
   readonly limits?: RateLimits;
   /** 年ごとの外生の入力を差し替える（改変世界モード。既定はデータの値） */
   readonly inputsForYear?: (year: number) => MacroYearInputs;
+  /** 海外の景気が日本の需給のずれに足す幅（%。P20）。省略時は 0 */
+  readonly overseasDemand?: (year: number) => number;
 }
 
 /** 初期状態から endYear まで、1年ずつ通しで計算する。 */
@@ -119,6 +121,7 @@ export function runMacro(
       params,
       options.shocks ?? [],
       options.limits ?? RATE_LIMITS,
+      options.overseasDemand?.(year) ?? 0,
     );
     results.push({ year, outputs: step.outputs });
     state = step.state;

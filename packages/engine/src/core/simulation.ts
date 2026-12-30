@@ -14,7 +14,21 @@ import { runTurn, type YearLog } from "./turn";
  * エンジンの版。計算結果が変わる変更をしたら上げる。
  * セーブデータに記録し、読み込み時に照合する。
  */
-export const ENGINE_VERSION = "0.7.0";
+export const ENGINE_VERSION = "0.8.0";
+
+/**
+ * 前の版で、史実モードなら今の版と同じ結果になるもの。0.8.0（P20）で変わったのは、改変世界モードの計算
+ * （中国・韓国・ドイツの出来事が日本に届くようになった）だけ。
+ */
+const SAME_IN_HISTORICAL_MODE: readonly string[] = ["0.7.0"];
+
+/** そのセーブデータを、今のエンジンで計算し直しても同じ結果になるか。 */
+export function isReproducible(save: Pick<SaveData, "engineVersion" | "initial">): boolean {
+  return (
+    save.engineVersion === ENGINE_VERSION ||
+    (save.initial.mode === "historical" && SAME_IN_HISTORICAL_MODE.includes(save.engineVersion))
+  );
+}
 
 export interface SimulationInput {
   readonly initial: InitialConditions;
@@ -121,7 +135,7 @@ export function simulateFromSave(
   data: WorldData,
   options: SimulationOptions = {},
 ): YearRecord[] {
-  if (save.engineVersion !== ENGINE_VERSION) {
+  if (!isReproducible(save)) {
     throw new SaveCompatibilityError(
       `セーブデータのエンジン版 ${save.engineVersion} が現在の版 ${ENGINE_VERSION} と違います`,
     );

@@ -46,6 +46,14 @@ describe("初期条件の世界の設定（P7）", () => {
     ).toBe(false);
   });
 
+  it("海外の景気が届く強さは 0〜3倍で、史実モードでも書ける（P20）", () => {
+    const ok = (overseasStrength: object) =>
+      InitialConditionsSchema.safeParse({ ...base, world: { overseasStrength } }).success;
+    expect(ok({ CN: 0, DE: 3 })).toBe(true);
+    expect(ok({ CN: 3.5 })).toBe(false);
+    expect(ok({ US: 1 })).toBe(false);
+  });
+
   it("跳ねを外す変更は、from が to より前", () => {
     expect(
       BranchChangeSchema.safeParse({

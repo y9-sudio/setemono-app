@@ -21,6 +21,7 @@ export { runTurn, type TurnResult, type YearLog } from "./core/turn";
 export {
   createSaveData,
   ENGINE_VERSION,
+  isReproducible,
   runSimulation,
   SaveCompatibilityError,
   simulateFromSave,
@@ -83,7 +84,20 @@ export {
   type OtherCountryState,
   type OtherMacroShock,
 } from "./macro/others";
-export { leaderFromRun, runOtherCountryHistory } from "./macro/others-history";
+export {
+  leaderFromRun,
+  overseasDemandHistory,
+  runOtherCountryHistory,
+} from "./macro/others-history";
+export {
+  demandEffect,
+  exportShareAt,
+  exportShareId,
+  overseasDemandId,
+  totalOverseasDemand,
+  type OverseasDemand,
+  type OverseasStrength,
+} from "./macro/overseas-demand";
 export {
   OTHER_COUNTRY_SETTINGS,
   OTHER_HISTORICAL_SHOCKS,

@@ -273,6 +273,7 @@ export type GameMode = z.infer<typeof GameModeSchema>;
  * 改変世界と架空波及の設定（P7。D12）。初期条件の一部としてセーブデータに入る。
  * - branchPoints・inputEdits：改変世界モード（mode = "counterfactual"）のときだけ書ける
  * - spillover：波及ルールの遅れと強さを自分で決める（架空波及シミュレーション。未来の年だけに効く）
+ * - overseasStrength：海外の景気が日本に届く強さ（架空波及シミュレーション。未来の年と、改変世界で分岐した年から先に効く）
  */
 export const SpilloverSettingSchema = z.strictObject({
   /** 波及ルールの ID（data/spillover/） */
@@ -284,6 +285,10 @@ export const SpilloverSettingSchema = z.strictObject({
 });
 export type SpilloverSetting = z.infer<typeof SpilloverSettingSchema>;
 
+/** 中国・韓国・ドイツの景気が日本に届く強さの上限（倍）。1 が輸出の割合どおり */
+export const OVERSEAS_STRENGTH_MAX = 3;
+const OverseasStrengthSchema = z.number().min(0).max(OVERSEAS_STRENGTH_MAX).optional();
+
 export const WorldSettingsSchema = z
   .strictObject({
     branchPoints: z
@@ -292,6 +297,14 @@ export const WorldSettingsSchema = z
     inputEdits: z.array(InputEditSchema).optional(),
     /** 省略時は検証済みの波及ルールを、データの遅れと強さのまま使う */
     spillover: z.array(SpilloverSettingSchema).optional(),
+    /** 中国・韓国・ドイツの景気が日本に届く強さの倍率（P20）。省略した国は 1（輸出の割合どおり） */
+    overseasStrength: z
+      .strictObject({
+        CN: OverseasStrengthSchema,
+        KR: OverseasStrengthSchema,
+        DE: OverseasStrengthSchema,
+      })
+      .optional(),
   })
   .superRefine((world, ctx) => {
     addDuplicateIssues(

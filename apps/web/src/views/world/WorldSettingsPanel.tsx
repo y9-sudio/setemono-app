@@ -1,9 +1,15 @@
-import { effectiveSpillover } from "@toki/engine";
+import {
+  effectiveSpillover,
+  OTHER_COUNTRIES,
+  type OtherCountry,
+  type OverseasStrength,
+} from "@toki/engine";
 import {
   InitialConditionsSchema,
   MACRO_INPUT_KEYS,
   MACRO_INPUT_LABELS_JA,
   MVP_LIMITS,
+  OVERSEAS_STRENGTH_MAX,
   type BranchPoint,
   type EventCard,
   type InitialConditions,
@@ -15,6 +21,7 @@ import {
   type WorldSettings,
 } from "@toki/schema";
 import { useState } from "react";
+import { cardPlaceName } from "../../game/homePlaces";
 import { MODE_LABELS_JA } from "../../game/session";
 import { KindBadge } from "../dashboard/badges";
 
@@ -22,7 +29,7 @@ const SCENARIO_ORDER: readonly string[] = ["optimistic", "standard", "pessimisti
 
 /**
  * 世界の設定（P7）：未来シナリオ、史実モード／改変世界モード、分岐点（強さのつまみ）、入力の自由な書き換え、
- * 架空波及シミュレーション（波及ルールの遅れと強さ）。下書きを作り、「この設定で計算し直す」で反映する。
+ * 架空波及シミュレーション（波及ルールの遅れと強さ、海外の景気が日本に届く強さ）。下書きを作り、「この設定で計算し直す」で反映する。
  */
 export function WorldSettingsPanel({
   initial,
@@ -60,6 +67,9 @@ export function WorldSettingsPanel({
         : {}),
       ...(next.spillover !== undefined && next.spillover.length > 0
         ? { spillover: next.spillover }
+        : {}),
+      ...(next.overseasStrength !== undefined && Object.keys(next.overseasStrength).length > 0
+        ? { overseasStrength: next.overseasStrength }
         : {}),
     };
     const { world: _old, ...rest } = draft;
@@ -117,12 +127,13 @@ export function WorldSettingsPanel({
               checked={draft.mode === mode}
               onChange={() => {
                 if (mode === "historical") {
-                  const spillover = world.spillover;
+                  // 分岐点と入力の書き換えだけを外し、架空波及の設定は残す
+                  const { branchPoints: _b, inputEdits: _i, ...kept } = world;
                   const { world: _old, ...rest } = draft;
                   setDraft({
                     ...rest,
                     mode,
-                    ...(spillover === undefined ? {} : { world: { spillover } }),
+                    ...(Object.keys(kept).length === 0 ? {} : { world: kept }),
                   });
                 } else {
                   setDraft({ ...draft, mode });
@@ -134,7 +145,7 @@ export function WorldSettingsPanel({
         ))}
       </div>
       <p className="small muted">
-        史実モードでは、過去の日本・アメリカの指標は史実のままです。改変世界モードでは、分岐点を選ぶと、その年から先の日本・アメリカの経済の指標が、マクロモデルで計算した差の分だけ史実から外れます（
+        史実モードでは、過去の国の指標は史実のままです。改変世界モードでは、分岐点を選ぶと、その年から先の日本・アメリカ・中国・韓国・ドイツの経済の指標が、マクロモデルで計算した差の分だけ史実から外れます（
         <KindBadge kind="counterfactual" />
         ）。
       </p>
@@ -143,59 +154,64 @@ export function WorldSettingsPanel({
         <>
           <h3>分岐点</h3>
           <ul className="branch-points">
-            {branchPoints.map((point) => {
-              const selected = world.branchPoints?.find((b) => b.id === point.id);
-              const card = cards.get(point.eventCardId);
-              const others = (world.branchPoints ?? []).filter((b) => b.id !== point.id);
-              return (
-                <li key={point.id}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={selected !== undefined}
-                      onChange={(e) => {
-                        setWorld({
-                          ...world,
-                          branchPoints: e.target.checked
-                            ? [...others, { id: point.id, strength: 1 }]
-                            : others,
-                        });
-                      }}
-                    />
-                    <strong>
-                      {point.year}年：{point.title}
-                    </strong>
-                  </label>
-                  <p className="small">{point.summary}</p>
-                  {card !== undefined && (
-                    <p className="small muted">
-                      もとの出来事：{card.title} <KindBadge kind={card.kind} />
-                    </p>
-                  )}
-                  {selected !== undefined && (
-                    <label className="small">
-                      強さ {Math.round(selected.strength * 100)}%
+            {branchPoints
+              .toSorted((a, b) => a.year - b.year)
+              .map((point) => {
+                const selected = world.branchPoints?.find((b) => b.id === point.id);
+                const card = cards.get(point.eventCardId);
+                const others = (world.branchPoints ?? []).filter((b) => b.id !== point.id);
+                return (
+                  <li key={point.id}>
+                    <label>
                       <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        step={10}
-                        value={Math.round(selected.strength * 100)}
+                        type="checkbox"
+                        checked={selected !== undefined}
                         onChange={(e) => {
                           setWorld({
                             ...world,
-                            branchPoints: [
-                              ...others,
-                              { id: point.id, strength: Number(e.target.value) / 100 },
-                            ],
+                            branchPoints: e.target.checked
+                              ? [...others, { id: point.id, strength: 1 }]
+                              : others,
                           });
                         }}
                       />
+                      <strong>
+                        {point.year}年：{point.title}
+                      </strong>
                     </label>
-                  )}
-                </li>
-              );
-            })}
+                    <p className="small">{point.summary}</p>
+                    {card !== undefined && (
+                      <p className="small muted">
+                        {point.changes.some((c) => c.kind === "repeat_shock")
+                          ? "手本にした出来事："
+                          : "もとの出来事："}
+                        {card.title} <KindBadge kind={card.kind} />
+                      </p>
+                    )}
+                    {selected !== undefined && (
+                      <label className="small">
+                        強さ {Math.round(selected.strength * 100)}%
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          step={10}
+                          value={Math.round(selected.strength * 100)}
+                          onChange={(e) => {
+                            setWorld({
+                              ...world,
+                              branchPoints: [
+                                ...others,
+                                { id: point.id, strength: Number(e.target.value) / 100 },
+                              ],
+                            });
+                          }}
+                        />
+                      </label>
+                    )}
+                  </li>
+                );
+              })}
           </ul>
 
           <h3>入力の書き換え</h3>
@@ -216,6 +232,13 @@ export function WorldSettingsPanel({
         settings={world.spillover}
         onChange={(spillover) => {
           setWorld({ ...world, ...(spillover === undefined ? { spillover: [] } : { spillover }) });
+        }}
+      />
+
+      <OverseasStrengthEditor
+        strength={world.overseasStrength ?? {}}
+        onChange={(overseasStrength) => {
+          setWorld({ ...world, overseasStrength });
         }}
       />
 
@@ -249,6 +272,50 @@ export function WorldSettingsPanel({
       )}
       {applyError !== null && <p className="small negative">計算できませんでした：{applyError}</p>}
     </section>
+  );
+}
+
+/** 中国・韓国・ドイツの出来事が日本に届く強さ（P20）。1倍（輸出の割合どおり）に戻した国は設定から外す。 */
+function OverseasStrengthEditor({
+  strength,
+  onChange,
+}: {
+  readonly strength: OverseasStrength;
+  readonly onChange: (strength: OverseasStrength) => void;
+}) {
+  const update = (country: OtherCountry, value: number) => {
+    const { [country]: _old, ...others } = strength;
+    onChange(value === 1 ? others : { ...others, [country]: value });
+  };
+  return (
+    <>
+      <h4>海外の景気が日本に届く強さ</h4>
+      <p className="small muted">
+        中国・韓国・ドイツの出来事は、日本からの輸出を通して日本の需要に届きます。1倍は、財務省の貿易統計の輸出額の割合どおりです。部品の供給や金融など、輸出のほかの道もあると考えるなら強くしてみてください（ゲームの仮定）。改変世界モードで、海外の「もしも」を選んだときに効きます。
+      </p>
+      <ul className="branch-points">
+        {OTHER_COUNTRIES.map((country) => {
+          const value = strength[country] ?? 1;
+          return (
+            <li key={country}>
+              <label className="small">
+                {cardPlaceName(country)} {value.toFixed(1)}倍
+                <input
+                  type="range"
+                  min={0}
+                  max={OVERSEAS_STRENGTH_MAX * 10}
+                  step={5}
+                  value={Math.round(value * 10)}
+                  onChange={(e) => {
+                    update(country, Number(e.target.value) / 10);
+                  }}
+                />
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

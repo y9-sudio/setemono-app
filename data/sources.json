@@ -130,6 +130,29 @@
       }
     },
     {
+      "id": "jp-mof-trade-statistics",
+      "publisher": "財務省",
+      "title": "財務省貿易統計 輸出入額の推移（地域（国）別・年別）",
+      "url": "https://www.customs.go.jp/toukei/suii/html/time.htm",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.customs.go.jp/kyotsu/rules.htm",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「財務省貿易統計」（財務省）（https://www.customs.go.jp/toukei/suii/html/time.htm）",
+        "modificationNotice": "「財務省貿易統計」（財務省）（https://www.customs.go.jp/toukei/suii/html/time.htm）を加工して作成",
+        "redistribution": "allowed",
+        "note": "税関ホームページの利用規約（2026-12-30 確認）で、著作権は特記のない限り財務省に帰属し、権利表記のない限り PDL1.0 が適用されるとされている。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_customs_trade.py",
+        "keyRequired": false
+      },
+      "note": "年別の CSV は1979年から。"
+    },
+    {
       "id": "jp-mlit-land-price-public-notice",
       "publisher": "国土交通省",
       "title": "地価公示 全国の平均価格・変動率推移（001989457.xls）",
