@@ -1,0 +1,18 @@
+{
+  "id": "jp-47-2000-gusuku-world-heritage",
+  "date": "2000",
+  "layer": "region",
+  "place": "JP-47",
+  "kind": "fact",
+  "title": "「琉球王国のグスク」が世界遺産になる",
+  "summary": "2000年、沖縄県の「琉球王国のグスク及び関連遺産群」が、文化遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

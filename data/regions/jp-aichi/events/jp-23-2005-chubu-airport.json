@@ -1,0 +1,18 @@
+{
+  "id": "jp-23-2005-chubu-airport",
+  "date": "2005-02-17",
+  "layer": "region",
+  "place": "JP-23",
+  "kind": "fact",
+  "title": "中部国際空港が開港する",
+  "summary": "2005年2月17日、愛知県常滑市の沖に、中部国際空港が開港した。翌月には愛知万博が始まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "中部国際空港の概況（https://www.mlit.go.jp/koku/content/001768602.pdf）"
+    }
+  ],
+  "status": "ok"
+}

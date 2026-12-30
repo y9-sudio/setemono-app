@@ -1,0 +1,18 @@
+{
+  "id": "jp-40203-1945-air-raid",
+  "date": "1945-08-11",
+  "layer": "local",
+  "place": "JP-40203",
+  "kind": "fact",
+  "title": "久留米空襲",
+  "summary": "1945年8月11日、終戦の4日前の午前に、久留米市の市街地が空襲を受けた。212人（214人ともいわれる）が亡くなり、4,506戸が被害にあった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kurume-website",
+      "accessedOn": "2026-12-30",
+      "locator": "久留米空襲について（https://www.city.kurume.fukuoka.jp/1100keikaku/2120peace/3030kurumekuushuu/2026-0525-1459-12.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-01-1954-toyamaru",
+  "date": "1954-09-26",
+  "layer": "region",
+  "place": "JP-01",
+  "kind": "fact",
+  "title": "洞爺丸台風",
+  "summary": "1954年9月26日、台風が北海道に近づき、函館港を出た青函連絡船の洞爺丸など5隻が、強い風と高い波で遭難した。洞爺丸だけで1,139人が亡くなった。岩内町では大火も起きた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1954/19540924/19540924.html）"
+    }
+  ],
+  "status": "ok"
+}

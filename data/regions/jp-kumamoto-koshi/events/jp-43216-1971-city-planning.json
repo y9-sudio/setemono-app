@@ -1,0 +1,18 @@
+{
+  "id": "jp-43216-1971-city-planning",
+  "date": "1971",
+  "layer": "local",
+  "place": "JP-43216",
+  "kind": "fact",
+  "title": "合志が熊本都市計画区域に入る",
+  "summary": "1971年、いまの合志市になる合志町・西合志町が、熊本都市計画区域に入った。南部は住宅地などをつくる区域になり、熊本市の近くの街として人が増えていった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koshi-website",
+      "accessedOn": "2026-12-30",
+      "locator": "合志市の計画（市の沿革）（https://www.city.koshi.lg.jp/kiji00323598/3_23598_31022_up_d110ovkr.pdf）"
+    }
+  ],
+  "status": "ok"
+}

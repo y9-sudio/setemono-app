@@ -1,0 +1,18 @@
+{
+  "id": "jp-26211-1986-doshisha",
+  "date": "1986-04",
+  "layer": "local",
+  "place": "JP-26211",
+  "kind": "fact",
+  "title": "同志社大学が田辺にキャンパスを開く",
+  "summary": "1986年4月、田辺町（いまの京田辺市）に同志社大学のキャンパスができた。同じ月に、国鉄片町線に同志社前駅ができた。町の人口は、1981年に4万人をこえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyotanabe-website",
+      "accessedOn": "2026-12-30",
+      "locator": "京田辺市の教育の年表（https://www.city.kyotanabe.lg.jp/cmsfiles/contents/0000014/14471/kyouiku_6.pdf）"
+    }
+  ],
+  "status": "ok"
+}

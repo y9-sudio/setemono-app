@@ -1,0 +1,18 @@
+{
+  "id": "jp-26208-1955-nagaoka-palace",
+  "date": "1955-01",
+  "layer": "local",
+  "place": "JP-26208",
+  "kind": "fact",
+  "title": "長岡宮の門の跡が見つかる",
+  "summary": "1955年1月、中山修一たちが西向日町駅の北で発掘を行い、784年に都になった長岡京の宮殿の、南の門の跡を見つけた。1964年には、大極殿などの跡が国の史跡になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-muko-website",
+      "accessedOn": "2026-12-30",
+      "locator": "向日市の年表（https://www.city.muko.kyoto.jp/uploaded/attachment/13354.pdf）"
+    }
+  ],
+  "status": "ok"
+}

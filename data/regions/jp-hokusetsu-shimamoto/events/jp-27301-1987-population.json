@@ -1,0 +1,18 @@
+{
+  "id": "jp-27301-1987-population",
+  "date": "1987",
+  "layer": "local",
+  "place": "JP-27301",
+  "kind": "fact",
+  "title": "島本町の人口が3万人になる",
+  "summary": "1987年、島本町の人口が3万人になった。1970年には約1万6千人だったので、17年でほぼ2倍に増えた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shimamoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "町制施行80周年記念の年表（https://www.town.shimamoto.lg.jp/uploaded/life/17094_23908_misc.pdf）"
+    }
+  ],
+  "status": "ok"
+}

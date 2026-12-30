@@ -1,0 +1,18 @@
+{
+  "id": "jp-15-2024-sado-world-heritage",
+  "date": "2024",
+  "layer": "region",
+  "place": "JP-15",
+  "kind": "fact",
+  "title": "「佐渡島の金山」が世界遺産になる",
+  "summary": "2024年、新潟県の「佐渡島の金山」が、文化遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

@@ -18,7 +18,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood` |
-| `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp.housing_loan_deduction` |
+| `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-12-1978-narita-airport`、`jp-12-1997-aqualine`、`jp-23-2005-chubu-airport`、`jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp-28-1998-akashi-kaikyo-bridge`、`jp-33-1988-seto-ohashi`、`jp-43100-1953-flood`、`jp.housing_loan_deduction` |
 | `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
@@ -42,7 +42,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-mlit-ksj-land-price` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0）（国土数値情報の利用許諾条件「オープンデータ（CC BY 4.0）」、2019年以降のデータ） | 確認済み | 可 | `jp-01100.influence_limits`、`jp-01100.residential_land_price`、`jp-01100.residential_land_price_change`、`jp-01202.influence_limits`、`jp-01202.residential_land_price`、`jp-01202.residential_land_price_change`、`jp-01204.influence_limits`、`jp-01204.residential_land_price`、`jp-01204.residential_land_price_change`、`jp-04100.influence_limits`、`jp-04100.residential_land_price`、`jp-04100.residential_land_price_change`、`jp-08201.influence_limits`、`jp-08201.residential_land_price`、`jp-08201.residential_land_price_change`、`jp-09201.influence_limits`、`jp-09201.residential_land_price`、`jp-09201.residential_land_price_change`、`jp-10201.influence_limits`、`jp-10201.residential_land_price`、`jp-10201.residential_land_price_change`、`jp-11100.influence_limits`、`jp-11100.residential_land_price`、`jp-11100.residential_land_price_change`、`jp-12100.influence_limits`、`jp-12100.residential_land_price`、`jp-12100.residential_land_price_change`、`jp-13104.influence_limits`、`jp-13104.residential_land_price`、`jp-13104.residential_land_price_change`、`jp-13108.influence_limits`、`jp-13108.residential_land_price`、`jp-13108.residential_land_price_change`、`jp-13112.influence_limits`、`jp-13112.residential_land_price`、`jp-13112.residential_land_price_change`、`jp-14100.influence_limits`、`jp-14100.residential_land_price`、`jp-14100.residential_land_price_change`、`jp-14130.influence_limits`、`jp-14130.residential_land_price`、`jp-14130.residential_land_price_change`、`jp-14150.influence_limits`、`jp-14150.residential_land_price`、`jp-14150.residential_land_price_change`、`jp-15100.influence_limits`、`jp-15100.residential_land_price`、`jp-15100.residential_land_price_change`、`jp-22100.influence_limits`、`jp-22100.residential_land_price`、`jp-22100.residential_land_price_change`、`jp-22130.influence_limits`、`jp-22130.residential_land_price`、`jp-22130.residential_land_price_change`、`jp-23100.influence_limits`、`jp-23100.residential_land_price`、`jp-23100.residential_land_price_change`、`jp-25201.influence_limits`、`jp-25201.residential_land_price`、`jp-25201.residential_land_price_change`、`jp-26100.influence_limits`、`jp-26100.residential_land_price`、`jp-26100.residential_land_price_change`、`jp-26204.influence_limits`、`jp-26204.residential_land_price`、`jp-26204.residential_land_price_change`、`jp-26206.influence_limits`、`jp-26206.residential_land_price`、`jp-26206.residential_land_price_change`、`jp-26207.influence_limits`、`jp-26207.residential_land_price`、`jp-26207.residential_land_price_change`、`jp-26208.influence_limits`、`jp-26208.residential_land_price`、`jp-26208.residential_land_price_change`、`jp-26209.influence_limits`、`jp-26209.residential_land_price`、`jp-26209.residential_land_price_change`、`jp-26210.influence_limits`、`jp-26210.residential_land_price`、`jp-26210.residential_land_price_change`、`jp-26211.influence_limits`、`jp-26211.residential_land_price`、`jp-26211.residential_land_price_change`、`jp-27100.influence_limits`、`jp-27100.residential_land_price`、`jp-27100.residential_land_price_change`、`jp-27140.influence_limits`、`jp-27140.residential_land_price`、`jp-27140.residential_land_price_change`、`jp-27203.influence_limits`、`jp-27203.residential_land_price`、`jp-27203.residential_land_price_change`、`jp-27204.influence_limits`、`jp-27204.residential_land_price`、`jp-27204.residential_land_price_change`、`jp-27205.influence_limits`、`jp-27205.residential_land_price`、`jp-27205.residential_land_price_change`、`jp-27207.influence_limits`、`jp-27207.residential_land_price`、`jp-27207.residential_land_price_change`、`jp-27211.influence_limits`、`jp-27211.residential_land_price`、`jp-27211.residential_land_price_change`、`jp-27220.influence_limits`、`jp-27220.residential_land_price`、`jp-27220.residential_land_price_change`、`jp-27224.influence_limits`、`jp-27224.residential_land_price`、`jp-27224.residential_land_price_change`、`jp-27301.influence_limits`、`jp-27301.residential_land_price`、`jp-27301.residential_land_price_change`、`jp-27321.influence_limits`、`jp-27321.residential_land_price`、`jp-27321.residential_land_price_change`、`jp-27322.influence_limits`、`jp-27322.residential_land_price`、`jp-27322.residential_land_price_change`、`jp-28100.influence_limits`、`jp-28100.residential_land_price`、`jp-28100.residential_land_price_change`、`jp-28202.influence_limits`、`jp-28202.residential_land_price`、`jp-28202.residential_land_price_change`、`jp-28204.influence_limits`、`jp-28204.residential_land_price`、`jp-28204.residential_land_price_change`、`jp-28206.influence_limits`、`jp-28206.residential_land_price`、`jp-28206.residential_land_price_change`、`jp-28207.influence_limits`、`jp-28207.residential_land_price`、`jp-28207.residential_land_price_change`、`jp-28214.influence_limits`、`jp-28214.residential_land_price`、`jp-28214.residential_land_price_change`、`jp-28217.influence_limits`、`jp-28217.residential_land_price`、`jp-28217.residential_land_price_change`、`jp-28219.influence_limits`、`jp-28219.residential_land_price`、`jp-28219.residential_land_price_change`、`jp-28301.influence_limits`、`jp-28301.residential_land_price`、`jp-28301.residential_land_price_change`、`jp-29201.influence_limits`、`jp-29201.residential_land_price`、`jp-29201.residential_land_price_change`、`jp-30201.influence_limits`、`jp-30201.residential_land_price`、`jp-30201.residential_land_price_change`、`jp-33100.influence_limits`、`jp-33100.residential_land_price`、`jp-33100.residential_land_price_change`、`jp-34100.influence_limits`、`jp-34100.residential_land_price`、`jp-34100.residential_land_price_change`、`jp-40100.influence_limits`、`jp-40100.residential_land_price`、`jp-40100.residential_land_price_change`、`jp-40130.influence_limits`、`jp-40130.residential_land_price`、`jp-40130.residential_land_price_change`、`jp-40203.influence_limits`、`jp-40203.residential_land_price`、`jp-40203.residential_land_price_change`、`jp-43100.influence_limits`、`jp-43100.residential_land_price`、`jp-43100.residential_land_price_change`、`jp-43216.influence_limits`、`jp-43216.residential_land_price`、`jp-43216.residential_land_price_change`、`jp-43403.influence_limits`、`jp-43403.residential_land_price`、`jp-43403.residential_land_price_change`、`jp-43404.influence_limits`、`jp-43404.residential_land_price`、`jp-43404.residential_land_price_change`、`jp-47201.influence_limits`、`jp-47201.residential_land_price`、`jp-47201.residential_land_price_change`、`jp-47211.influence_limits`、`jp-47211.residential_land_price`、`jp-47211.residential_land_price_change`、`jp.residential_land_price_by_municipality` |
 | `jp-cao-municipal-economy-data` | 内閣府 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-01100.influence_limits`、`jp-01100.retail_sales`、`jp-01202.influence_limits`、`jp-01202.retail_sales`、`jp-01204.influence_limits`、`jp-01204.retail_sales`、`jp-04100.influence_limits`、`jp-04100.retail_sales`、`jp-08201.influence_limits`、`jp-08201.retail_sales`、`jp-09201.influence_limits`、`jp-09201.retail_sales`、`jp-10201.influence_limits`、`jp-10201.retail_sales`、`jp-11100.influence_limits`、`jp-11100.retail_sales`、`jp-12100.influence_limits`、`jp-12100.retail_sales`、`jp-13104.influence_limits`、`jp-13104.retail_sales`、`jp-13108.influence_limits`、`jp-13108.retail_sales`、`jp-13112.influence_limits`、`jp-13112.retail_sales`、`jp-14100.influence_limits`、`jp-14100.retail_sales`、`jp-14130.influence_limits`、`jp-14130.retail_sales`、`jp-14150.influence_limits`、`jp-14150.retail_sales`、`jp-15100.influence_limits`、`jp-15100.retail_sales`、`jp-22100.influence_limits`、`jp-22100.retail_sales`、`jp-22130.influence_limits`、`jp-22130.retail_sales`、`jp-23100.influence_limits`、`jp-23100.retail_sales`、`jp-25201.influence_limits`、`jp-25201.retail_sales`、`jp-26100.influence_limits`、`jp-26100.retail_sales`、`jp-26204.influence_limits`、`jp-26204.retail_sales`、`jp-26206.influence_limits`、`jp-26206.retail_sales`、`jp-26207.influence_limits`、`jp-26207.retail_sales`、`jp-26208.influence_limits`、`jp-26208.retail_sales`、`jp-26209.influence_limits`、`jp-26209.retail_sales`、`jp-26210.influence_limits`、`jp-26210.retail_sales`、`jp-26211.influence_limits`、`jp-26211.retail_sales`、`jp-27100.influence_limits`、`jp-27100.retail_sales`、`jp-27140.influence_limits`、`jp-27140.retail_sales`、`jp-27203.influence_limits`、`jp-27203.retail_sales`、`jp-27204.influence_limits`、`jp-27204.retail_sales`、`jp-27205.influence_limits`、`jp-27205.retail_sales`、`jp-27207.influence_limits`、`jp-27207.retail_sales`、`jp-27211.influence_limits`、`jp-27211.retail_sales`、`jp-27220.influence_limits`、`jp-27220.retail_sales`、`jp-27224.influence_limits`、`jp-27224.retail_sales`、`jp-27301.influence_limits`、`jp-27301.retail_sales`、`jp-27321.influence_limits`、`jp-27321.retail_sales`、`jp-27322.influence_limits`、`jp-27322.retail_sales`、`jp-28100.influence_limits`、`jp-28100.retail_sales`、`jp-28202.influence_limits`、`jp-28202.retail_sales`、`jp-28204.influence_limits`、`jp-28204.retail_sales`、`jp-28206.influence_limits`、`jp-28206.retail_sales`、`jp-28207.influence_limits`、`jp-28207.retail_sales`、`jp-28214.influence_limits`、`jp-28214.retail_sales`、`jp-28217.influence_limits`、`jp-28217.retail_sales`、`jp-28219.influence_limits`、`jp-28219.retail_sales`、`jp-28301.influence_limits`、`jp-28301.retail_sales`、`jp-29201.influence_limits`、`jp-29201.retail_sales`、`jp-30201.influence_limits`、`jp-30201.retail_sales`、`jp-33100.influence_limits`、`jp-33100.retail_sales`、`jp-34100.influence_limits`、`jp-34100.retail_sales`、`jp-40100.influence_limits`、`jp-40100.retail_sales`、`jp-40130.influence_limits`、`jp-40130.retail_sales`、`jp-40203.influence_limits`、`jp-40203.retail_sales`、`jp-43100.influence_limits`、`jp-43100.retail_sales`、`jp-43216.influence_limits`、`jp-43216.retail_sales`、`jp-43403.influence_limits`、`jp-43403.retail_sales`、`jp-43404.influence_limits`、`jp-43404.retail_sales`、`jp-47201.influence_limits`、`jp-47201.retail_sales`、`jp-47211.influence_limits`、`jp-47211.retail_sales` |
 | `jp-takarazuka-press-release` | 兵庫県宝塚市 | 宝塚市ホームページの掲載資料（利用条件の表示なし） | 要確認 | 不明（置かない） | `jp-28214-1970-nakayamadai-new-town` |
-| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28100-1995-earthquake-damage`、`jp-28100.earthquake_houses_destroyed`、`jp-28100.earthquake_houses_half_destroyed`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed`、`jp-43-2016-kumamoto-earthquake` |
+| `jp-ndma-website` | 防災庁（旧・内閣府（防災担当）） | 防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし） | 要確認 | 不明（置かない） | `jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28100-1995-earthquake-damage`、`jp-28100.earthquake_houses_destroyed`、`jp-28100.earthquake_houses_half_destroyed`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed`、`jp-33-2018-july-heavy-rain`、`jp-34-2018-july-heavy-rain`、`jp-43-2016-kumamoto-earthquake` |
 | `jp-stat-family-income-expenditure-survey` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.household_consumption`、`jp.household_size` |
 | `jp-mhlw-wage-structure-survey` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.annual_earnings_by_age_education`、`jp.annual_earnings_by_age_employment_firm_size` |
 | `jp-mhlw-employment-referrals` | 厚生労働省 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp.job_openings_ratio` |
@@ -71,7 +71,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-national-archives-ayumi` | 国立公文書館 | 国立公文書館ウェブサイトの掲載情報（ページに「Copyright © NATIONAL ARCHIVES OF JAPAN. All Rights Reserved.」の表示） | 要確認 | 不明（置かない） | `jp-1938-national-mobilization-law`、`jp-1946-new-yen`、`jp-1947-local-autonomy-law` |
 | `jp-jacar-weekly-report` | 国立公文書館 アジア歴史資料センター（JACAR） | アジア歴史資料センターのウェブサイトの掲載情報（年表の二次利用の条件の表示なし） | 要確認 | 不明（置かない） | `jp-1937-sino-japanese-war` |
 | `jp-ndl-constitution-chronology` | 国立国会図書館 | 国立国会図書館ウェブサイトのコンテンツ利用規約（この電子展示会のコンテンツの転載は申込みが必要） | 確認済み | 不可 | `jp-1941-pacific-war`、`jp-1945-end-of-war` |
-| `jp-mic-war-damage` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-27140-1945-sakai-air-raid`、`jp-27203-1945-toyonaka-air-raids`、`jp-28-1945-hanshin-air-raids`、`jp-30201-1945-wakayama-air-raid` |
+| `jp-mic-war-damage` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-01202-1945-air-raid`、`jp-08201-1945-air-raid`、`jp-13-1945-tokyo-air-raid`、`jp-14130-1945-air-raid`、`jp-23100-1945-air-raid`、`jp-27140-1945-sakai-air-raid`、`jp-27203-1945-toyonaka-air-raids`、`jp-28-1945-hanshin-air-raids`、`jp-30201-1945-wakayama-air-raid`、`jp-43100-1945-air-raid` |
 | `jp-mic-designated-cities` | 総務省 | 公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」） | 確認済み | 可 | `jp-01100-1972-designated-city`、`jp-04100-1989-designated-city`、`jp-11100-2003-designated-city`、`jp-12100-1992-designated-city`、`jp-14100-1956-designated-city`、`jp-14130-1972-designated-city`、`jp-14150-2010-designated-city`、`jp-15100-2007-designated-city`、`jp-22100-2005-designated-city`、`jp-22130-2007-designated-city`、`jp-23100-1956-designated-city`、`jp-26100-1956-designated-city`、`jp-27100-1956-designated-city`、`jp-27140-2006-designated-city`、`jp-28100-1956-designated-city`、`jp-33100-2009-designated-city`、`jp-34100-1980-designated-city`、`jp-40100-1963-designated-city`、`jp-40130-1972-designated-city`、`jp-43100-2012-designated-city` |
 | `jp-stat-municipal-changes` | 総務省統計局 | 政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-27321-1977-toyono-town-founded` |
 | `jp-hyogo-municipal-indicators` | 兵庫県 | CC BY 4.0（Creative Commons Attribution 4.0 International）（兵庫県オープンデータカタログ。掲載ページの表示は CC BY 2.1 JP） | 確認済み | 可 | `jp-28202.households`、`jp-28202.population`、`jp-28206.households`、`jp-28206.population`、`jp-28207.households`、`jp-28207.population`、`jp-28217.households`、`jp-28217.population`、`jp-28219.households`、`jp-28219.population`、`jp-28301.households`、`jp-28301.population` |
@@ -94,39 +94,39 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-kobe-website` | 兵庫県神戸市 | 神戸市ウェブサイト利用規約（政府標準利用規約 第2.0版に準拠、CC BY 4.0 と互換） | 確認済み | 可 | `jp-28100-1889-kobe-city-founded`、`jp-28100-1945-kobe-air-raid`、`jp-28100-1981-portopia`、`jp-28100-2006-kobe-airport` |
 | `jp-kobe-transport-website` | 神戸市交通局 | 神戸市交通局ホームページの掲載情報（このサイトには利用規約のページが見当たらない） | 要確認 | 不明（置かない） | `jp-28100-1971-tram-abolished`、`jp-28100-1977-subway-seishin` |
 | `jp-kyoto-website` | 京都府京都市 | 京都市「著作権・リンク等」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-26100-1889-kyoto-city-founded`、`jp-26100-1931-city-expansion`、`jp-26100-1945-umamachi-air-raid`、`jp-26100-1978-tram-abolished`、`jp-26100-1981-subway-karasuma`、`jp-26100-1994-world-heritage`、`jp-26100-1997-climate-conference`、`jp-26100-2005-keihoku-merger`、`jp-26100-2007-landscape-policy` |
-| `jp-uji-website` | 京都府宇治市 | 京都府宇治市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26204-1951-uji-city-founded` |
-| `jp-kameoka-website` | 京都府亀岡市 | 京都府亀岡市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26206-1955-kameoka-city-founded` |
-| `jp-joyo-website` | 京都府城陽市 | 京都府城陽市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26207-1972-joyo-city-founded` |
-| `jp-muko-website` | 京都府向日市 | 京都府向日市ホームページ「サイト利用案内」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26208-1972-muko-city-founded` |
-| `jp-nagaokakyo-website` | 京都府長岡京市 | 京都府長岡京市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26209-1972-nagaokakyo-city-founded` |
-| `jp-yawata-website` | 京都府八幡市 | 京都府八幡市ホームページ「著作権・リンク等」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26210-1972-otokoyama-danchi`、`jp-26210-1977-yawata-city-founded` |
-| `jp-kyotanabe-website` | 京都府京田辺市 | 京都府京田辺市ホームページ「サイトポリシー」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26211-1997-kyotanabe-city-founded` |
-| `jp-otsu-website` | 滋賀県大津市 | 滋賀県大津市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-25201-1898-otsu-city-founded`、`jp-25201-1967-seta-katata-merger` |
-| `jp-nara-website` | 奈良県奈良市 | 奈良県奈良市ホームページ「リンク・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-29201-1898-nara-city-founded`、`jp-29201-1998-world-heritage` |
+| `jp-uji-website` | 京都府宇治市 | 京都府宇治市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26204-1951-uji-city-founded`、`jp-26204-1953-flood`、`jp-26204-1964-amagase-dam`、`jp-26204-1994-world-heritage` |
+| `jp-kameoka-website` | 京都府亀岡市 | 京都府亀岡市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26206-1955-kameoka-city-founded`、`jp-26206-1959-shino-merger`、`jp-26206-2010-sagano-line`、`jp-26206-2021-plastic-bag-ban` |
+| `jp-joyo-website` | 京都府城陽市 | 京都府城陽市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26207-1951-joyo-town`、`jp-26207-1972-joyo-city-founded`、`jp-26207-1985-population` |
+| `jp-muko-website` | 京都府向日市 | 京都府向日市ホームページ「サイト利用案内」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26208-1950-keirin`、`jp-26208-1955-nagaoka-palace`、`jp-26208-1967-mukodai`、`jp-26208-1972-muko-city-founded` |
+| `jp-nagaokakyo-website` | 京都府長岡京市 | 京都府長岡京市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-26209-1954-excavation`、`jp-26209-1961-merger-dispute`、`jp-26209-1972-nagaokakyo-city-founded`、`jp-26209-2013-nishiyama-tennozan` |
+| `jp-yawata-website` | 京都府八幡市 | 京都府八幡市ホームページ「著作権・リンク等」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26210-1972-otokoyama-danchi`、`jp-26210-1977-yawata-city-founded`、`jp-26210-1988-sewaritei` |
+| `jp-kyotanabe-website` | 京都府京田辺市 | 京都府京田辺市ホームページ「サイトポリシー」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26211-1951-tanabe-town`、`jp-26211-1986-doshisha`、`jp-26211-1997-kyotanabe-city-founded` |
+| `jp-otsu-website` | 滋賀県大津市 | 滋賀県大津市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-25201-1898-otsu-city-founded`、`jp-25201-1967-seta-katata-merger`、`jp-25201-2006-shiga-merger` |
+| `jp-nara-website` | 奈良県奈良市 | 奈良県奈良市ホームページ「リンク・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-29201-1898-nara-city-founded`、`jp-29201-1950-cultural-tourism-city`、`jp-29201-1998-world-heritage`、`jp-29201-2005-merger` |
 | `jp-wakayama-website` | 和歌山県和歌山市 | 和歌山県和歌山市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-30201-1889-wakayama-city-founded` |
-| `jp-kumamoto-website` | 熊本県熊本市 | 熊本県熊本市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43100-1889-kumamoto-city-founded` |
-| `jp-ozu-town-kumamoto-website` | 熊本県大津町 | 熊本県大津町ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43403-1956-ozu-town-founded`、`jp-43403-1976-honda-kumamoto` |
+| `jp-kumamoto-website` | 熊本県熊本市 | 熊本県熊本市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43100-1889-kumamoto-city-founded`、`jp-43100-1953-flood` |
+| `jp-ozu-town-kumamoto-website` | 熊本県大津町 | 熊本県大津町ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43403-1956-ozu-town-founded`、`jp-43403-1976-honda-kumamoto`、`jp-43403-1980-flood` |
 | `jp-kikuyo-website` | 熊本県菊陽町 | 熊本県菊陽町ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43404-1955-kikuyo-village-founded`、`jp-43404-2024-jasm-fab-opened` |
-| `jp-koshi-website` | 熊本県合志市 | 熊本県合志市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43216-2006-koshi-city-founded` |
-| `jp-mito-website` | 茨城県水戸市 | 茨城県水戸市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-08201-1889-mito-city-founded`、`jp-08201-2005-uchihara-merger` |
+| `jp-koshi-website` | 熊本県合志市 | 熊本県合志市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-43216-1971-city-planning`、`jp-43216-2006-koshi-city-founded`、`jp-43216-2016-earthquake` |
+| `jp-mito-website` | 茨城県水戸市 | 茨城県水戸市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-08201-1889-mito-city-founded`、`jp-08201-2005-uchihara-merger`、`jp-08201-2020-core-city` |
 | `jp-utsunomiya-website` | 栃木県宇都宮市 | 栃木県宇都宮市ホームページ「著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-09201-1896-utsunomiya-city-founded`、`jp-09201-1945-utsunomiya-air-raid`、`jp-09201-1984-technopolis` |
-| `jp-maebashi-website` | 群馬県前橋市 | 群馬県前橋市ホームページ「ホームページについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-10201-1892-maebashi-city-founded`、`jp-10201-1945-maebashi-air-raid` |
-| `jp-saitama-city-website` | 埼玉県さいたま市 | 埼玉県さいたま市ホームページ「当サイトについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-11100-2001-saitama-city-founded`、`jp-11100-2003-designated-city` |
+| `jp-maebashi-website` | 群馬県前橋市 | 群馬県前橋市ホームページ「ホームページについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-10201-1892-maebashi-city-founded`、`jp-10201-1945-maebashi-air-raid`、`jp-10201-2004-merger` |
+| `jp-saitama-city-website` | 埼玉県さいたま市 | 埼玉県さいたま市ホームページ「当サイトについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-11100-2001-saitama-city-founded`、`jp-11100-2003-designated-city`、`jp-11100-2005-iwatsuki` |
 | `jp-chiba-website` | 千葉県千葉市 | 千葉県千葉市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-12100-1921-chiba-city-founded`、`jp-12100-1945-chiba-air-raid`、`jp-12100-1953-kawasaki-steel-chiba` |
 | `jp-shinjuku-website` | 東京都新宿区 | 東京都新宿区ホームページ「本ホームページについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13104-1947-shinjuku-ward-founded` |
-| `jp-koto-website` | 東京都江東区 | 東京都江東区ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13108-1947-koto-ward-founded` |
-| `jp-setagaya-website` | 東京都世田谷区 | 東京都世田谷区ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13112-1932-setagaya-ward-founded`、`jp-13112-1936-setagaya-present-area` |
+| `jp-koto-website` | 東京都江東区 | 東京都江東区ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13108-1945-air-raid`、`jp-13108-1947-koto-ward-founded`、`jp-13108-1971-garbage-war`、`jp-13108-2018-toyosu-market` |
+| `jp-setagaya-website` | 東京都世田谷区 | 東京都世田谷区ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13112-1932-setagaya-ward-founded`、`jp-13112-1936-setagaya-present-area`、`jp-13112-1969-tamaden` |
 | `jp-yokohama-website` | 神奈川県横浜市 | 神奈川県横浜市ホームページ「サイトポリシー」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-14100-1889-yokohama-city-founded`、`jp-14100-1945-yokohama-air-raid`、`jp-14100-1972-subway-opened`、`jp-14100-1983-minato-mirai` |
 | `jp-kawasaki-website` | 神奈川県川崎市 | 神奈川県川崎市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-14130-1924-kawasaki-city-founded`、`jp-14130-1972-designated-city`、`jp-14130-1972-pollution-ordinance` |
-| `jp-sagamihara-website` | 神奈川県相模原市 | 神奈川県相模原市ホームページ「このサイトについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-14150-1954-sagamihara-city-founded`、`jp-14150-2010-designated-city` |
+| `jp-sagamihara-website` | 神奈川県相模原市 | 神奈川県相模原市ホームページ「このサイトについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-14150-1954-sagamihara-city-founded`、`jp-14150-2007-merger`、`jp-14150-2010-designated-city` |
 | `jp-fukuoka-website` | 福岡県福岡市 | 福岡県福岡市ホームページ「リンク・著作権等」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-40130-1889-fukuoka-city-founded`、`jp-40130-1945-fukuoka-air-raid`、`jp-40130-1972-designated-city`、`jp-40130-1975-shinkansen-hakata`、`jp-40130-1978-water-shortage`、`jp-40130-1981-subway-opened` |
-| `jp-kitakyushu-website` | 福岡県北九州市 | 福岡県北九州市ホームページ「リンク・著作権」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-40100-1963-designated-city`、`jp-40100-1963-kitakyushu-city-founded` |
-| `jp-kurume-website` | 福岡県久留米市 | 福岡県久留米市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-40203-1889-kurume-city-founded`、`jp-40203-2005-merger` |
+| `jp-kitakyushu-website` | 福岡県北九州市 | 福岡県北九州市ホームページ「リンク・著作権」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-40100-1963-designated-city`、`jp-40100-1963-kitakyushu-city-founded`、`jp-40100-1966-dokai-bay` |
+| `jp-kurume-website` | 福岡県久留米市 | 福岡県久留米市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-40203-1889-kurume-city-founded`、`jp-40203-1945-air-raid`、`jp-40203-2005-merger` |
 | `jp-sapporo-website` | 北海道札幌市 | 北海道札幌市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-01100-1922-sapporo-city-founded`、`jp-01100-1971-subway-opened`、`jp-01100-1972-winter-olympics` |
 | `jp-hakodate-website` | 北海道函館市 | 北海道函館市ホームページ「著作権・免責事項・リンク」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-01202-1922-hakodate-city-founded`、`jp-01202-1934-hakodate-fire`、`jp-01202-1988-seikan-tunnel`、`jp-01202-2016-hokkaido-shinkansen` |
 | `jp-asahikawa-website` | 北海道旭川市 | 北海道旭川市ホームページ「旭川市ホームページについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-01204-1922-asahikawa-city-founded`、`jp-01204-1967-asahiyama-zoo`、`jp-01204-1972-kaimono-koen` |
 | `jp-naha-website` | 沖縄県那覇市 | 沖縄県那覇市ホームページ「ホームページ利用規約」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-47201-1921-naha-city-founded`、`jp-47201-1944-naha-air-raid`、`jp-47201-1957-mawashi-merger` |
-| `jp-okinawa-city-website` | 沖縄県沖縄市 | 沖縄県沖縄市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-47-1972-okinawa-reversion`、`jp-47211-1974-okinawa-city-founded` |
+| `jp-okinawa-city-website` | 沖縄県沖縄市 | 沖縄県沖縄市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-47-1972-okinawa-reversion`、`jp-47211-1974-okinawa-city-founded`、`jp-47211-2021-arena` |
 | `jp-sendai-website` | 宮城県仙台市 | 宮城県仙台市ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-04100-1889-sendai-city-founded`、`jp-04100-1945-sendai-air-raid`、`jp-04100-1978-miyagi-earthquake`、`jp-04100-1987-subway-opened`、`jp-04100-1989-designated-city`、`jp-04100-2011-east-japan-earthquake` |
 | `jp-nagoya-website` | 愛知県名古屋市 | 愛知県名古屋市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-23100-1889-nagoya-city-founded`、`jp-23100-1957-subway-opened`、`jp-23100-1959-ise-bay-typhoon`、`jp-23100-2005-aichi-expo` |
 | `jp-hiroshima-website` | 広島県広島市 | 広島県広島市ホームページ「免責事項」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-34100-1889-hiroshima-city-founded`、`jp-34100-1945-atomic-bomb`、`jp-34100-1949-peace-memorial-city-law`、`jp-34100-1994-astram-line`、`jp-34100-2014-landslide` |
@@ -134,18 +134,30 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-shizuoka-website` | 静岡県静岡市 | 静岡県静岡市ホームページ「著作権・リンク」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-22100-1889-shizuoka-city-founded`、`jp-22100-2003-shimizu-merger`、`jp-22100-2005-designated-city` |
 | `jp-hamamatsu-website` | 静岡県浜松市 | 静岡県浜松市ホームページ「サイトポリシー」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-22130-1911-hamamatsu-city-founded`、`jp-22130-1945-hamamatsu-air-raid`、`jp-22130-2005-merger` |
 | `jp-okayama-website` | 岡山県岡山市 | 岡山県岡山市ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-33100-1889-okayama-city-founded`、`jp-33100-1945-okayama-air-raid`、`jp-33100-1972-sanyo-shinkansen`、`jp-33100-2009-designated-city` |
-| `jp-kyoto-pref-website` | 京都府 | 京都府ホームページ「著作権・リンク等」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26-1953-minami-yamashiro-flood`、`jp-26-1987-gakken-city-law`、`jp-26-2015-kyoto-jukan-expressway` |
-| `jp-shiga-pref-website` | 滋賀県 | 滋賀県ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-25-1980-lake-biwa-ordinance` |
+| `jp-kyoto-pref-website` | 京都府 | 京都府ホームページ「著作権・リンク等」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-26-1953-minami-yamashiro-flood`、`jp-26-1987-gakken-city-law`、`jp-26-2015-kyoto-jukan-expressway`、`jp-26207-2017-shin-meishin` |
+| `jp-shiga-pref-website` | 滋賀県 | 滋賀県ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-25-1964-biwako-bridge`、`jp-25-1980-lake-biwa-ordinance` |
 | `jp-okinawa-archives` | 沖縄県公文書館 | 沖縄県公文書館ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-47-1972-okinawa-reversion`、`jp-47211-1970-koza-riot` |
-| `jp-tokyo-metro-website` | 東京都 | 東京都ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13-1952-ward-mayor-appointed`、`jp-13-1975-ward-mayor-elected`、`jp-13104-1991-tokyo-metropolitan-government` |
+| `jp-tokyo-metro-website` | 東京都 | 東京都ホームページ「著作権・リンクについて」（無断での複製・転載は不可） | 確認済み | 不可 | `jp-13-1952-ward-mayor-appointed`、`jp-13-1964-olympics`、`jp-13-1975-ward-mayor-elected`、`jp-13104-1991-tokyo-metropolitan-government` |
+| `jp-jma-weather-disasters` | 気象庁 | 公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて） | 確認済み | 可 | `jp-01-1954-toyamaru`、`jp-09-1947-kathleen`、`jp-09-1998-nasu-flood`、`jp-10-1947-kathleen`、`jp-11-1947-kathleen`、`jp-12-2019-boso-typhoon`、`jp-14-1999-kurokura-river`、`jp-15-1963-heavy-snow`、`jp-22-1958-kanogawa-typhoon`、`jp-22-2021-atami-debris-flow`、`jp-23-1959-isewan-typhoon`、`jp-23-2000-tokai-heavy-rain`、`jp-29-2011-kii-flood`、`jp-30-1953-kishu-flood`、`jp-30-2011-kii-flood`、`jp-34-1945-makurazaki-typhoon`、`jp-34-1999-june-heavy-rain`、`jp-43-1953-june-flood`、`jp-43-2020-july-heavy-rain` |
+| `jp-jma-earthquake-table` | 気象庁 | 公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて） | 確認済み | 可 | `jp-01-1993-southwest-offshore-earthquake`、`jp-01-2018-iburi-earthquake`、`jp-04-2008-iwate-miyagi-earthquake`、`jp-15-2004-chuetsu-earthquake`、`jp-15-2007-chuetsu-oki-earthquake`、`jp-23-1945-mikawa-earthquake`、`jp-30-1946-nankai-earthquake`、`jp-40-2005-fukuoka-west-offshore-earthquake` |
+| `jp-bunka-world-heritage` | 文化庁 | 公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約） | 確認済み | 可 | `jp-01-2005-shiretoko-world-heritage`、`jp-09-1999-nikko-world-heritage`、`jp-10-2014-tomioka-world-heritage`、`jp-15-2024-sado-world-heritage`、`jp-22-2013-fuji-world-heritage`、`jp-28-1993-himeji-castle-world-heritage`、`jp-29-1993-horyuji-world-heritage`、`jp-30-2004-kii-world-heritage`、`jp-34-1996-world-heritage`、`jp-40-2017-okinoshima-world-heritage`、`jp-47-2000-gusuku-world-heritage` |
+| `jp-mext-nuclear-damage` | 文部科学省 | 公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約） | 確認済み | 可 | `jp-08-1999-jco-accident` |
+| `jp-moe-white-paper` | 環境省 | 公共データ利用規約（第1.0版）（PDL1.0）（環境省ホームページ「利用規約・免責事項・著作権」） | 確認済み | 可 | `jp-43-1956-minamata-disease` |
+| `jp-miyagi-pref-website` | 宮城県 | 宮城県ホームページ「リンク・著作権・免責事項」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-04-2011-great-east-japan-earthquake` |
+| `jp-saitama-pref-website` | 埼玉県 | 埼玉県ホームページ「著作権・リンクについて」（許可のない転載は不可） | 確認済み | 不可 | `jp-11-1970-population-growth`、`jp-11-1982-shinkansen` |
+| `jp-kanagawa-pref-website` | 神奈川県 | 神奈川県ホームページ「サイトポリシー」（著作権法で認められた範囲の利用。出典の記載が必要） | 確認済み | 不可 | `jp-14-1947-sagami-dam`、`jp-14-2006-second-largest-population` |
+| `jp-okinawa-pref-website` | 沖縄県 | 沖縄県ホームページ「サイトの免責事項・著作権・リンク・バナー」（無断での転用は不可） | 確認済み | 不可 | `jp-47-2019-shuri-castle-fire` |
+| `jp-tsukuba-website` | 茨城県つくば市 | つくば市ホームページ「著作権」（営利目的の複製・改変は不可） | 確認済み | 不可 | `jp-08-1985-tsukuba-expo` |
+| `jp-nose-website` | 大阪府能勢町 | 能勢町ホームページ「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27322-1997-dioxin`、`jp-27322-2016-school-merger` |
+| `jp-omuta-miike-coalmines` | 福岡県大牟田市 | 大牟田の近代化産業遺産ホームページの掲載情報（利用条件のページをまだ確認できていない） | 要確認 | 不明（置かない） | `jp-40-1960-miike-dispute`、`jp-40-1963-mikawa-mine-explosion`、`jp-40-1997-miike-closure` |
 | `jp-osaka-city-website` | 大阪府大阪市 | 大阪市ホームページ「著作権・免責」の利用ルール（複製・公衆送信・翻案・商用利用が可能。出典の記載が必要） | 確認済み | 可 | `jp-26100-1956-designated-city`、`jp-27100-1889-osaka-city-founded`、`jp-27100-1925-great-osaka`、`jp-27100-1933-midosuji-line`、`jp-27100-1956-designated-city`、`jp-28100-1956-designated-city` |
-| `jp-suita-website` | 大阪府吹田市 | 吹田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka` |
-| `jp-ikeda-website` | 大阪府池田市 | 池田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27204-1939-ikeda-city-founded` |
-| `jp-takatsuki-website` | 大阪府高槻市 | 高槻市「著作権について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27207-1943-takatsuki-city-founded`、`jp-27207-1973-takatsuki-population-boom` |
-| `jp-ibaraki-website` | 大阪府茨木市 | 茨木市「著作権・リンク」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27211-1948-ibaraki-city-founded` |
-| `jp-minoh-website` | 大阪府箕面市 | 箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可） | 確認済み | 不可 | `jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension` |
-| `jp-settsu-website` | 大阪府摂津市 | 摂津市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu` |
-| `jp-shimamoto-website` | 大阪府島本町 | 島本町「著作権」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27301-1940-shimamoto-town-founded`、`jp-27301-2008-jr-shimamoto-station` |
+| `jp-suita-website` | 大阪府吹田市 | 吹田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka`、`jp-27205-2020-core-city` |
+| `jp-ikeda-website` | 大阪府池田市 | 池田市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27204-1939-ikeda-city-founded`、`jp-27204-1945-air-raids`、`jp-27204-1972-fushiodai` |
+| `jp-takatsuki-website` | 大阪府高槻市 | 高槻市「著作権について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27207-1943-takatsuki-city-founded`、`jp-27207-1963-population`、`jp-27207-1973-takatsuki-population-boom`、`jp-27207-2003-core-city` |
+| `jp-ibaraki-website` | 大阪府茨木市 | 茨木市「著作権・リンク」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27211-1948-ibaraki-city-founded`、`jp-27211-1967-heavy-rain`、`jp-27211-1970-expo-gateway` |
+| `jp-minoh-website` | 大阪府箕面市 | 箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可） | 確認済み | 不可 | `jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1948-merger`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension` |
+| `jp-settsu-website` | 大阪府摂津市 | 摂津市「著作権について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27224-1964-shinkansen-yard`、`jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu` |
+| `jp-shimamoto-website` | 大阪府島本町 | 島本町「著作権」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27301-1940-shimamoto-town-founded`、`jp-27301-1967-heavy-rain`、`jp-27301-1987-population`、`jp-27301-2008-jr-shimamoto-station` |
 | `jp-osaka-pref-website` | 大阪府 | 大阪府「このサイトのご利用について」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27-1962-senri-new-town`、`jp-27203-1990-osaka-monorail`、`jp-27211-2007-saito-monorail`、`jp-27224-1997-osaka-monorail-settsu`、`jp-27322-1956-nose-town-founded` |
 | `jp-sakai-website` | 大阪府堺市 | 堺市「リンク・著作権等について」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-27100-1945-osaka-air-raid`、`jp-27140-1889-sakai-city-founded`、`jp-27140-2006-designated-city` |
 | `jp-expo70-park-website` | 大阪府・万博記念公園マネジメント・パートナーズ | 万博記念公園「サイトポリシー」（無断使用・無断転載は不可） | 確認済み | 不可 | `jp-27-1970-osaka-expo` |
@@ -277,14 +289,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：国土交通省
 - 資料名：国土交通省ウェブサイトの資料（住宅ローン減税の制度概要・経緯等の審議会資料）
 - URL：https://www.mlit.go.jp/policy/shingikai/content/001764617.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.mlit.go.jp/link.html）
 - 規約の確認：確認済み（2026-12-09）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：国土交通省ウェブサイトの資料を加工して作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_institutions.py`）、APIキー：不要
-- 使うデータ：`jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp.housing_loan_deduction`
+- 使うデータ：`jp-12-1978-narita-airport`、`jp-12-1997-aqualine`、`jp-23-2005-chubu-airport`、`jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp-28-1998-akashi-kaikyo-bridge`、`jp-33-1988-seto-ohashi`、`jp-43100-1953-flood`、`jp.housing_loan_deduction`
 - 利用条件メモ：加工した情報を、国が作成したかのような態様で公表・利用してはいけない（国土交通省の利用規約の重要事項）。
 
 ### `worldbank-wdi`
@@ -634,13 +646,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：防災庁（旧・内閣府（防災担当））
 - 資料名：防災庁ウェブサイト（防災情報のページ）：災害対応資料集、阪神・淡路大震災教訓情報資料集
 - URL：https://www.bousai.go.jp/
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：防災庁ウェブサイトの掲載情報（利用規約・ライセンスの表示なし）（https://www.bousai.go.jp/notice.html）
 - 規約の確認：要確認（2026-12-05）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28100-1995-earthquake-damage`、`jp-28100.earthquake_houses_destroyed`、`jp-28100.earthquake_houses_half_destroyed`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed`、`jp-43-2016-kumamoto-earthquake`
+- 使うデータ：`jp-1923-great-kanto-earthquake`、`jp-28-1995-hanshin-awaji-earthquake`、`jp-28100-1995-earthquake-damage`、`jp-28100.earthquake_houses_destroyed`、`jp-28100.earthquake_houses_half_destroyed`、`jp-28202-1995-earthquake-damage`、`jp-28202.earthquake_houses_destroyed`、`jp-28202.earthquake_houses_half_destroyed`、`jp-28204-1995-earthquake-damage`、`jp-28204.earthquake_houses_destroyed`、`jp-28204.earthquake_houses_half_destroyed`、`jp-28206-1995-earthquake-damage`、`jp-28206.earthquake_houses_destroyed`、`jp-28206.earthquake_houses_half_destroyed`、`jp-28207-1995-earthquake-damage`、`jp-28207.earthquake_houses_destroyed`、`jp-28207.earthquake_houses_half_destroyed`、`jp-28214-1995-earthquake-damage`、`jp-28214.earthquake_houses_destroyed`、`jp-28214.earthquake_houses_half_destroyed`、`jp-28217-1995-earthquake-damage`、`jp-28217.earthquake_houses_destroyed`、`jp-28217.earthquake_houses_half_destroyed`、`jp-33-2018-july-heavy-rain`、`jp-34-2018-july-heavy-rain`、`jp-43-2016-kumamoto-earthquake`
 - 利用条件メモ：「このホームページについて」（2026-12-05 確認）にはリンク・免責の定めはあるが、著作権・二次利用の定めがない。防災庁は2026年11月2日に設置され、それまでのページは内閣府（防災担当）が作成したもの。事実カードでは、ページに書かれた事実（日時・規模・被害の数）を自分の言葉で書き、文章は引用しない。生データ（HTML）はリポジトリに置かない。
 
 ### `jp-stat-family-income-expenditure-survey`
@@ -1059,14 +1071,14 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：総務省
 - 資料名：一般戦災死没者の追悼：西宮市・豊中市における戦災の状況ほか
 - URL：https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kinki_11.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（総務省ホームページ「著作権について」）（https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html）
 - 規約の確認：確認済み（2026-12-27）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 加工したことの表示：「西宮市における戦災の状況」（総務省）をもとに作成
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27140-1945-sakai-air-raid`、`jp-27203-1945-toyonaka-air-raids`、`jp-28-1945-hanshin-air-raids`、`jp-30201-1945-wakayama-air-raid`
+- 使うデータ：`jp-01202-1945-air-raid`、`jp-08201-1945-air-raid`、`jp-13-1945-tokyo-air-raid`、`jp-14130-1945-air-raid`、`jp-23100-1945-air-raid`、`jp-27140-1945-sakai-air-raid`、`jp-27203-1945-toyonaka-air-raids`、`jp-28-1945-hanshin-air-raids`、`jp-30201-1945-wakayama-air-raid`、`jp-43100-1945-air-raid`
 - 利用条件メモ：阪神間（P11）と豊中市（P13）の空襲の事実カードに使う。
 
 ### `jp-mic-designated-cities`
@@ -1398,13 +1410,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府宇治市
 - 資料名：宇治市ホームページ（宇治市の歴史）
 - URL：https://www.city.uji.kyoto.jp/soshiki/3/4965.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府宇治市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）（https://www.city.uji.kyoto.jp/site/userguide/17036.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26204-1951-uji-city-founded`
+- 使うデータ：`jp-26204-1951-uji-city-founded`、`jp-26204-1953-flood`、`jp-26204-1964-amagase-dam`、`jp-26204-1994-world-heritage`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-kameoka-website`
@@ -1412,13 +1424,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府亀岡市
 - 資料名：亀岡市例規集・亀岡市文化資料館ホームページ
 - URL：https://www.city.kameoka.kyoto.jp/reiki_int/reiki_honbun/k108RG00000001.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府亀岡市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.kameoka.kyoto.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26206-1955-kameoka-city-founded`
+- 使うデータ：`jp-26206-1955-kameoka-city-founded`、`jp-26206-1959-shino-merger`、`jp-26206-2010-sagano-line`、`jp-26206-2021-plastic-bag-ban`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-joyo-website`
@@ -1432,7 +1444,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26207-1972-joyo-city-founded`
+- 使うデータ：`jp-26207-1951-joyo-town`、`jp-26207-1972-joyo-city-founded`、`jp-26207-1985-population`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-muko-website`
@@ -1440,13 +1452,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府向日市
 - 資料名：向日市ホームページ（向日市の歴史）
 - URL：https://www.city.muko.kyoto.jp/site/rekishi/1303.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府向日市ホームページ「サイト利用案内」（無断での複製・転載は不可）（https://www.city.muko.kyoto.jp/soshiki/1/1320.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26208-1972-muko-city-founded`
+- 使うデータ：`jp-26208-1950-keirin`、`jp-26208-1955-nagaoka-palace`、`jp-26208-1967-mukodai`、`jp-26208-1972-muko-city-founded`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-nagaokakyo-website`
@@ -1454,13 +1466,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府長岡京市
 - 資料名：長岡京市ホームページ（長岡京市の概要）
 - URL：https://www.city.nagaokakyo.lg.jp/0000001986.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府長岡京市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.nagaokakyo.lg.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26209-1972-nagaokakyo-city-founded`
+- 使うデータ：`jp-26209-1954-excavation`、`jp-26209-1961-merger-dispute`、`jp-26209-1972-nagaokakyo-city-founded`、`jp-26209-2013-nishiyama-tennozan`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-yawata-website`
@@ -1474,7 +1486,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26210-1972-otokoyama-danchi`、`jp-26210-1977-yawata-city-founded`
+- 使うデータ：`jp-26210-1972-otokoyama-danchi`、`jp-26210-1977-yawata-city-founded`、`jp-26210-1988-sewaritei`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-kyotanabe-website`
@@ -1482,13 +1494,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府京田辺市
 - 資料名：京田辺市ホームページ（京田辺市の誕生）
 - URL：https://www.city.kyotanabe.lg.jp/0000015948.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府京田辺市ホームページ「サイトポリシー」（無断での複製・転載は不可）（https://www.city.kyotanabe.lg.jp/site_policy/0000000003.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26211-1997-kyotanabe-city-founded`
+- 使うデータ：`jp-26211-1951-tanabe-town`、`jp-26211-1986-doshisha`、`jp-26211-1997-kyotanabe-city-founded`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-otsu-website`
@@ -1502,7 +1514,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-25201-1898-otsu-city-founded`、`jp-25201-1967-seta-katata-merger`
+- 使うデータ：`jp-25201-1898-otsu-city-founded`、`jp-25201-1967-seta-katata-merger`、`jp-25201-2006-shiga-merger`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-nara-website`
@@ -1516,7 +1528,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-29201-1898-nara-city-founded`、`jp-29201-1998-world-heritage`
+- 使うデータ：`jp-29201-1898-nara-city-founded`、`jp-29201-1950-cultural-tourism-city`、`jp-29201-1998-world-heritage`、`jp-29201-2005-merger`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-wakayama-website`
@@ -1538,13 +1550,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：熊本県熊本市
 - 資料名：熊本市ホームページ（熊本市の市勢あらましと市域変遷）
 - URL：https://www.city.kumamoto.jp/kiji00361083/3_61083_up_2nj4kr2p.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：熊本県熊本市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.kumamoto.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-43100-1889-kumamoto-city-founded`
+- 使うデータ：`jp-43100-1889-kumamoto-city-founded`、`jp-43100-1953-flood`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-ozu-town-kumamoto-website`
@@ -1558,7 +1570,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-43403-1956-ozu-town-founded`、`jp-43403-1976-honda-kumamoto`
+- 使うデータ：`jp-43403-1956-ozu-town-founded`、`jp-43403-1976-honda-kumamoto`、`jp-43403-1980-flood`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-kikuyo-website`
@@ -1580,13 +1592,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：熊本県合志市
 - 資料名：合志市ホームページ（合志市の概要）
 - URL：https://www.city.koshi.lg.jp/kiji0039632/3_9632_9_44_3662_11921_up_NXX0LYDE.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：熊本県合志市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.koshi.lg.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-43216-2006-koshi-city-founded`
+- 使うデータ：`jp-43216-1971-city-planning`、`jp-43216-2006-koshi-city-founded`、`jp-43216-2016-earthquake`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-mito-website`
@@ -1594,13 +1606,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：茨城県水戸市
 - 資料名：水戸市ホームページ（水戸市の誕生・市町村合併の変遷）
 - URL：https://www.city.mito.lg.jp/site/education/3912.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：茨城県水戸市ホームページ「リンク・著作権・免責事項」（無断での複製・転載は不可）（https://www.city.mito.lg.jp/page/18265.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-08201-1889-mito-city-founded`、`jp-08201-2005-uchihara-merger`
+- 使うデータ：`jp-08201-1889-mito-city-founded`、`jp-08201-2005-uchihara-merger`、`jp-08201-2020-core-city`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-utsunomiya-website`
@@ -1628,7 +1640,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-10201-1892-maebashi-city-founded`、`jp-10201-1945-maebashi-air-raid`
+- 使うデータ：`jp-10201-1892-maebashi-city-founded`、`jp-10201-1945-maebashi-air-raid`、`jp-10201-2004-merger`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-saitama-city-website`
@@ -1642,7 +1654,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-11100-2001-saitama-city-founded`、`jp-11100-2003-designated-city`
+- 使うデータ：`jp-11100-2001-saitama-city-founded`、`jp-11100-2003-designated-city`、`jp-11100-2005-iwatsuki`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-chiba-website`
@@ -1678,13 +1690,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：東京都江東区
 - 資料名：江東区ホームページ（江東区のおいたち）
 - URL：https://www.city.koto.lg.jp/011501/kuse/profile/shokai/5362.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：東京都江東区ホームページ「著作権・リンクについて」（無断での複製・転載は不可）（https://www.city.koto.lg.jp/011501/8787.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-13108-1947-koto-ward-founded`
+- 使うデータ：`jp-13108-1945-air-raid`、`jp-13108-1947-koto-ward-founded`、`jp-13108-1971-garbage-war`、`jp-13108-2018-toyosu-market`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-setagaya-website`
@@ -1692,13 +1704,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：東京都世田谷区
 - 資料名：世田谷区ホームページ（市街地形成の沿革）
 - URL：https://www.city.setagaya.lg.jp/documents/5619/251108-8-4_1.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：東京都世田谷区ホームページ「著作権・リンク・免責事項」（無断での複製・転載は不可）（https://www.city.setagaya.lg.jp/02002/7723.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-13112-1932-setagaya-ward-founded`、`jp-13112-1936-setagaya-present-area`
+- 使うデータ：`jp-13112-1932-setagaya-ward-founded`、`jp-13112-1936-setagaya-present-area`、`jp-13112-1969-tamaden`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-yokohama-website`
@@ -1740,7 +1752,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-14150-1954-sagamihara-city-founded`、`jp-14150-2010-designated-city`
+- 使うデータ：`jp-14150-1954-sagamihara-city-founded`、`jp-14150-2007-merger`、`jp-14150-2010-designated-city`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-fukuoka-website`
@@ -1762,13 +1774,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：福岡県北九州市
 - 資料名：北九州市ホームページ（7区の紹介）
 - URL：https://www.city.kitakyushu.lg.jp/category/90000752.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：福岡県北九州市ホームページ「リンク・著作権」（無断での複製・転載は不可）（https://www.city.kitakyushu.lg.jp/category/file_0003.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-40100-1963-designated-city`、`jp-40100-1963-kitakyushu-city-founded`
+- 使うデータ：`jp-40100-1963-designated-city`、`jp-40100-1963-kitakyushu-city-founded`、`jp-40100-1966-dokai-bay`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-kurume-website`
@@ -1776,13 +1788,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：福岡県久留米市
 - 資料名：久留米市ホームページ（久留米市の変遷）
 - URL：https://www.city.kurume.fukuoka.jp/1050kurashi/2020zeikin/3100siori/files/shisei.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：福岡県久留米市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.kurume.fukuoka.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-40203-1889-kurume-city-founded`、`jp-40203-2005-merger`
+- 使うデータ：`jp-40203-1889-kurume-city-founded`、`jp-40203-1945-air-raid`、`jp-40203-2005-merger`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-sapporo-website`
@@ -1846,13 +1858,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：沖縄県沖縄市
 - 資料名：沖縄市ホームページ（広報おきなわ）
 - URL：https://www.city.okinawa.okinawa.jp/kouhou/H26/04/02.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：沖縄県沖縄市ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.city.okinawa.okinawa.jp/）
 - 規約の確認：要確認（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不明（置かない）
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-47-1972-okinawa-reversion`、`jp-47211-1974-okinawa-city-founded`
+- 使うデータ：`jp-47-1972-okinawa-reversion`、`jp-47211-1974-okinawa-city-founded`、`jp-47211-2021-arena`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-sendai-website`
@@ -1958,13 +1970,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：京都府
 - 資料名：京都府ホームページ（山城の災害記録・学研都市のあゆみ・高速道路）
 - URL：https://www.pref.kyoto.jp/yamashiro/no-nourin/saigai01.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：京都府ホームページ「著作権・リンク等」（無断での複製・転載は不可）（https://www.pref.kyoto.jp/copyright.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-26-1953-minami-yamashiro-flood`、`jp-26-1987-gakken-city-law`、`jp-26-2015-kyoto-jukan-expressway`
+- 使うデータ：`jp-26-1953-minami-yamashiro-flood`、`jp-26-1987-gakken-city-law`、`jp-26-2015-kyoto-jukan-expressway`、`jp-26207-2017-shin-meishin`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-shiga-pref-website`
@@ -1972,13 +1984,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：滋賀県
 - 資料名：滋賀県ホームページ（「びわ湖の日」とは？）
 - URL：https://www.pref.shiga.lg.jp/biwakatsu/quiz/index.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：滋賀県ホームページ「著作権・リンクについて」（無断での複製・転載は不可）（https://www.pref.shiga.lg.jp/ab00/9916.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-25-1980-lake-biwa-ordinance`
+- 使うデータ：`jp-25-1964-biwako-bridge`、`jp-25-1980-lake-biwa-ordinance`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-okinawa-archives`
@@ -2000,13 +2012,186 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：東京都
 - 資料名：東京都ホームページ（都政のしくみ：都と特別区）
 - URL：https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：東京都ホームページ「著作権・リンクについて」（無断での複製・転載は不可）（https://www.metro.tokyo.lg.jp/policy/chosakuken）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-13-1952-ward-mayor-appointed`、`jp-13-1975-ward-mayor-elected`、`jp-13104-1991-tokyo-metropolitan-government`
+- 使うデータ：`jp-13-1952-ward-mayor-appointed`、`jp-13-1964-olympics`、`jp-13-1975-ward-mayor-elected`、`jp-13104-1991-tokyo-metropolitan-government`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-jma-weather-disasters`
+
+- 機関名：気象庁
+- 資料名：災害をもたらした気象事例
+- URL：https://www.data.jma.go.jp/stats/data/bosai/report/index_1945.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて）（https://www.jma.go.jp/jma/kishou/info/coment.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「災害をもたらした気象事例」（気象庁）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-01-1954-toyamaru`、`jp-09-1947-kathleen`、`jp-09-1998-nasu-flood`、`jp-10-1947-kathleen`、`jp-11-1947-kathleen`、`jp-12-2019-boso-typhoon`、`jp-14-1999-kurokura-river`、`jp-15-1963-heavy-snow`、`jp-22-1958-kanogawa-typhoon`、`jp-22-2021-atami-debris-flow`、`jp-23-1959-isewan-typhoon`、`jp-23-2000-tokai-heavy-rain`、`jp-29-2011-kii-flood`、`jp-30-1953-kishu-flood`、`jp-30-2011-kii-flood`、`jp-34-1945-makurazaki-typhoon`、`jp-34-1999-june-heavy-rain`、`jp-43-1953-june-flood`、`jp-43-2020-july-heavy-rain`
+- 利用条件メモ：事実カードに使う（P17）。台風・大雨・大雪（1945年〜）。
+
+### `jp-jma-earthquake-table`
+
+- 機関名：気象庁
+- 資料名：過去の地震津波災害・日本付近で発生した主な被害地震
+- URL：https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて）（https://www.jma.go.jp/jma/kishou/info/coment.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「過去の地震津波災害・日本付近で発生した主な被害地震」（気象庁）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-01-1993-southwest-offshore-earthquake`、`jp-01-2018-iburi-earthquake`、`jp-04-2008-iwate-miyagi-earthquake`、`jp-15-2004-chuetsu-earthquake`、`jp-15-2007-chuetsu-oki-earthquake`、`jp-23-1945-mikawa-earthquake`、`jp-30-1946-nankai-earthquake`、`jp-40-2005-fukuoka-west-offshore-earthquake`
+- 利用条件メモ：事実カードに使う（P17）。地震の規模と被害の表。
+
+### `jp-bunka-world-heritage`
+
+- 機関名：文化庁
+- 資料名：日本の世界遺産一覧
+- URL：https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）（https://www.mext.go.jp/b_menu/1351168.htm）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「日本の世界遺産一覧」（文化庁）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-01-2005-shiretoko-world-heritage`、`jp-09-1999-nikko-world-heritage`、`jp-10-2014-tomioka-world-heritage`、`jp-15-2024-sado-world-heritage`、`jp-22-2013-fuji-world-heritage`、`jp-28-1993-himeji-castle-world-heritage`、`jp-29-1993-horyuji-world-heritage`、`jp-30-2004-kii-world-heritage`、`jp-34-1996-world-heritage`、`jp-40-2017-okinoshima-world-heritage`、`jp-47-2000-gusuku-world-heritage`
+- 利用条件メモ：事実カードに使う（P17）。文化庁ホームページは、文部科学省ウェブサイト利用規約に従って利用するよう定めている（https://www.bunka.go.jp/bunkacho_homepage/index.html）。
+
+### `jp-mext-nuclear-damage`
+
+- 機関名：文部科学省
+- 資料名：JCO臨界事故の原子力損害賠償の資料
+- URL：https://www.mext.go.jp/b_menu/shingi/chousa/kaihatu/016/shiryo/__icsFiles/afieldfile/2011/04/20/1305111_5.pdf
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）（https://www.mext.go.jp/b_menu/1351168.htm）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「JCO臨界事故の原子力損害賠償の資料」（文部科学省）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-08-1999-jco-accident`
+- 利用条件メモ：事実カードに使う（P17）。
+
+### `jp-moe-white-paper`
+
+- 機関名：環境省
+- 資料名：平成18年版 環境白書
+- URL：https://www.env.go.jp/policy/hakusyo/h18/html/kh0601030200.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（環境省ホームページ「利用規約・免責事項・著作権」）（https://www.env.go.jp/mail.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「平成18年版 環境白書」（環境省）をもとに作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-43-1956-minamata-disease`
+- 利用条件メモ：事実カードに使う（P17）。
+
+### `jp-miyagi-pref-website`
+
+- 機関名：宮城県
+- 資料名：宮城県ホームページ（東日本大震災の概要）
+- URL：https://www.pref.miyagi.jp/site/miyagifukkounotabi/overview/index.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：宮城県ホームページ「リンク・著作権・免責事項」（無断での複製・転用は不可）（https://www.pref.miyagi.jp/soshiki/kohou/site-riyou.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-04-2011-great-east-japan-earthquake`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-saitama-pref-website`
+
+- 機関名：埼玉県
+- 資料名：埼玉県ホームページ（埼玉県のあゆみ）
+- URL：https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：埼玉県ホームページ「著作権・リンクについて」（許可のない転載は不可）（https://www.pref.saitama.lg.jp/a0301/tyosaku-rinku.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-11-1970-population-growth`、`jp-11-1982-shinkansen`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-kanagawa-pref-website`
+
+- 機関名：神奈川県
+- 資料名：神奈川県ホームページ（企業庁の沿革・人口の動向）
+- URL：https://www.pref.kanagawa.jp/docs/yt7/top/introduction/p28663.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：神奈川県ホームページ「サイトポリシー」（著作権法で認められた範囲の利用。出典の記載が必要）（https://www.pref.kanagawa.jp/master/sitepolicy.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-14-1947-sagami-dam`、`jp-14-2006-second-largest-population`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-okinawa-pref-website`
+
+- 機関名：沖縄県
+- 資料名：沖縄県ホームページ（首里城の復興）
+- URL：https://www.pref.okinawa.jp/machizukuri/toshi/1012859/1023581/1012890.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：沖縄県ホームページ「サイトの免責事項・著作権・リンク・バナー」（無断での転用は不可）（https://www.pref.okinawa.lg.jp/about/1018114.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-47-2019-shuri-castle-fire`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-tsukuba-website`
+
+- 機関名：茨城県つくば市
+- 資料名：つくば市ホームページ（筑波研究学園都市のあゆみ）
+- URL：https://www.city.tsukuba.lg.jp/soshikikarasagasu/toshikeikakubutoshikeikakuka/gyomuannai/4/3/1002136.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：つくば市ホームページ「著作権」（営利目的の複製・改変は不可）（https://www.city.tsukuba.lg.jp/about/1002981.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-08-1985-tsukuba-expo`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-nose-website`
+
+- 機関名：大阪府能勢町
+- 資料名：能勢町ホームページ（能勢町のあゆみ）
+- URL：https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：能勢町ホームページ「著作権について」（無断での複製・転用は不可）（https://www.town.nose.osaka.jp/chosakuken.html）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不可
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-27322-1997-dioxin`、`jp-27322-2016-school-merger`
+- 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
+
+### `jp-omuta-miike-coalmines`
+
+- 機関名：福岡県大牟田市
+- 資料名：大牟田の近代化産業遺産ホームページ（三池炭鉱の年表）
+- URL：https://www.miike-coalmines.jp/chronology.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：大牟田の近代化産業遺産ホームページの掲載情報（利用条件のページをまだ確認できていない）（https://www.miike-coalmines.jp/）
+- 規約の確認：要確認（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 再配布（生データをリポジトリに置くこと）：不明（置かない）
+- 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
+- 使うデータ：`jp-40-1960-miike-dispute`、`jp-40-1963-mikawa-mine-explosion`、`jp-40-1997-miike-closure`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-osaka-city-website`
@@ -2035,7 +2220,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka`
+- 使うデータ：`jp-27-1962-senri-new-town`、`jp-27-1970-osaka-expo`、`jp-27205-1940-suita-city-founded`、`jp-27205-1970-midosuji-line-esaka`、`jp-27205-2020-core-city`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-ikeda-website`
@@ -2043,13 +2228,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府池田市
 - 資料名：池田市ホームページ（市の沿革）
 - URL：https://www.city.ikeda.osaka.jp/material/files/group/39/6ennkaku.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：池田市「著作権について」（無断での複製・転用は不可）（https://www.city.ikeda.osaka.jp/homepage/copyright.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27204-1939-ikeda-city-founded`
+- 使うデータ：`jp-27204-1939-ikeda-city-founded`、`jp-27204-1945-air-raids`、`jp-27204-1972-fushiodai`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-takatsuki-website`
@@ -2057,13 +2242,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府高槻市
 - 資料名：高槻市ホームページ（市の沿革）
 - URL：https://www.city.takatsuki.osaka.jp/uploaded/attachment/58620.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：高槻市「著作権について」（無断使用・無断転載は不可）（https://www.city.takatsuki.osaka.jp/soshiki/6/38436.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27207-1943-takatsuki-city-founded`、`jp-27207-1973-takatsuki-population-boom`
+- 使うデータ：`jp-27207-1943-takatsuki-city-founded`、`jp-27207-1963-population`、`jp-27207-1973-takatsuki-population-boom`、`jp-27207-2003-core-city`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-ibaraki-website`
@@ -2071,13 +2256,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府茨木市
 - 資料名：茨木市ホームページ（市のあゆみ）
 - URL：https://www.city.ibaraki.osaka.jp/kikou/kikaku/machimiryoku/menu/ibarakicity/ayumi.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：茨木市「著作権・リンク」（無断での複製・転用は不可）（https://www.city.ibaraki.osaka.jp/aboutsite/copyright.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27211-1948-ibaraki-city-founded`
+- 使うデータ：`jp-27211-1948-ibaraki-city-founded`、`jp-27211-1967-heavy-rain`、`jp-27211-1970-expo-gateway`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-minoh-website`
@@ -2085,13 +2270,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府箕面市
 - 資料名：箕面市ホームページ（市制施行70周年、北大阪急行線の延伸）
 - URL：https://www.city.minoh.lg.jp/kouhou/houdou/shiseisekou70syuunen.html
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：箕面市「このサイトの使い方・考え方」（文章は出所を明示すれば転載できる。画像は不可）（https://www.city.minoh.lg.jp/about.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension`
+- 使うデータ：`jp-27203-1990-osaka-monorail`、`jp-27205-1970-midosuji-line-esaka`、`jp-27220-1948-merger`、`jp-27220-1956-minoh-city-founded`、`jp-27220-2024-kita-osaka-kyuko-extension`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-settsu-website`
@@ -2099,13 +2284,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府摂津市
 - 資料名：摂津市ホームページ（市制施行50周年）
 - URL：https://www.city.settsu.osaka.jp/material/files/group/27/91000556.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：摂津市「著作権について」（無断での複製・転用は不可）（https://www.city.settsu.osaka.jp/soshiki/shichoukoushitsu/kouhouka/homepage/6297.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu`
+- 使うデータ：`jp-27224-1964-shinkansen-yard`、`jp-27224-1966-settsu-city-founded`、`jp-27224-1997-osaka-monorail-settsu`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-shimamoto-website`
@@ -2113,13 +2298,13 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 機関名：大阪府島本町
 - 資料名：島本町ホームページ（第五次島本町総合計画 素案「島本町のあゆみ」）
 - URL：https://www.town.shimamoto.lg.jp/uploaded/attachment/3694.pdf
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：島本町「著作権」（無断での複製・転用は不可）（https://www.town.shimamoto.lg.jp/site/userguide/1984.html）
 - 規約の確認：確認済み（2026-12-29）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：不可
 - 取得方法：ファイルのダウンロード（`scripts/build_event_cards.py`）、APIキー：不要
-- 使うデータ：`jp-27301-1940-shimamoto-town-founded`、`jp-27301-2008-jr-shimamoto-station`
+- 使うデータ：`jp-27301-1940-shimamoto-town-founded`、`jp-27301-1967-heavy-rain`、`jp-27301-1987-population`、`jp-27301-2008-jr-shimamoto-station`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
 ### `jp-osaka-pref-website`
@@ -2407,6 +2592,23 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：滋賀県ホームページ（「びわ湖の日」とは？）（https://www.pref.shiga.lg.jp/biwakatsu/quiz/index.html）
 - 出典：沖縄県公文書館ホームページ（あの日の沖縄）（https://www.archives.pref.okinawa.jp/news/that_day/4704）
 - 出典：東京都ホームページ（都政のしくみ：都と特別区）（https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08）
+- 出典：気象庁ホームページ「災害をもたらした気象事例」（https://www.data.jma.go.jp/stats/data/bosai/report/index_1945.html）
+  - 「災害をもたらした気象事例」（気象庁）をもとに作成
+- 出典：気象庁ホームページ「過去の地震津波災害・日本付近で発生した主な被害地震」（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）
+  - 「過去の地震津波災害・日本付近で発生した主な被害地震」（気象庁）をもとに作成
+- 出典：文化庁ホームページ「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）
+  - 「日本の世界遺産一覧」（文化庁）をもとに作成
+- 出典：文部科学省ホームページ「JCO臨界事故の原子力損害賠償の資料」（https://www.mext.go.jp/b_menu/shingi/chousa/kaihatu/016/shiryo/__icsFiles/afieldfile/2011/04/20/1305111_5.pdf）
+  - 「JCO臨界事故の原子力損害賠償の資料」（文部科学省）をもとに作成
+- 出典：環境省ホームページ「平成18年版 環境白書」（https://www.env.go.jp/policy/hakusyo/h18/html/kh0601030200.html）
+  - 「平成18年版 環境白書」（環境省）をもとに作成
+- 出典：宮城県ホームページ（東日本大震災の概要）（https://www.pref.miyagi.jp/site/miyagifukkounotabi/overview/index.html）
+- 出典：埼玉県ホームページ（埼玉県のあゆみ）（https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html）
+- 出典：神奈川県ホームページ（企業庁の沿革・人口の動向）（https://www.pref.kanagawa.jp/docs/yt7/top/introduction/p28663.html）
+- 出典：沖縄県ホームページ（首里城の復興）（https://www.pref.okinawa.jp/machizukuri/toshi/1012859/1023581/1012890.html）
+- 出典：つくば市ホームページ（筑波研究学園都市のあゆみ）（https://www.city.tsukuba.lg.jp/soshikikarasagasu/toshikeikakubutoshikeikakuka/gyomuannai/4/3/1002136.html）
+- 出典：能勢町ホームページ（能勢町のあゆみ）（https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html）
+- 出典：大牟田の近代化産業遺産ホームページ（三池炭鉱の年表）（https://www.miike-coalmines.jp/chronology.html）
 - 出典：大阪市ホームページ「市会のあゆみ」（https://www.city.osaka.lg.jp/shikai/page/0000001377.html）
   - 「市会のあゆみ」（大阪市）をもとに作成
 - 出典：吹田市公式ウェブサイト「吹田市の沿革」（https://www.city.suita.osaka.jp/shisei/1018754/1018755/1012273.html）
@@ -2462,4 +2664,5 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - `jp-niigata-website`：https://www.city.niigata.lg.jp/
 - `jp-okayama-website`：https://www.city.okayama.jp/
 - `jp-okinawa-archives`：https://www.archives.pref.okinawa.jp/
+- `jp-omuta-miike-coalmines`：https://www.miike-coalmines.jp/
 - `jp-erca-air-pollution-lawsuits`：https://www.erca.go.jp/yobou/saiban/amagasaki/

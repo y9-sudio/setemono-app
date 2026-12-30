@@ -1,0 +1,18 @@
+{
+  "id": "jp-13108-1945-air-raid",
+  "date": "1945-03-10",
+  "layer": "local",
+  "place": "JP-13108",
+  "kind": "fact",
+  "title": "東京大空襲の江東区の被害",
+  "summary": "1945年3月9日の夜から10日の未明にかけての東京大空襲で、いまの江東区を含む下町は、一晩で焼け野原になった。いまの区の範囲だけで、数万人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "平和事業の推進（https://www.city.koto.lg.jp/051101/kuse/profile/sengen/5372.html）"
+    }
+  ],
+  "status": "ok"
+}

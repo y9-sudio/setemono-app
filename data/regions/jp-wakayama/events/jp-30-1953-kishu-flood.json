@@ -1,0 +1,18 @@
+{
+  "id": "jp-30-1953-kishu-flood",
+  "date": "1953-07",
+  "layer": "region",
+  "place": "JP-30",
+  "kind": "fact",
+  "title": "和歌山県の大水害（南紀豪雨）",
+  "summary": "1953年7月、紀伊半島の豪雨で有田川や日高川などの堤防が切れ、有田市や御坊市などが濁流にのまれた。和歌山県の死者と行方不明者は1,000人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1953/19530716/19530716.html）"
+    }
+  ],
+  "status": "ok"
+}

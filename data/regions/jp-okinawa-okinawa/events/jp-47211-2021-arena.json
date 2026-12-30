@@ -1,0 +1,18 @@
+{
+  "id": "jp-47211-2021-arena",
+  "date": "2021-02-26",
+  "layer": "local",
+  "place": "JP-47211",
+  "kind": "fact",
+  "title": "沖縄アリーナが完成する",
+  "summary": "2021年2月26日、沖縄市山内に、いろいろな催しに使える屋内の施設、沖縄アリーナが完成した。市が2015年に構想をつくってから、およそ6年かかった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okinawa-city-website",
+      "accessedOn": "2026-12-30",
+      "locator": "沖縄アリーナ（https://www.city.okinawa.okinawa.jp/k003/tokushuuichiran/okinawaarena.html）"
+    }
+  ],
+  "status": "ok"
+}

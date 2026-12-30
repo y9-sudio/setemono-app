@@ -1,0 +1,18 @@
+{
+  "id": "jp-14-1999-kurokura-river",
+  "date": "1999-08",
+  "layer": "region",
+  "place": "JP-14",
+  "kind": "fact",
+  "title": "玄倉川の水の事故",
+  "summary": "1999年8月、熱帯低気圧で関東地方に大雨がふり、神奈川県の玄倉川で、人が被害にあった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（平成元年〜）（https://www.data.jma.go.jp/stats/data/bosai/report/index_1989.html）"
+    }
+  ],
+  "status": "ok"
+}

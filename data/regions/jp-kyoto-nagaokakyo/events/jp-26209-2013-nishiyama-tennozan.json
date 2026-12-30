@@ -1,0 +1,18 @@
+{
+  "id": "jp-26209-2013-nishiyama-tennozan",
+  "date": "2013-12-21",
+  "layer": "local",
+  "place": "JP-26209",
+  "kind": "fact",
+  "title": "阪急西山天王山駅ができる",
+  "summary": "2013年12月21日、長岡京市の南部に、阪急京都線の西山天王山駅ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagaokakyo-website",
+      "accessedOn": "2026-12-30",
+      "locator": "長岡京市の年表（https://www.city.nagaokakyo.lg.jp/0000001946.html）"
+    }
+  ],
+  "status": "ok"
+}

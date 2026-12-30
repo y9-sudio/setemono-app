@@ -477,6 +477,24 @@ describe("事実カード（data/world/、data/countries/*/、data/regions/*/ �
     }
   });
 
+  it("舞台に選べる市区町には2枚以上（豊能町だけは1枚）、その都道府県には1枚以上のカードがある（P17）", () => {
+    const count = (place: string) => cards.filter((card) => card.place === place).length;
+    const places = Object.keys(REGION_DIRS).filter((place) => /^jp-\d{5}$/.test(place));
+    expect(places).toHaveLength(62);
+    const few = places.filter((place) => count(place.toUpperCase()) < 2);
+    // data/TODO.md の todo-p17-more-city-cards
+    expect(few).toStrictEqual(["jp-27321"]);
+    for (const prefecture of new Set(places.map((place) => place.slice(0, 5).toUpperCase()))) {
+      expect(count(prefecture), prefecture).toBeGreaterThan(0);
+    }
+  });
+
+  it("史実のカードは2025年まで（2026年からは予測の期間）", () => {
+    for (const card of cards.filter(({ kind }) => kind === "fact")) {
+      expect(Number(card.date.slice(0, 4)), card.id).toBeLessThanOrEqual(2025);
+    }
+  });
+
   it.each(eventCardFiles().map((file) => [path.relative(ROOT, file), file]))(
     "%s はスキーマを通り、ファイル名と ID が合っている",
     (_label, file) => {

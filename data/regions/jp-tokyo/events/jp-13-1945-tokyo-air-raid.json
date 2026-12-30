@@ -1,0 +1,18 @@
+{
+  "id": "jp-13-1945-tokyo-air-raid",
+  "date": "1945-03-10",
+  "layer": "region",
+  "place": "JP-13",
+  "kind": "fact",
+  "title": "東京大空襲",
+  "summary": "1945年3月9日の夜から10日にかけて、東京の下町が大規模な空襲を受けた。約26万7,000戸が焼け、約8万4,000人が亡くなったとされる。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "東京都における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kanto_11.html）"
+    }
+  ],
+  "status": "ok"
+}

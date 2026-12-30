@@ -1,0 +1,18 @@
+{
+  "id": "jp-43-1953-june-flood",
+  "date": "1953-06-26",
+  "layer": "region",
+  "place": "JP-43",
+  "kind": "fact",
+  "title": "1953年6月の熊本県の大水害",
+  "summary": "1953年6月、梅雨の前線が九州北部に大雨をもたらした。熊本では26日の1日だけで411.9mmの雨がふり、熊本県の死者と行方不明者は500人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1953/19530623/19530623.html）"
+    }
+  ],
+  "status": "ok"
+}

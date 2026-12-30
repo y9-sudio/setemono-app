@@ -128,9 +128,8 @@ describe("舞台に選べる62の市区町（P12・P13・P15・P16）", () => {
 
     it("出来事は、世界・国・その府県と市町のものだけで、市町が生まれたカード（P12の市は震災のカードも）がある", () => {
       const cards = new Map(data.eventCards.map((card) => [card.id, card]));
-      const shown = play(place, 1920)
-        .flatMap(({ log }) => log.events)
-        .flatMap(({ id }) => cards.get(id) ?? []);
+      const turns = play(place, 1920);
+      const shown = turns.flatMap(({ log }) => log.events).flatMap(({ id }) => cards.get(id) ?? []);
       for (const card of shown.filter(({ place: where }) => where.includes("-"))) {
         expect(appliesToRegion(card.place, place), card.id).toBe(true);
       }
@@ -138,11 +137,17 @@ describe("舞台に選べる62の市区町（P12・P13・P15・P16）", () => {
       expect(shown.some(({ id }) => id === `${place.toLowerCase()}-1995-earthquake-damage`)).toBe(
         own.some(({ id }) => id === damage),
       );
-      // 府県の出来事
+      // 都道府県の出来事：遊んだ年の間にあるカードが、すべて1回ずつ出る（P17）
       const regional = shown.map(({ id }) => id).filter((id) => /^jp-\d{2}-/.test(id));
-      const expected = REGIONAL_CARDS[place.slice(3, 5)];
-      if (expected === undefined) expect(regional).toStrictEqual([]);
-      else expect(regional).toEqual(expect.arrayContaining([...expected]));
+      const [first, last] = [turns[0]?.year ?? 0, turns.at(-1)?.year ?? 0];
+      const inPlay = data.eventCards.filter(({ place: where, date }) => {
+        const year = Number(date.slice(0, 4));
+        return where === place.slice(0, 5) && year >= first && year <= last;
+      });
+      expect(regional.toSorted()).toStrictEqual(inPlay.map(({ id }) => id).toSorted());
+      expect(regional).toEqual(
+        expect.arrayContaining([...(REGIONAL_CARDS[place.slice(3, 5)] ?? [])]),
+      );
       // 市が生まれた年は、エンジンの設定と事実カードで同じ（尼崎市の1916年は計算の始まりより前なので、カードで見る）
       const founded = data.eventCards.find(
         (card) => card.place === place && /-(city|town|village|ward)-founded$/.test(card.id),

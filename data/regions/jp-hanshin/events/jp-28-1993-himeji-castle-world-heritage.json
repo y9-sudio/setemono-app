@@ -1,0 +1,18 @@
+{
+  "id": "jp-28-1993-himeji-castle-world-heritage",
+  "date": "1993",
+  "layer": "region",
+  "place": "JP-28",
+  "kind": "fact",
+  "title": "姫路城が世界遺産になる",
+  "summary": "1993年、兵庫県の姫路城が世界遺産の一覧にのった。法隆寺などと並んで、日本で初めての世界遺産だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

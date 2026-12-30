@@ -1,0 +1,18 @@
+{
+  "id": "jp-26210-1988-sewaritei",
+  "date": "1988-04",
+  "layer": "local",
+  "place": "JP-26210",
+  "kind": "fact",
+  "title": "背割堤の桜並木が開放される",
+  "summary": "1988年4月、八幡市の背割堤の桜並木が、だれでも入れるようになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yawata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "八幡市のあゆみ（https://www.city.yawata.kyoto.jp/0000003903.html）"
+    }
+  ],
+  "status": "ok"
+}

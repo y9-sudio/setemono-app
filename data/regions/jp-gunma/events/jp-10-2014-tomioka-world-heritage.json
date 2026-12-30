@@ -1,0 +1,18 @@
+{
+  "id": "jp-10-2014-tomioka-world-heritage",
+  "date": "2014",
+  "layer": "region",
+  "place": "JP-10",
+  "kind": "fact",
+  "title": "富岡製糸場が世界遺産になる",
+  "summary": "2014年、群馬県の「富岡製糸場と絹産業遺産群」が、文化遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

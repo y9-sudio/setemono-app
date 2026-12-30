@@ -1,0 +1,23 @@
+{
+  "id": "jp-43100-1953-flood",
+  "date": "1953-06-26",
+  "layer": "local",
+  "place": "JP-43100",
+  "kind": "fact",
+  "title": "白川の大水害",
+  "summary": "1953年6月26日、大雨で白川があふれ、熊本市の中心部が大きな被害を受けた。これをきっかけに、国が白川の改修の計画をつくった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kumamoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "熊本市西区の歴史（https://www.city.kumamoto.jp/nishi/kiji00313644/index.html）"
+    },
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "白川の治水の歴史（熊本河川国道事務所）（https://www.qsr.mlit.go.jp/kumamoto/river/shirakawa/rekishi/rekishi_04.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-14150-2007-merger",
+  "date": "2007-03",
+  "layer": "local",
+  "place": "JP-14150",
+  "kind": "fact",
+  "title": "相模原市が4つの町と合併する",
+  "summary": "2006年3月に津久井町・相模湖町、2007年3月に城山町・藤野町と合併し、相模原市の人口は70万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sagamihara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "相模原市のあゆみ（https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012661.html）"
+    }
+  ],
+  "status": "ok"
+}

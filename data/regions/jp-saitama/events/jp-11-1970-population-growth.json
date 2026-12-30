@@ -1,0 +1,18 @@
+{
+  "id": "jp-11-1970-population-growth",
+  "date": "1970",
+  "layer": "region",
+  "place": "JP-11",
+  "kind": "fact",
+  "title": "埼玉県の人口の増え方が全国1位になる",
+  "summary": "1970年の国勢調査で、埼玉県の人口は387万人になった。5年間の増え方は28.2%で、全国で一番大きかった。1950年には215万人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-saitama-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "埼玉県のあゆみ（https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html）"
+    }
+  ],
+  "status": "ok"
+}

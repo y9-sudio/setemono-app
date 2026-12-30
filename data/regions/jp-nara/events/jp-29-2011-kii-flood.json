@@ -1,0 +1,18 @@
+{
+  "id": "jp-29-2011-kii-flood",
+  "date": "2011-09",
+  "layer": "region",
+  "place": "JP-29",
+  "kind": "fact",
+  "title": "紀伊半島の大水害（奈良県）",
+  "summary": "2011年9月のはじめ、動きのおそい台風第12号で、紀伊半島に大雨がふり続いた。奈良県と和歌山県では山崩れが川をせき止め、人の立ち入りを制限する地域ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/2011/20110830/20110830.html）"
+    }
+  ],
+  "status": "ok"
+}

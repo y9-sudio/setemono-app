@@ -1,7 +1,7 @@
 import { concernsRegion } from "@toki/engine";
 import type { EventCard, SourceRecord } from "@toki/schema";
 import { useState } from "react";
-import { homePlaceName } from "../../game/homePlaces";
+import { cardPlaceName } from "../../game/homePlaces";
 import { KindBadge } from "../dashboard/badges";
 
 /**
@@ -58,7 +58,7 @@ export function FactCardsPanel({
               {card.title} <KindBadge kind={card.kind} />
             </h3>
             <p className="small muted">
-              {card.date}・{LAYER_LABELS[card.layer]}（{homePlaceName(card.place)}）
+              {card.date}・{LAYER_LABELS[card.layer]}（{cardPlaceName(card.place)}）
               {current && "・この年の出来事"}
             </p>
             <p className="small">{card.summary}</p>

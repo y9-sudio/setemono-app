@@ -1,0 +1,18 @@
+{
+  "id": "jp-11100-2005-iwatsuki",
+  "date": "2005-04-01",
+  "layer": "local",
+  "place": "JP-11100",
+  "kind": "fact",
+  "title": "さいたま市に岩槻市が入る",
+  "summary": "2005年4月1日、岩槻市がさいたま市に入り、岩槻区ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-saitama-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "さいたま市の沿革（https://www.city.saitama.lg.jp/006/012/001/007/p015749.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-01-2005-shiretoko-world-heritage",
+  "date": "2005",
+  "layer": "region",
+  "place": "JP-01",
+  "kind": "fact",
+  "title": "知床が世界遺産になる",
+  "summary": "2005年、北海道の知床が、自然遺産として世界遺産の一覧にのった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-43-2020-july-heavy-rain",
+  "date": "2020-07",
+  "layer": "region",
+  "place": "JP-43",
+  "kind": "fact",
+  "title": "令和2年7月豪雨の熊本県の被害",
+  "summary": "2020年7月のはじめ、梅雨の前線が九州付近にとどまって記録的な大雨になり、熊本県を流れる球磨川などがあふれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/2020/20200811/20200811.html）"
+    }
+  ],
+  "status": "ok"
+}

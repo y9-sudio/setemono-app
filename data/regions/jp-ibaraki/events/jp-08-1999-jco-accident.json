@@ -1,0 +1,18 @@
+{
+  "id": "jp-08-1999-jco-accident",
+  "date": "1999-09-30",
+  "layer": "region",
+  "place": "JP-08",
+  "kind": "fact",
+  "title": "東海村のJCO臨界事故",
+  "summary": "1999年9月30日、茨城県東海村の核燃料の加工施設で、日本で初めての臨界事故が起きた。臨界は約20時間続いた。強い放射線を浴びた従業員3人のうち、2人が亡くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mext-nuclear-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "JCO臨界事故の原子力損害賠償の資料（https://www.mext.go.jp/b_menu/shingi/chousa/kaihatu/016/shiryo/__icsFiles/afieldfile/2011/04/20/1305111_5.pdf）"
+    }
+  ],
+  "status": "ok"
+}

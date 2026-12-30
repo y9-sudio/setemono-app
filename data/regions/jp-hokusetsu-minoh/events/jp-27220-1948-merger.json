@@ -1,0 +1,18 @@
+{
+  "id": "jp-27220-1948-merger",
+  "date": "1948-08-01",
+  "layer": "local",
+  "place": "JP-27220",
+  "kind": "fact",
+  "title": "箕面町が2つの村と合併する",
+  "summary": "1948年、箕面村が1月に町になり、8月1日に萱野村・止々呂美村と合併して、山あいまで広がった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-minoh-website",
+      "accessedOn": "2026-12-30",
+      "locator": "総合計画策定の背景（市のあゆみ）（https://www.city.minoh.lg.jp/soukei/fourth-plan/soukei-kousou2.html）"
+    }
+  ],
+  "status": "ok"
+}

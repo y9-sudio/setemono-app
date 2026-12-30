@@ -1,0 +1,18 @@
+{
+  "id": "jp-43-1956-minamata-disease",
+  "date": "1956-05-01",
+  "layer": "region",
+  "place": "JP-43",
+  "kind": "fact",
+  "title": "水俣病が公式に確認される",
+  "summary": "1956年、熊本県水俣市で原因の分からない重い病気が見つかり、水俣病として公式に確認された。国が原因についての見解を出したのは、12年後の1968年だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-moe-white-paper",
+      "accessedOn": "2026-12-30",
+      "locator": "平成18年版 環境白書「水俣病の発生と拡大」（https://www.env.go.jp/policy/hakusyo/h18/html/kh0601030200.html）"
+    }
+  ],
+  "status": "ok"
+}

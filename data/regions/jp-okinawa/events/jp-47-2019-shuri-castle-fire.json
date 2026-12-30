@@ -1,0 +1,18 @@
+{
+  "id": "jp-47-2019-shuri-castle-fire",
+  "date": "2019-10-31",
+  "layer": "region",
+  "place": "JP-47",
+  "kind": "fact",
+  "title": "首里城の火災",
+  "summary": "2019年10月31日の未明、那覇市の首里城で火災が起き、正殿など8棟が焼けた。首里城は、これまでにも戦争などで4度失われ、そのたびに建て直されてきた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okinawa-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "首里城復興基本計画（https://www.pref.okinawa.jp/machizukuri/toshi/1012859/1023581/1012890.html）"
+    }
+  ],
+  "status": "ok"
+}

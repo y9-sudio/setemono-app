@@ -1,0 +1,18 @@
+{
+  "id": "jp-27301-1967-heavy-rain",
+  "date": "1967",
+  "layer": "local",
+  "place": "JP-27301",
+  "kind": "fact",
+  "title": "島本町の豪雨の被害",
+  "summary": "1967年、豪雨の被害で、島本町に災害救助法が使われた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shimamoto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "町制施行80周年記念の年表（https://www.town.shimamoto.lg.jp/uploaded/life/17094_23908_misc.pdf）"
+    }
+  ],
+  "status": "ok"
+}

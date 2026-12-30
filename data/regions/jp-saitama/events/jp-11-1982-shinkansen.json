@@ -1,0 +1,18 @@
+{
+  "id": "jp-11-1982-shinkansen",
+  "date": "1982",
+  "layer": "region",
+  "place": "JP-11",
+  "kind": "fact",
+  "title": "埼玉県に東北・上越新幹線が通る",
+  "summary": "1982年、6月に東北新幹線、11月に上越新幹線が開業した。翌年には、新幹線の高架の一部を使って、埼玉新都市交通の伊奈線も開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-saitama-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "埼玉県のあゆみ（https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html）"
+    }
+  ],
+  "status": "ok"
+}

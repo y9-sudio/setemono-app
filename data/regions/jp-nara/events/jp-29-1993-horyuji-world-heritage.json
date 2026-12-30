@@ -1,0 +1,18 @@
+{
+  "id": "jp-29-1993-horyuji-world-heritage",
+  "date": "1993",
+  "layer": "region",
+  "place": "JP-29",
+  "kind": "fact",
+  "title": "法隆寺が世界遺産になる",
+  "summary": "1993年、奈良県の「法隆寺地域の仏教建造物」が世界遺産の一覧にのった。姫路城・屋久島・白神山地と並んで、日本で初めての世界遺産だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-bunka-world-heritage",
+      "accessedOn": "2026-12-30",
+      "locator": "日本の世界遺産一覧（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）"
+    }
+  ],
+  "status": "ok"
+}

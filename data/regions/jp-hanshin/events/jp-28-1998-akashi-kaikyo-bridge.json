@@ -1,0 +1,18 @@
+{
+  "id": "jp-28-1998-akashi-kaikyo-bridge",
+  "date": "1998-04-05",
+  "layer": "region",
+  "place": "JP-28",
+  "kind": "fact",
+  "title": "明石海峡大橋が開通する",
+  "summary": "1998年4月5日、神戸市と淡路島を結ぶ明石海峡大橋が開通した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "四国の運輸30年のあゆみ（四国運輸局）（https://wwwtb.mlit.go.jp/shikoku/content/unyu_30year.pdf）"
+    }
+  ],
+  "status": "ok"
+}

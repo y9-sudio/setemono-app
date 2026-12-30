@@ -1,0 +1,18 @@
+{
+  "id": "jp-27211-1967-heavy-rain",
+  "date": "1967-07",
+  "layer": "local",
+  "place": "JP-27211",
+  "kind": "fact",
+  "title": "北摂の豪雨（茨木市）",
+  "summary": "1967年7月の豪雨で、茨木市に災害救助法が使われた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ibaraki-website",
+      "accessedOn": "2026-12-30",
+      "locator": "広報いばらき「70年のあゆみ」（https://www.city.ibaraki.osaka.jp/koho/kohohtml/1805/05/01.html）"
+    }
+  ],
+  "status": "ok"
+}

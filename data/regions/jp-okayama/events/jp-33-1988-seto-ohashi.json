@@ -1,0 +1,18 @@
+{
+  "id": "jp-33-1988-seto-ohashi",
+  "date": "1988-04-10",
+  "layer": "region",
+  "place": "JP-33",
+  "kind": "fact",
+  "title": "瀬戸大橋が開通する",
+  "summary": "1988年4月10日、岡山県倉敷市と香川県坂出市を結ぶ瀬戸大橋が開通した。鉄道と道路の両方が通る橋で、本州と四国を直接つなぐ初めてのルートになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "昭和63年版 運輸白書「瀬戸大橋の開通」（https://www.mlit.go.jp/hakusyo/transport/shouwa63/ind000202/001.html）"
+    }
+  ],
+  "status": "ok"
+}

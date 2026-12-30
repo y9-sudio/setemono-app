@@ -1,0 +1,18 @@
+{
+  "id": "jp-13108-2018-toyosu-market",
+  "date": "2018-10-11",
+  "layer": "local",
+  "place": "JP-13108",
+  "kind": "fact",
+  "title": "豊洲市場が開場する",
+  "summary": "2018年10月11日、中央区の築地市場が江東区の豊洲に移り、豊洲市場として開場した。広さは、築地市場の約1.7倍ある。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koto-website",
+      "accessedOn": "2026-12-30",
+      "locator": "臨海部・豊洲地区（https://www.city.koto.lg.jp/103010/bunkasports/kanko/spot/rinkaitoyosu.html）"
+    }
+  ],
+  "status": "ok"
+}

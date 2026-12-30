@@ -1,0 +1,18 @@
+{
+  "id": "jp-43100-1945-air-raid",
+  "date": "1945-07-01",
+  "layer": "local",
+  "place": "JP-43100",
+  "kind": "fact",
+  "title": "熊本大空襲",
+  "summary": "1945年7月1日の夜から2日にかけて、熊本市が大規模な空襲を受け、市街地の多くが焼けた。8月10日にも大きな空襲があり、終戦のときには市街の3割が被害を受けていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "熊本市における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kyushu_05.html）"
+    }
+  ],
+  "status": "ok"
+}

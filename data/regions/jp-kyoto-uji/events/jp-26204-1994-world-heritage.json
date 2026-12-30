@@ -1,0 +1,18 @@
+{
+  "id": "jp-26204-1994-world-heritage",
+  "date": "1994-12",
+  "layer": "local",
+  "place": "JP-26204",
+  "kind": "fact",
+  "title": "平等院と宇治上神社が世界遺産になる",
+  "summary": "1994年12月、宇治市の平等院と宇治上神社を含む「古都京都の文化財」が、世界遺産の一覧にのった。1998年には、源氏物語ミュージアムも開館した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-uji-website",
+      "accessedOn": "2026-12-30",
+      "locator": "宇治市の沿革（https://www.city.uji.kyoto.jp/uploaded/attachment/45992.pdf）"
+    }
+  ],
+  "status": "ok"
+}

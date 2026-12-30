@@ -1,0 +1,18 @@
+{
+  "id": "jp-22-1958-kanogawa-typhoon",
+  "date": "1958-09-26",
+  "layer": "region",
+  "place": "JP-22",
+  "kind": "fact",
+  "title": "狩野川台風",
+  "summary": "1958年9月26日、台風で伊豆半島に大雨が集中し、狩野川があふれた。伊豆地方だけで、死者とけが人は1,000人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1958/19580926/19580926.html）"
+    }
+  ],
+  "status": "ok"
+}

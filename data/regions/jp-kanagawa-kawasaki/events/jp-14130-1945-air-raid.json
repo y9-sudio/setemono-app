@@ -1,0 +1,18 @@
+{
+  "id": "jp-14130-1945-air-raid",
+  "date": "1945-04-15",
+  "layer": "local",
+  "place": "JP-14130",
+  "kind": "fact",
+  "title": "川崎大空襲",
+  "summary": "1945年4月15日、200機をこえるB29が川崎市をおそい、焼夷弾と爆弾あわせて1,110トンを落とした。市の中心部と、南武線ぞいの工場地帯が大きな被害を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-war-damage",
+      "accessedOn": "2026-12-30",
+      "locator": "川崎市における戦災の状況（https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/situation/state/kanto_22.html）"
+    }
+  ],
+  "status": "ok"
+}

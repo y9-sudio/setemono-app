@@ -1,0 +1,18 @@
+{
+  "id": "jp-33-2018-july-heavy-rain",
+  "date": "2018-07",
+  "layer": "region",
+  "place": "JP-33",
+  "kind": "fact",
+  "title": "平成30年7月豪雨の岡山県の被害",
+  "summary": "2018年7月の豪雨で、小田川などの堤防が切れ、倉敷市真備町を中心に大きな浸水の被害が出た。岡山県では66人が亡くなった（2019年1月の集計）。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ndma-website",
+      "accessedOn": "2026-12-30",
+      "locator": "令和元年版 防災白書「平成30年7月豪雨」（https://www.bousai.go.jp/kaigirep/hakusho/h31/honbun/0b_1s_01_01.html）"
+    }
+  ],
+  "status": "ok"
+}

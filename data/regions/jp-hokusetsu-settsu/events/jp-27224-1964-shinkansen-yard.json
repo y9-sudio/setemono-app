@@ -1,0 +1,18 @@
+{
+  "id": "jp-27224-1964-shinkansen-yard",
+  "date": "1964",
+  "layer": "local",
+  "place": "JP-27224",
+  "kind": "fact",
+  "title": "鳥飼に新幹線の車両基地ができる",
+  "summary": "1964年の東海道新幹線の開業に合わせて、いまの摂津市の鳥飼に、線路と車両基地ができた。1982年には、その北に大阪貨物ターミナル駅もできた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-settsu-website",
+      "accessedOn": "2026-12-30",
+      "locator": "鳥飼地域の歴史・沿革（https://www.city.settsu.osaka.jp/material/files/group/31/gd0225_2.pdf）"
+    }
+  ],
+  "status": "ok"
+}

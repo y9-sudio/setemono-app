@@ -1,0 +1,18 @@
+{
+  "id": "jp-12-1978-narita-airport",
+  "date": "1978",
+  "layer": "region",
+  "place": "JP-12",
+  "kind": "fact",
+  "title": "成田空港が開港する",
+  "summary": "1978年、千葉県成田市に新東京国際空港（いまの成田国際空港）が開港し、日本の空の玄関になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "平成14年度 国土交通白書「空港の整備」（https://www.mlit.go.jp/hakusyo/mlit/h14/H14/html/E2053120.html）"
+    }
+  ],
+  "status": "ok"
+}

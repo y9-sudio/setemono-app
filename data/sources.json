@@ -2751,6 +2751,263 @@
       }
     },
     {
+      "id": "jp-jma-weather-disasters",
+      "publisher": "気象庁",
+      "title": "災害をもたらした気象事例",
+      "url": "https://www.data.jma.go.jp/stats/data/bosai/report/index_1945.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて）",
+        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：気象庁ホームページ「災害をもたらした気象事例」（https://www.data.jma.go.jp/stats/data/bosai/report/index_1945.html）",
+        "modificationNotice": "「災害をもたらした気象事例」（気象庁）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う（P17）。台風・大雨・大雪（1945年〜）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-jma-earthquake-table",
+      "publisher": "気象庁",
+      "title": "過去の地震津波災害・日本付近で発生した主な被害地震",
+      "url": "https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（気象庁ホームページについて）",
+        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：気象庁ホームページ「過去の地震津波災害・日本付近で発生した主な被害地震」（https://www.data.jma.go.jp/eqev/data/higai/higai1996-new.html）",
+        "modificationNotice": "「過去の地震津波災害・日本付近で発生した主な被害地震」（気象庁）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う（P17）。地震の規模と被害の表。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-bunka-world-heritage",
+      "publisher": "文化庁",
+      "title": "日本の世界遺産一覧",
+      "url": "https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）",
+        "url": "https://www.mext.go.jp/b_menu/1351168.htm",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：文化庁ホームページ「日本の世界遺産一覧」（https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/）",
+        "modificationNotice": "「日本の世界遺産一覧」（文化庁）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う（P17）。文化庁ホームページは、文部科学省ウェブサイト利用規約に従って利用するよう定めている（https://www.bunka.go.jp/bunkacho_homepage/index.html）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mext-nuclear-damage",
+      "publisher": "文部科学省",
+      "title": "JCO臨界事故の原子力損害賠償の資料",
+      "url": "https://www.mext.go.jp/b_menu/shingi/chousa/kaihatu/016/shiryo/__icsFiles/afieldfile/2011/04/20/1305111_5.pdf",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（文部科学省ウェブサイト利用規約）",
+        "url": "https://www.mext.go.jp/b_menu/1351168.htm",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：文部科学省ホームページ「JCO臨界事故の原子力損害賠償の資料」（https://www.mext.go.jp/b_menu/shingi/chousa/kaihatu/016/shiryo/__icsFiles/afieldfile/2011/04/20/1305111_5.pdf）",
+        "modificationNotice": "「JCO臨界事故の原子力損害賠償の資料」（文部科学省）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う（P17）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-moe-white-paper",
+      "publisher": "環境省",
+      "title": "平成18年版 環境白書",
+      "url": "https://www.env.go.jp/policy/hakusyo/h18/html/kh0601030200.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）（環境省ホームページ「利用規約・免責事項・著作権」）",
+        "url": "https://www.env.go.jp/mail.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：環境省ホームページ「平成18年版 環境白書」（https://www.env.go.jp/policy/hakusyo/h18/html/kh0601030200.html）",
+        "modificationNotice": "「平成18年版 環境白書」（環境省）をもとに作成",
+        "redistribution": "allowed",
+        "note": "事実カードに使う（P17）。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-miyagi-pref-website",
+      "publisher": "宮城県",
+      "title": "宮城県ホームページ（東日本大震災の概要）",
+      "url": "https://www.pref.miyagi.jp/site/miyagifukkounotabi/overview/index.html",
+      "license": {
+        "name": "宮城県ホームページ「リンク・著作権・免責事項」（無断での複製・転用は不可）",
+        "url": "https://www.pref.miyagi.jp/soshiki/kohou/site-riyou.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：宮城県ホームページ（東日本大震災の概要）（https://www.pref.miyagi.jp/site/miyagifukkounotabi/overview/index.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-saitama-pref-website",
+      "publisher": "埼玉県",
+      "title": "埼玉県ホームページ（埼玉県のあゆみ）",
+      "url": "https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html",
+      "license": {
+        "name": "埼玉県ホームページ「著作権・リンクについて」（許可のない転載は不可）",
+        "url": "https://www.pref.saitama.lg.jp/a0301/tyosaku-rinku.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：埼玉県ホームページ（埼玉県のあゆみ）（https://www.pref.saitama.lg.jp/a0206/a310/a2025_01_sousetu-02.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-kanagawa-pref-website",
+      "publisher": "神奈川県",
+      "title": "神奈川県ホームページ（企業庁の沿革・人口の動向）",
+      "url": "https://www.pref.kanagawa.jp/docs/yt7/top/introduction/p28663.html",
+      "license": {
+        "name": "神奈川県ホームページ「サイトポリシー」（著作権法で認められた範囲の利用。出典の記載が必要）",
+        "url": "https://www.pref.kanagawa.jp/master/sitepolicy.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：神奈川県ホームページ（企業庁の沿革・人口の動向）（https://www.pref.kanagawa.jp/docs/yt7/top/introduction/p28663.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-okinawa-pref-website",
+      "publisher": "沖縄県",
+      "title": "沖縄県ホームページ（首里城の復興）",
+      "url": "https://www.pref.okinawa.jp/machizukuri/toshi/1012859/1023581/1012890.html",
+      "license": {
+        "name": "沖縄県ホームページ「サイトの免責事項・著作権・リンク・バナー」（無断での転用は不可）",
+        "url": "https://www.pref.okinawa.lg.jp/about/1018114.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：沖縄県ホームページ（首里城の復興）（https://www.pref.okinawa.jp/machizukuri/toshi/1012859/1023581/1012890.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-tsukuba-website",
+      "publisher": "茨城県つくば市",
+      "title": "つくば市ホームページ（筑波研究学園都市のあゆみ）",
+      "url": "https://www.city.tsukuba.lg.jp/soshikikarasagasu/toshikeikakubutoshikeikakuka/gyomuannai/4/3/1002136.html",
+      "license": {
+        "name": "つくば市ホームページ「著作権」（営利目的の複製・改変は不可）",
+        "url": "https://www.city.tsukuba.lg.jp/about/1002981.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：つくば市ホームページ（筑波研究学園都市のあゆみ）（https://www.city.tsukuba.lg.jp/soshikikarasagasu/toshikeikakubutoshikeikakuka/gyomuannai/4/3/1002136.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-nose-website",
+      "publisher": "大阪府能勢町",
+      "title": "能勢町ホームページ（能勢町のあゆみ）",
+      "url": "https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html",
+      "license": {
+        "name": "能勢町ホームページ「著作権について」（無断での複製・転用は不可）",
+        "url": "https://www.town.nose.osaka.jp/chosakuken.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：能勢町ホームページ（能勢町のあゆみ）（https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html）",
+        "redistribution": "not_allowed",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-omuta-miike-coalmines",
+      "publisher": "福岡県大牟田市",
+      "title": "大牟田の近代化産業遺産ホームページ（三池炭鉱の年表）",
+      "url": "https://www.miike-coalmines.jp/chronology.html",
+      "license": {
+        "name": "大牟田の近代化産業遺産ホームページの掲載情報（利用条件のページをまだ確認できていない）",
+        "url": "https://www.miike-coalmines.jp/",
+        "checkedOn": "2026-12-30",
+        "status": "needs_review",
+        "attributionRequired": true,
+        "attribution": "出典：大牟田の近代化産業遺産ホームページ（三池炭鉱の年表）（https://www.miike-coalmines.jp/chronology.html）",
+        "redistribution": "unknown",
+        "note": "事実カードでは、ページに書かれた事実（日付・出来事・数）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      }
+    },
+    {
       "id": "jp-osaka-city-website",
       "publisher": "大阪府大阪市",
       "title": "大阪市ホームページ（大阪市会「市会のあゆみ」）",

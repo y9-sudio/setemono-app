@@ -1,0 +1,18 @@
+{
+  "id": "jp-27322-2016-school-merger",
+  "date": "2016",
+  "layer": "local",
+  "place": "JP-27322",
+  "kind": "fact",
+  "title": "能勢町の小中学校が1つずつになる",
+  "summary": "2016年、能勢町の5つの小学校と2つの中学校が閉校し、新しい能勢小学校と能勢中学校が開校した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nose-website",
+      "accessedOn": "2026-12-30",
+      "locator": "能勢町のあゆみ（https://www.town.nose.osaka.jp/soshiki/soumuka/seisakusuishin/gaiyou/998.html）"
+    }
+  ],
+  "status": "ok"
+}

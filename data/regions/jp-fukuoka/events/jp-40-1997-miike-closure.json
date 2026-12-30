@@ -1,0 +1,18 @@
+{
+  "id": "jp-40-1997-miike-closure",
+  "date": "1997-03-30",
+  "layer": "region",
+  "place": "JP-40",
+  "kind": "fact",
+  "title": "三池炭鉱が閉山する",
+  "summary": "1997年3月30日、三井三池炭鉱が閉山した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-omuta-miike-coalmines",
+      "accessedOn": "2026-12-30",
+      "locator": "三池炭鉱の年表（https://www.miike-coalmines.jp/chronology.html）"
+    }
+  ],
+  "status": "ok"
+}

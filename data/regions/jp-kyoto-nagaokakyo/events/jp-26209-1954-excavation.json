@@ -1,0 +1,18 @@
+{
+  "id": "jp-26209-1954-excavation",
+  "date": "1954-12-30",
+  "layer": "local",
+  "place": "JP-26209",
+  "kind": "fact",
+  "title": "長岡京の発掘が始まる",
+  "summary": "1954年12月30日、長岡京の跡の発掘が始まり、次の年の早くに、宮殿の門の跡が見つかった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagaokakyo-website",
+      "accessedOn": "2026-12-30",
+      "locator": "長岡京市の年表（https://www.city.nagaokakyo.lg.jp/0000001946.html）"
+    }
+  ],
+  "status": "ok"
+}

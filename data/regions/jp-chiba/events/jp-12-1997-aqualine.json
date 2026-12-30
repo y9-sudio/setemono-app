@@ -1,0 +1,18 @@
+{
+  "id": "jp-12-1997-aqualine",
+  "date": "1997-12-18",
+  "layer": "region",
+  "place": "JP-12",
+  "kind": "fact",
+  "title": "東京湾アクアラインが開通する",
+  "summary": "1997年12月18日、東京湾を渡る東京湾アクアラインが開通した。神奈川県川崎市と千葉県木更津市を、15.1kmで結ぶ。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-website",
+      "accessedOn": "2026-12-30",
+      "locator": "東京湾アクアライン（道路の効果の事例）（https://www.mlit.go.jp/road/koka4/3/3-146.html）"
+    }
+  ],
+  "status": "ok"
+}

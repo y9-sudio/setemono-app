@@ -1,0 +1,18 @@
+{
+  "id": "jp-14-1947-sagami-dam",
+  "date": "1947-06",
+  "layer": "region",
+  "place": "JP-14",
+  "kind": "fact",
+  "title": "相模ダムが完成する",
+  "summary": "1947年6月、相模川に相模ダムが完成した。神奈川県の水道と電気を支える大きな工事で、1965年には城山ダムも完成した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kanagawa-pref-website",
+      "accessedOn": "2026-12-30",
+      "locator": "企業庁の沿革（https://www.pref.kanagawa.jp/docs/yt7/top/introduction/p28663.html）"
+    }
+  ],
+  "status": "ok"
+}

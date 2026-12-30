@@ -1,0 +1,18 @@
+{
+  "id": "jp-15-1963-heavy-snow",
+  "date": "1963-01",
+  "layer": "region",
+  "place": "JP-15",
+  "kind": "fact",
+  "title": "昭和38年1月豪雪（三八豪雪）",
+  "summary": "1963年1月、北陸地方を中心に記録的な大雪がふり、新潟県長岡市では雪が318cm積もった。鉄道は止まり、道の雪かきも追いつかず、孤立した集落が多かった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-jma-weather-disasters",
+      "accessedOn": "2026-12-30",
+      "locator": "災害をもたらした気象事例（https://www.data.jma.go.jp/stats/data/bosai/report/1963/196301/196301.html）"
+    }
+  ],
+  "status": "ok"
+}
