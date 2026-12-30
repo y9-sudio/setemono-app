@@ -96,3 +96,38 @@ export const DEFAULT_HOME_PLACE = "JP-28214";
 export function homePlaceName(place: string): string {
   return HOME_PLACES.find(({ id }) => id === place)?.name ?? place;
 }
+
+/** 事実カードの場所のうち、市区町でないものの名前。都道府県は、舞台に選べる市区町のあるところだけ。 */
+const WIDE_PLACE_NAMES: Readonly<Record<string, string>> = {
+  WORLD: "世界",
+  JP: "日本",
+  US: "アメリカ",
+  "JP-01": "北海道",
+  "JP-04": "宮城県",
+  "JP-08": "茨城県",
+  "JP-09": "栃木県",
+  "JP-10": "群馬県",
+  "JP-11": "埼玉県",
+  "JP-12": "千葉県",
+  "JP-13": "東京都",
+  "JP-14": "神奈川県",
+  "JP-15": "新潟県",
+  "JP-22": "静岡県",
+  "JP-23": "愛知県",
+  "JP-25": "滋賀県",
+  "JP-26": "京都府",
+  "JP-27": "大阪府",
+  "JP-28": "兵庫県",
+  "JP-29": "奈良県",
+  "JP-30": "和歌山県",
+  "JP-33": "岡山県",
+  "JP-34": "広島県",
+  "JP-40": "福岡県",
+  "JP-43": "熊本県",
+  "JP-47": "沖縄県",
+};
+
+/** 事実カードの場所の名前（世界・国・都道府県・市区町）。一覧にない場所は、コードのまま返す。 */
+export function cardPlaceName(place: string): string {
+  return WIDE_PLACE_NAMES[place] ?? homePlaceName(place);
+}
