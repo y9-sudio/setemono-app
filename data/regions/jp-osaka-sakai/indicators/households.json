@@ -1,0 +1,97 @@
+{
+  "id": "jp-27140.households",
+  "place": "JP-27140",
+  "title": "堺市の世帯数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 251307.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 258768.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 267972.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 283762.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 297532.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 322936.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 344465.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 350301.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 366079.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 371987.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-29",
+      "locator": "統計ダッシュボード API getData 指標コード 0202000000000010000（世帯数）地域コード 27140"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-29",
+      "locator": "統計ダッシュボード API getData 指標コード 0202000000000010000（世帯数）地域コード 27201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2010年国勢調査 都道府県・市区町村別の主な結果、000012777573"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2015年国勢調査 都道府県・市区町村別の主な結果、000031594311"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2020年国勢調査 都道府県・市区町村別の主な結果、000032143614"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
+}

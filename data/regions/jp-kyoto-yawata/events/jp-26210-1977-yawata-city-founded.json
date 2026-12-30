@@ -1,0 +1,18 @@
+{
+  "id": "jp-26210-1977-yawata-city-founded",
+  "date": "1977-11-01",
+  "layer": "local",
+  "place": "JP-26210",
+  "kind": "fact",
+  "title": "八幡市が生まれる",
+  "summary": "1977年11月1日、八幡町が市になった。京都府で11番目の市だった。この年の4月には、男山団地が完成していた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yawata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "八幡市のあゆみ・男山団地（https://www.city.yawata.kyoto.jp/0000003903.html）"
+    }
+  ],
+  "status": "ok"
+}

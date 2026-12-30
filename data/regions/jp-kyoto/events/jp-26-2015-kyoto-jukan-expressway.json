@@ -1,0 +1,18 @@
+{
+  "id": "jp-26-2015-kyoto-jukan-expressway",
+  "date": "2015",
+  "layer": "region",
+  "place": "JP-26",
+  "kind": "fact",
+  "title": "京都縦貫自動車道が全線開通する",
+  "summary": "2015年、京丹波わちインターチェンジと丹波インターチェンジの間が完成し、京都府を南北につなぐ京都縦貫自動車道が全線開通した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京都府域の高速道路 一般国道の自動車専用道路（https://www.pref.kyoto.jp/doro/hw-fuikishurui2.html）"
+    }
+  ],
+  "status": "ok"
+}

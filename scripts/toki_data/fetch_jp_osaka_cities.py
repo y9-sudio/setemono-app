@@ -30,7 +30,7 @@ from . import fetch_jp_stat_dashboard as dashboard
 from .common import Downloaded, Series, download, make_points, places_in, source_ref
 from .fetch_jp_census_municipal import fetch_file
 
-PLACES = places_in("27")
+PLACES = {place: name for place, name in places_in("27").items() if place != "JP-27140"}  # 堺市は fetch_jp_census_cities.py
 OSAKA, TOYONAKA, SETTSU = "JP-27100", "JP-27203", "JP-27224"
 TOYONO, NOSE, MINOH = "JP-27321", "JP-27322", "JP-27220"
 

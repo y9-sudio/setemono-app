@@ -1,0 +1,18 @@
+{
+  "id": "jp-13104-1947-shinjuku-ward-founded",
+  "date": "1947-03-15",
+  "layer": "local",
+  "place": "JP-13104",
+  "kind": "fact",
+  "title": "新宿区が生まれる",
+  "summary": "1947年3月15日、四谷区・牛込区・淀橋区の3つの区がひとつになって、新宿区ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shinjuku-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新宿区について（https://www.city.shinjuku.lg.jp/kanko/file02_00002.html）"
+    }
+  ],
+  "status": "ok"
+}

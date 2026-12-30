@@ -1,0 +1,18 @@
+{
+  "id": "jp-34100-2014-landslide",
+  "date": "2014-08",
+  "layer": "local",
+  "place": "JP-34100",
+  "kind": "fact",
+  "title": "広島市の土砂災害",
+  "summary": "2014年8月、広島市で土砂災害が起き、大きな被害が出た。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-29",
+      "locator": "主要年表（令和7年版広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html）"
+    }
+  ],
+  "status": "ok"
+}

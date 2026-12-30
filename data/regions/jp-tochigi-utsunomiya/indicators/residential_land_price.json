@@ -1,0 +1,237 @@
+{
+  "id": "jp-09201.residential_land_price",
+  "place": "JP-09201",
+  "title": "宇都宮市の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1983,
+      "value": 54791.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 56654.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 56782.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 59052.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 63029.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 68279.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 81585.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 99385.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 119612.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 128712.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 127118.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 128707.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 124649.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 121187.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 117945.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 114694.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 108116.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 103232.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 98265.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 91577.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 85857.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 80000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 76144.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 73767.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 72471.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 71860.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 70864.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 68041.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 64972.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 62672.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 60302.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 59498.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 59167.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 59407.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 60131.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 60418.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 61522.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61912.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 62240.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 62759.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 63151.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 63965.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 64845.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_09（栃木県）行政区域コード 09201、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 22地点、2025年 77地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

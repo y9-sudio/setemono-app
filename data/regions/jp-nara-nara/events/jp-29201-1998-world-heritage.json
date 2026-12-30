@@ -1,0 +1,18 @@
+{
+  "id": "jp-29201-1998-world-heritage",
+  "date": "1998",
+  "layer": "local",
+  "place": "JP-29201",
+  "kind": "fact",
+  "title": "「古都奈良の文化財」が世界遺産になる",
+  "summary": "奈良市ができて100年になる1998年、「古都奈良の文化財」がユネスコの世界遺産に登録された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "奈良市の沿革（https://www.city.nara.lg.jp/uploaded/attachment/150982.pdf）"
+    }
+  ],
+  "status": "ok"
+}

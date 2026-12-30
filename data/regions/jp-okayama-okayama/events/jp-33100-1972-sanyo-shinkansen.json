@@ -1,0 +1,18 @@
+{
+  "id": "jp-33100-1972-sanyo-shinkansen",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-33100",
+  "kind": "fact",
+  "title": "山陽新幹線が岡山市を通る",
+  "summary": "1972年、山陽新幹線が開通し、岡山市に新幹線が来るようになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okayama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "沿革（https://www.city.okayama.jp/shisei/0000020678.html）"
+    }
+  ],
+  "status": "ok"
+}

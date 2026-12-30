@@ -1,0 +1,18 @@
+{
+  "id": "jp-23100-1957-subway-opened",
+  "date": "1957",
+  "layer": "local",
+  "place": "JP-23100",
+  "kind": "fact",
+  "title": "名古屋の地下鉄が開通する",
+  "summary": "1957年、名古屋市の地下鉄が開通した。同じ年に、地下街もできた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-nagoya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "略年表（統計でみた名古屋のスケッチ）（https://www.city.nagoya.jp/shisei/toukei/1003703/1004089/1004098.html）"
+    }
+  ],
+  "status": "ok"
+}

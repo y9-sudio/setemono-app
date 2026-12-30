@@ -72,7 +72,7 @@ function businessPath(): { choices: TurnChoice[]; moves: { year: number; cost: n
 
 describe("動かせる範囲の上限のデータ", () => {
   it("6市の差から計算され、1年の上限は累計の上限より小さい。どの指標にも出典がある（ルール1・5）", () => {
-    const [limits] = loadInfluenceLimits();
+    const limits = loadInfluenceLimits().find(({ place }) => place === "JP-28214");
     expect(limits?.cities).toHaveLength(6);
     for (const limit of limits?.limits ?? []) {
       expect(limit.annual, limit.target).toBeLessThan(limit.cumulative);

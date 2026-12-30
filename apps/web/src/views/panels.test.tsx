@@ -15,7 +15,7 @@ import { ComparePanel } from "./compare/ComparePanel";
 import { TownView } from "./town/TownView";
 import { WorldSettingsPanel } from "./world/WorldSettingsPanel";
 
-const WORLD = loadWorldData();
+const WORLD = await loadWorldData(["JP-28214"]);
 const SOURCES = loadSources();
 const META: ReadonlyMap<string, IndicatorSeries> = new Map(
   (WORLD.indicators ?? []).map((series) => [series.id, series]),

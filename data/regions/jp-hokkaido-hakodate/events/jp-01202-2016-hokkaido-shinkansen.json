@@ -1,0 +1,18 @@
+{
+  "id": "jp-01202-2016-hokkaido-shinkansen",
+  "date": "2016",
+  "layer": "local",
+  "place": "JP-01202",
+  "kind": "fact",
+  "title": "北海道新幹線が開業する",
+  "summary": "2016年、北海道新幹線が開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hakodate-website",
+      "accessedOn": "2026-12-29",
+      "locator": "函館市の概要・函館大火（https://www.city.hakodate.hokkaido.jp/docs/2014012300506/）"
+    }
+  ],
+  "status": "ok"
+}

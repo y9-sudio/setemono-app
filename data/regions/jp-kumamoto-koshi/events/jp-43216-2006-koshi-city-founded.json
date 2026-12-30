@@ -1,0 +1,18 @@
+{
+  "id": "jp-43216-2006-koshi-city-founded",
+  "date": "2006-02-27",
+  "layer": "local",
+  "place": "JP-43216",
+  "kind": "fact",
+  "title": "合志市が生まれる",
+  "summary": "2006年2月27日、合志町と西合志町が合併して合志市ができた。どちらの町も熊本市のとなりにあり、1971年に都市計画の区域に入ってから人口がふえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-koshi-website",
+      "accessedOn": "2026-12-29",
+      "locator": "合志市の概要（https://www.city.koshi.lg.jp/kiji0039632/3_9632_9_44_3662_11921_up_NXX0LYDE.pdf）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "jp-40203.main_households_apartment_1_2f",
+  "place": "JP-40203",
+  "title": "久留米市の共同住宅（1・2階建）に住む主世帯の数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 2000,
+      "value": 10187.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 11836.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 13552.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 15109.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 16384.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 17859.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成12年 第19表（人口20万以上の市、福岡県）、000000031467、地域コード 40203"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成17年 小地域集計 第8表（福岡県）の市の総数、000025514460、地域コード 40203"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成22年 人口等基本集計 第19-2表（福岡県）、000012463157、地域コード 40203"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成27年 人口等基本集計 第19-2表（福岡県）、000031471701、地域コード 40203"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和2年 人口等基本集計 第19-4表（原数値）、000032142552、地域コード 40203"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和7年 人口等基本集計 第24-4表（原数値）、000040506530、地域コード 40203"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。主世帯は、住宅に住む一般世帯から間借りを除いたもの。階数は、世帯が住む階ではなく建物全体の階数。2020・2025年は不詳を補完していない原数値。1995年以前の表は e-Stat のデータベースだけにあり、まだ入れていない。"
+}

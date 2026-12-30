@@ -1,0 +1,237 @@
+{
+  "id": "jp-13104.residential_land_price",
+  "place": "JP-13104",
+  "title": "新宿区の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1983,
+      "value": 430500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 445500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 456500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 502500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 1140000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 1713333.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 1570000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 1860000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 1947143.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 1577143.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 1199375.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 936000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 879571.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 729286.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 670786.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 648643.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 623929.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 610714.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 602857.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 603133.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 592933.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 585600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 583200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 592733.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 644133.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 739200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 669500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 615750.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 609125.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 615882.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 613294.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 631647.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 652824.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 667500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 688125.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 724600.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 767080.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 820680.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 811192.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 822852.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 858296.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 913778.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 1021481.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_13（東京都）行政区域コード 13104、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 2地点、2025年 27地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

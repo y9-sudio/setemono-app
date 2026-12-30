@@ -1,0 +1,18 @@
+{
+  "id": "jp-15100-1964-niigata-earthquake",
+  "date": "1964",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "新潟地震",
+  "summary": "1964年、マグニチュード7.5の新潟地震が起きた。この年は、新潟国体が開かれた年でもあった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}

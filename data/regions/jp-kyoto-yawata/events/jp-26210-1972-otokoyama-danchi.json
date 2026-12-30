@@ -1,0 +1,18 @@
+{
+  "id": "jp-26210-1972-otokoyama-danchi",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-26210",
+  "kind": "fact",
+  "title": "男山団地の入居が始まる",
+  "summary": "1972年、八幡町（今の八幡市）の丘を開発した男山団地で、はじめの入居が始まった。これをきっかけに町の人口が急にふえ、1975年の国勢調査で5万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yawata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "男山団地（https://www.city.yawata.kyoto.jp/0000004034.html）"
+    }
+  ],
+  "status": "ok"
+}

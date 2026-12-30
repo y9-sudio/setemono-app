@@ -1,0 +1,18 @@
+{
+  "id": "jp-26211-1997-kyotanabe-city-founded",
+  "date": "1997-04-01",
+  "layer": "local",
+  "place": "JP-26211",
+  "kind": "fact",
+  "title": "京田辺市が生まれる",
+  "summary": "1997年4月1日、田辺町が市になり、名前を「京田辺市」に変えた。京都府で12番目の市だった。1995年の国勢調査で人口は53,040人になり、市になる条件の5万人をこえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyotanabe-website",
+      "accessedOn": "2026-12-29",
+      "locator": "京田辺市の誕生（https://www.city.kyotanabe.lg.jp/0000015948.html）"
+    }
+  ],
+  "status": "ok"
+}

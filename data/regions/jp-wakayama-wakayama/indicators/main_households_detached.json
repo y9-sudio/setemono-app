@@ -1,0 +1,77 @@
+{
+  "id": "jp-30201.main_households_detached",
+  "place": "JP-30201",
+  "title": "和歌山市の一戸建に住む主世帯の数",
+  "unit": "世帯",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 2000,
+      "value": 90420.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 93716.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 97739.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 99513.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 102185.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 101392.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成12年 第19表（人口20万以上の市、和歌山県）、000000030F91、地域コード 30201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成17年 小地域集計 第8表（和歌山県）の市の総数、000025514333、地域コード 30201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成22年 人口等基本集計 第19-2表（和歌山県）、000012462481、地域コード 30201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "平成27年 人口等基本集計 第19-2表（和歌山県）、000031473174、地域コード 30201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和2年 人口等基本集計 第19-4表（原数値）、000032142552、地域コード 30201"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-26",
+      "locator": "令和7年 人口等基本集計 第24-4表（原数値）、000040506530、地域コード 30201"
+    }
+  ],
+  "note": "国勢調査（各年10月1日現在、5年ごと）。主世帯は、住宅に住む一般世帯から間借りを除いたもの。階数は、世帯が住む階ではなく建物全体の階数。2020・2025年は不詳を補完していない原数値。1995年以前の表は e-Stat のデータベースだけにあり、まだ入れていない。"
+}

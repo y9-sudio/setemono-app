@@ -1,0 +1,18 @@
+{
+  "id": "jp-15100-1965-niigata-minamata",
+  "date": "1965",
+  "layer": "local",
+  "place": "JP-15100",
+  "kind": "fact",
+  "title": "新潟水俣病の発生が発表される",
+  "summary": "1965年、阿賀野川の流域で有機水銀による中毒（新潟水俣病）が発生したと発表された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-niigata-website",
+      "accessedOn": "2026-12-29",
+      "locator": "新潟歴史年表（https://www.city.niigata.lg.jp/kanko/bunka/rekishi/niigatasibunshokan/niigatarekisi/nennpyou2112.html）"
+    }
+  ],
+  "status": "ok"
+}

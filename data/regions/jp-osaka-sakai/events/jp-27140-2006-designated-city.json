@@ -1,0 +1,23 @@
+{
+  "id": "jp-27140-2006-designated-city",
+  "date": "2006-04-01",
+  "layer": "local",
+  "place": "JP-27140",
+  "kind": "fact",
+  "title": "堺市が政令指定都市になる",
+  "summary": "2006年4月1日、堺市は政令指定都市になった。府がしていた仕事の一部を、市が受け持つようになった。前の年の2月1日には、美原町が堺市に入っていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-sakai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "堺市の合併の歴史（https://www.city.sakai.lg.jp/shisei/daitoshi_chihobun_koiki/seirei/gappei.html）"
+    }
+  ],
+  "status": "ok"
+}

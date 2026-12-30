@@ -1,0 +1,18 @@
+{
+  "id": "jp-34100-1949-peace-memorial-city-law",
+  "date": "1949",
+  "layer": "local",
+  "place": "JP-34100",
+  "kind": "fact",
+  "title": "広島平和記念都市建設法ができる",
+  "summary": "1949年、広島を平和のシンボルの都市として建て直すための「広島平和記念都市建設法」が公布された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-29",
+      "locator": "主要年表（令和7年版広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html）"
+    }
+  ],
+  "status": "ok"
+}

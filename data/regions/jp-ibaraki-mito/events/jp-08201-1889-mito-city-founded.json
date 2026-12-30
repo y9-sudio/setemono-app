@@ -1,0 +1,23 @@
+{
+  "id": "jp-08201-1889-mito-city-founded",
+  "date": "1889-04-01",
+  "layer": "local",
+  "place": "JP-08201",
+  "kind": "fact",
+  "title": "水戸市が生まれる",
+  "summary": "1889年4月1日、水戸市ができた。全国で最初に市制がしかれた31の市のひとつで、人口は25,591人だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mito-website",
+      "accessedOn": "2026-12-29",
+      "locator": "水戸市の誕生・市町村合併の変遷（https://www.city.mito.lg.jp/site/education/3912.html）"
+    },
+    {
+      "sourceId": "jp-mito-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市町村合併の変遷について（https://www.city.mito.lg.jp/page/3194.html）"
+    }
+  ],
+  "status": "ok"
+}

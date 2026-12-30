@@ -1,0 +1,18 @@
+{
+  "id": "jp-09201-1945-utsunomiya-air-raid",
+  "date": "1945",
+  "layer": "local",
+  "place": "JP-09201",
+  "kind": "fact",
+  "title": "宇都宮の空襲",
+  "summary": "1945年の空襲で、宇都宮市は市街地の大半が焼けた。そのあと、戦災からの復興のための土地区画整理が進められた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-utsunomiya-website",
+      "accessedOn": "2026-12-29",
+      "locator": "宇都宮の歩み（https://www.city.utsunomiya.lg.jp/shisei/gaiyo/aramashi/1007463.html）"
+    }
+  ],
+  "status": "ok"
+}

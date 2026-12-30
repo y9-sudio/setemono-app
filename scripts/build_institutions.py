@@ -634,7 +634,11 @@ def _prefecture_rate(text: str, heading: str, prefecture: str) -> float:
         if titles
         else []
     )
-    start = lines.index(prefecture)
+    # 「北海道」はページの上のメニューにもあるので、すぐ後ろに料率がある行を使う
+    start = next(
+        (i for i, line in enumerate(lines[:-1]) if line == prefecture and PERCENT.match(lines[i + 1])),
+        lines.index(prefecture),
+    )
     values: list[float] = []
     changed_to = False  # 平成24年度の表は「旧料率 ⇒ 新料率」
     for line in lines[start + 1 : start + 8]:
@@ -659,7 +663,7 @@ def _prefecture_rate(text: str, heading: str, prefecture: str) -> float:
 def health_insurance(pref: str) -> Table:
     """協会けんぽの都道府県の支部の保険料率。"""
     prefecture = common.PREFECTURES[pref]
-    branch = f"{prefecture[:-1]}支部"
+    branch = f"{prefecture if prefecture == '北海道' else prefecture[:-1]}支部"
     split_evidence = Evidence(
         KYOUKAI,
         KYOUKAI_RATES.format(key="h24"),

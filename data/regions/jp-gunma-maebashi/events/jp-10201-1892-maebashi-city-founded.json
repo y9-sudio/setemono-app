@@ -1,0 +1,18 @@
+{
+  "id": "jp-10201-1892-maebashi-city-founded",
+  "date": "1892",
+  "layer": "local",
+  "place": "JP-10201",
+  "kind": "fact",
+  "title": "前橋市が生まれる",
+  "summary": "1892年、市制がしかれて前橋市ができた。群馬県で最初、関東で4番目、全国で41番目の市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-maebashi-website",
+      "accessedOn": "2026-12-29",
+      "locator": "前橋市の歴史（https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html）"
+    }
+  ],
+  "status": "ok"
+}

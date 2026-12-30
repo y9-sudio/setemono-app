@@ -1,0 +1,182 @@
+{
+  "id": "jp-43403.residential_land_price",
+  "place": "JP-43403",
+  "title": "大津町の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1994,
+      "value": 46000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 48000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 49100.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 49500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 49500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 49000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 49000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 47800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 45500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 42300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 39000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 36000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 33200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 31300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 30500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 29300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 28300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 27200.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 26500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 26000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 26000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 26300.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 28150.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 28500.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 29550.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 30650.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 31800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 32900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 34000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 35900.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 39550.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 44050.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_43（熊本県）行政区域コード 43403、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1994年 1地点、2025年 2地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

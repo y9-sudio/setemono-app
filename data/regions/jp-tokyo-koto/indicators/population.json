@@ -1,0 +1,122 @@
+{
+  "id": "jp-13108.population",
+  "place": "JP-13108",
+  "title": "江東区の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 182489.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 277971.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 351053.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 359672.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 355873.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 355382.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 362270.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 388927.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 385159.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 365604.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 376840.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 420845.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 460819.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 498109.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 524310.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 553502.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」東京都、000007914623"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」東京都、000007917096"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」東京都、000007915400"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（東京都、da0613.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+}

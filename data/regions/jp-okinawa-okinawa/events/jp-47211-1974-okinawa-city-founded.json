@@ -1,0 +1,18 @@
+{
+  "id": "jp-47211-1974-okinawa-city-founded",
+  "date": "1974-04-01",
+  "layer": "local",
+  "place": "JP-47211",
+  "kind": "fact",
+  "title": "沖縄市が生まれる",
+  "summary": "1974年4月1日、コザ市と美里村が合併して沖縄市ができた。人口は9万6千人で、県で2番目に大きな市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okinawa-city-website",
+      "accessedOn": "2026-12-29",
+      "locator": "広報おきなわ 4月号（No.478）（https://www.city.okinawa.okinawa.jp/kouhou/H26/04/02.html）"
+    }
+  ],
+  "status": "ok"
+}

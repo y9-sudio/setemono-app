@@ -25,30 +25,15 @@ SOURCE_ID = "jp-cao-municipal-economy-data"
 URL = "https://www5.cao.go.jp/keizai-shimon/kaigi/special/future/keizai-jinkou_data/file06.xls"
 SHEET = "小売販売額"
 
+
+def _check_digit(code: str) -> int:
+    """全国地方公共団体コードの検査数字（5桁に6・5・4・3・2を掛けた和から決まる。総務省の決め方）。"""
+    total = sum(int(digit) * weight for digit, weight in zip(code, (6, 5, 4, 3, 2), strict=True))
+    return (11 - total % 11) % 10
+
+
 # 対象の市区町村（場所コード → 全国地方公共団体コード（6桁、検査数字つき））
-CODES = {
-    "JP-28214": "282146",
-    "JP-28202": "282022",
-    "JP-28204": "282049",
-    "JP-28206": "282065",
-    "JP-28207": "282073",
-    "JP-28217": "282171",
-    "JP-28219": "282197",
-    "JP-28301": "283011",
-    "JP-28100": "281000",
-    "JP-27100": "271004",
-    "JP-27203": "272035",
-    "JP-27204": "272043",
-    "JP-27205": "272051",
-    "JP-27207": "272078",
-    "JP-27211": "272116",
-    "JP-27220": "272205",
-    "JP-27224": "272248",
-    "JP-27301": "273015",
-    "JP-27321": "273210",
-    "JP-27322": "273228",
-    "JP-26100": "261009",
-}
+CODES = {place: f"{place.removeprefix('JP-')}{_check_digit(place.removeprefix('JP-'))}" for place in HOME_PLACES}
 MUNICIPALITIES = {
     place: (code, f"{PREFECTURES[prefecture_code(place)]} {HOME_PLACES[place]}")
     for place, code in CODES.items()

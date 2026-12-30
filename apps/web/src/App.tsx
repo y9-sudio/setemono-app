@@ -5,6 +5,7 @@ import {
   runSimulation,
   type GameState,
   type SimulationContext,
+  type WorldData,
   type YearRecord,
 } from "@toki/engine";
 import {
@@ -35,7 +36,12 @@ import {
   setJobApplication,
   setTownAction,
 } from "./game/choices";
-import { DEFAULT_HOME_PLACE, HOME_PLACE_GROUPS, homePlaceName } from "./game/homePlaces";
+import {
+  DEFAULT_HOME_PLACE,
+  HOME_PLACE_GROUPS,
+  HOME_PLACES,
+  homePlaceName,
+} from "./game/homePlaces";
 import { firstShownYear, startOptions, withBirthYear } from "./game/start";
 import { ComparisonPanel } from "./views/dashboard/ComparisonPanel";
 import { EraNotice, LockedNotice } from "./views/dashboard/EraNotice";
@@ -58,17 +64,10 @@ import { ComparePanel, type CompareCandidate, type Resolved } from "./views/comp
 import { SavesPanel } from "./views/saves/SavesPanel";
 import { WorldSettingsPanel } from "./views/world/WorldSettingsPanel";
 
-const WORLD = loadWorldData();
 const SOURCES = loadSources();
 const SOURCE_BY_ID: ReadonlyMap<string, SourceRecord> = new Map(SOURCES.map((s) => [s.id, s]));
 const BASEMAP = loadBasemap();
 const SPILLOVER_RULES = loadSpilloverRules();
-const CARDS: ReadonlyMap<string, EventCard> = new Map(
-  WORLD.eventCards.map((card) => [card.id, card]),
-);
-const INDICATOR_META: ReadonlyMap<string, IndicatorSeries> = new Map(
-  (WORLD.indicators ?? []).map((series) => [series.id, series]),
-);
 const DEFAULT_BIRTH_YEAR = 1980;
 
 function initialConditions(birthYear: number): InitialConditions {
@@ -88,9 +87,9 @@ type Simulated =
   | { readonly records: YearRecord[]; readonly error: null }
   | { readonly records: null; readonly error: string };
 
-function simulate(session: Session): Simulated {
+function simulate(session: Session, world: WorldData): Simulated {
   try {
-    return { records: runSimulation(session, WORLD), error: null };
+    return { records: runSimulation(session, world), error: null };
   } catch (error) {
     return { records: null, error: error instanceof Error ? error.message : String(error) };
   }
@@ -122,7 +121,78 @@ const TABS = {
 } as const;
 type TabId = keyof typeof TABS;
 
+/** はじめの舞台のデータを読み込んでから、ゲームを始める（P16）。 */
 export function App() {
+  const [world, setWorld] = useState<WorldData | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    loadWorldData([DEFAULT_HOME_PLACE]).then(
+      (loaded) => {
+        if (!cancelled) setWorld(loaded);
+      },
+      (error: unknown) => {
+        if (!cancelled) setProblem(String(error));
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (world !== null) return <Game firstWorld={world} />;
+  return (
+    <main className="app">
+      <h1>時の街（仮称）</h1>
+      {problem === null ? (
+        <p role="status">データを読み込んでいます…</p>
+      ) : (
+        <p className="negative" role="alert">
+          データを読み込めませんでした（{problem}）。ページを開き直してください。
+        </p>
+      )}
+    </main>
+  );
+}
+
+/** ゲームの本体。firstWorld は、はじめの舞台（DEFAULT_HOME_PLACE）のデータ。ほかの舞台の分は、選んだときに足す。 */
+export function Game({ firstWorld }: { readonly firstWorld: WorldData }) {
+  const [world, setWorld] = useState(firstWorld);
+  const loadedPlaces = useRef<ReadonlySet<string>>(new Set([DEFAULT_HOME_PLACE]));
+  const [loading, setLoading] = useState(false);
+  const [loadProblem, setLoadProblem] = useState<string | null>(null);
+  /** その舞台（複数可）のデータをそろえてから続ける。読み込みの間は、上の欄を動かせないようにする。 */
+  const withPlaces = (places: readonly string[], next: () => void) => {
+    if (loading) return;
+    setLoadProblem(null);
+    if (places.every((place) => loadedPlaces.current.has(place))) {
+      next();
+      return;
+    }
+    const all = new Set([...loadedPlaces.current, ...places]);
+    setLoading(true);
+    loadWorldData([...all])
+      .then(
+        (loaded) => {
+          loadedPlaces.current = all;
+          setWorld(loaded);
+          next();
+        },
+        (error: unknown) => {
+          setLoadProblem(`街のデータを読み込めませんでした：${String(error)}`);
+        },
+      )
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+  const cards: ReadonlyMap<string, EventCard> = useMemo(
+    () => new Map(world.eventCards.map((card) => [card.id, card])),
+    [world],
+  );
+  const indicatorMeta: ReadonlyMap<string, IndicatorSeries> = useMemo(
+    () => new Map((world.indicators ?? []).map((series) => [series.id, series])),
+    [world],
+  );
   const [session, setSession] = useState<Session>({
     initial: initialConditions(DEFAULT_BIRTH_YEAR),
     seed: 1,
@@ -145,10 +215,10 @@ export function App() {
   const [currentSlotId, setCurrentSlotId] = useState<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [compareWith, setCompareWith] = useState<{ a?: string; b?: string }>({});
-  const simulated = useMemo(() => simulate(session), [session]);
+  const simulated = useMemo(() => simulate(session, world), [session, world]);
   const ctx: SimulationContext = useMemo(
-    () => ({ initial, seed, data: WORLD, lifeEventRules: [] }),
-    [initial, seed],
+    () => ({ initial, seed, data: world, lifeEventRules: [] }),
+    [initial, seed, world],
   );
   const available = storeAvailable();
   const slotRecords = useRef(new Map<string, Resolved>());
@@ -253,9 +323,17 @@ export function App() {
     const resolved: Resolved =
       slot === undefined || problem !== null
         ? { records: null, error: problem ?? "セーブが見つかりません" }
-        : simulate(sessionOf(slot));
+        : simulate(sessionOf(slot), world);
     slotRecords.current.set(id, resolved);
     return resolved;
+  };
+  const openCompare = () => {
+    withPlaces(
+      slots.map((slot) => slot.save.initial.homePlace),
+      () => {
+        setView("compare");
+      },
+    );
   };
   const candidates: CompareCandidate[] = [
     { id: CURRENT_ID, label: "いま遊んでいるゲーム", detail: describeSession(initial) },
@@ -273,17 +351,20 @@ export function App() {
     <header className="top">
       <h1>時の街（仮称）</h1>
       <p className="small muted">
-        開発中（第3段階：舞台を阪神間・北摂・大阪市・神戸市・京都市の21市町から選べる）。
+        開発中（第3段階：舞台を全国の{HOME_PLACES.length}の市・区・町から選べる）。
         {describeSession(initial)}
         。エンジン版 {ENGINE_VERSION}
       </p>
-      <div className="controls">
+      <fieldset className="controls" disabled={loading}>
         <label>
           暮らす街
           <select
             value={initial.homePlace}
             onChange={(e) => {
-              restart({ ...initial, homePlace: e.target.value }, seed);
+              const homePlace = e.target.value;
+              withPlaces([homePlace], () => {
+                restart({ ...initial, homePlace }, seed);
+              });
             }}
           >
             {HOME_PLACE_GROUPS.map(({ label, places }) => (
@@ -352,12 +433,23 @@ export function App() {
           type="button"
           className={view === "compare" ? "selected" : ""}
           onClick={() => {
-            setView(view === "compare" ? "play" : "compare");
+            if (view === "compare") setView("play");
+            else openCompare();
           }}
         >
           {view === "compare" ? "ゲームに戻る" : "分岐の比較"}
         </button>
-      </div>
+      </fieldset>
+      {loading && (
+        <p className="small" role="status">
+          街のデータを読み込んでいます…
+        </p>
+      )}
+      {loadProblem !== null && (
+        <p className="small negative" role="alert">
+          {loadProblem}
+        </p>
+      )}
     </header>
   );
 
@@ -408,7 +500,7 @@ export function App() {
           events={record.log.events}
           homePlace={initial.homePlace}
           year={record.year}
-          cards={CARDS}
+          cards={cards}
           locked={locked}
           onRespond={(eventId, optionId) => {
             setChoices(setEventResponse(choices, record.year, eventId, optionId));
@@ -494,7 +586,7 @@ export function App() {
         }}
         onBusiness={(move) => {
           const next = setBusinessMove(choices, record.year, move);
-          const result = simulate({ ...session, choices: next });
+          const result = simulate({ ...session, choices: next }, world);
           if (result.error !== null) return result.error;
           setChoices(next);
           return null;
@@ -504,7 +596,7 @@ export function App() {
     timeline: (
       <YearLogList
         records={records}
-        cards={CARDS}
+        cards={cards}
         homePlace={initial.homePlace}
         selectedYear={record.year}
         onSelect={setYear}
@@ -512,7 +604,7 @@ export function App() {
     ),
     cards: (
       <FactCardsPanel
-        cards={WORLD.eventCards}
+        cards={world.eventCards}
         year={record.year}
         sources={SOURCE_BY_ID}
         homePlace={initial.homePlace}
@@ -524,9 +616,9 @@ export function App() {
         state={record.state}
         previous={previousState}
         records={records}
-        cards={WORLD.eventCards}
+        cards={world.eventCards}
         rules={SPILLOVER_RULES}
-        meta={INDICATOR_META}
+        meta={indicatorMeta}
       />
     ),
     indicators: (
@@ -538,18 +630,18 @@ export function App() {
         japan={record.state.countries.JP.indicators}
         us={record.state.countries.US.indicators}
         world={record.state.world.indicators}
-        meta={INDICATOR_META}
+        meta={indicatorMeta}
       />
     ),
     world: (
       <WorldSettingsPanel
         initial={initial}
-        scenarios={WORLD.scenarios ?? []}
-        branchPoints={WORLD.branchPoints ?? []}
-        spilloverRules={WORLD.spilloverRules ?? []}
-        cards={CARDS}
+        scenarios={world.scenarios ?? []}
+        branchPoints={world.branchPoints ?? []}
+        spilloverRules={world.spilloverRules ?? []}
+        cards={cards}
         onApply={(next) => {
-          const result = simulate({ ...session, initial: next });
+          const result = simulate({ ...session, initial: next }, world);
           if (result.error !== null) return result.error;
           setSession({ ...session, initial: next });
           return null;
@@ -575,10 +667,12 @@ export function App() {
         }}
         onLoad={(slot) => {
           const loaded = sessionOf(slot);
-          setSession(loaded);
-          setCurrentSlotId(slot.id);
-          setYear(slot.branchYear ?? firstShownYear(loaded.initial));
-          setSaveStatus(`「${slot.name}」を読み込みました。`);
+          withPlaces([loaded.initial.homePlace], () => {
+            setSession(loaded);
+            setCurrentSlotId(slot.id);
+            setYear(slot.branchYear ?? firstShownYear(loaded.initial));
+            setSaveStatus(`「${slot.name}」を読み込みました。`);
+          });
         }}
         onDelete={(slot) => {
           if (
@@ -599,7 +693,7 @@ export function App() {
         }}
         onCompare={(slot) => {
           setCompareWith({ a: slot.parentId ?? CURRENT_ID, b: slot.id });
-          setView("compare");
+          openCompare();
         }}
       />
     ),
@@ -620,7 +714,7 @@ export function App() {
           candidates={candidates}
           initialA={compareWith.a}
           initialB={compareWith.b}
-          meta={INDICATOR_META}
+          meta={indicatorMeta}
           resolve={resolveCandidate}
         />
       </main>
@@ -695,8 +789,8 @@ export function App() {
             records={records}
             year={record.year}
             protagonist={protagonist}
-            cards={WORLD.eventCards}
-            meta={INDICATOR_META}
+            cards={world.eventCards}
+            meta={indicatorMeta}
             placeName={placeName}
             lastYear={MVP_LIMITS.endYearMax}
             onYear={setYear}
@@ -708,7 +802,7 @@ export function App() {
             year={record.year}
             state={record.state}
             protagonist={protagonist}
-            cards={WORLD.eventCards}
+            cards={world.eventCards}
             onEstimateHouse={(place) => {
               setSuggestedPlace(place);
               setTab("zoom");

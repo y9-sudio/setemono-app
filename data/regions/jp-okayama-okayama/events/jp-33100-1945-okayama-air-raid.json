@@ -1,0 +1,18 @@
+{
+  "id": "jp-33100-1945-okayama-air-raid",
+  "date": "1945-06-29",
+  "layer": "local",
+  "place": "JP-33100",
+  "kind": "fact",
+  "title": "岡山空襲",
+  "summary": "1945年6月29日の大空襲で、岡山市の中心部は一夜で焼け野原になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okayama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "沿革（https://www.city.okayama.jp/shisei/0000020678.html）"
+    }
+  ],
+  "status": "ok"
+}

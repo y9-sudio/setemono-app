@@ -1,0 +1,18 @@
+{
+  "id": "jp-10201-1945-maebashi-air-raid",
+  "date": "1945-08",
+  "layer": "local",
+  "place": "JP-10201",
+  "kind": "fact",
+  "title": "前橋空襲",
+  "summary": "戦争が終わる直前の1945年8月、前橋市は空襲を受けた。市は、中心市街地の8割が焼けたとしている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-maebashi-website",
+      "accessedOn": "2026-12-29",
+      "locator": "前橋市の歴史（https://www.city.maebashi.gunma.jp/soshiki/seisaku/kohobrand/gyomu/3/2/3777.html）"
+    }
+  ],
+  "status": "ok"
+}

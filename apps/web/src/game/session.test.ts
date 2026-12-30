@@ -11,7 +11,7 @@ import {
   slotCompatibility,
 } from "./session";
 
-const WORLD = loadWorldData();
+const WORLD = await loadWorldData(["JP-28214"]);
 const initial: InitialConditions = {
   mode: "historical",
   futureScenario: "standard",

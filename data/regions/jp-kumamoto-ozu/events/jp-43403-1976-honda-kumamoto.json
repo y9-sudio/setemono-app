@@ -1,0 +1,18 @@
+{
+  "id": "jp-43403-1976-honda-kumamoto",
+  "date": "1976-01",
+  "layer": "local",
+  "place": "JP-43403",
+  "kind": "fact",
+  "title": "本田技研の熊本製作所が動き始める",
+  "summary": "1976年1月、大津町で本田技研工業の熊本製作所が操業を始めた。町は1973年10月に、会社と進出の協定を結んでいた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-ozu-town-kumamoto-website",
+      "accessedOn": "2026-12-29",
+      "locator": "大津町のあゆみ（https://www.town.ozu.kumamoto.jp/page/2092.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-09201.aging_rate",
+  "variant": "medium",
+  "series": {
+    "id": "jp-09201.aging_rate.proj_medium",
+    "place": "JP-09201",
+    "title": "宇都宮市の高齢化率（将来推計）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 28.15,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 29.41,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 31.14,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 33.76,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 35.31,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 36.08,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 36.85,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 37.62,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 38.08,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 38.42,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 38.86,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 39.47,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 39.82,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 39.66,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 39.58,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 39.69,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（栃木県、09.xlsx）シート 9201_宇都宮市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。割合は推計人口から計算した（延ばした年は割合の差を足した）。"
+  }
+}

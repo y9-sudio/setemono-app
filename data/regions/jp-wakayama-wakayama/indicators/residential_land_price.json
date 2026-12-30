@@ -1,0 +1,237 @@
+{
+  "id": "jp-30201.residential_land_price",
+  "place": "JP-30201",
+  "title": "和歌山市の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1983,
+      "value": 96467.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 96162.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 101425.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 109524.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 110641.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 112000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 114735.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 142889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 182232.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 168221.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 148555.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 143852.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 141897.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 138914.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 135414.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 131114.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 121641.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 115138.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 110134.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 104097.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 97697.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 90614.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 83657.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 78657.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 76053.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 74547.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 72725.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 72185.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 69024.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 65891.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 63726.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 62251.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 61423.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 59908.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 62562.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 62445.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 61767.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 61228.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 60868.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 60560.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 59961.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 60129.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 61850.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-08",
+      "locator": "L01-25_30（和歌山県）行政区域コード 30201、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 12地点、2025年 42地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

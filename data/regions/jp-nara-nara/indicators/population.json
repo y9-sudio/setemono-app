@@ -1,0 +1,122 @@
+{
+  "id": "jp-29201.population",
+  "place": "JP-29201",
+  "title": "奈良市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 111992.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 115674.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 134577.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 160641.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 208266.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 257538.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 297953.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 327702.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 349349.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 359218.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 366185.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 370102.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 366591.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 360310.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 354630.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 338251.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」奈良県、000007914624"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-28",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」奈良県、000007917097"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」奈良県、000007915401"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（奈良県、da0629.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+}

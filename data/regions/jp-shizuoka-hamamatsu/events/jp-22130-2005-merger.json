@@ -1,0 +1,18 @@
+{
+  "id": "jp-22130-2005-merger",
+  "date": "2005-07-01",
+  "layer": "local",
+  "place": "JP-22130",
+  "kind": "fact",
+  "title": "浜松市など12の市町村が合併する",
+  "summary": "2005年7月1日、浜松市と、天竜川・浜名湖のまわりの市町村、合わせて12の市町村が合併して、新しい浜松市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hamamatsu-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市制記念日（https://www.city.hamamatsu.shizuoka.jp/hisho/anniversary.html）"
+    }
+  ],
+  "status": "ok"
+}

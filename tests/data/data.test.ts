@@ -18,6 +18,7 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   DATA,
+  REGION_DIRS,
   ROOT,
   eventCardFiles,
   expectedDataDir,
@@ -201,6 +202,43 @@ const P15_REGION_EVENT_CARDS = [
   ["jp-26100-2007-landscape-policy", "JP-26100", "jp-kyoto-kyoto"],
 ] as const;
 
+/** P16 で足した41の市区町（関西・熊本・関東・福岡・北海道・沖縄・ほかの大都市圏）の指標。 */
+const P16_PLACES = Object.keys(REGION_DIRS).filter(
+  (place) =>
+    /^jp-\d{5}$/.test(place) &&
+    ![...P12_CITIES, ...P13_PLACES, ...P15_PLACES, "jp-28214"].some((old) => old === place),
+);
+const P16_REGION_INDICATORS = P16_PLACES.flatMap((place) => [
+  ...P3_REGION_INDICATORS.filter((id) => !id.includes("earthquake")).map((id) =>
+    id.replace("jp-28214.", `${place}.`).replace(".general_account_", ".ordinary_account_"),
+  ),
+  `${place}.retail_sales_since_2012`,
+]);
+
+/** P16 で足した府県（健康保険料率は都道府県ごとに違う）。 */
+const P16_PREFECTURES = [
+  "01",
+  "04",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "22",
+  "23",
+  "25",
+  "29",
+  "30",
+  "33",
+  "34",
+  "40",
+  "43",
+  "47",
+] as const;
+
 /**
  * P3 の阪神間（宝塚市・兵庫県）の出来事カード。scripts/build_event_cards.py が出典の本文で文言を確かめて作る。
  * 鉄道のカードは、確かめられる出典が見つかったものを P14 で足した（P14_REGION_EVENT_CARDS）。
@@ -257,6 +295,13 @@ const FIRST_YEARS: Readonly<Record<string, number>> = {
       [`${place}.population_before_1950`, 1920],
     ]),
   ),
+  // 沖縄県の市は、この資料に1965年までの値がない（data/TODO.md）
+  ...Object.fromEntries(
+    P16_PLACES.filter((place) => !place.startsWith("jp-47")).map((place) => [
+      `${place}.population`,
+      1950,
+    ]),
+  ),
 };
 
 /** P5 の住宅ローンの金利の土台（scripts/toki_data/fetch_jp_loan_rates.py）。 */
@@ -291,6 +336,7 @@ const P4_RULES = [
   "jp-28.health_insurance",
   "jp-27.health_insurance",
   "jp-26.health_insurance",
+  ...P16_PREFECTURES.map((code) => `jp-${code}.health_insurance`),
   "jp.old_age_pension",
   // P11：生年月日ごとの経過措置
   "jp.old_age_pension_birth_cohort",
@@ -320,6 +366,7 @@ const APPROVED_INDICATORS = [
   ...P13_REGION_INDICATORS,
   ...P14_REGION_INDICATORS,
   ...P15_REGION_INDICATORS,
+  ...P16_REGION_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
@@ -377,7 +424,7 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
     }
   });
 
-  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12〜P15 で足した市町など）以外が混ざっていない", () => {
+  it("承認された指標（P1 の20本、P2 の波及ルール用・マクロモデル用、P3 の宝塚市、P4 の生活費、P12〜P16 で足した市区町など）以外が混ざっていない", () => {
     const allowed = new Set<string>(APPROVED_INDICATORS);
     for (const { data } of series) {
       expect(allowed.has(data.id), data.id).toBe(true);
@@ -414,6 +461,21 @@ describe("指標の時系列（data/world/、data/countries/*/、data/regions/*/
 
 describe("事実カード（data/world/、data/countries/*/、data/regions/*/ の events/*.json）", () => {
   const cards = loadEventCards();
+
+  it("P16 で足した市区町には、生まれたときの出典つきの事実カードがある", () => {
+    expect(P16_PLACES).toHaveLength(41);
+    for (const place of P16_PLACES) {
+      const own = cards.filter((card) => card.place === place.toUpperCase());
+      expect(
+        own.some(({ id }) => /-(city|town|village|ward)-founded$/.test(id)),
+        place,
+      ).toBe(true);
+      for (const card of own) {
+        expect(card, card.id).toMatchObject({ kind: "fact", status: "ok", layer: "local" });
+        expect(card.sources.length, card.id).toBeGreaterThan(0);
+      }
+    }
+  });
 
   it.each(eventCardFiles().map((file) => [path.relative(ROOT, file), file]))(
     "%s はスキーマを通り、ファイル名と ID が合っている",
@@ -551,13 +613,14 @@ describe("場所ごとの時系列の表（data/countries/*/place_tables/）", (
     ).toStrictEqual([]);
   });
 
-  it("関東・関西・九州の市区町村と、47都道府県の建築単価がある", () => {
+  it("関東・関西・九州と、舞台のある道県（P16）の市区町村の地価、47都道府県の建築単価がある", () => {
     const land = tables.find((table) => table.id === "jp.residential_land_price_by_municipality");
     const prefectures = new Set(Object.keys(land?.places ?? {}).map((code) => code.slice(3, 5)));
     expect([...prefectures].sort()).toStrictEqual(
-      [8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 29, 30, 40, 41, 42, 43, 44, 45, 46].map((n) =>
-        String(n).padStart(2, "0"),
-      ),
+      [
+        1, 4, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 25, 26, 27, 28, 29, 30, 33, 34, 40, 41, 42, 43,
+        44, 45, 46, 47,
+      ].map((n) => String(n).padStart(2, "0")),
     );
     expect(land?.places["JP-28214"]?.name).toBe("宝塚市");
     for (const id of [

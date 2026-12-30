@@ -1,0 +1,107 @@
+{
+  "id": "jp-47211.influence_limits",
+  "place": "JP-47211",
+  "title": "主人公が沖縄市を動かせる範囲の上限（沖縄県の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-47207",
+      "name": "石垣市"
+    },
+    {
+      "place": "JP-47209",
+      "name": "名護市"
+    },
+    {
+      "place": "JP-47210",
+      "name": "糸満市"
+    },
+    {
+      "place": "JP-47211",
+      "name": "沖縄市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.36,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 8.6,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "沖縄市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（沖縄県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 2.17,
+      "annualPeriod": [1974, 1985],
+      "cumulative": 52.7,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "糸満市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（沖縄県の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 2.13,
+      "annualPeriod": [2015, 2025],
+      "cumulative": 43.4,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "沖縄市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-29",
+          "locator": "L01-25_47（沖縄県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.16,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 0.4,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "糸満市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（沖縄県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.07,
+      "annualPeriod": [2000, 2010],
+      "cumulative": 1.0,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "沖縄市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（沖縄県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

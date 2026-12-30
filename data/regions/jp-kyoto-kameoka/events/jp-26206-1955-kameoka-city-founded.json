@@ -1,0 +1,23 @@
+{
+  "id": "jp-26206-1955-kameoka-city-founded",
+  "date": "1955-01-01",
+  "layer": "local",
+  "place": "JP-26206",
+  "kind": "fact",
+  "title": "亀岡市が生まれる",
+  "summary": "1955年1月1日、南桑田郡の亀岡町と15の村がひとつになり、亀岡市ができた。1町15村という大きな合併は、当時としても話題になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kameoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "市制施行（告示）（https://www.city.kameoka.kyoto.jp/reiki_int/reiki_honbun/k108RG00000001.html）"
+    },
+    {
+      "sourceId": "jp-kameoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "亀岡の歩み（https://museums.city.kameoka.kyoto.jp/cultural）"
+    }
+  ],
+  "status": "ok"
+}

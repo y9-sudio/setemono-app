@@ -1,0 +1,18 @@
+{
+  "id": "jp-40130-1945-fukuoka-air-raid",
+  "date": "1945",
+  "layer": "local",
+  "place": "JP-40130",
+  "kind": "fact",
+  "title": "福岡大空襲",
+  "summary": "1945年、福岡市は大空襲を受けた。戦争が終わると、博多港は海外から引きあげてくる人たちをむかえる港に指定された。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-fukuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "福岡市のあゆみ（年表）（https://www.city.fukuoka.lg.jp/shisei/profile/04.html）"
+    }
+  ],
+  "status": "ok"
+}

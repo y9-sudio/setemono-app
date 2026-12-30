@@ -1,0 +1,155 @@
+{
+  "id": "jp-10201.influence_limits",
+  "place": "JP-10201",
+  "title": "主人公が前橋市を動かせる範囲の上限（北関東の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-08207",
+      "name": "結城市"
+    },
+    {
+      "place": "JP-08208",
+      "name": "龍ケ崎市"
+    },
+    {
+      "place": "JP-09202",
+      "name": "足利市"
+    },
+    {
+      "place": "JP-09208",
+      "name": "小山市"
+    },
+    {
+      "place": "JP-09211",
+      "name": "矢板市"
+    },
+    {
+      "place": "JP-10207",
+      "name": "館林市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 1.1,
+      "annualPeriod": [1990, 2000],
+      "cumulative": 56.3,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "龍ケ崎市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（茨城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（栃木県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（群馬県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 1.17,
+      "annualPeriod": [1994, 2007],
+      "cumulative": 52.7,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "龍ケ崎市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（北関東の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 2.04,
+      "annualPeriod": [1985, 1995],
+      "cumulative": 21.3,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "館林市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_08（茨城県）用途区分 000（住宅地）"
+        },
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_09（栃木県）用途区分 000（住宅地）"
+        },
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_10（群馬県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.1,
+      "annualPeriod": [1990, 2000],
+      "cumulative": 0.6,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "龍ケ崎市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（茨城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（栃木県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（群馬県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.16,
+      "annualPeriod": [2010, 2020],
+      "cumulative": 2.5,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "矢板市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（茨城県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（栃木県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（群馬県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

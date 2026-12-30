@@ -1,0 +1,18 @@
+{
+  "id": "jp-26208-1972-muko-city-founded",
+  "date": "1972-10-01",
+  "layer": "local",
+  "place": "JP-26208",
+  "kind": "fact",
+  "title": "向日市が生まれる",
+  "summary": "1972年10月1日、向日町が市になり、向日市ができた。昭和30年代の後半から人口が急にふえていて、京都府で9番目の市だった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-muko-website",
+      "accessedOn": "2026-12-29",
+      "locator": "向日市の歴史（https://www.city.muko.kyoto.jp/site/rekishi/1303.html）"
+    }
+  ],
+  "status": "ok"
+}

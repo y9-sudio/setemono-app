@@ -1,0 +1,18 @@
+{
+  "id": "jp-47201-1957-mawashi-merger",
+  "date": "1957-12-17",
+  "layer": "local",
+  "place": "JP-47201",
+  "kind": "fact",
+  "title": "那覇市が真和志市と合併する",
+  "summary": "1957年12月17日、那覇市は真和志市と合併した。1954年9月1日には、首里市と小禄村とも合併していた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-naha-website",
+      "accessedOn": "2026-12-29",
+      "locator": "那覇市のあゆみ（https://www.city.naha.okinawa.jp/admin/cityhall/profile/history/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

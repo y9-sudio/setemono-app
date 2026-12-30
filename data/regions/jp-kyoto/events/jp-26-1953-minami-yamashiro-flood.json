@@ -1,0 +1,18 @@
+{
+  "id": "jp-26-1953-minami-yamashiro-flood",
+  "date": "1953-08",
+  "layer": "region",
+  "place": "JP-26",
+  "kind": "fact",
+  "title": "南山城水害",
+  "summary": "1953年8月14日から16日にかけて、京都府の南部で大雨が降り、山くずれや堤防の決壊が起きた。相楽・綴喜地方で、死者と行方不明者は合わせて336人にのぼった。9月には台風13号で、府の北部や中部も大きな被害を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kyoto-pref-website",
+      "accessedOn": "2026-12-29",
+      "locator": "山城の災害記録（昭和28年）（https://www.pref.kyoto.jp/yamashiro/no-nourin/saigai01.html）"
+    }
+  ],
+  "status": "ok"
+}

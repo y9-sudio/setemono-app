@@ -1,0 +1,139 @@
+{
+  "id": "jp-25201.influence_limits",
+  "place": "JP-25201",
+  "title": "主人公が大津市を動かせる範囲の上限（滋賀県と京都府南部の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-25202",
+      "name": "彦根市"
+    },
+    {
+      "place": "JP-25206",
+      "name": "草津市"
+    },
+    {
+      "place": "JP-25207",
+      "name": "守山市"
+    },
+    {
+      "place": "JP-26204",
+      "name": "宇治市"
+    },
+    {
+      "place": "JP-26206",
+      "name": "亀岡市"
+    },
+    {
+      "place": "JP-26207",
+      "name": "城陽市"
+    },
+    {
+      "place": "JP-26209",
+      "name": "長岡京市"
+    }
+  ],
+  "excluded": [],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.71,
+      "annualPeriod": [2000, 2010],
+      "cumulative": 41.6,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "草津市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（滋賀県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 1.98,
+      "annualPeriod": [1994, 2007],
+      "cumulative": 39.2,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "草津市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（滋賀県と京都府南部の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 1.5,
+      "annualPeriod": [2005, 2015],
+      "cumulative": 36.3,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "守山市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_25（滋賀県）用途区分 000（住宅地）"
+        },
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_26（京都府）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.21,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 3.0,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "守山市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（滋賀県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.21,
+      "annualPeriod": [2010, 2020],
+      "cumulative": 8.1,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "城陽市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（滋賀県、1980〜2020年）の総人口・年齢3区分の割合"
+        },
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（京都府、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

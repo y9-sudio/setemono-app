@@ -1,7 +1,7 @@
 import type { Allocation, LifeCategory } from "@toki/schema";
 import type { LifeEventRule } from "../core/context";
 import type { GameState } from "../core/state";
-import { isInHomeTown } from "../region/place";
+import { isInHomeTown, isSpecialWard } from "../region/place";
 import { indicatorAt, LIFE_INDICATORS } from "./economy";
 import { deathProbability } from "./mortality";
 import { LIFE_PARAMS } from "./params";
@@ -231,6 +231,13 @@ export function cityElectionsFrom(place: string): number {
   return Math.max(localAutonomyFrom, cityFoundedIn[place] ?? Number.POSITIVE_INFINITY);
 }
 
+/** その年に、市長（町長・区長）を選挙で選ぶか。東京の特別区は、1952〜1974年は選挙がなかった（P16）。 */
+export function electsMayor(place: string, year: number): boolean {
+  const { from, to } = LIFE_PARAMS.events.wardMayorNotElected;
+  if (isSpecialWard(place) && year >= from && year <= to) return false;
+  return year >= cityElectionsFrom(place);
+}
+
 const councilElection: LifeEventRule = {
   id: LIFE_EVENT_IDS.councilElection,
   optionIds: ["run", "not_run"],
@@ -251,6 +258,7 @@ const mayorElection: LifeEventRule = {
     const { position, home, abilities } = state.protagonist;
     const livesHere = home === null || isInHomeTown(home.purchase.place, state.region.place);
     return position === "city_councilor" &&
+      electsMayor(state.region.place, year) &&
       livesHere &&
       isCivicAge(state, year) &&
       abilities.influence >= LIFE_PARAMS.events.mayorElectionInfluence
@@ -271,6 +279,7 @@ const mayorReelection: LifeEventRule = {
   optionIds: ["run", "retire"],
   probability: (state, year) =>
     state.protagonist.position === "mayor" &&
+    electsMayor(state.region.place, year) &&
     isCivicAge(state, year) &&
     isMayorTermEnd(state.protagonist.mayorSince, year)
       ? 1

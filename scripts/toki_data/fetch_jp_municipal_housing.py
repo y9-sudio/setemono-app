@@ -24,6 +24,7 @@ import xlrd
 
 from . import documents
 from .common import (
+    FORMER_CODES,
     HOME_PLACES,
     PREFECTURES,
     SOURCES_JSON,
@@ -54,9 +55,32 @@ WARDS = {
     "27100": tuple(f"27{n}" for n in range(102, 129) if n not in (105, 110, 112)),
     "28100": tuple(f"28{n}" for n in range(101, 112) if n not in (103, 104)),
     "26100": tuple(f"26{n}" for n in range(101, 112)),
+    "01100": tuple(f"01{n}" for n in range(101, 111)),
+    "04100": tuple(f"04{n}" for n in range(101, 106)),
+    "11100": tuple(f"11{n}" for n in range(101, 111)),
+    "12100": tuple(f"12{n}" for n in range(101, 107)),
+    "14100": tuple(f"14{n}" for n in range(101, 119)),
+    "14130": tuple(f"14{n}" for n in range(131, 138)),
+    "22100": tuple(f"22{n}" for n in range(101, 104)),
+    "23100": tuple(f"23{n}" for n in range(101, 117)),
+    "34100": tuple(f"34{n}" for n in range(101, 109)),
+    "40100": tuple(f"40{n}" for n in (101, 103, 105, 106, 107, 108, 109)),
+    "40130": tuple(f"40{n}" for n in range(131, 138)),
 }
-# 表のファイルを読んで、市（5桁のコードと名前）の値を返す
-Reader = Callable[[bytes, str, str], Counts]
+# 前のコード（common.FORMER_CODES）を使う最後の年。それより前の表では、政令指定都市になる前の市や、合併する前の町の行を使う。
+# さいたま市の2000年は、与野市が人口20万より少なく表に載っていないので作れない（data/TODO.md）
+FORMER_UNTIL = {
+    "JP-14150": 2005,
+    "JP-15100": 2005,
+    "JP-22100": 2000,
+    "JP-22130": 2005,
+    "JP-27140": 2005,
+    "JP-33100": 2005,
+    "JP-43100": 2010,
+    "JP-43216": 2005,
+}
+# 表のファイルを読んで、市（行のコードの組と名前）の値を返す
+Reader = Callable[[bytes, tuple[str, ...], str], Counts]
 
 
 def _number(cell: object) -> float:
@@ -69,7 +93,8 @@ def _split(total: float, values: Sequence[object]) -> Counts:
     """[一戸建, 長屋建, 共同住宅, 1・2階, 3〜5階, 6〜10階, 11階以上…] を区分ごとの数にし、合計を確かめる。"""
     detached, row, apartment, low, mid, high, *tower = [_number(value) for value in values]
     # 2010年の西宮市は、元の表で階数別の合計が総数より1世帯少ない。1世帯までの差は元の表のまま使う
-    if not 0 <= apartment - (low + mid + high + sum(tower)) <= 1:
+    # （大きい市では、横浜市の5世帯のように、総数の10万分の1までの差がある）
+    if not 0 <= apartment - (low + mid + high + sum(tower)) <= max(1, total * 1e-5):
         raise ValueError("共同住宅の階数別の合計が、共同住宅の総数と合いません")
     if not 0 <= total - (detached + row + apartment) <= total * 0.01:
         raise ValueError("建て方別の合計が、主世帯の総数と合いません（差は「その他」のはず）")
@@ -81,31 +106,34 @@ def _expect(actual: object, wanted: str, label: str) -> None:
         raise ValueError(f"{label}: 「{wanted}」のはずが「{actual}」です")
 
 
-def _year_2000(body: bytes, code: str, city: str) -> Counts:
+def _year_2000(body: bytes, areas: tuple[str, ...], city: str) -> Counts:
     sheet = xlrd.open_workbook(file_contents=body).sheet_by_index(0)
-    for column, label in ((16, "一戸建"), (17, "長屋建")):
-        _expect(sheet.cell_value(10, column), label, f"2000年の表の{column}列")
-    for column, label in ((18, "総数"), (19, "1・2階建"), (22, "11階建")):
-        _expect(sheet.cell_value(11 if column == 18 else 12, column), label, f"2000年の表の{column}列")
-    codes = {f"{area}00" for area in _areas(code)}
+    # 人口50万以上の市の表（a023-1）は、人口20万以上の市の表（a023-2）より列が1つ左にずれている
+    left = 1 if "長屋建" in documents.normalize(str(sheet.cell_value(10, 16))) else 0
+    for row, column, label in ((10, 16, "一戸建"), (10, 17, "長屋建"), (11, 18, "総数"), (12, 19, "1・2階建"), (12, 22, "11階建")):
+        _expect(sheet.cell_value(row, column - left), label, f"2000年の表の{column - left}列")
+    codes = {f"{area}00" for area in areas}
     found: dict[str, list[float]] = {}
     for r in range(sheet.nrows):
         # 住宅の所有の関係の番号 2 が「一般世帯数・主世帯」
         area = str(sheet.cell_value(r, 1)).strip()
         if area in codes and sheet.cell_value(r, 5) == 2.0:
-            _expect(sheet.cell_value(r, 11), "主世帯", "2000年の表の行")
+            _expect(sheet.cell_value(r, 11 - left), "主世帯", "2000年の表の行")
             if area in found:
                 raise ValueError(f"2000年の表に {city} の行（{area}）が2つあります")
-            found[area] = [_number(cell) for cell in sheet.row_values(r)[15:23]]
+            found[area] = [_number(cell) for cell in sheet.row_values(r)[15 - left : 23 - left]]
     if set(found) != codes:
         raise ValueError(f"2000年の表に {city} の行がありません: {sorted(codes - set(found))}")
     total, *values = _sum_rows(list(found.values()))
     return _split(total, values)
 
 
-def _areas(code: str) -> tuple[str, ...]:
-    """市の値を作る行のコード。政令指定都市はすべての区。"""
-    return WARDS.get(code, (code,))
+def _areas(place: str, year: int) -> tuple[str, ...]:
+    """市の値を作る行のコード。2000・2005年の政令指定都市はすべての区。コードが変わった市は、その年のコード。"""
+    code = place.removeprefix("JP-")
+    if year <= FORMER_UNTIL.get(place, 0):
+        return FORMER_CODES[place]
+    return WARDS.get(code, (code,)) if year in (2000, 2005) else (code,)
 
 
 def _sum_rows(rows: list[list[float]]) -> list[float]:
@@ -117,15 +145,15 @@ def _csv_rows(body: bytes) -> list[list[str]]:
     return list(csv.reader(io.StringIO(body.decode("cp932"))))
 
 
-def _year_2005(body: bytes, code: str, city: str) -> Counts:
+def _year_2005(body: bytes, areas: tuple[str, ...], city: str) -> Counts:
     rows = _csv_rows(body)
     _expect(rows[1][1], "住宅に住む主世帯数", "2005年の表の題")
     for column, label in ((9, "一戸建"), (10, "長屋建"), (11, "共同住宅"), (15, "11階建以上")):
         _expect(rows[4][column], label, f"2005年の表の{column}列")
     found: list[list[float]] = []
-    for area in _areas(code):
+    for area in areas:
         row = next(r for r in rows if len(r) > 16 and r[1] == area and r[2] == "" and r[7] == "総数")
-        _expect(row[6], city, "2005年の表の行")
+        _expect(row[6], city.rstrip("市区町"), "2005年の表の行")  # 合併する前の町は、名前の終わりが違う
         found.append([_number(cell) for cell in row[8:16]])
     total, *values = _sum_rows(found)
     return _split(total, values)
@@ -134,13 +162,14 @@ def _year_2005(body: bytes, code: str, city: str) -> Counts:
 def _csv_year(header_row: int, first: int, label_column: int, floor_area: bool) -> Reader:
     """2010年・2015年の表（CSV）。first は「総数（住宅の建て方）」の列。"""
 
-    def read(body: bytes, code: str, city: str) -> Counts:
+    def read(body: bytes, areas: tuple[str, ...], city: str) -> Counts:
+        [code] = areas
         rows = _csv_rows(body)
         for offset, label in ((0, "総数"), (1, "一戸建"), (2, "長屋建"), (3, "共同住宅"), (8, "15階建以上")):
             _expect(rows[header_row][first + offset], label, f"表の{first + offset}列")
         for row in rows:
-            # 地域識別コード 1 は政令指定都市、2 は市、3 は町村の全域（d は人口集中地区）。seIX.0001 は一般世帯数、ju6BS.0002 は主世帯
-            if len(row) <= first or row[2] != code or row[3] not in ("1", "2", "3") or row[4] != "seIX.0001" or row[6] != "ju6BS.0002":
+            # 地域識別コード 0 は区（東京都の特別区）、1 は政令指定都市、2 は市、3 は町村の全域（d は人口集中地区）。seIX.0001 は一般世帯数、ju6BS.0002 は主世帯
+            if len(row) <= first or row[2] != code or row[3] not in ("0", "1", "2", "3") or row[4] != "seIX.0001" or row[6] != "ju6BS.0002":
                 continue
             if floor_area and row[8] != "juM6.0000":  # 延べ面積の総数だけ
                 continue
@@ -160,7 +189,8 @@ def _xlsx_rows(body: bytes) -> list[tuple[object, ...]]:
 def _xlsx_year(title: str) -> Reader:
     """2020年・2025年の表（Excel）。"""
 
-    def read(body: bytes, code: str, city: str) -> Counts:
+    def read(body: bytes, areas: tuple[str, ...], city: str) -> Counts:
+        [code] = areas
         labels: list[str] | None = None
         heading = ""
         for index, cells in enumerate(_xlsx_rows(body)):
@@ -207,8 +237,99 @@ FILES: dict[tuple[int, str], tuple[str, int, str]] = {
     (2015, "28"): ("000031473044", 1, "2015_19-2_28.csv"),
     (2015, "27"): ("000031472979", 1, "2015_19-2_27.csv"),
     (2015, "26"): ("000031472914", 1, "2015_19-2_26.csv"),
+    # P16 で足した20都道県。2000年の新潟県と熊本県は、載る市が1つなので「都道府県と大きい市」の表（a023-1）だけがある
+    (2000, "01"): ("000000030076", 0, "2000_a023-2_01.xls"),
+    (2005, "01"): ("000025513526", 1, "2005_small_area_08_01.csv"),
+    (2010, "01"): ("000012460764", 1, "2010_19-2_01.csv"),
+    (2015, "01"): ("000031473310", 1, "2015_19-2_01.csv"),
+    (2000, "04"): ("00000003021B", 0, "2000_a023-2_04.xls"),
+    (2005, "04"): ("000025513648", 1, "2005_small_area_08_04.csv"),
+    (2010, "04"): ("000010986174", 1, "2010_19-2_04.csv"),
+    (2015, "04"): ("000031473505", 1, "2015_19-2_04.csv"),
+    (2000, "08"): ("00000003040C", 0, "2000_a023-2_08.xls"),
+    (2005, "08"): ("000025513705", 1, "2005_small_area_08_08.csv"),
+    (2010, "08"): ("000012461028", 1, "2010_19-2_08.csv"),
+    (2015, "08"): ("000031473765", 1, "2015_19-2_08.csv"),
+    (2000, "09"): ("00000003048C", 0, "2000_a023-2_09.xls"),
+    (2005, "09"): ("000025513719", 1, "2005_small_area_08_09.csv"),
+    (2010, "09"): ("000012461094", 1, "2010_19-2_09.csv"),
+    (2015, "09"): ("000031473830", 1, "2015_19-2_09.csv"),
+    (2000, "10"): ("000000030506", 0, "2000_a023-2_10.xls"),
+    (2005, "10"): ("000025513733", 1, "2005_small_area_08_10.csv"),
+    (2010, "10"): ("000012461160", 1, "2010_19-2_10.csv"),
+    (2015, "10"): ("000031473895", 1, "2015_19-2_10.csv"),
+    (2000, "11"): ("000000030582", 0, "2000_a023-2_11.xls"),
+    (2005, "11"): ("000025513748", 1, "2005_small_area_08_11.csv"),
+    (2010, "11"): ("000012461226", 1, "2010_19-2_11.csv"),
+    (2015, "11"): ("000031473960", 1, "2015_19-2_11.csv"),
+    (2000, "12"): ("000000030610", 0, "2000_a023-2_12.xls"),
+    (2005, "12"): ("000025513763", 1, "2005_small_area_08_12.csv"),
+    (2010, "12"): ("000012461292", 1, "2010_19-2_12.csv"),
+    (2015, "12"): ("000031474025", 1, "2015_19-2_12.csv"),
+    (2000, "13"): ("0000000306A1", 0, "2000_a023-2_13.xls"),
+    (2005, "13"): ("000025513780", 1, "2005_small_area_08_13.csv"),
+    (2010, "13"): ("000012461358", 1, "2010_19-2_13.csv"),
+    (2015, "13"): ("000031474090", 1, "2015_19-2_13.csv"),
+    (2000, "14"): ("00000003073A", 0, "2000_a023-2_14.xls"),
+    (2005, "14"): ("000025513796", 1, "2005_small_area_08_14.csv"),
+    (2010, "14"): ("000012461424", 1, "2010_19-2_14.csv"),
+    (2015, "14"): ("000031474155", 1, "2015_19-2_14.csv"),
+    (2000, "15"): ("0000000307D3", 0, "2000_a023-1_15.xls"),
+    (2005, "15"): ("000025513810", 1, "2005_small_area_08_15.csv"),
+    (2010, "15"): ("000012461490", 1, "2010_19-2_15.csv"),
+    (2015, "15"): ("000031474220", 1, "2015_19-2_15.csv"),
+    (2000, "22"): ("000000030B58", 0, "2000_a023-2_22.xls"),
+    (2005, "22"): ("000025514216", 1, "2005_small_area_08_22.csv"),
+    (2010, "22"): ("000012461953", 1, "2010_19-2_22.csv"),
+    (2015, "22"): ("000031472654", 1, "2015_19-2_22.csv"),
+    (2000, "23"): ("000000030BDB", 0, "2000_a023-2_23.xls"),
+    (2005, "23"): ("000025514232", 1, "2005_small_area_08_23.csv"),
+    (2010, "23"): ("000012462019", 1, "2010_19-2_23.csv"),
+    (2015, "23"): ("000031472719", 1, "2015_19-2_23.csv"),
+    (2000, "25"): ("000000030CF8", 0, "2000_a023-2_25.xls"),
+    (2005, "25"): ("000025514260", 1, "2005_small_area_08_25.csv"),
+    (2010, "25"): ("000012462151", 1, "2010_19-2_25.csv"),
+    (2015, "25"): ("000031472849", 1, "2015_19-2_25.csv"),
+    (2000, "29"): ("000000030F17", 0, "2000_a023-2_29.xls"),
+    (2005, "29"): ("000025514319", 1, "2005_small_area_08_29.csv"),
+    (2010, "29"): ("000012462415", 1, "2010_19-2_29.csv"),
+    (2015, "29"): ("000031473109", 1, "2015_19-2_29.csv"),
+    (2000, "30"): ("000000030F91", 0, "2000_a023-2_30.xls"),
+    (2005, "30"): ("000025514333", 1, "2005_small_area_08_30.csv"),
+    (2010, "30"): ("000012462481", 1, "2010_19-2_30.csv"),
+    (2015, "30"): ("000031473174", 1, "2015_19-2_30.csv"),
+    (2000, "33"): ("0000000310F9", 0, "2000_a023-2_33.xls"),
+    (2005, "33"): ("000025514199", 1, "2005_small_area_08_33.csv"),
+    (2010, "33"): ("000012462679", 1, "2010_19-2_33.csv"),
+    (2015, "33"): ("000031471246", 1, "2015_19-2_33.csv"),
+    (2000, "34"): ("000000031178", 0, "2000_a023-2_34.xls"),
+    (2005, "34"): ("000025514374", 1, "2005_small_area_08_34.csv"),
+    (2010, "34"): ("000012462745", 1, "2010_19-2_34.csv"),
+    (2015, "34"): ("000031471311", 1, "2015_19-2_34.csv"),
+    (2000, "40"): ("000000031467", 0, "2000_a023-2_40.xls"),
+    (2005, "40"): ("000025514460", 1, "2005_small_area_08_40.csv"),
+    (2010, "40"): ("000012463157", 1, "2010_19-2_40.csv"),
+    (2015, "40"): ("000031471701", 1, "2015_19-2_40.csv"),
+    (2000, "43"): ("0000000315FC", 0, "2000_a023-1_43.xls"),
+    (2005, "43"): ("000025514502", 1, "2005_small_area_08_43.csv"),
+    (2010, "43"): ("000012463355", 1, "2010_19-2_43.csv"),
+    (2015, "43"): ("000031471896", 1, "2015_19-2_43.csv"),
+    (2000, "47"): ("0000000317EC", 0, "2000_a023-2_47.xls"),
+    (2005, "47"): ("000025514558", 1, "2005_small_area_08_47.csv"),
+    (2010, "47"): ("000012463620", 1, "2010_19-2_47.csv"),
+    (2015, "47"): ("000031472156", 1, "2015_19-2_47.csv"),
     **{(2020, pref): ("000032142552", 0, "2020_b19_04.xlsx") for pref in PREFECTURES},
     **{(2025, pref): ("000040506530", 0, "2025_b24_04.xlsx") for pref in PREFECTURES},
+}
+
+
+# 2000年の、人口50万以上で政令指定都市ではなかった市区は、「人口20万以上の市」の表（a023-2）ではなく、その前の表（a023-1）にある
+LARGEST_2000 = {
+    "JP-27140": ("000000030DEF", 0, "2000_a023-1_27.xls"),
+    "JP-14150": ("000000030739", 0, "2000_a023-1_14.xls"),
+    "JP-22130": ("000000030B57", 0, "2000_a023-1_22.xls"),
+    "JP-33100": ("0000000310F8", 0, "2000_a023-1_33.xls"),
+    "JP-13112": ("0000000306A0", 0, "2000_a023-1_13.xls"),
 }
 
 
@@ -221,14 +342,17 @@ def _housing_series(place: str, city: str) -> list[Series]:
         if year == ONLY_IN_LARGE_CITY_TABLE and place not in LARGE_CITIES_2000:
             continue
         stat_id, kind, filename = FILES[year, pref]
+        if year == ONLY_IN_LARGE_CITY_TABLE:
+            stat_id, kind, filename = LARGEST_2000.get(place, FILES[year, pref])
         got: Downloaded = download(
             f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={stat_id}&fileKind={kind}",
             CENSUS,
             filename,
         )
-        for key, value in read(got.body, code, city).items():
+        areas = _areas(place, year)
+        for key, value in read(got.body, areas, city).items():
             by_type[key][year] = value
-        area = f"{len(WARDS[code])}区の合計" if code in WARDS and year in (2000, 2005) else f"地域コード {code}"
+        area = f"{len(areas)}区の合計" if code in WARDS and len(areas) > 3 or areas == WARDS.get(code) else f"地域コード {'・'.join(areas)}"
         refs.append(
             source_ref(CENSUS, got, f"{table.format(pref=PREFECTURES[pref])}、{stat_id}、{area}")
         )
@@ -269,6 +393,10 @@ LARGE_CITIES_2000 = {
     "JP-27211",
     "JP-28100",
     "JP-26100",
+    *("JP-25201", "JP-27140", "JP-29201", "JP-30201", "JP-43100"),
+    *("JP-08201", "JP-09201", "JP-10201", "JP-12100", "JP-13104", "JP-13108", "JP-13112", "JP-14100", "JP-14130", "JP-14150"),
+    *("JP-40130", "JP-40100", "JP-40203", "JP-01100", "JP-01202", "JP-01204", "JP-47201"),
+    *("JP-04100", "JP-23100", "JP-34100", "JP-15100", "JP-22100", "JP-22130", "JP-33100"),
 }
 
 

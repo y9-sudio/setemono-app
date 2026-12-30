@@ -1,0 +1,18 @@
+{
+  "id": "jp-01100-1971-subway-opened",
+  "date": "1971",
+  "layer": "local",
+  "place": "JP-01100",
+  "kind": "fact",
+  "title": "札幌の地下鉄が開通する",
+  "summary": "1971年、札幌市の地下鉄が開通した。この年、市の人口は住民登録で100万人をこえた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sapporo-website",
+      "accessedOn": "2026-12-29",
+      "locator": "中央区年表（https://www.city.sapporo.jp/chuo/gaiyo/nenpyo.html）"
+    }
+  ],
+  "status": "ok"
+}

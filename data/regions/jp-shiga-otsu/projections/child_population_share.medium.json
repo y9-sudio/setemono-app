@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-25201.child_population_share",
+  "variant": "medium",
+  "series": {
+    "id": "jp-25201.child_population_share.proj_medium",
+    "place": "JP-25201",
+    "title": "大津市の年少人口（15歳未満）の割合（将来推計）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 12.25,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 11.5,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 11.19,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 11.27,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 11.23,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 10.97,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 10.71,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 10.45,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 10.29,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 10.33,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 10.43,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 10.44,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 10.32,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 10.16,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 10.06,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 10.07,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（滋賀県、25.xlsx）シート 25201_大津市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。割合は推計人口から計算した（延ばした年は割合の差を足した）。"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-14150-1954-sagamihara-city-founded",
+  "date": "1954",
+  "layer": "local",
+  "place": "JP-14150",
+  "kind": "fact",
+  "title": "相模原市が生まれる",
+  "summary": "1954年、相模原町が市になった。全国で453番目、神奈川県で10番目の市で、人口は約8万人だった。米軍基地などで働く人が集まり、人口がふえていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sagamihara-website",
+      "accessedOn": "2026-12-29",
+      "locator": "10.町から市へ「相模原市の誕生」と人口の増加（https://www.city.sagamihara.kanagawa.jp/kosodate/1026602/sagamiharakids/profile/1012649/1012660.html）"
+    }
+  ],
+  "status": "ok"
+}

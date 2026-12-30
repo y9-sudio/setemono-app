@@ -1,0 +1,18 @@
+{
+  "id": "jp-33100-1889-okayama-city-founded",
+  "date": "1889-06-01",
+  "layer": "local",
+  "place": "JP-33100",
+  "kind": "fact",
+  "title": "岡山市が生まれる",
+  "summary": "1889年6月1日、市制がしかれて岡山市ができた。人口は47,564人、面積は5.77平方キロメートルだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-okayama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "沿革（https://www.city.okayama.jp/shisei/0000020678.html）"
+    }
+  ],
+  "status": "ok"
+}

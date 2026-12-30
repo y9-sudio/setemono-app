@@ -1,0 +1,117 @@
+{
+  "id": "jp-29201.influence_limits",
+  "place": "JP-29201",
+  "title": "主人公が奈良市を動かせる範囲の上限（奈良県の市どうしの実際の差）",
+  "cities": [
+    {
+      "place": "JP-29202",
+      "name": "大和高田市"
+    },
+    {
+      "place": "JP-29203",
+      "name": "大和郡山市"
+    },
+    {
+      "place": "JP-29204",
+      "name": "天理市"
+    },
+    {
+      "place": "JP-29205",
+      "name": "橿原市"
+    },
+    {
+      "place": "JP-29206",
+      "name": "桜井市"
+    }
+  ],
+  "excluded": [
+    {
+      "place": "JP-29209",
+      "name": "生駒市",
+      "reason": "人口が年3.5%伸びた期間があり、ほかの市（最大で年1.4%）と性質が違う"
+    }
+  ],
+  "limits": [
+    {
+      "target": "population",
+      "unit": "%",
+      "annual": 0.28,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 10.4,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "橿原市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（奈良県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "retail_sales",
+      "unit": "%",
+      "annual": 2.46,
+      "annualPeriod": [1985, 1994],
+      "cumulative": 42.5,
+      "cumulativePeriod": [1974, 2007],
+      "cumulativeCity": "橿原市",
+      "sources": [
+        {
+          "sourceId": "jp-cao-municipal-economy-data",
+          "accessedOn": "2026-12-05",
+          "locator": "file06.xls 小売販売額（奈良県の各市、1974〜2007年）"
+        }
+      ]
+    },
+    {
+      "target": "land_price",
+      "unit": "%",
+      "annual": 0.9,
+      "annualPeriod": [1985, 1995],
+      "cumulative": 30.3,
+      "cumulativePeriod": [1985, 2025],
+      "cumulativeCity": "橿原市",
+      "sources": [
+        {
+          "sourceId": "jp-mlit-ksj-land-price",
+          "accessedOn": "2026-12-08",
+          "locator": "L01-25_29（奈良県）用途区分 000（住宅地）"
+        }
+      ]
+    },
+    {
+      "target": "child_share",
+      "unit": "ポイント",
+      "annual": 0.13,
+      "annualPeriod": [1980, 1990],
+      "cumulative": 3.7,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "天理市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（奈良県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    },
+    {
+      "target": "aging_rate",
+      "unit": "ポイント",
+      "annual": 0.14,
+      "annualPeriod": [2000, 2010],
+      "cumulative": 3.4,
+      "cumulativePeriod": [1980, 2020],
+      "cumulativeCity": "大和郡山市",
+      "sources": [
+        {
+          "sourceId": "jp-stat-census",
+          "accessedOn": "2026-12-29",
+          "locator": "第6表（奈良県、1980〜2020年）の総人口・年齢3区分の割合"
+        }
+      ]
+    }
+  ],
+  "note": "annual は、約10年ごとの期間の年あたりの伸び（割合の指標は変化の幅）の市どうしの標準偏差のうち一番大きい値。cumulative は、一番長い期間で市の平均からプラス側に一番離れた市の差。差には市の政策のほか、地形・鉄道・震災・国の開発なども含まれるので、政策の効果の大きさではなく上限として使う。"
+}

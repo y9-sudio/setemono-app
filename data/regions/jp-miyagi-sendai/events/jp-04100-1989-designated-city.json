@@ -1,0 +1,23 @@
+{
+  "id": "jp-04100-1989-designated-city",
+  "date": "1989-04-01",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "仙台市が政令指定都市になる",
+  "summary": "1989年4月1日、仙台市は政令指定都市になった。県がしていた仕事の一部を、市が受け持つようになった。前の年には、泉市と秋保町が仙台市に入っていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    },
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jp-13104-1991-tokyo-metropolitan-government",
+  "date": "1991-04-01",
+  "layer": "local",
+  "place": "JP-13104",
+  "kind": "fact",
+  "title": "東京都庁が新宿に移る",
+  "summary": "1991年4月1日、東京都庁が千代田区丸の内から、新宿区西新宿に移った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-tokyo-metro-website",
+      "accessedOn": "2026-12-29",
+      "locator": "政策企画局「東京都の県庁（都庁）所在地について」（https://www.seisakukikaku.metro.tokyo.lg.jp/about/syozaichi）"
+    }
+  ],
+  "status": "ok"
+}

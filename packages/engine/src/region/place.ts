@@ -25,17 +25,34 @@ function isParentCode(parent: string, child: string): boolean {
 
 /**
  * 政令指定都市の区のコードの範囲（全国地方公共団体コード）。舞台の市 → [最初, 最後]。
- * 区のデータしかないもの（境界・家を買う場所）を、市のものとして扱うために使う（P13・P15）。
+ * 区のデータしかないもの（境界・家を買う場所）を、市のものとして扱うために使う（P13・P15・P16）。
  * 神戸市・京都市は、区の番号のうち使われていないものもふくむ（市の番号は 28100・26100 で、ほかの市は 201 から）。
  * scripts/toki_data/fetch_jp_ksj_land_price.py （common.py の CITY_WARDS）と同じ範囲。
  */
 const WARDS_OF_CITY: Readonly<Record<string, readonly [string, string]>> = {
+  "JP-01100": ["JP-01101", "JP-01110"],
+  "JP-04100": ["JP-04101", "JP-04105"],
+  "JP-11100": ["JP-11101", "JP-11110"],
+  "JP-12100": ["JP-12101", "JP-12106"],
+  "JP-14100": ["JP-14101", "JP-14118"],
+  "JP-14130": ["JP-14131", "JP-14137"],
+  "JP-14150": ["JP-14151", "JP-14153"],
+  "JP-15100": ["JP-15101", "JP-15108"],
+  "JP-22100": ["JP-22101", "JP-22103"],
+  "JP-22130": ["JP-22131", "JP-22140"],
+  "JP-23100": ["JP-23101", "JP-23116"],
   "JP-26100": ["JP-26101", "JP-26199"],
   "JP-27100": ["JP-27101", "JP-27139"],
+  "JP-27140": ["JP-27141", "JP-27147"],
   "JP-28100": ["JP-28101", "JP-28199"],
+  "JP-33100": ["JP-33101", "JP-33104"],
+  "JP-34100": ["JP-34101", "JP-34108"],
+  "JP-40100": ["JP-40101", "JP-40109"],
+  "JP-40130": ["JP-40131", "JP-40137"],
+  "JP-43100": ["JP-43101", "JP-43105"],
 };
 
-/** その場所（市区町村）が、舞台の市町の中か。大阪市・神戸市・京都市は、どの区でも市の中とする。 */
+/** その場所（市区町村）が、舞台の市区町の中か。政令指定都市は、どの区でも市の中とする。 */
 export function isInHomeTown(place: string, homePlace: string): boolean {
   if (place === homePlace) return true;
   const wards = WARDS_OF_CITY[homePlace];
@@ -53,13 +70,26 @@ export function isTownOrVillage(place: string): boolean {
   return code !== undefined && Number(code) >= 301;
 }
 
-/** 「市議会議員」「市長」などの言い方を、舞台が町なら「町議会議員」「町長」にする（P13）。 */
+/** 東京の特別区か（コードの下3桁が101〜123。P16）。政令指定都市の区とちがい、区長と区議会を選挙で選ぶ。 */
+export function isSpecialWard(place: string): boolean {
+  const code = /^JP-13(\d{3})$/.exec(place)?.[1];
+  return code !== undefined && Number(code) >= 101 && Number(code) <= 123;
+}
+
+/** 舞台が市・区・町のどれか。画面の言い方に使う（P16）。 */
+export function municipalityKind(place: string): "市" | "区" | "町" {
+  if (isSpecialWard(place)) return "区";
+  return isTownOrVillage(place) ? "町" : "市";
+}
+
+/** 「市議会議員」「市長」などの言い方を、舞台が町なら「町議会議員」「町長」、東京の区なら「区議会議員」「区長」にする（P13・P16）。 */
 export function officeText(text: string, homePlace: string): string {
-  if (!isTownOrVillage(homePlace)) return text;
+  const kind = municipalityKind(homePlace);
+  if (kind === "市") return text;
   return text
-    .replaceAll("市議会", "町議会")
-    .replaceAll("市長", "町長")
-    .replaceAll("市役所", "町役場");
+    .replaceAll("市議会", `${kind}議会`)
+    .replaceAll("市長", `${kind}長`)
+    .replaceAll("市役所", kind === "町" ? "町役場" : "区役所");
 }
 
 /** 舞台で起きた出来事として扱うカードの場所か（世界・国はどこでも、地域・市町村は舞台のものだけ。P12）。 */

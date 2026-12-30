@@ -1,0 +1,18 @@
+{
+  "id": "jp-04100-1987-subway-opened",
+  "date": "1987",
+  "layer": "local",
+  "place": "JP-04100",
+  "kind": "fact",
+  "title": "仙台市の地下鉄南北線が開業する",
+  "summary": "1987年、仙台市の地下鉄南北線が開業した。2015年には東西線も開業した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-sendai-website",
+      "accessedOn": "2026-12-29",
+      "locator": "仙台市のあゆみ（https://www.city.sendai.jp/sesakukoho/shise/gaiyo/profile/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

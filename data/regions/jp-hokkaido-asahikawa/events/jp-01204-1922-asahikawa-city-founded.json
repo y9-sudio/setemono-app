@@ -1,0 +1,18 @@
+{
+  "id": "jp-01204-1922-asahikawa-city-founded",
+  "date": "1922-08-01",
+  "layer": "local",
+  "place": "JP-01204",
+  "kind": "fact",
+  "title": "旭川市が生まれる",
+  "summary": "1922年8月1日、市制がしかれて旭川市ができた。8月1日は今、「旭川市民の日」になっている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-asahikawa-website",
+      "accessedOn": "2026-12-29",
+      "locator": "旭川市民の日（https://www.city.asahikawa.hokkaido.jp/kurashi/408/0801/d074793.html）"
+    }
+  ],
+  "status": "ok"
+}

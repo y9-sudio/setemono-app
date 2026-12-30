@@ -1,0 +1,18 @@
+{
+  "id": "jp-40203-1889-kurume-city-founded",
+  "date": "1889-04-01",
+  "layer": "local",
+  "place": "JP-40203",
+  "kind": "fact",
+  "title": "久留米市が生まれる",
+  "summary": "1889年4月1日、市制がしかれて久留米市ができた。人口は24,750人、面積は2.66平方キロメートルだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-kurume-website",
+      "accessedOn": "2026-12-29",
+      "locator": "Ⅰ．市勢 1．久留米市の変遷（https://www.city.kurume.fukuoka.jp/1050kurashi/2020zeikin/3100siori/files/shisei.pdf）"
+    }
+  ],
+  "status": "ok"
+}

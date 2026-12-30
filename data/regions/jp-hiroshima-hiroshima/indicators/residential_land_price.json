@@ -1,0 +1,237 @@
+{
+  "id": "jp-34100.residential_land_price",
+  "place": "JP-34100",
+  "title": "広島市の住宅地の平均価格（地価公示）",
+  "unit": "円/m²",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "01-01",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1983,
+      "value": 121033.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 122938.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 123310.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 124352.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 135389.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 141724.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 182507.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 232137.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 267796.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 261578.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 243918.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 222686.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 211426.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 202217.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 191535.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 181528.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 172790.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 166662.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 158087.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 150133.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 139540.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 127941.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 119703.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 114760.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 113293.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 113866.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 112195.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 108848.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 106886.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 104776.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 106985.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 107712.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 108731.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 110160.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 119839.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 123949.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 129082.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 135725.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 136442.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 139129.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 142657.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 146468.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 151112.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-mlit-ksj-land-price",
+      "accessedOn": "2026-12-29",
+      "locator": "L01-25_34（広島県）行政区域コード 34101〜34108（住宅地の標準地のある8区）、用途区分 000（住宅地）"
+    }
+  ],
+  "note": "地価公示（各年1月1日時点）。2025年の地価公示データに残っている標準地の、1983年からの価格を使って計算した。途中で廃止された標準地は含まないので、古い年ほど地点が少ない。標準地の数は 1983年 21地点、2025年 184地点。平均価格は、その年に価格のある標準地の単純平均。"
+}

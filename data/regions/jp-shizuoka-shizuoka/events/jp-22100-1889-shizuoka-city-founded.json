@@ -1,0 +1,23 @@
+{
+  "id": "jp-22100-1889-shizuoka-city-founded",
+  "date": "1889-04-01",
+  "layer": "local",
+  "place": "JP-22100",
+  "kind": "fact",
+  "title": "静岡市が生まれる",
+  "summary": "1889年4月1日、市制がしかれて静岡市ができた。はじめは、駿府の町を中心とした範囲だけだった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-shizuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "区政概要（https://www.city.shizuoka.lg.jp/s2547/s009053.html）"
+    },
+    {
+      "sourceId": "jp-shizuoka-website",
+      "accessedOn": "2026-12-29",
+      "locator": "静岡市の歴史・区政概要（https://www.city.shizuoka.lg.jp/s6725/s012153.html）"
+    }
+  ],
+  "status": "ok"
+}

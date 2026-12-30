@@ -1,0 +1,18 @@
+{
+  "id": "jp-47201-1921-naha-city-founded",
+  "date": "1921-05-20",
+  "layer": "local",
+  "place": "JP-47201",
+  "kind": "fact",
+  "title": "那覇市が生まれる",
+  "summary": "1921年5月20日、ほかの府県と同じ市制がしかれて、那覇市ができた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-naha-website",
+      "accessedOn": "2026-12-29",
+      "locator": "那覇市のあゆみ（https://www.city.naha.okinawa.jp/admin/cityhall/profile/history/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

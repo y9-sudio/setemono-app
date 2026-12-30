@@ -1,0 +1,86 @@
+{
+  "id": "jp-14100.retail_sales",
+  "place": "JP-14100",
+  "title": "横浜市の小売業の年間商品販売額",
+  "unit": "百万円",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "nominal"
+  },
+  "points": [
+    {
+      "year": 1974,
+      "value": 1037387.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 1319415.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 1724610.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 2150331.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 2421916.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 2992468.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 3686831.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 3711273.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 3748823.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 3914402.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 3618066.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 3621591.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 3719410.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-cao-municipal-economy-data",
+      "accessedOn": "2026-12-05",
+      "locator": "file06.xls「小売販売額」市区町村コード 141003"
+    }
+  ],
+  "note": "経済産業省「商業統計調査」の小売業年間商品販売額（消費税を含む）。調査のある年だけ（1974・1976・1979・1982・1985・1988・1991・1994・1997・1999・2002・2004・2007年）の値で、年は調査の年を表す（販売額の対象期間は元の調査の定義による）。2014年4月時点の市区町村の区域。"
+}

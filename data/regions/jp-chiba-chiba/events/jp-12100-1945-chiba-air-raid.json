@@ -1,0 +1,18 @@
+{
+  "id": "jp-12100-1945-chiba-air-raid",
+  "date": "1945-07",
+  "layer": "local",
+  "place": "JP-12100",
+  "kind": "fact",
+  "title": "千葉市の空襲",
+  "summary": "1945年6月と7月、千葉市の市街地が空襲を受けた。7月の空襲では、中心部の231ヘクタールが焼けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-chiba-website",
+      "accessedOn": "2026-12-29",
+      "locator": "千葉市の年表（大正10年〜昭和63年）（https://www.city.chiba.jp/sogoseisaku/shichokoshitsu/kohokocho/t_s_history.html）"
+    }
+  ],
+  "status": "ok"
+}

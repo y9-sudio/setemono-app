@@ -1,0 +1,18 @@
+{
+  "id": "jp-47201-1944-naha-air-raid",
+  "date": "1944-10-10",
+  "layer": "local",
+  "place": "JP-47201",
+  "kind": "fact",
+  "title": "那覇の空襲（十・十空襲）",
+  "summary": "1944年10月10日の大空襲で、那覇市は市の90パーセントが焼けた。そのあと沖縄は地上戦の場になった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-naha-website",
+      "accessedOn": "2026-12-29",
+      "locator": "那覇市のあゆみ（https://www.city.naha.okinawa.jp/admin/cityhall/profile/history/ayumi.html）"
+    }
+  ],
+  "status": "ok"
+}

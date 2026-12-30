@@ -1,0 +1,18 @@
+{
+  "id": "jp-13-1952-ward-mayor-appointed",
+  "date": "1952",
+  "layer": "region",
+  "place": "JP-13",
+  "kind": "fact",
+  "title": "東京の区長を選挙で選ばなくなる",
+  "summary": "1952年、地方自治法が変わり、東京の特別区の区長は、住民の選挙ではなく、区議会が都知事の同意を得て選ぶことになった。1947年に特別区ができたときは、区長も選挙で選んでいた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-tokyo-metro-website",
+      "accessedOn": "2026-12-29",
+      "locator": "都と特別区「特別区の沿革」（https://www.metro.tokyo.lg.jp/tosei/tokyoto/profile/gaiyo/shikumi/shikumi08）"
+    }
+  ],
+  "status": "ok"
+}

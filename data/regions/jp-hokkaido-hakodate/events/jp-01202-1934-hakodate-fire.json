@@ -1,0 +1,18 @@
+{
+  "id": "jp-01202-1934-hakodate-fire",
+  "date": "1934-03-21",
+  "layer": "local",
+  "place": "JP-01202",
+  "kind": "fact",
+  "title": "函館大火",
+  "summary": "1934年3月21日の夕方、強い風の中で火事が起こり、翌朝まで燃え続けた。2,166人が亡くなり、約10万2千人が被害を受けた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hakodate-website",
+      "accessedOn": "2026-12-29",
+      "locator": "函館大火（https://www.city.hakodate.hokkaido.jp/docs/2014012200615/）"
+    }
+  ],
+  "status": "ok"
+}

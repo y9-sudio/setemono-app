@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-30201.child_population_share",
+  "variant": "medium",
+  "series": {
+    "id": "jp-30201.child_population_share.proj_medium",
+    "place": "JP-30201",
+    "title": "和歌山市の年少人口（15歳未満）の割合（将来推計）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 11.33,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 10.77,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 10.5,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 10.56,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 10.55,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 10.35,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 10.15,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 9.95,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 9.79,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 9.83,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 9.93,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 9.94,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 9.82,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 9.66,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 9.56,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 9.57,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（和歌山県、30.xlsx）シート 30201_和歌山市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。割合は推計人口から計算した（延ばした年は割合の差を足した）。"
+  }
+}

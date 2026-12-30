@@ -117,8 +117,8 @@ export function didYearFor(year: number): DidYear | null {
 export type Position = readonly [number, number];
 
 /**
- * 場所コードの印の位置。市区町村はその重心、都道府県はその市区町村の範囲の中心。政令指定都市（大阪市・神戸市・京都市。
- * 区の境界だけがある）は、各区の重心の平均（範囲の中心にすると、京都市は北の山の中になる。P15）。地図にない場所は null。
+ * 場所コードの印の位置。市区町村はその重心、都道府県はその市区町村の範囲の中心。政令指定都市
+ * （区の境界だけがある）は、各区の重心の平均（範囲の中心にすると、京都市は北の山の中になる。P15）。地図にない場所は null。
  */
 export function positionOf(boundaries: GeoLayer, place: string): Position | null {
   const exact = boundaries.features.find((feature) => feature.properties.code === place);
@@ -235,7 +235,12 @@ export const HOME_ZOOM = 9.6;
 export const VIEWPOINTS = {
   kansai: { label: "関西", center: [135.5, 34.75] as Position, zoom: 7.6 },
   kanto: { label: "関東", center: [139.65, 35.75] as Position, zoom: 7.6 },
+  hokkaido: { label: "北海道", center: [141.6, 42.9] as Position, zoom: 6.6 },
+  tohoku: { label: "宮城・新潟", center: [140.0, 38.1] as Position, zoom: 6.9 },
+  chubu: { label: "愛知・静岡", center: [137.6, 35.0] as Position, zoom: 7.4 },
+  chugoku: { label: "岡山・広島", center: [133.2, 34.6] as Position, zoom: 7.4 },
   kyushu: { label: "九州", center: [130.75, 32.6] as Position, zoom: 7 },
+  okinawa: { label: "沖縄", center: [127.75, 26.3] as Position, zoom: 8.4 },
 } as const;
 export type ViewpointId = keyof typeof VIEWPOINTS;
 

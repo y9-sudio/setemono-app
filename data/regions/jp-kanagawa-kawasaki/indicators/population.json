@@ -1,0 +1,122 @@
+{
+  "id": "jp-14130.population",
+  "place": "JP-14130",
+  "title": "川崎市の人口",
+  "unit": "人",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1950,
+      "value": 319226.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 445520.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 632975.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 854866.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 973497.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 1014951.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 1040802.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 1088624.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 1173603.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 1202820.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 1249905.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 1327011.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 1425512.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 1475213.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 1538262.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 1559571.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和30年国勢調査 第12表「都道府県市区郡町村別人口，人口増加数（昭和25年～30年）」神奈川県、000007914623"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和40年国勢調査 第17表「市区町村・人口集中地区別人口，人口増加数（昭和35年～40年）」神奈川県、000007917096"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "昭和50年国勢調査 第16表「市区町村・人口集中地区別人口，人口増加数（昭和45年～50年）」神奈川県、000007915400"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "国勢調査 時系列データ 第6表（神奈川県、da0614.xlsx）の総人口"
+    },
+    {
+      "sourceId": "jp-stat-census",
+      "accessedOn": "2026-12-29",
+      "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    }
+  ],
+  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+}

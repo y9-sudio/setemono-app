@@ -1,0 +1,106 @@
+{
+  "baseIndicator": "jp-04100.aging_rate",
+  "variant": "medium",
+  "series": {
+    "id": "jp-04100.aging_rate.proj_medium",
+    "place": "JP-04100",
+    "title": "仙台市の高齢化率（将来推計）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "10-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2025,
+        "value": 25.07,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 26.66,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 28.78,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 31.98,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 34.34,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 36.06,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 37.78,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2060,
+        "value": 39.5,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2065,
+        "value": 39.96,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2070,
+        "value": 40.3,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2075,
+        "value": 40.74,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2080,
+        "value": 41.35,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2085,
+        "value": 41.7,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2090,
+        "value": 41.54,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2095,
+        "value": 41.46,
+        "kind": "extrapolation"
+      },
+      {
+        "year": 2100,
+        "value": 41.57,
+        "kind": "extrapolation"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "jp-ipss-regional-projection-2023",
+        "accessedOn": "2026-12-29",
+        "locator": "男女・年齢（5歳）階級別の推計結果（宮城県、04.xlsx）シート 4100_仙台市"
+      }
+    ],
+    "note": "国立社会保障・人口問題研究所の地域別推計（令和5年推計、出生中位・死亡中位にあたる1本）。各年10月1日現在。2050年までの5年ごとの推計。2055年からは推計の期間外（extrapolation）で、2055・2060年は2045〜2050年の変化が続くとして、2065年からは全国の推計（出生中位）と同じだけ変わるとして延ばした値。割合は推計人口から計算した（延ばした年は割合の差を足した）。"
+  }
+}

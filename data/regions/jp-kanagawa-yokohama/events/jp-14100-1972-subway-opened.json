@@ -1,0 +1,18 @@
+{
+  "id": "jp-14100-1972-subway-opened",
+  "date": "1972",
+  "layer": "local",
+  "place": "JP-14100",
+  "kind": "fact",
+  "title": "横浜市営地下鉄が開業する",
+  "summary": "1972年、横浜市営地下鉄の上大岡〜伊勢佐木長者町が開業した。同じ年に、路面電車（市電）とトロリーバスはすべてなくなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-yokohama-website",
+      "accessedOn": "2026-12-29",
+      "locator": "横浜市のあゆみ 略年表（https://www.city.yokohama.lg.jp/city-info/yokohamashi/gaiyo/ayumi/chronological-table.html）"
+    }
+  ],
+  "status": "ok"
+}

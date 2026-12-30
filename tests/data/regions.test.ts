@@ -1,10 +1,11 @@
 /**
- * 舞台の追加（P12・P13・P15）：阪神間・北摂・大阪市・神戸市・京都市の21市町のどれを選んでも、その市町のデータで最後まで計算でき、
+ * 舞台の追加（P12・P13・P15・P16）：62の市区町のどれを選んでも、その市区町のデータで最後まで計算でき、
  * ほかの市の値・出来事が混ざらないことを、実データで確かめる。
  */
 import {
   appliesToRegion,
   cityElectionsFrom,
+  electsMayor,
   LIFE_EVENT_IDS,
   LIFE_PARAMS,
   runSimulation,
@@ -30,6 +31,38 @@ const ELECTIONS_FROM: Readonly<Record<string, number>> = {
   "JP-27224": 1966,
   "JP-27321": 1977,
   "JP-27322": 1956,
+  "JP-26204": 1951,
+  "JP-26206": 1955,
+  "JP-26207": 1972,
+  "JP-26208": 1972,
+  "JP-26209": 1972,
+  "JP-26210": 1977,
+  "JP-26211": 1997,
+  "JP-43216": 2006,
+  "JP-43403": 1956,
+  "JP-43404": 1955,
+  "JP-11100": 2001,
+  "JP-14150": 1954,
+  "JP-40100": 1963,
+  "JP-47211": 1974,
+};
+
+/** 国勢調査の人口が1960年からではない市。沖縄県の市は、この資料に1965年までの値がない（data/TODO.md、P16）。 */
+const POPULATION_FROM: Readonly<Record<string, number>> = { "JP-47201": 1970, "JP-47211": 1970 };
+
+/** 府県の出来事カード（P16 までにあるもの）。ここにない府県には、まだない。 */
+const REGIONAL_CARDS: Readonly<Record<string, readonly string[]>> = {
+  "13": ["jp-13-1952-ward-mayor-appointed", "jp-13-1975-ward-mayor-elected"],
+  "25": ["jp-25-1980-lake-biwa-ordinance"],
+  "26": [
+    "jp-26-1953-minami-yamashiro-flood",
+    "jp-26-1987-gakken-city-law",
+    "jp-26-2015-kyoto-jukan-expressway",
+  ],
+  "27": ["jp-27-1970-osaka-expo"],
+  "28": ["jp-28-1995-hanshin-awaji-earthquake"],
+  "43": ["jp-43-2016-kumamoto-earthquake"],
+  "47": ["jp-47-1972-okinawa-reversion"],
 };
 
 function play(homePlace: string, birthYear = 1980, seed = 1): YearRecord[] {
@@ -50,9 +83,9 @@ function play(homePlace: string, birthYear = 1980, seed = 1): YearRecord[] {
   );
 }
 
-describe("舞台に選べる21市町（P12・P13・P15）", () => {
+describe("舞台に選べる62の市区町（P12・P13・P15・P16）", () => {
   it("画面の一覧と同じ市町がそろっている", () => {
-    expect(CITIES).toHaveLength(21);
+    expect(CITIES).toHaveLength(62);
     expect(CITIES.toSorted()).toStrictEqual(HOME_PLACES.map(({ id }) => id).toSorted());
   });
 
@@ -85,7 +118,10 @@ describe("舞台に選べる21市町（P12・P13・P15）", () => {
         records.find((record) => record.year === year)?.state.region.indicators[
           `${prefix}population`
         ];
-      for (let year = 1960; year <= 2025; year += 5) expect(at(year)?.kind, `${year}`).toBe("fact");
+      const from = POPULATION_FROM[place] ?? 1960;
+      for (let year = 1960; year <= 2025; year += 5) {
+        expect(at(year)?.kind, String(year)).toBe(year < from ? undefined : "fact");
+      }
       expect(at(2050)?.kind).toBe("projection");
       expect(at(2060)?.kind).toBe("extrapolation");
     });
@@ -102,18 +138,14 @@ describe("舞台に選べる21市町（P12・P13・P15）", () => {
       expect(shown.some(({ id }) => id === `${place.toLowerCase()}-1995-earthquake-damage`)).toBe(
         own.some(({ id }) => id === damage),
       );
-      // 府県の出来事：京都府のカードはまだない（P15）
+      // 府県の出来事
       const regional = shown.map(({ id }) => id).filter((id) => /^jp-\d{2}-/.test(id));
-      if (place.startsWith("JP-28")) {
-        expect(regional).toContain("jp-28-1995-hanshin-awaji-earthquake");
-      } else if (place.startsWith("JP-27")) {
-        expect(regional).toContain("jp-27-1970-osaka-expo");
-      } else {
-        expect(regional).toStrictEqual([]);
-      }
+      const expected = REGIONAL_CARDS[place.slice(3, 5)];
+      if (expected === undefined) expect(regional).toStrictEqual([]);
+      else expect(regional).toEqual(expect.arrayContaining([...expected]));
       // 市が生まれた年は、エンジンの設定と事実カードで同じ（尼崎市の1916年は計算の始まりより前なので、カードで見る）
       const founded = data.eventCards.find(
-        (card) => card.place === place && /-(city|town)-founded$/.test(card.id),
+        (card) => card.place === place && /-(city|town|village|ward)-founded$/.test(card.id),
       );
       expect(Number(founded?.date.slice(0, 4))).toBe(LIFE_PARAMS.events.cityFoundedIn[place]);
     });
@@ -130,7 +162,7 @@ describe("舞台に選べる21市町（P12・P13・P15）", () => {
     expect(cityElectionsFrom("JP-13101")).toBe(Number.POSITIVE_INFINITY);
     const law = data.eventCards.find(({ id }) => id === "jp-1947-local-autonomy-law");
     expect(Number(law?.date.slice(0, 4))).toBe(LIFE_PARAMS.events.localAutonomyFrom);
-    for (const place of ["JP-28202", "JP-28217", "JP-27321"]) {
+    for (const place of ["JP-28202", "JP-28217", "JP-27321", "JP-43216"]) {
       for (let seed = 1; seed <= 20; seed += 1) {
         for (const { year, log } of play(place, 1920, seed)) {
           if (log.events.some(({ id }) => id === LIFE_EVENT_IDS.councilElection)) {
@@ -139,5 +171,23 @@ describe("舞台に選べる21市町（P12・P13・P15）", () => {
         }
       }
     }
+  });
+
+  it("東京の特別区の区長選挙は、1952〜1974年には起きない（P16）", () => {
+    const { from, to } = LIFE_PARAMS.events.wardMayorNotElected;
+    const year = (id: string) =>
+      Number(data.eventCards.find((card) => card.id === id)?.date.slice(0, 4));
+    expect(year("jp-13-1952-ward-mayor-appointed")).toBe(from);
+    expect(year("jp-13-1975-ward-mayor-elected")).toBe(to + 1);
+    expect([1946, 1947, 1951, 1952, 1974, 1975].map((y) => electsMayor("JP-13112", y))).toEqual([
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+    ]);
+    // 政令指定都市は、そのまま続く
+    expect(electsMayor("JP-14100", 1960)).toBe(true);
   });
 });

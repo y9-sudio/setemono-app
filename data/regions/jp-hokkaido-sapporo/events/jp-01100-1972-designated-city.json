@@ -1,0 +1,18 @@
+{
+  "id": "jp-01100-1972-designated-city",
+  "date": "1972-04-01",
+  "layer": "local",
+  "place": "JP-01100",
+  "kind": "fact",
+  "title": "札幌市が政令指定都市になる",
+  "summary": "1972年4月1日、札幌市は政令指定都市になった。道がしていた仕事の一部を、市が受け持つようになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-mic-designated-cities",
+      "accessedOn": "2026-12-29",
+      "locator": "指定都市一覧（https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/shitei_toshi-ichiran.html）"
+    }
+  ],
+  "status": "ok"
+}

@@ -21,7 +21,7 @@ import {
   positionOf,
 } from "./mapModel";
 
-const WORLD = loadWorldData();
+const WORLD = await loadWorldData(HOME_PLACES.map(({ id }) => id));
 const ctx: SimulationContext = {
   initial: {
     mode: "historical",
@@ -123,17 +123,35 @@ describe("印の位置", () => {
     expect(markers.find((m) => m.id === "jp-28214-1995-earthquake-damage")?.current).toBe(true);
     // 周りの市のその年の出来事は、点だけ（名札なし。P12）
     expect(markers.find((m) => m.id === "jp-28204-1995-earthquake-damage")?.current).toBe(false);
-    // 一番古い地域のカードは、京都市・大阪市・神戸市が生まれた1889年（境界は区ごとなので、印は各区の重心の平均に出す。P13・P15）
+    // 一番古い地域のカードは、最初に市になった1889年の各市（境界は区ごとの市もあり、印は各区の重心の平均に出す。P13・P15・P16）
     expect(eventMarkers(WORLD.eventCards, boundaries, 1888, "JP-28214")).toStrictEqual([]);
     expect(
       eventMarkers(WORLD.eventCards, boundaries, 1916, "JP-28214")
         .map(({ id }) => id)
         .toSorted(),
     ).toStrictEqual([
+      "jp-04100-1889-sendai-city-founded",
+      "jp-08201-1889-mito-city-founded",
+      "jp-09201-1896-utsunomiya-city-founded",
+      "jp-10201-1892-maebashi-city-founded",
+      "jp-14100-1889-yokohama-city-founded",
+      "jp-15100-1889-niigata-city-founded",
+      "jp-22100-1889-shizuoka-city-founded",
+      "jp-22130-1911-hamamatsu-city-founded",
+      "jp-23100-1889-nagoya-city-founded",
+      "jp-25201-1898-otsu-city-founded",
       "jp-26100-1889-kyoto-city-founded",
       "jp-27100-1889-osaka-city-founded",
+      "jp-27140-1889-sakai-city-founded",
       "jp-28100-1889-kobe-city-founded",
       "jp-28202-1916-amagasaki-city-founded",
+      "jp-29201-1898-nara-city-founded",
+      "jp-30201-1889-wakayama-city-founded",
+      "jp-33100-1889-okayama-city-founded",
+      "jp-34100-1889-hiroshima-city-founded",
+      "jp-40130-1889-fukuoka-city-founded",
+      "jp-40203-1889-kurume-city-founded",
+      "jp-43100-1889-kumamoto-city-founded",
     ]);
   });
 

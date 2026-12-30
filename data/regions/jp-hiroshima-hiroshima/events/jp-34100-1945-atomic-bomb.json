@@ -1,0 +1,23 @@
+{
+  "id": "jp-34100-1945-atomic-bomb",
+  "date": "1945-08-06",
+  "layer": "local",
+  "place": "JP-34100",
+  "kind": "fact",
+  "title": "広島に原子爆弾が落とされる",
+  "summary": "1945年8月6日午前8時15分、人類の歴史で最初の原子爆弾が広島の中心部の上空で爆発し、街は一瞬で焼け野原になった。その年の終わりまでに、約14万人（誤差は前後1万人）が亡くなったと推計されている。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-29",
+      "locator": "主要年表（令和7年版広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1048203/1048226.html）"
+    },
+    {
+      "sourceId": "jp-hiroshima-website",
+      "accessedOn": "2026-12-29",
+      "locator": "広島の歴史（令和6年版広島市勢要覧）（https://www.city.hiroshima.lg.jp/shisei/toukei/1006109/1027849/1037897/1037918.html）"
+    }
+  ],
+  "status": "ok"
+}

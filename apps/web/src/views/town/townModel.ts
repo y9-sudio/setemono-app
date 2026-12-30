@@ -1,6 +1,7 @@
 import {
   isInHomeTown,
   isTownOrVillage,
+  municipalityKind,
   officeText,
   influencedIndicator,
   shiftByPercent,
@@ -34,23 +35,70 @@ export const TOWN_SCALE: TownScale = {
   damagedHousesPerMark: 200,
 };
 /**
- * 人口の多い市は、模型1つが表す数を3倍（大阪市は30倍、神戸市・京都市は15倍）にする（同じ縮尺だと、模型が区画に入りきらないため。P12・P13・P15）。
- * 町は人口が少なく、模型がほとんど建たないので、5分の1にする。
+ * 人口や店の多い市・区は、模型1つが表す数を3〜30倍にする（同じ縮尺だと、模型が区画に入りきらないため。P12・P13・P15・P16）。
+ * 町は人口が少なく、模型がほとんど建たないので、5分の1にする（店の多い菊陽町は2分の1）。
  * 数は「模型の読み方」に出るので、市どうしで模型の数をそのまま比べないようにする。
  */
-const LARGE_CITIES: ReadonlySet<string> = new Set([
-  "JP-28202",
-  "JP-28204",
-  "JP-27203",
-  "JP-27205",
-  "JP-27207",
-  "JP-27211",
-]);
+const SCALE_FACTORS: ReadonlyMap<string, number> = new Map(
+  (
+    [
+      [0.5, ["JP-43404"]],
+      [30, ["JP-27100", "JP-14100", "JP-23100", "JP-01100"]],
+      [
+        15,
+        [
+          "JP-28100",
+          "JP-26100",
+          "JP-40130",
+          "JP-14130",
+          "JP-11100",
+          "JP-34100",
+          "JP-04100",
+          "JP-13112",
+          "JP-12100",
+          "JP-40100",
+        ],
+      ],
+      [10, ["JP-13104"]],
+      [
+        6,
+        [
+          "JP-27140",
+          "JP-14150",
+          "JP-43100",
+          "JP-15100",
+          "JP-33100",
+          "JP-22130",
+          "JP-22100",
+          "JP-13108",
+          "JP-09201",
+        ],
+      ],
+      [
+        3,
+        [
+          "JP-28202",
+          "JP-28204",
+          "JP-27203",
+          "JP-27205",
+          "JP-27207",
+          "JP-27211",
+          "JP-25201",
+          "JP-29201",
+          "JP-30201",
+          "JP-08201",
+          "JP-10201",
+          "JP-40203",
+          "JP-01202",
+          "JP-01204",
+          "JP-47201",
+        ],
+      ],
+    ] as const
+  ).flatMap(([factor, places]) => places.map((place): [string, number] => [place, factor])),
+);
 function scaleFactor(place: string): number {
-  if (place === "JP-27100") return 30;
-  if (place === "JP-28100" || place === "JP-26100") return 15;
-  if (LARGE_CITIES.has(place)) return 3;
-  return isTownOrVillage(place) ? 0.2 : 1;
+  return SCALE_FACTORS.get(place) ?? (isTownOrVillage(place) ? 0.2 : 1);
 }
 export function townScale(place: string): TownScale {
   const factor = scaleFactor(place);
@@ -488,7 +536,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     influence: null,
     note:
       spending === null
-        ? dataFrom(isTownOrVillage(homePlace) ? "町の財政" : "市の財政", account.name, "年度")
+        ? dataFrom(`${municipalityKind(homePlace)}の財政`, account.name, "年度")
         : null,
   });
   const originalLand = input.originalLandPrice ?? landPrice;
