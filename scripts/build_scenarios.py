@@ -29,7 +29,7 @@ COMMON_ASSUMPTIONS = [
     "長い目で見た物価上昇率は日米とも2%とする（史実への当てはめの値は1960〜2025年の平均の物価の勢いで、日本は約3.1%）。期待物価上昇率は、毎年少しずつここに近づく。",
     "生産年齢人口の伸びは、公式の将来推計人口の伸びを2025年の実績の水準につないで使う。",
     "アメリカの人口は、3本のシナリオとも国連の中位推計（World Population Prospects 2024）を使う。",
-    "中国・韓国・ドイツの人口も、3本とも国連の中位推計を使う。経済は、史実に当てはめた小さなモデルで、アメリカの生産性・景気と原油価格を受け取って計算する（長い目で見た物価上昇率は3か国とも2%）。3か国の動きは、日本の経済の計算には入れていない。",
+    "中国・韓国・ドイツの人口も、3本とも国連の中位推計を使う。経済は、史実に当てはめた小さなモデルで、アメリカの生産性・景気と原油価格を受け取って計算する（長い目で見た物価上昇率は3か国とも2%）。3か国だけの事情による景気の動きは、日本からの輸出の割合（2025年の実績のまま）に応じて日本に届く。この3本のシナリオでは、そうした動きは起きないものとする。",
 ]
 
 SCENARIOS = [
@@ -103,7 +103,8 @@ BRANCH_POINTS = {
     "note": (
         "改変世界モードの分岐点。出来事そのものは出典つきの事実カード（eventCardId）で、"
         "「起きなかったら」「違っていたら」の変え方はゲームの仮定（counterfactual）。分岐した年から先は、"
-        "日本とアメリカの国の指標を、史実の値にマクロモデルで計算した差（改変した計算 − 史実の入力の計算）を足して求める。"
+        "国の指標（日本・アメリカ・中国・韓国・ドイツ）を、史実の値にマクロモデルで計算した差（改変した計算 − 史実の入力の計算）を足して求める。"
+        "中国・韓国・ドイツの出来事は、日本からの輸出を通して日本に届く（P20）。"
     ),
     "branchPoints": [
         {
@@ -152,7 +153,7 @@ BRANCH_POINTS = {
             "id": "no-global-financial-crisis",
             "eventCardId": "world-2008-global-financial-crisis",
             "title": "世界金融危機が起きない",
-            "summary": "2009年の日本とアメリカの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
+            "summary": "2009年の日本・アメリカ・ドイツの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
             "year": 2009,
             "kind": "counterfactual",
             "changes": [
@@ -163,10 +164,95 @@ BRANCH_POINTS = {
             "id": "no-covid-19",
             "eventCardId": "world-2020-covid-19-pandemic",
             "title": "新型コロナウイルス感染症が広がらない",
-            "summary": "2020年の日本とアメリカの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
+            "summary": "2020年の日本・アメリカ・中国・韓国・ドイツの需要の落ち込み（モデルの出来事のずれ）を外す。金利・為替・原油は実際の値のまま。",
             "year": 2020,
             "kind": "counterfactual",
             "changes": [{"kind": "remove_shocks", "eventCardIds": ["world-2020-covid-19-pandemic"]}],
+        },
+        # P20：中国・韓国・ドイツの「もしも」。輸出を通して日本にも届く
+        {
+            "id": "no-korean-currency-crisis",
+            "eventCardId": "kr-1997-currency-crisis",
+            "title": "韓国の通貨危機が起きない",
+            "summary": (
+                "1998年の韓国の需要の落ち込み（モデルの出来事のずれ）を外す。韓国の成長・物価・失業が変わり、"
+                "日本には韓国への輸出の割合（1998年は名目GDPの0.4%ほど）の分だけ届く。"
+            ),
+            "year": 1998,
+            "kind": "counterfactual",
+            "changes": [{"kind": "remove_shocks", "eventCardIds": ["kr-1997-currency-crisis"]}],
+        },
+        {
+            "id": "no-china-wto-accession",
+            "eventCardId": "cn-2001-wto",
+            "title": "中国がWTOに加盟しない",
+            "summary": (
+                "加盟のあとの2002〜2011年の、中国の生産性の伸びの高まり（モデルの出来事のずれ）を外す。"
+                "日本には、中国の伸びが小さくなった分が、中国への輸出の割合に応じて届く。輸出の割合は実際の値のまま。"
+            ),
+            "year": 2002,
+            "kind": "counterfactual",
+            "changes": [{"kind": "remove_shocks", "eventCardIds": ["cn-2001-wto"]}],
+        },
+        {
+            "id": "china-slump-2030",
+            "eventCardId": "cn-1988-inflation-and-tightening",
+            "title": "中国で大きな不況が起きる",
+            "summary": (
+                "1989年の引き締めのあとと同じ大きさの需要の落ち込み（モデルの設定値で約6%）が、2030年の中国で起きることにする。"
+                "起きる見通しがあるという意味ではない。"
+            ),
+            "year": 2030,
+            "kind": "counterfactual",
+            "changes": [
+                {
+                    "kind": "repeat_shock",
+                    "eventCardId": "cn-1988-inflation-and-tightening",
+                    "country": "CN",
+                    "target": "demand",
+                    "year": 2030,
+                }
+            ],
+        },
+        {
+            "id": "korea-slump-2030",
+            "eventCardId": "kr-1997-currency-crisis",
+            "title": "韓国で大きな不況が起きる",
+            "summary": (
+                "1998年の通貨危機のときと同じ大きさの需要の落ち込み（モデルの設定値で約9%）が、2030年の韓国で起きることにする。"
+                "起きる見通しがあるという意味ではない。"
+            ),
+            "year": 2030,
+            "kind": "counterfactual",
+            "changes": [
+                {
+                    "kind": "repeat_shock",
+                    "eventCardId": "kr-1997-currency-crisis",
+                    "country": "KR",
+                    "target": "demand",
+                    "year": 2030,
+                }
+            ],
+        },
+        {
+            "id": "germany-slump-2030",
+            "eventCardId": "world-2008-global-financial-crisis",
+            "title": "ドイツで大きな不況が起きる",
+            "summary": (
+                "2009年の世界金融危機のときと同じ大きさの需要の落ち込み（モデルの設定値で約4%）が、2030年のドイツだけで起きることにする。"
+                "起きる見通しがあるという意味ではない。"
+            ),
+            "year": 2030,
+            "kind": "counterfactual",
+            "changes": [
+                {
+                    "kind": "repeat_shock",
+                    "eventCardId": "world-2008-global-financial-crisis",
+                    "country": "DE",
+                    "target": "demand",
+                    "year": 2030,
+                }
+            ],
         },
     ],
 }

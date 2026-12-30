@@ -27,6 +27,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_cao_municipal,
     fetch_jp_census_cities,
     fetch_jp_census_municipal,
+    fetch_jp_customs_trade,
     fetch_jp_early_years,
     fetch_jp_estat,
     fetch_jp_esri_gdp,
@@ -74,6 +75,8 @@ MODULES = {
     "worldbank_pink_sheet": fetch_worldbank_pink_sheet,
     "pwt": fetch_pwt,
     "jp_esri_gdp": fetch_jp_esri_gdp,
+    # P20：海外の景気が日本に届く強さ（相手国別の輸出額の割合）
+    "jp_customs_trade": fetch_jp_customs_trade,
     # P3：阪神間（宝塚市）の地域・市町村の指標
     "jp_takarazuka": fetch_jp_takarazuka,
     "jp_census_municipal": fetch_jp_census_municipal,

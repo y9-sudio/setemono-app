@@ -16,10 +16,11 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-boj-prime-rate` | 日本銀行 | 日本銀行ホームページ「著作権・免責事項」 | 確認済み | 不可 | `jp.short_term_prime_rate` |
 | `jp-jhf-kouko-base-rate` | 住宅金融支援機構 | 住宅金融支援機構「サイトのご利用にあたって」（2. 著作権について） | 確認済み | 不可 | `jp.housing_finance_agency_base_rate` |
 | `jp-mof-jgb-interest-rates` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.jgb_10y_yield` |
+| `jp-mof-trade-statistics` | 財務省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.export_share_cn`、`jp.export_share_de`、`jp.export_share_kr`、`jp.export_share_us` |
 | `jp-mlit-land-price-public-notice` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.residential_land_price` |
 | `jp-mlit-housing-starts` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp.housing_starts`、`jp.residential_building_cost_non_wood`、`jp.residential_building_cost_wood` |
 | `jp-mlit-website` | 国土交通省 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-12-1978-narita-airport`、`jp-12-1997-aqualine`、`jp-23-2005-chubu-airport`、`jp-27100-1933-midosuji-line`、`jp-27100-1964-midosuji-line-shin-osaka`、`jp-27205-1970-midosuji-line-esaka`、`jp-28-1998-akashi-kaikyo-bridge`、`jp-33-1988-seto-ohashi`、`jp-43100-1953-flood`、`jp.housing_loan_deduction` |
-| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `cn.aging_rate`、`cn.cpi`、`cn.internet_users`、`cn.mobile_subscriptions`、`cn.population`、`cn.real_gdp`、`cn.total_fertility_rate`、`cn.unemployment_rate`、`cn.working_age_share`、`comparisons/lead_lag.json`、`de.aging_rate`、`de.cpi`、`de.internet_users`、`de.mobile_subscriptions`、`de.population`、`de.real_gdp`、`de.total_fertility_rate`、`de.unemployment_rate`、`de.working_age_share`、`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`kr.aging_rate`、`kr.cpi`、`kr.internet_users`、`kr.mobile_subscriptions`、`kr.population`、`kr.real_gdp`、`kr.total_fertility_rate`、`kr.unemployment_rate`、`kr.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
+| `worldbank-wdi` | World Bank（世界銀行） | CC BY 4.0（World Bank Terms of Use for Datasets の追加条件つき） | 確認済み | 可 | `cn.aging_rate`、`cn.cpi`、`cn.internet_users`、`cn.mobile_subscriptions`、`cn.population`、`cn.real_gdp`、`cn.total_fertility_rate`、`cn.unemployment_rate`、`cn.working_age_share`、`comparisons/lead_lag.json`、`de.aging_rate`、`de.cpi`、`de.internet_users`、`de.mobile_subscriptions`、`de.population`、`de.real_gdp`、`de.total_fertility_rate`、`de.unemployment_rate`、`de.working_age_share`、`jp.aging_rate`、`jp.cpi`、`jp.export_share_cn`、`jp.export_share_de`、`jp.export_share_kr`、`jp.export_share_us`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`kr.aging_rate`、`kr.cpi`、`kr.internet_users`、`kr.mobile_subscriptions`、`kr.population`、`kr.real_gdp`、`kr.total_fertility_rate`、`kr.unemployment_rate`、`kr.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share` |
 | `us-frb-h15` | Board of Governors of the Federal Reserve System（連邦準備制度理事会） | パブリックドメイン（FRB のウェブサイトの免責事項・著作権の案内） | 確認済み | 可 | `us.federal_funds_rate`、`us.treasury_10y_yield` |
 | `us-bls` | U.S. Bureau of Labor Statistics（米国労働統計局） | 要確認（BLS の API 利用規約と著作権の案内） | 要確認 | 不明（置かない） | `us.cpi`、`us.unemployment_rate` |
 | `us-fhfa-hpi` | U.S. Federal Housing Finance Agency（米国連邦住宅金融庁） | 要確認（FHFA のデータ利用条件） | 要確認 | 不明（置かない） | `us.house_price_index` |
@@ -268,6 +269,22 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_mof_jgb.py`）、APIキー：不要
 - 使うデータ：`jp.jgb_10y_yield`
 
+### `jp-mof-trade-statistics`
+
+- 機関名：財務省
+- 資料名：財務省貿易統計 輸出入額の推移（地域（国）別・年別）
+- URL：https://www.customs.go.jp/toukei/suii/html/time.htm
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.customs.go.jp/kyotsu/rules.htm）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：「財務省貿易統計」（財務省）（https://www.customs.go.jp/toukei/suii/html/time.htm）を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_customs_trade.py`）、APIキー：不要
+- 使うデータ：`jp.export_share_cn`、`jp.export_share_de`、`jp.export_share_kr`、`jp.export_share_us`
+- 利用条件メモ：税関ホームページの利用規約（2026-12-30 確認）で、著作権は特記のない限り財務省に帰属し、権利表記のない限り PDL1.0 が適用されるとされている。
+- 備考：年別の CSV は1979年から。
+
 ### `jp-mlit-land-price-public-notice`
 
 - 機関名：国土交通省
@@ -324,7 +341,7 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
 - 再配布（生データをリポジトリに置くこと）：可
 - 取得方法：API（`scripts/toki_data/fetch_worldbank.py`）、APIキー：不要
-- 使うデータ：`cn.aging_rate`、`cn.cpi`、`cn.internet_users`、`cn.mobile_subscriptions`、`cn.population`、`cn.real_gdp`、`cn.total_fertility_rate`、`cn.unemployment_rate`、`cn.working_age_share`、`comparisons/lead_lag.json`、`de.aging_rate`、`de.cpi`、`de.internet_users`、`de.mobile_subscriptions`、`de.population`、`de.real_gdp`、`de.total_fertility_rate`、`de.unemployment_rate`、`de.working_age_share`、`jp.aging_rate`、`jp.cpi`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`kr.aging_rate`、`kr.cpi`、`kr.internet_users`、`kr.mobile_subscriptions`、`kr.population`、`kr.real_gdp`、`kr.total_fertility_rate`、`kr.unemployment_rate`、`kr.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
+- 使うデータ：`cn.aging_rate`、`cn.cpi`、`cn.internet_users`、`cn.mobile_subscriptions`、`cn.population`、`cn.real_gdp`、`cn.total_fertility_rate`、`cn.unemployment_rate`、`cn.working_age_share`、`comparisons/lead_lag.json`、`de.aging_rate`、`de.cpi`、`de.internet_users`、`de.mobile_subscriptions`、`de.population`、`de.real_gdp`、`de.total_fertility_rate`、`de.unemployment_rate`、`de.working_age_share`、`jp.aging_rate`、`jp.cpi`、`jp.export_share_cn`、`jp.export_share_de`、`jp.export_share_kr`、`jp.export_share_us`、`jp.internet_users`、`jp.mobile_subscriptions`、`jp.population`、`jp.total_fertility_rate`、`jp.usd_jpy`、`jp.working_age_share`、`kr.aging_rate`、`kr.cpi`、`kr.internet_users`、`kr.mobile_subscriptions`、`kr.population`、`kr.real_gdp`、`kr.total_fertility_rate`、`kr.unemployment_rate`、`kr.working_age_share`、`us-jp.aging_rate`、`us-jp.internet_users`、`us-jp.mobile_subscriptions`、`us-jp.total_fertility_rate`、`us-jp.working_age_share`、`us.aging_rate`、`us.internet_users`、`us.mobile_subscriptions`、`us.population`、`us.real_gdp`、`us.total_fertility_rate`、`us.working_age_share`
 - 利用条件メモ：WDI のデータカタログに「This dataset is licensed under Creative Commons Attribution 4.0」と表示されている。Terms of Use for Datasets（最終更新 2018-03-23）の追加条件：出典は「The World Bank: データセット名: 元データ（分かれば）」の形で示す。データを他者に共有するときは、同じ出典表示の義務を引き継がせる。世界銀行が利用に参加・後援・承認していると示唆しない。世界銀行の名称・ロゴを結びつけて使わない。
 
 ### `us-frb-h15`
@@ -2645,6 +2662,8 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：住宅金融支援機構「（参考）旧公庫融資基準金利の推移」
 - 出典：「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）
   - 「国債金利情報」（財務省）（https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm）を加工して作成
+- 出典：「財務省貿易統計」（財務省）（https://www.customs.go.jp/toukei/suii/html/time.htm）
+  - 「財務省貿易統計」（財務省）（https://www.customs.go.jp/toukei/suii/html/time.htm）を加工して作成
 - 出典：「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）
   - 「地価公示」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000043.html）を加工して作成
 - 出典：「建築着工統計調査」（国土交通省）（https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000002.html）
