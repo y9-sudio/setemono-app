@@ -356,11 +356,24 @@ const P5_JOB_INDICATORS = ["jp.job_openings_ratio"] as const;
 /** P20：日本からの輸出額の、名目GDPに対する割合（scripts/toki_data/fetch_jp_customs_trade.py）。 */
 const P20_EXPORT_INDICATORS = ["us", "cn", "kr", "de"].map((c) => `jp.export_share_${c}`);
 
+/** P21：全国と舞台の市区町村の、失業率・産業・製造業（scripts/toki_data/fetch_jp_town_industry.py）。 */
+const P21_TOWN_INDICATORS = [
+  "jp",
+  ...Object.keys(REGION_DIRS).filter((place) => /^jp-\d{5}$/.test(place)),
+].flatMap((place) =>
+  ["census_unemployment_rate", "secondary_industry_share", "manufacturing_workers"].map(
+    (name) => `${place}.${name}`,
+  ),
+);
+
 /** P5 の場所ごとの時系列の表（scripts/build_place_tables.py）。 */
 const P5_PLACE_TABLES = [
   "jp.residential_land_price_by_municipality",
   "jp.residential_building_cost_wood",
   "jp.residential_building_cost_non_wood",
+  // P21：舞台の市区町村の失業率と第2次産業の割合
+  "jp.census_unemployment_rate_by_municipality",
+  "jp.secondary_industry_share_by_municipality",
 ] as const;
 
 /**
@@ -394,6 +407,9 @@ const P4_TABLES = [
   "jp.annual_earnings_by_age_employment_firm_size",
   // P11：生まれた年代ごとの最終学歴
   "jp.education_by_age_1990",
+  // P21：業種別の年収と、輸出が産業別に生んだ付加価値
+  "jp.annual_earnings_by_age_industry",
+  "jp.value_added_by_industry_and_demand",
 ] as const;
 
 const APPROVED_INDICATORS = [
@@ -413,6 +429,7 @@ const APPROVED_INDICATORS = [
   ...P18_REGION_INDICATORS,
   ...P19_COUNTRY_INDICATORS,
   ...P20_EXPORT_INDICATORS,
+  ...P21_TOWN_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
