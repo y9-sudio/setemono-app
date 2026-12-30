@@ -44,7 +44,7 @@ export interface RegionState extends LayerState {
 export interface GameState {
   readonly year: number;
   readonly world: LayerState;
-  /** 国の層。中国・韓国・ドイツ（P19）は、日本の計算に使わない（比べて学ぶための値） */
+  /** 国の層。中国・韓国・ドイツ（P19）は、出来事の影響だけが輸出を通して日本に届く（P20） */
   readonly countries: Readonly<Record<Country | OtherCountry, LayerState>>;
   readonly region: RegionState;
   readonly protagonist: ProtagonistState;

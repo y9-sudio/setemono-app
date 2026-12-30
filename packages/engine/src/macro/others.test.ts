@@ -26,6 +26,7 @@ const params: OtherCountryParams = {
 const state: OtherCountryState = {
   productivityLog: 10,
   outputGap: 0,
+  ownGap: 0,
   inflation: 2,
   unemployment: 5,
   structuralUnemployment: 5,

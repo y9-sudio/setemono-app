@@ -4,6 +4,7 @@ import { SimulationInputError } from "./context";
 import {
   createSaveData,
   ENGINE_VERSION,
+  isReproducible,
   runSimulation,
   SaveCompatibilityError,
   simulateFromSave,
@@ -147,6 +148,12 @@ describe("runSimulation", () => {
     expect(save.engineVersion).toBe(ENGINE_VERSION);
     expect(() => simulateFromSave({ ...save, engineVersion: "9.9.9" }, data)).toThrow(
       SaveCompatibilityError,
+    );
+    // 0.7.0 は、史実モードなら同じ結果になるので読める（P20）
+    const old = { ...save, engineVersion: "0.7.0" };
+    expect(simulateFromSave(old, data)).toStrictEqual(simulateFromSave(save, data));
+    expect(isReproducible({ ...old, initial: { ...old.initial, mode: "counterfactual" } })).toBe(
+      false,
     );
     expect(() => simulateFromSave(save, { ...data, version: "other" })).toThrow(
       SaveCompatibilityError,

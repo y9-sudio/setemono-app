@@ -6,7 +6,8 @@ import { clamp, clampChange, RATE_LIMITS, type RateLimits } from "./limits";
  * 中国・韓国・ドイツの国レベルの小さなマクロモデル（P19。DESIGN.md「中国・韓国・ドイツ」）。
  *
  * 日本・アメリカのモデル（model.ts）の計算のあとに、その結果（アメリカの生産性と需給のずれ）と原油価格を受け取って
- * 1国ずつ計算する。日本・アメリカには何も返さない（日本の計算は変わらない）。
+ * 1国ずつ計算する。日本・アメリカの動きには左右されない（日本からの影響は計算しない）。
+ * 3か国の景気は、輸出を通して日本に届く（P20。overseas-demand.ts）。アメリカには返さない。
  * 政策金利・為替・長期金利は扱わない（3か国で同じ定義の長い系列がないため）。
  * 純粋な関数だけで書く（ルール3・6）。
  */
@@ -34,6 +35,8 @@ export interface OtherCountryParams {
 export interface OtherCountryState {
   readonly productivityLog: number;
   readonly outputGap: number;
+  /** 需給のずれのうち、その国だけの事情（出来事によるずれとその名残り）の分（%。P20） */
+  readonly ownGap: number;
   readonly inflation: number;
   /** 失業率（%）。統計が始まる前の年は undefined */
   readonly unemployment: number | undefined;
@@ -46,6 +49,7 @@ export interface OtherCountryOutputs {
   readonly workingAgeGrowth: number;
   readonly productivityGrowth: number;
   readonly outputGap: number;
+  readonly ownGap: number;
   readonly inflation: number;
   readonly unemployment: number | undefined;
   /** 変化の速さの上限で止めた項目（ルール5）。ふつうは空 */
@@ -116,6 +120,8 @@ export function stepOtherCountry(
     p.oilDemandEffect * inputs.oilChange +
     p.foreignGapEffect * inputs.leader.outputGap +
     shock("demand");
+  // アメリカの景気と原油から来た分を除いた、その国だけの事情の分（日本に届けるのはこちら。P20）
+  const ownGap = p.gapPersistence * prev.ownGap + shock("demand");
   let realGrowth = potentialGrowth + outputGap - prev.outputGap;
   const cappedGrowth = clamp(realGrowth, limits.growth.min, limits.growth.max);
   if (cappedGrowth !== realGrowth) {
@@ -156,6 +162,7 @@ export function stepOtherCountry(
     state: {
       productivityLog: prev.productivityLog + productivityGrowth / 100,
       outputGap,
+      ownGap,
       inflation,
       unemployment,
       structuralUnemployment,
@@ -166,6 +173,7 @@ export function stepOtherCountry(
       workingAgeGrowth: inputs.workingAgeGrowth,
       productivityGrowth,
       outputGap,
+      ownGap,
       inflation,
       unemployment,
       limited,
@@ -249,6 +257,7 @@ export function otherStateAt(
   return {
     productivityLog,
     outputGap: 0,
+    ownGap: 0,
     inflation,
     unemployment,
     structuralUnemployment: unemployment,
@@ -271,7 +280,8 @@ export interface OtherCountryRun {
   readonly startYear: number;
   readonly start: OtherCountryState;
   readonly endYear: number;
-  readonly params: OtherCountryParams;
+  /** 設定値。年ごとに違うとき（過去と未来をまたぐ計算）は関数で渡す */
+  readonly params: OtherCountryParams | ((year: number) => OtherCountryParams);
   /** 生産年齢人口（人） */
   readonly workingAge: (year: number) => number;
   /** 原油価格（ドル/バレル） */
@@ -286,6 +296,7 @@ export interface OtherCountryRun {
 export function runOtherCountry(run: OtherCountryRun): OtherCountryRunYear[] {
   const out: OtherCountryRunYear[] = [];
   let state = run.start;
+  const { params } = run;
   const change = (at: (year: number) => number, year: number): number =>
     100 * Math.log(at(year) / at(year - 1));
   for (let year = run.startYear + 1; year <= run.endYear; year += 1) {
@@ -298,7 +309,7 @@ export function runOtherCountry(run: OtherCountryRun): OtherCountryRunYear[] {
         oilChange: change(run.oilPrice, year),
         leader: run.leader(year),
       },
-      run.params,
+      typeof params === "function" ? params(year) : params,
       run.shocks ?? [],
     );
     out.push({ year, outputs: step.outputs, state: step.state });

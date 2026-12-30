@@ -257,6 +257,8 @@ export function changeStartYear(change: BranchChange, branchYear: number): numbe
       return change.from + 1;
     case "remove_shocks":
       return branchYear;
+    case "repeat_shock":
+      return change.year;
   }
 }
 
@@ -269,7 +271,7 @@ export function applyInputChanges(
   let inputs = base;
   const year = base.year;
   for (const { change, strength } of changes) {
-    if (change.kind === "remove_shocks") continue;
+    if (change.kind === "remove_shocks" || change.kind === "repeat_shock") continue;
     const current = INPUT_GET[change.input](inputs);
     let next = current;
     if (change.kind === "add" && year >= change.from && year <= change.to) {
@@ -291,10 +293,10 @@ export function applyInputChanges(
 }
 
 /** 出来事のずれを外す（強さ s なら、ずれの大きさを (1 − s) 倍にする）。 */
-export function applyShockChanges(
-  shocks: readonly MacroShock[],
+export function applyShockChanges<T extends Pick<MacroShock, "eventCardId" | "size">>(
+  shocks: readonly T[],
   changes: readonly WeightedChange[],
-): MacroShock[] {
+): T[] {
   return shocks.map((shock) => {
     const keep = changes.reduce(
       (factor, { change, strength }) =>
@@ -322,6 +324,7 @@ export interface PathYear {
 /**
  * start の翌年から endYear まで、1年ずつ計算する。inputsFor は前の年の終わりの状態から、その年の入力を作る。
  * paramsFor はその年に使う設定値（過去は史実に当てはめた値、未来はシナリオの仮定を足した値）。
+ * overseasDemand は、海外の景気が日本の需給のずれに足す幅（%。P20）。
  */
 export function runPath(
   start: MacroState,
@@ -329,12 +332,20 @@ export function runPath(
   paramsFor: (year: number) => MacroParams,
   shocks: readonly MacroShock[],
   inputsFor: (year: number, prev: MacroState) => MacroYearInputs,
+  overseasDemand: (year: number) => number = () => 0,
 ): PathYear[] {
   const out: PathYear[] = [];
   let state = start;
   for (let year = start.year + 1; year <= endYear; year += 1) {
     const inputs = inputsFor(year, state);
-    const step = stepMacro(state, inputs, paramsFor(year), shocks, RATE_LIMITS);
+    const step = stepMacro(
+      state,
+      inputs,
+      paramsFor(year),
+      shocks,
+      RATE_LIMITS,
+      overseasDemand(year),
+    );
     out.push({ year, inputs, outputs: step.outputs, state: step.state });
     state = step.state;
   }

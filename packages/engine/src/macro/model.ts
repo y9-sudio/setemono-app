@@ -101,6 +101,8 @@ interface CountryStepArgs {
   readonly prevInputs: MacroYearInputs;
   readonly productivityGrowth: number;
   readonly foreignOutputGap: number;
+  /** 輸出を通して需給のずれに足す幅（%。日本だけ。P20） */
+  readonly overseasDemand: number;
   readonly shocks: readonly MacroShock[];
   readonly limits: RateLimits;
 }
@@ -135,6 +137,7 @@ function stepCountry(args: CountryStepArgs): { state: CountryState; outputs: Cou
     p.rateSensitivity * prev.realRateGap -
     p.oilDemandEffect * localOilChange +
     p.foreignGapEffect * args.foreignOutputGap +
+    args.overseasDemand +
     shockSum(shocks, country, year, "demand");
 
   let realGrowth = potentialGrowth + outputGap - prev.outputGap;
@@ -200,6 +203,7 @@ function stepCountry(args: CountryStepArgs): { state: CountryState; outputs: Cou
 /**
  * 1年進める。アメリカを先に計算し、その需給のずれを日本に渡す（D11：アメリカ → 日本）。
  * inputs.year は state.year + 1 でなければならない。
+ * overseasDemand は、中国・韓国・ドイツの景気が輸出を通して日本の需給のずれに足す幅（%。overseas-demand.ts）。
  */
 export function stepMacro(
   state: MacroState,
@@ -207,6 +211,7 @@ export function stepMacro(
   params: MacroParams,
   shocks: readonly MacroShock[] = [],
   limits: RateLimits = RATE_LIMITS,
+  overseasDemand = 0,
 ): MacroYearResult {
   if (inputs.year !== state.year + 1) {
     throw new RangeError(`マクロモデルは1年ずつ進める（${state.year}年の次に ${inputs.year}年）`);
@@ -227,6 +232,7 @@ export function stepMacro(
     params: params.US,
     productivityGrowth: usProductivityGrowth,
     foreignOutputGap: 0,
+    overseasDemand: 0,
   });
   const jp = stepCountry({
     ...common,
@@ -235,6 +241,7 @@ export function stepMacro(
     params: params.JP,
     productivityGrowth: jpProductivityGrowth,
     foreignOutputGap: us.outputs.outputGap,
+    overseasDemand,
   });
   return {
     state: { year: inputs.year, inputs, JP: jp.state, US: us.state },
