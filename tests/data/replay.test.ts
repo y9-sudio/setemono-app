@@ -29,13 +29,13 @@ const records = runSimulation(
 );
 
 describe("史実モードで実データを読む（手順1）", () => {
-  it("1960〜2025年の各年で、世界・日本・アメリカの指標がデータの値と一致する", () => {
+  it("1960〜2025年の各年で、世界と国（日本・アメリカ・中国・韓国・ドイツ）の指標がデータの値と一致する", () => {
     for (const record of records) {
       for (const series of countryIndicators) {
         const layer =
           series.place === "WORLD"
             ? record.state.world
-            : record.state.countries[series.place as "JP" | "US"];
+            : record.state.countries[series.place as keyof typeof record.state.countries];
         const point = series.points.find((candidate) => candidate.year === record.year);
         const actual = layer.indicators[series.id];
         if (point === undefined) {

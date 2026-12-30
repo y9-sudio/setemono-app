@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
   buildWorldTrack,
+  type LayerName,
   RATE_LIMITS,
   runSimulation,
   type SimulationContext,
@@ -77,7 +78,7 @@ describe("史実モード：過去は史実のまま、未来は推計とシナ�
       if (series.place.includes("-")) continue;
       // このトラックは1960年から。前史の点（P11）は計算の期間の外
       for (const point of series.points.filter((p) => p.kind === "fact" && p.year >= 1960)) {
-        const layer = series.place === "WORLD" ? "world" : (series.place as "JP" | "US");
+        const layer = series.place === "WORLD" ? "world" : (series.place as LayerName);
         expect(
           standard.layers.get(point.year)?.[layer][series.id],
           `${series.id}@${point.year}`,
