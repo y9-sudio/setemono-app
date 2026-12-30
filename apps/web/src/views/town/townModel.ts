@@ -247,7 +247,8 @@ export function apportion(total: number, weights: readonly number[]): number[] {
 }
 
 /**
- * その年の世帯数。実績（毎年）があればその値。実績の後は、人口の推計を、最後の実績の年の
+ * その年の世帯数。実績があればその値。過去の年に実績がなければ、その前の一番新しい実績（国勢調査の年など）を
+ * そのまま使う（年も表示する）。実績の後は、人口の推計を、最後の実績の年の
  * 1世帯あたり人数で割る（世帯数の推計はないため。仮定なので scenario）。
  */
 export function householdsAt(
@@ -258,7 +259,12 @@ export function householdsAt(
   const latest = latestRegionValue(records, `${prefix}.households`, year);
   const households = latestOriginal(records, `${prefix}.households`, year);
   const population = latestOriginal(records, `${prefix}.population`, year);
-  if (households === null || population === null || population.year <= households.year) {
+  if (
+    households === null ||
+    population === null ||
+    population.year <= households.year ||
+    population.kind === "fact"
+  ) {
     return latest;
   }
   const base = latestOriginal(records, `${prefix}.population`, households.year);
@@ -557,9 +563,7 @@ export function buildTown(input: TownInput, layout: TownLayout = TOWN_LAYOUT): T
     basis: landBasis,
     influence: influenceText(landBasis, (value) => `${number(value)}円/m²`),
     note:
-      landPrice === null
-        ? "この年の地価のデータがない（多くの市町は1983年から。それより前は灰色）"
-        : null,
+      landPrice === null ? "地図と同じ地価のデータがない（1983年から。それより前は灰色）" : null,
   });
 
   const place = protagonist.home?.purchase.place ?? homePlace;

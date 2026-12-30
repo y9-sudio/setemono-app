@@ -202,6 +202,8 @@ export function influencedIndicator(
       // 2012年からは調査の方法が違うので別の指標（P14）。主人公の影響は同じ割合でかける
       return shiftByPercent(value, offsets.retail_sales);
     case "residential_land_price":
+    case "residential_land_price_before_1983":
+      // 1983年より前は調べた地点の違う別の指標（P18）。主人公の影響は同じ割合でかける
       return shiftByPercent(value, offsets.land_price);
     case "residential_land_price_change": {
       const ratio = (1 + offsets.land_price / 100) / (1 + previous.land_price / 100);
