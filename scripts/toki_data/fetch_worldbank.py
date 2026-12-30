@@ -1,4 +1,4 @@
-"""世界銀行 World Development Indicators（API）から日本・アメリカの指標を作る。
+"""世界銀行 World Development Indicators（API）から日本・アメリカ・中国・韓国・ドイツの指標を作る。
 
 API：https://api.worldbank.org/v2/country/<ISO3>/indicator/<指標コード>?format=json
 キーは不要。指標の定義（名前・説明）と国のメタデータ（実質値の参照年）も API から読む。
@@ -14,7 +14,7 @@ from .common import Series, download, make_points, source_ref
 SOURCE_ID = "worldbank-wdi"
 API = "https://api.worldbank.org/v2"
 
-COUNTRIES = {"JP": "JPN", "US": "USA"}
+COUNTRIES = {"JP": "JPN", "US": "USA", "CN": "CHN", "KR": "KOR", "DE": "DEU"}
 
 
 def _indicator_values(iso3: str, code: str) -> tuple[dict[int, float], object]:
@@ -39,14 +39,18 @@ def _indicator_name(code: str) -> str:
 
 
 def _reference_year(iso3: str) -> int:
-    """実質 GDP（固定価格）の参照年。国のメタデータ Nationalaccountsreferenceyear を読む。"""
+    """実質 GDP（固定価格）の参照年。国のメタデータ Nationalaccountsreferenceyear を読む。
+
+    連鎖方式でない国（中国）は参照年がなく、固定価格の基準年（Nationalaccountsbaseyear）だけがある。
+    """
     got = download(
         f"{API}/sources/2/country/{iso3}/metadata?format=json", SOURCE_ID, f"country_{iso3}.json"
     )
     variable = json.loads(got.body)["source"][0]["concept"][0]["variable"][0]
-    for item in variable["metatype"]:
-        if item["id"] == "Nationalaccountsreferenceyear":
-            return int(item["value"])
+    items = {item["id"]: item["value"] for item in variable["metatype"]}
+    for key in ("Nationalaccountsreferenceyear", "Nationalaccountsbaseyear"):
+        if re.fullmatch(r"\d{4}", items.get(key, "")):
+            return int(items[key])
     raise ValueError(f"{iso3}: 国民経済計算の参照年がメタデータにありません")
 
 
@@ -154,6 +158,63 @@ def _spillover_series(place: str) -> list[Series]:
     return out
 
 
+# P19：中国・韓国・ドイツ（2026-12-30 承認）。3か国とも同じ指標・同じ定義でそろえる
+OTHER_COUNTRIES = {"CN": "人民元", "KR": "ウォン", "DE": "ユーロ"}
+OTHER_CODES = (
+    "SP.POP.TOTL",
+    "SP.DYN.TFRT.IN",
+    "SP.POP.65UP.TO.ZS",
+    "SP.POP.1564.TO.ZS",
+    "NY.GDP.MKTP.KN",
+    "FP.CPI.TOTL",
+    "SL.UEM.TOTL.ZS",
+    "IT.NET.USER.ZS",
+    "IT.CEL.SETS.P2",
+)
+
+
+def _other_country_series(place: str) -> list[Series]:
+    na = {"kind": "not_applicable"}
+    currency = OTHER_COUNTRIES[place]
+    # 世界銀行の国別メタデータ（SpecialNotes）による
+    gdp_note = {
+        "DE": "1990年までの値は、旧西ドイツの成長率でさかのぼって計算したもの（世界銀行の国別メタデータによる）。",
+        "CN": "香港・マカオ・台湾を含まない（世界銀行の国別メタデータによる）。",
+    }.get(place, "")
+    area = "香港・マカオ・台湾を含まない。" if place == "CN" else ""
+    return [
+        _series(
+            place, "SP.POP.TOTL", "population", "総人口", "人", "point_in_time", na,
+            reference_date="07-01",
+            note="年央の推計値で、住んでいる人をすべて数える定義（世界銀行の指標の説明による）。基準日 07-01 は年央を表すための便宜上の値。元データは国連の世界人口推計など。" + area,
+        ),
+        _series(
+            place, "SP.DYN.TFRT.IN", "total_fertility_rate", "合計特殊出生率", "人（女性1人あたり）",
+            "annual_flow", na, note="元データは国連の世界人口推計など（世界銀行の指標の説明による）。",
+        ),
+        _series(
+            place, "SP.POP.65UP.TO.ZS", "aging_rate", "高齢化率（65歳以上人口の割合）", "%",
+            "point_in_time", na, reference_date="07-01", note=AGING_NOTE,
+        ),
+        _series(
+            place, "NY.GDP.MKTP.KN", "real_gdp", "実質GDP", currency, "annual_flow",
+            {"kind": "real", "baseYear": _reference_year(COUNTRIES[place])},
+            note="自国通貨建ての固定価格（世界銀行の指標の説明による）。" + gdp_note,
+        ),
+        _series(
+            place, "FP.CPI.TOTL", "cpi", "消費者物価指数（総合）", "指数", "annual_average", na,
+            index_base={"period": _cpi_base_year(), "value": 100},
+            note="元データは IMF の国際金融統計（世界銀行の指標の説明による）。",
+        ),
+        _series(
+            place, "SL.UEM.TOTL.ZS", "unemployment_rate", "完全失業率（ILOの推計）", "%",
+            "annual_average", na,
+            note="国際労働機関（ILO）が、国ごとに違う調査を同じ定義にそろえて推計した値（モデルによる推計を含む）。1991年から。日本・アメリカの失業率（各国の労働力調査）とは作り方が違う。",
+        ),
+        *_spillover_series(place),
+    ]
+
+
 def build() -> list[Series]:
     na = {"kind": "not_applicable"}
     series: list[Series] = []
@@ -239,4 +300,6 @@ def build() -> list[Series]:
             note="公式為替レートの期間平均（1ドルあたりの円）。元データは IMF の国際金融統計。",
         )
     )
+    for place in OTHER_COUNTRIES:
+        series.extend(_other_country_series(place))
     return series

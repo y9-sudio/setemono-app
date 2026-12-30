@@ -67,6 +67,29 @@ export {
 } from "./macro/params";
 export { HISTORICAL_MACRO_SHOCKS } from "./macro/shocks";
 export {
+  OTHER_COUNTRIES,
+  otherCountryIds,
+  otherDataEndYear,
+  otherStateAt,
+  otherWorkingAge,
+  runOtherCountry,
+  stepOtherCountry,
+  type OtherCountry,
+  type OtherCountryInputs,
+  type OtherCountryOutputs,
+  type OtherCountryParams,
+  type OtherCountryRun,
+  type OtherCountryRunYear,
+  type OtherCountryState,
+  type OtherMacroShock,
+} from "./macro/others";
+export { leaderFromRun, runOtherCountryHistory } from "./macro/others-history";
+export {
+  OTHER_COUNTRY_SETTINGS,
+  OTHER_HISTORICAL_SHOCKS,
+  type OtherCountrySettings,
+} from "./macro/others-params";
+export {
   DEFAULT_INITIAL_ASSUMPTIONS,
   MACRO_STATE_INDICATORS,
   macroStateFromData,

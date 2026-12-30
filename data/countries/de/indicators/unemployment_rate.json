@@ -1,0 +1,196 @@
+{
+  "id": "de.unemployment_rate",
+  "place": "DE",
+  "title": "完全失業率（ILOの推計）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1991,
+      "value": 5.316,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 6.323,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 7.675,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 8.727,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 8.158,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 8.822,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 9.861,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 9.787,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 8.854,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 7.917,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 7.773,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 8.482,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 9.779,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 10.727,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 11.193,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 10.277,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 8.732,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 7.508,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 7.88,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 7.043,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 5.967,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 5.372,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 5.316,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 4.979,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 4.612,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 4.104,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 3.781,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 3.384,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 3.163,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 3.881,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 3.594,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 3.137,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 3.071,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 3.4,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 3.711,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "SL.UEM.TOTL.ZS（Unemployment, total (% of total labor force) (modeled ILO estimate)）"
+    }
+  ],
+  "note": "国際労働機関（ILO）が、国ごとに違う調査を同じ定義にそろえて推計した値（モデルによる推計を含む）。1991年から。日本・アメリカの失業率（各国の労働力調査）とは作り方が違う。"
+}

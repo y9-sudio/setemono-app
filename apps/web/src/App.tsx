@@ -18,7 +18,7 @@ import {
 } from "@toki/schema";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadBasemap, loadSpilloverRules } from "./data/geoData";
-import { DATA_VERSION, loadSources, loadWorldData } from "./data/worldData";
+import { DATA_VERSION, loadLeadLags, loadSources, loadWorldData } from "./data/worldData";
 import { deleteSlot, listSlots, putSlot, storeAvailable } from "./game/saveStore";
 import {
   branchChoices,
@@ -68,6 +68,7 @@ const SOURCES = loadSources();
 const SOURCE_BY_ID: ReadonlyMap<string, SourceRecord> = new Map(SOURCES.map((s) => [s.id, s]));
 const BASEMAP = loadBasemap();
 const SPILLOVER_RULES = loadSpilloverRules();
+const LEAD_LAGS = loadLeadLags();
 const DEFAULT_BIRTH_YEAR = 1980;
 
 function initialConditions(birthYear: number): InitialConditions {
@@ -618,6 +619,7 @@ export function Game({ firstWorld }: { readonly firstWorld: WorldData }) {
         records={records}
         cards={world.eventCards}
         rules={SPILLOVER_RULES}
+        leadLags={LEAD_LAGS}
         meta={indicatorMeta}
       />
     ),
@@ -629,6 +631,7 @@ export function Game({ firstWorld }: { readonly firstWorld: WorldData }) {
         regionBase={record.state.region.base}
         japan={record.state.countries.JP.indicators}
         us={record.state.countries.US.indicators}
+        others={record.state.countries}
         world={record.state.world.indicators}
         meta={indicatorMeta}
       />

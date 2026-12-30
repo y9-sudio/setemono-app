@@ -362,26 +362,57 @@ def _build_prefecture(pref: str) -> list[ProjectionSeries]:
 
 
 # ---------------------------------------------------------------------------
-# アメリカ（国連 WPP 2024）
+# アメリカ・中国・韓国・ドイツ（国連 WPP 2024）
 # ---------------------------------------------------------------------------
 
 
-def _wpp_rows(filename: str) -> tuple[Downloaded, list[dict[str, str]]]:
+# 場所コード → (ISO3、WPP での国の名前、日本語の名前)。中国は香港・マカオ・台湾をふくまない（別の行）
+WPP_COUNTRIES = {
+    "US": ("USA", "United States of America", "アメリカ"),
+    "CN": ("CHN", "China", "中国"),
+    "KR": ("KOR", "Republic of Korea", "韓国"),
+    "DE": ("DEU", "Germany", "ドイツ"),
+}
+
+
+def _wpp_rows(filename: str) -> tuple[Downloaded, dict[str, list[dict[str, str]]]]:
+    """中位推計の行を、ISO3 ごとに返す。"""
     downloaded = download(f"{WPP_BASE}{filename}", UN_WPP, filename, timeout=900)
     text = gzip.decompress(downloaded.body).decode("utf-8-sig")
     reader = csv.DictReader(io.StringIO(text))
-    rows = [row for row in reader if row.get("ISO3_code") == "USA" and row.get("Variant") == "Medium"]
-    if not rows:
-        raise ValueError(f"{filename} にアメリカの中位推計の行がありません")
+    rows: dict[str, list[dict[str, str]]] = {iso3: [] for iso3, _, _ in WPP_COUNTRIES.values()}
+    for row in reader:
+        if row.get("ISO3_code") in rows and row.get("Variant") == "Medium":
+            rows[row["ISO3_code"]].append(row)
+    for iso3, name, _ in WPP_COUNTRIES.values():
+        if not rows[iso3] or any(row["Location"] != name for row in rows[iso3]):
+            raise ValueError(f"{filename} に {name}（{iso3}）の中位推計の行がありません")
     return downloaded, rows
 
 
 WPP_FIRST_PROJECTION_YEAR = 2024  # WPP 2024 は2023年までが推計の基礎になった実績の推定、2024年からが推計
 
 
-def build_us() -> list[ProjectionSeries]:
+def build_un() -> list[ProjectionSeries]:
+    """アメリカ・中国・韓国・ドイツの、国連の中位推計。"""
     indicators_file, indicators = _wpp_rows(WPP_INDICATORS)
     age_file, ages = _wpp_rows(WPP_AGE)
+    return [
+        projection
+        for place, (iso3, _, _) in WPP_COUNTRIES.items()
+        for projection in _un_country(place, indicators_file, indicators[iso3], age_file, ages[iso3])
+    ]
+
+
+def _un_country(
+    place: str,
+    indicators_file: Downloaded,
+    indicators: list[dict[str, str]],
+    age_file: Downloaded,
+    ages: list[dict[str, str]],
+) -> list[ProjectionSeries]:
+    _, location, name = WPP_COUNTRIES[place]
+    prefix = place.lower()
     years = range(WPP_FIRST_PROJECTION_YEAR, LAST_YEAR + 1)
     by_year = {int(row["Time"]): row for row in indicators}
     population = {year: float(by_year[year]["TPopulation1July"]) * 1000 for year in years}
@@ -396,22 +427,22 @@ def build_us() -> list[ProjectionSeries]:
         groups[year][index] += float(row["PopTotal"])
     kinds = {year: "projection" for year in years}
     note = "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。"
-    pop_ref = [source_ref(UN_WPP, indicators_file, f"{WPP_INDICATORS}（Location: United States of America、Variant: Medium、TPopulation1July）")]
-    age_ref = [source_ref(UN_WPP, age_file, f"{WPP_AGE}（United States of America、Medium、PopTotal を年齢で合計）")]
+    pop_ref = [source_ref(UN_WPP, indicators_file, f"{WPP_INDICATORS}（Location: {location}、Variant: Medium、TPopulation1July）")]
+    age_ref = [source_ref(UN_WPP, age_file, f"{WPP_AGE}（{location}、Medium、PopTotal を年齢で合計）")]
     share = lambda year, index: round_value(groups[year][index] / sum(groups[year]) * 100, 3)  # noqa: E731
     return [
-        _projection("us.population", "medium", "US", "アメリカの総人口（将来推計・中位）", "人",
+        _projection(f"{prefix}.population", "medium", place, f"{name}の総人口（将来推計・中位）", "人",
                     "point_in_time", "07-01", {year: round(population[year]) for year in years},
                     kinds, pop_ref, note),
-        _projection("us.aging_rate", "medium", "US", "アメリカの高齢化率（将来推計・中位）", "%",
+        _projection(f"{prefix}.aging_rate", "medium", place, f"{name}の高齢化率（将来推計・中位）", "%",
                     "point_in_time", "07-01", {year: share(year, 2) for year in years},
                     kinds, age_ref, note + "割合は年齢5歳階級別の人口から計算した。"),
-        _projection("us.working_age_share", "medium", "US",
-                    "アメリカの生産年齢人口（15～64歳）の割合（将来推計・中位）", "%",
+        _projection(f"{prefix}.working_age_share", "medium", place,
+                    f"{name}の生産年齢人口（15～64歳）の割合（将来推計・中位）", "%",
                     "point_in_time", "07-01", {year: share(year, 1) for year in years},
                     kinds, age_ref, note + "割合は年齢5歳階級別の人口から計算した。"),
-        _projection("us.total_fertility_rate", "medium", "US", "アメリカの合計特殊出生率（将来推計・中位）",
+        _projection(f"{prefix}.total_fertility_rate", "medium", place, f"{name}の合計特殊出生率（将来推計・中位）",
                     "人（女性1人あたり）", "annual_flow", None, tfr, kinds,
-                    [source_ref(UN_WPP, indicators_file, f"{WPP_INDICATORS}（United States of America、Medium、TFR）")],
+                    [source_ref(UN_WPP, indicators_file, f"{WPP_INDICATORS}（{location}、Medium、TFR）")],
                     note),
     ]

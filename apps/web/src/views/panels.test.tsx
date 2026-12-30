@@ -3,7 +3,7 @@ import type { IndicatorSeries, InitialConditions, SourceRecord } from "@toki/sch
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { loadSpilloverRules } from "../data/geoData";
-import { loadSources, loadWorldData } from "../data/worldData";
+import { loadLeadLags, loadSources, loadWorldData } from "../data/worldData";
 import { EraNotice, LockedNotice } from "./dashboard/EraNotice";
 import { IndicatorsPanel } from "./dashboard/IndicatorsPanel";
 import { CreditsPanel } from "./dashboard/InfoPanels";
@@ -60,6 +60,7 @@ describe("画面の各欄（P6）", () => {
         records={records}
         cards={WORLD.eventCards}
         rules={loadSpilloverRules()}
+        leadLags={loadLeadLags()}
         meta={META}
       />,
     );
@@ -69,6 +70,35 @@ describe("画面の各欄（P6）", () => {
     expect(html).toContain("インターネット利用率");
     expect(html).toContain("検証済み");
     expect(html).toContain("日本が約");
+  });
+
+  it("海外ニュース：中国・韓国・ドイツを選ぶと、主な指標と日本との先行・遅れを出す（P19）", () => {
+    const show = (country: "CN" | "KR" | "DE", year: number) =>
+      renderToString(
+        <OverseasNewsPanel
+          year={year}
+          state={at(year).state}
+          previous={at(year - 1).state}
+          records={records}
+          cards={WORLD.eventCards}
+          rules={loadSpilloverRules()}
+          leadLags={loadLeadLags()}
+          meta={META}
+          initialCountry={country}
+        />,
+      ).replaceAll("<!-- -->", "");
+    const korea = show("KR", 1997);
+    expect(korea).toContain("韓国：韓国の通貨危機");
+    expect(korea).toContain("日本が約24年先行");
+    expect(korea).toContain("861.6兆ウォン");
+    expect(korea).toContain("1973年：");
+    expect(korea).toContain("確かめられませんでした");
+    expect(korea).not.toContain("アメリカから日本への波及");
+    expect(show("DE", 2020)).toContain("ほぼ同時");
+    const china = show("CN", 2050);
+    expect(china).toContain("シナリオ");
+    expect(china).toContain("公式推計");
+    expect(china).not.toContain("NaN");
   });
 
   it("波及ルールの日本の指標から、アメリカの同じ指標を探す", () => {
@@ -118,6 +148,7 @@ describe("画面の各欄（P6）", () => {
         regionBase={past.region.base}
         japan={past.countries.JP.indicators}
         us={past.countries.US.indicators}
+        others={past.countries}
         world={past.world.indicators}
         meta={META}
       />,
@@ -133,6 +164,7 @@ describe("画面の各欄（P6）", () => {
         regionBase={future.region.base}
         japan={future.countries.JP.indicators}
         us={future.countries.US.indicators}
+        others={future.countries}
         world={future.world.indicators}
         meta={META}
       />,
@@ -327,6 +359,7 @@ describe("街への影響（D8）", () => {
         regionBase={region.base}
         japan={countries.JP.indicators}
         us={countries.US.indicators}
+        others={countries}
         world={world.indicators}
         meta={META}
       />,

@@ -72,7 +72,7 @@ export const ScenarioDefinitionSchema = z.strictObject({
   title: NonEmptyStringSchema,
   kind: z.literal("scenario"),
   summary: NonEmptyStringSchema,
-  /** 人口の推計の種類（日本：社人研の出生の仮定、アメリカ：国連の推計） */
+  /** 人口の推計の種類（日本：社人研の出生の仮定、アメリカ：国連の推計）。中国・韓国・ドイツはいつも国連の中位 */
   population: z.strictObject({ JP: ProjectionVariantSchema, US: ProjectionVariantSchema }),
   macro: z.strictObject({
     /** 生産年齢人口1人あたりの生産性の伸びに足す幅（%ポイント/年）。日本は追いつきの式の結果に足す */
@@ -94,6 +94,9 @@ export const ScenarioDefinitionSchema = z.strictObject({
     inflationAnchor: z.strictObject({
       JP: z.number().min(-2).max(10),
       US: z.number().min(-2).max(10),
+      CN: z.number().min(-2).max(10),
+      KR: z.number().min(-2).max(10),
+      DE: z.number().min(-2).max(10),
     }),
   }),
   /** 仮定の説明（画面に出す） */

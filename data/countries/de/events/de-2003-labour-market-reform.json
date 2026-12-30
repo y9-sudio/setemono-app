@@ -1,0 +1,18 @@
+{
+  "id": "de-2003-labour-market-reform",
+  "date": "2003",
+  "layer": "country",
+  "place": "DE",
+  "kind": "fact",
+  "title": "ドイツの労働市場改革（ハルツ改革）",
+  "summary": "シュレーダー政権のドイツは、2003年から06年にかけて、パートや派遣で働きやすくする、失業手当の条件を厳しくして期間を短くする、仕事の紹介を強めるなどの改革を段階的に行った。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2016年II 第2章第3節（https://www5.cao.go.jp/j-j/sekai_chouryuu/sa16-02/s2_16_2_3.html）"
+    }
+  ],
+  "status": "ok"
+}

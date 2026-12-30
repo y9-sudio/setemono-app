@@ -1,0 +1,23 @@
+{
+  "id": "de-1990-unification",
+  "date": "1990-10-03",
+  "layer": "country",
+  "place": "DE",
+  "kind": "fact",
+  "title": "東西ドイツの統一",
+  "summary": "1990年10月3日、41年間分かれていた東西ドイツが1つの国になった。東への支出で需要が増えた一方、通貨を1対1で交換した東側では、生産と輸出が落ち込み、大量の失業者が出た。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成2年 年次世界経済報告 本編 第2章第1節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we90-1/wp-we90-00301.html）"
+    },
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成3年 年次世界経済報告 第1章第3節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we91-1/wp-we91-00203.html）"
+    }
+  ],
+  "status": "ok"
+}

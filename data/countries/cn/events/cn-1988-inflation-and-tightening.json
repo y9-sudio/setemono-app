@@ -1,0 +1,23 @@
+{
+  "id": "cn-1988-inflation-and-tightening",
+  "date": "1988",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国の急な物価高と引き締め",
+  "summary": "1988年、中国の物価は約20%という急な上がり方になった。政府は経済の過熱を抑えるため、お金と投資を引き締めることを決め、引き締めは1991年末まで続いた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成3年 年次世界経済報告 第4章第2節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we91-1/wp-we91-00502.html）"
+    },
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成4年 年次世界経済報告 第3章第3節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we92/wp-we92-00403.html）"
+    }
+  ],
+  "status": "ok"
+}

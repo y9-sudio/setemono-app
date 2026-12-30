@@ -1,0 +1,23 @@
+{
+  "id": "cn-1993-overheating",
+  "date": "1993",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国の景気の過熱",
+  "summary": "1992年から93年にかけて、中国では投資と輸出が急に増えて景気が過熱した。政府は93年の半ばから引き締めたが、消費者物価の上がり方は93年の14.7%から、94年には24.1%まで高まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成8年 年次世界経済報告 第1章（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we96/wp-we96-00204.html）"
+    },
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成7年 年次世界経済報告 第1章（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we95/wp-we95-00204.html）"
+    }
+  ],
+  "status": "ok"
+}

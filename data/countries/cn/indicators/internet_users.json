@@ -1,0 +1,191 @@
+{
+  "id": "cn.internet_users",
+  "place": "CN",
+  "title": "インターネット利用率",
+  "unit": "%（人口に占める割合）",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1990,
+      "value": 0.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 0.0001686803,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 0.0011681145,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 0.0049547095,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 0.0130816918,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 0.0323948609,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 0.1685402973,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 0.7081879568,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 1.7759132068,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 2.6396502149,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 4.5957043308,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 6.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 7.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 8.5232570027,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 10.5231526194,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 16.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 22.6,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 28.9,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 34.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 38.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 42.30009842,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 45.79999924,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 47.90000153,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 50.29999924,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 53.2,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 54.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 65.35839844,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 64.0808812975,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 70.05275998,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 73.05323517,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 75.61131603,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 77.48267325,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 92.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 91.8,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+    }
+  ],
+  "note": "過去3か月にインターネットを使った人の割合。元データは国際電気通信連合（ITU）（世界銀行の指標の説明による）。"
+}

@@ -2,6 +2,8 @@ import type { DataKind, InitialConditions } from "@toki/schema";
 import { EMPTY_PENSION_RECORD } from "../rules/payroll";
 import { LIFE_PARAMS } from "../life/params";
 import type { ProtagonistState } from "../life/types";
+import type { Country } from "../macro/model";
+import type { OtherCountry } from "../macro/others";
 import { NO_OFFSETS, type InfluenceOffsets } from "../region/influence";
 
 export type { ProtagonistState } from "../life/types";
@@ -42,7 +44,8 @@ export interface RegionState extends LayerState {
 export interface GameState {
   readonly year: number;
   readonly world: LayerState;
-  readonly countries: Readonly<{ JP: LayerState; US: LayerState }>;
+  /** 国の層。中国・韓国・ドイツ（P19）は、日本の計算に使わない（比べて学ぶための値） */
+  readonly countries: Readonly<Record<Country | OtherCountry, LayerState>>;
   readonly region: RegionState;
   readonly protagonist: ProtagonistState;
 }
@@ -52,7 +55,13 @@ export function createInitialState(initial: InitialConditions): GameState {
   return {
     year: initial.startYear - 1,
     world: { indicators: {} },
-    countries: { JP: { indicators: {} }, US: { indicators: {} } },
+    countries: {
+      JP: { indicators: {} },
+      US: { indicators: {} },
+      CN: { indicators: {} },
+      KR: { indicators: {} },
+      DE: { indicators: {} },
+    },
     region: {
       place: initial.homePlace,
       indicators: {},

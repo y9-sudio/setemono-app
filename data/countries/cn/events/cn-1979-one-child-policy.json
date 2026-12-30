@@ -1,0 +1,18 @@
+{
+  "id": "cn-1979-one-child-policy",
+  "date": "1979",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国の一人っ子政策が始まる",
+  "summary": "1979年、急な人口の増加と食料の不足を心配して、子どもを1人までにする政策が上海市などで始まった。人口の増え方は抑えられたが、のちに働き手の伸びが小さくなり、高齢化が速まった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2021年II 第1章第1節（https://www5.cao.go.jp/j-j/sekai_chouryuu/sa21-02/s2_21_1_1.html）"
+    }
+  ],
+  "status": "ok"
+}

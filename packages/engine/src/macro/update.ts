@@ -21,6 +21,9 @@ export function updateWorldAndCountries(
     countries: {
       JP: { indicators: { ...layers?.JP } },
       US: { indicators: { ...layers?.US } },
+      CN: { indicators: { ...layers?.CN } },
+      KR: { indicators: { ...layers?.KR } },
+      DE: { indicators: { ...layers?.DE } },
     },
   };
 }

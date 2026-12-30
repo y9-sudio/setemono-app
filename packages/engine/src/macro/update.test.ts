@@ -68,6 +68,12 @@ describe("updateWorldAndCountries（手順1）", () => {
 
   it("指標データがなければ空のまま", () => {
     const next = updateWorldAndCountries(state, 1960, testContext());
-    expect(next.countries).toStrictEqual({ JP: { indicators: {} }, US: { indicators: {} } });
+    expect(next.countries).toStrictEqual({
+      JP: { indicators: {} },
+      US: { indicators: {} },
+      CN: { indicators: {} },
+      KR: { indicators: {} },
+      DE: { indicators: {} },
+    });
   });
 });

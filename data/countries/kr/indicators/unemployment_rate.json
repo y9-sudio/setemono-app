@@ -1,0 +1,196 @@
+{
+  "id": "kr.unemployment_rate",
+  "place": "KR",
+  "title": "完全失業率（ILOの推計）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1991,
+      "value": 2.407,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 2.513,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 2.878,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 2.476,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 2.063,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 2.048,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 2.608,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 6.963,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 6.342,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 4.063,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 3.699,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 3.046,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 3.348,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 3.42,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 3.482,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 3.254,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 3.013,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 2.959,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 3.363,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 3.324,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 2.992,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 2.812,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 3.067,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 3.082,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 3.546,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 3.65,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 3.653,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 3.824,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 3.746,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 3.931,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 3.639,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 2.857,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 2.675,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 2.784,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 2.683,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "SL.UEM.TOTL.ZS（Unemployment, total (% of total labor force) (modeled ILO estimate)）"
+    }
+  ],
+  "note": "国際労働機関（ILO）が、国ごとに違う調査を同じ定義にそろえて推計した値（モデルによる推計を含む）。1991年から。日本・アメリカの失業率（各国の労働力調査）とは作り方が違う。"
+}

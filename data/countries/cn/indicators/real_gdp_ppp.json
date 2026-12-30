@@ -1,0 +1,342 @@
+{
+  "id": "cn.real_gdp_ppp",
+  "place": "CN",
+  "title": "実質GDP（購買力平価、Penn World Table）",
+  "unit": "百万ドル",
+  "period": "calendar_year",
+  "aggregation": "annual_flow",
+  "priceBasis": {
+    "kind": "real",
+    "baseYear": 2021
+  },
+  "points": [
+    {
+      "year": 1960,
+      "value": 378813.59375,
+      "kind": "fact"
+    },
+    {
+      "year": 1961,
+      "value": 325621.1875,
+      "kind": "fact"
+    },
+    {
+      "year": 1962,
+      "value": 332805.34375,
+      "kind": "fact"
+    },
+    {
+      "year": 1963,
+      "value": 353205.96875,
+      "kind": "fact"
+    },
+    {
+      "year": 1964,
+      "value": 396361.90625,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 443071.96875,
+      "kind": "fact"
+    },
+    {
+      "year": 1966,
+      "value": 477560.46875,
+      "kind": "fact"
+    },
+    {
+      "year": 1967,
+      "value": 475116.46875,
+      "kind": "fact"
+    },
+    {
+      "year": 1968,
+      "value": 460459.59375,
+      "kind": "fact"
+    },
+    {
+      "year": 1969,
+      "value": 505772.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1970,
+      "value": 556616.875,
+      "kind": "fact"
+    },
+    {
+      "year": 1971,
+      "value": 597935.375,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 619400.375,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 666795.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 685179.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1975,
+      "value": 730895.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1976,
+      "value": 716670.6875,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 773527.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 872941.6875,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 923355.125,
+      "kind": "fact"
+    },
+    {
+      "year": 1980,
+      "value": 979059.8125,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 1005498.625,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 1083640.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 1204422.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 1414518.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 1638848.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1986,
+      "value": 1750459.625,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 1897472.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 2078778.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 2145454.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 2218396.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 2447075.25,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 2810470.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 3197448.75,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 3523949.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 3844595.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 4263582.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 4555685.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 4933458.5,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 5398404.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 5913536.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 6462312.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 7048320.5,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 7759881.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 8606801.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 9837373.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 10557085.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 11654546.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 12562206.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 13577870.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 15161379.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 16540410.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 17665738.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 18261158.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 19368888.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 20237132.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 21130488.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 22465814.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 23953140.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 25585278.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 26000864.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 28653542.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 29426844.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 30937840.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ggdc-pwt-11",
+      "accessedOn": "2026-12-05",
+      "locator": "pwt110.xlsx のシート Data、countrycode=CHN、変数 rgdpo"
+    }
+  ],
+  "note": "Output-side real GDP at chained PPPs（2021年の米ドル、購買力平価）。アメリカとの生産性の水準の差を比べるために使う（成長率そのものは real_gdp を使う）。"
+}

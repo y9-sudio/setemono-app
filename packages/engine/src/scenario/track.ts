@@ -16,7 +16,17 @@ import {
   type MacroYearInputs,
 } from "../macro/inputs";
 import { clamp, RATE_LIMITS } from "../macro/limits";
-import type { Country, MacroState } from "../macro/model";
+import { COUNTRIES, type Country, type MacroState } from "../macro/model";
+import {
+  OTHER_COUNTRIES,
+  otherCountryIds,
+  otherDataEndYear,
+  otherStateAt,
+  otherWorkingAge,
+  runOtherCountry,
+  type OtherCountry,
+} from "../macro/others";
+import { OTHER_COUNTRY_SETTINGS } from "../macro/others-params";
 import { DEFAULT_MACRO_PARAMS, type MacroParams } from "../macro/params";
 import { HISTORICAL_MACRO_SHOCKS } from "../macro/shocks";
 import { effectiveSpillover, spilloverValues } from "../spillover/rules";
@@ -44,11 +54,11 @@ import {
  * - 波及：検証済みの波及ルール（または架空波及の設定）で、日本の指標の未来を計算する（scenario）
  */
 
-export type LayerName = "world" | "JP" | "US";
+export type LayerName = "world" | Country | OtherCountry;
 export type LayerValues = Readonly<Record<LayerName, Readonly<Record<string, IndicatorValue>>>>;
 
 export interface WorldTrack {
-  /** 年 → 世界・日本・アメリカの指標（手順1） */
+  /** 年 → 世界と国（日本・アメリカ・中国・韓国・ドイツ）の指標（手順1） */
   readonly layers: ReadonlyMap<number, LayerValues>;
   /** 年 → 波及で計算した日本の指標（手順2） */
   readonly spillover: ReadonlyMap<number, Readonly<Record<string, IndicatorValue>>>;
@@ -76,9 +86,10 @@ export function worldTrackOf(ctx: SimulationContext): WorldTrack {
 
 function layerOf(place: string): LayerName | undefined {
   if (place === "WORLD") return "world";
-  if (place === "JP" || place === "US") return place;
-  return undefined;
+  return COUNTRY_LAYERS.find((country) => country === place);
 }
+
+const COUNTRY_LAYERS: readonly (Country | OtherCountry)[] = [...COUNTRIES, ...OTHER_COUNTRIES];
 
 type MutableLayers = Record<LayerName, Record<string, IndicatorValue>>;
 
@@ -124,7 +135,7 @@ const LEVEL_IDS = {
 const NOT_IN_SCENARIO = new Set(["jp.household_consumption"]);
 
 function layerForId(id: string): LayerName {
-  return id.startsWith("world.") ? "world" : id.startsWith("us.") ? "US" : "JP";
+  return layerOf(id.slice(0, id.indexOf(".")).toUpperCase()) ?? "JP";
 }
 
 // ---------------------------------------------------------------------------
@@ -141,7 +152,7 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
   // 1. 史実
   const layers = new Map<number, MutableLayers>();
   for (let year = startYear; year <= endYear; year += 1) {
-    layers.set(year, { world: {}, JP: {}, US: {} });
+    layers.set(year, { world: {}, JP: {}, US: {}, CN: {}, KR: {}, DE: {} });
   }
   for (const series of indicators) {
     const layer = layerOf(series.place);
@@ -163,9 +174,13 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     layers.get(year)?.[layerForId(id)][id];
 
   const scenario = (ctx.data.scenarios ?? []).find((s) => s.id === ctx.initial.futureScenario);
-  const variants: Record<Country, ProjectionVariant> = {
+  const variants: Record<Country | OtherCountry, ProjectionVariant> = {
     JP: scenario?.population.JP ?? "medium",
     US: scenario?.population.US ?? "medium",
+    // 中国・韓国・ドイツは、どのシナリオでも国連の中位推計（P19）
+    CN: "medium",
+    KR: "medium",
+    DE: "medium",
   };
   const projections = indexProjections(ctx.data.projections ?? []);
 
@@ -189,14 +204,11 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     dataEnd !== undefined && year > dataEnd && futureParams !== undefined
       ? futureParams
       : DEFAULT_MACRO_PARAMS;
-  const workingAgePath = (country: Country, year: number): number | undefined => {
+  const workingAgePath = (country: Country | OtherCountry, year: number): number | undefined => {
     if (dataEnd === undefined) return undefined;
-    const pop = projections
-      .get(country === "JP" ? "jp.population" : "us.population")
-      ?.get(variants[country]);
-    const share = projections
-      .get(country === "JP" ? "jp.working_age_share" : "us.working_age_share")
-      ?.get(variants[country]);
+    const prefix = country.toLowerCase();
+    const pop = projections.get(`${prefix}.population`)?.get(variants[country]);
+    const share = projections.get(`${prefix}.working_age_share`)?.get(variants[country]);
     const at = (y: number): number | undefined => {
       const p = pop?.series.points.find((point) => point.year === y)?.value;
       const s = share?.series.points.find((point) => point.year === y)?.value;
@@ -205,13 +217,10 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
     const now = at(year);
     const anchor = at(dataEnd);
     if (now === undefined || anchor === undefined) return undefined;
-    const ids =
-      country === "JP" ? MACRO_INPUT_INDICATORS.jpPopulation : MACRO_INPUT_INDICATORS.usPopulation;
-    const shareId =
-      country === "JP"
-        ? MACRO_INPUT_INDICATORS.jpWorkingAgeShare
-        : MACRO_INPUT_INDICATORS.usWorkingAgeShare;
-    const fact = (requireValue(table, ids, dataEnd) * requireValue(table, shareId, dataEnd)) / 100;
+    const fact =
+      (requireValue(table, `${prefix}.population`, dataEnd) *
+        requireValue(table, `${prefix}.working_age_share`, dataEnd)) /
+      100;
     return (fact * now) / anchor;
   };
   const canRunFuture =
@@ -239,8 +248,9 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
   };
 
   if (canRunFuture) {
+    const dataEndState = macroStateAt(table, dataEnd);
     const path = runPath(
-      macroStateAt(table, dataEnd),
+      dataEndState,
       endYear,
       paramsFor,
       HISTORICAL_MACRO_SHOCKS,
@@ -278,6 +288,55 @@ export function buildWorldTrack(ctx: SimulationContext): WorldTrack {
       for (const year of path) {
         level *= Math.exp(growth(year) / 100);
         set(year.year, id, { value: level, kind: "scenario" });
+      }
+    }
+
+    // 中国・韓国・ドイツ（P19）：上の計算のアメリカと原油を受け取って動かす。日本・アメリカには何も返さない
+    const byYear = new Map(path.map((year) => [year.year, year]));
+    const pathAt = (year: number): PathYear => {
+      const found = byYear.get(year);
+      if (found === undefined) throw new SimulationInputError(`${year} 年の計算がありません`);
+      return found;
+    };
+    for (const country of OTHER_COUNTRIES) {
+      // 3か国の実績が、日本・アメリカと同じ年まであるときだけ動かす（推測でつながない。ルール1）
+      if (otherDataEndYear(table, country) !== dataEnd) continue;
+      if (workingAgePath(country, endYear) === undefined) continue;
+      const run = runOtherCountry({
+        country,
+        startYear: dataEnd,
+        start: otherStateAt(table, country, dataEnd),
+        endYear,
+        params: {
+          ...OTHER_COUNTRY_SETTINGS[country].params,
+          inflationAnchor: scenario.macro.inflationAnchor[country],
+        },
+        workingAge: (year) =>
+          (year === dataEnd
+            ? otherWorkingAge(table, country, year)
+            : workingAgePath(country, year)) ?? Number.NaN,
+        oilPrice: (year) =>
+          year === dataEnd
+            ? requireValue(table, MACRO_INPUT_INDICATORS.oilPrice, year)
+            : pathAt(year).inputs.oilPriceUsd,
+        leader: (year) => ({
+          previousProductivityLog: (year - 1 === dataEnd ? dataEndState : pathAt(year - 1).state).US
+            .productivityLog,
+          productivityGrowth: pathAt(year).outputs.US.productivityGrowth,
+          outputGap: pathAt(year).outputs.US.outputGap,
+        }),
+      });
+      const ids = otherCountryIds(country);
+      let gdp = requireValue(table, ids.gdp, dataEnd);
+      let cpi = requireValue(table, ids.cpi, dataEnd);
+      for (const { year, outputs } of run) {
+        gdp *= Math.exp(outputs.realGrowth / 100);
+        cpi *= Math.exp(outputs.inflation / 100);
+        set(year, ids.gdp, { value: gdp, kind: "scenario" });
+        set(year, ids.cpi, { value: cpi, kind: "scenario" });
+        if (outputs.unemployment !== undefined) {
+          set(year, ids.unemployment, { value: outputs.unemployment, kind: "scenario" });
+        }
       }
     }
   }

@@ -24,6 +24,11 @@ export const TolerancesFileSchema = z.strictObject({
   description: NonEmpty,
   period: z.strictObject({ from: z.int(), to: z.int(), note: NonEmpty }),
   indicators: z.record(z.string(), ToleranceSchema),
+  /** 中国・韓国・ドイツ（P19。others.test.ts） */
+  otherCountries: z.strictObject({
+    description: NonEmpty,
+    indicators: z.record(z.string(), ToleranceSchema),
+  }),
 });
 export type TolerancesFile = z.infer<typeof TolerancesFileSchema>;
 

@@ -220,6 +220,22 @@ const P18_REGION_INDICATORS = ["jp-14100", "jp-14130", "jp-14150", "jp-23100"].m
   (place) => `${place}.residential_land_price_before_1983`,
 );
 
+/** P19 で足した中国・韓国・ドイツの指標（3か国とも同じ10本）。 */
+const P19_COUNTRY_INDICATORS = ["cn", "kr", "de"].flatMap((country) =>
+  [
+    "population",
+    "total_fertility_rate",
+    "aging_rate",
+    "working_age_share",
+    "real_gdp",
+    "real_gdp_ppp",
+    "cpi",
+    "unemployment_rate",
+    "internet_users",
+    "mobile_subscriptions",
+  ].map((name) => `${country}.${name}`),
+);
+
 /** P16 で足した府県（健康保険料率は都道府県ごとに違う）。 */
 const P16_PREFECTURES = [
   "01",
@@ -392,6 +408,7 @@ const APPROVED_INDICATORS = [
   ...P15_REGION_INDICATORS,
   ...P16_REGION_INDICATORS,
   ...P18_REGION_INDICATORS,
+  ...P19_COUNTRY_INDICATORS,
 ];
 
 function readJson(file: string): unknown {

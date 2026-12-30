@@ -1,0 +1,410 @@
+{
+  "baseIndicator": "kr.total_fertility_rate",
+  "variant": "medium",
+  "series": {
+    "id": "kr.total_fertility_rate.proj_medium",
+    "place": "KR",
+    "title": "韓国の合計特殊出生率（将来推計・中位）",
+    "unit": "人（女性1人あたり）",
+    "period": "calendar_year",
+    "aggregation": "annual_flow",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2024,
+        "value": 0.7338,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 0.7494,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 0.7617,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 0.7751,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 0.7882,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 0.8003,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 0.8145,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 0.8279,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 0.8392,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 0.853,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 0.8635,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 0.8763,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 0.8876,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 0.8995,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 0.9095,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 0.9213,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 0.9335,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 0.9449,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 0.9539,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 0.9611,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 0.9689,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 0.9777,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 0.9879,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 0.9967,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 1.006,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 1.0156,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 1.0257,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 1.0343,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 1.0418,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 1.0498,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 1.0555,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 1.065,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 1.0711,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 1.0793,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 1.0877,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 1.0932,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 1.1004,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 1.108,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 1.113,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 1.1182,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 1.124,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 1.1292,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 1.1377,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 1.1449,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 1.1519,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 1.1584,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 1.163,
+        "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 1.1673,
+        "kind": "projection"
+      },
+      {
+        "year": 2072,
+        "value": 1.1749,
+        "kind": "projection"
+      },
+      {
+        "year": 2073,
+        "value": 1.178,
+        "kind": "projection"
+      },
+      {
+        "year": 2074,
+        "value": 1.1856,
+        "kind": "projection"
+      },
+      {
+        "year": 2075,
+        "value": 1.1914,
+        "kind": "projection"
+      },
+      {
+        "year": 2076,
+        "value": 1.1964,
+        "kind": "projection"
+      },
+      {
+        "year": 2077,
+        "value": 1.2008,
+        "kind": "projection"
+      },
+      {
+        "year": 2078,
+        "value": 1.2049,
+        "kind": "projection"
+      },
+      {
+        "year": 2079,
+        "value": 1.2074,
+        "kind": "projection"
+      },
+      {
+        "year": 2080,
+        "value": 1.2124,
+        "kind": "projection"
+      },
+      {
+        "year": 2081,
+        "value": 1.2161,
+        "kind": "projection"
+      },
+      {
+        "year": 2082,
+        "value": 1.2213,
+        "kind": "projection"
+      },
+      {
+        "year": 2083,
+        "value": 1.2273,
+        "kind": "projection"
+      },
+      {
+        "year": 2084,
+        "value": 1.2337,
+        "kind": "projection"
+      },
+      {
+        "year": 2085,
+        "value": 1.2389,
+        "kind": "projection"
+      },
+      {
+        "year": 2086,
+        "value": 1.2441,
+        "kind": "projection"
+      },
+      {
+        "year": 2087,
+        "value": 1.2488,
+        "kind": "projection"
+      },
+      {
+        "year": 2088,
+        "value": 1.2514,
+        "kind": "projection"
+      },
+      {
+        "year": 2089,
+        "value": 1.2539,
+        "kind": "projection"
+      },
+      {
+        "year": 2090,
+        "value": 1.2593,
+        "kind": "projection"
+      },
+      {
+        "year": 2091,
+        "value": 1.264,
+        "kind": "projection"
+      },
+      {
+        "year": 2092,
+        "value": 1.2677,
+        "kind": "projection"
+      },
+      {
+        "year": 2093,
+        "value": 1.2712,
+        "kind": "projection"
+      },
+      {
+        "year": 2094,
+        "value": 1.2756,
+        "kind": "projection"
+      },
+      {
+        "year": 2095,
+        "value": 1.2799,
+        "kind": "projection"
+      },
+      {
+        "year": 2096,
+        "value": 1.2832,
+        "kind": "projection"
+      },
+      {
+        "year": 2097,
+        "value": 1.2848,
+        "kind": "projection"
+      },
+      {
+        "year": 2098,
+        "value": 1.2866,
+        "kind": "projection"
+      },
+      {
+        "year": 2099,
+        "value": 1.2916,
+        "kind": "projection"
+      },
+      {
+        "year": 2100,
+        "value": 1.2961,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "un-wpp-2024",
+        "accessedOn": "2026-12-26",
+        "locator": "WPP2024_Demographic_Indicators_Medium.csv.gz（Republic of Korea、Medium、TFR）"
+      }
+    ],
+    "note": "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。"
+  }
+}

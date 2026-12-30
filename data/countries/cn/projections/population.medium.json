@@ -1,0 +1,411 @@
+{
+  "baseIndicator": "cn.population",
+  "variant": "medium",
+  "series": {
+    "id": "cn.population.proj_medium",
+    "place": "CN",
+    "title": "中国の総人口（将来推計・中位）",
+    "unit": "人",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "07-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2024,
+        "value": 1419321278,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 1416096094,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 1412914089,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 1409679406,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 1406136744,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 1402282752,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 1398153832,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 1393748670,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 1389060032,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 1384096521,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 1378876934,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 1373427531,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 1367742785,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 1361830063,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 1355722707,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 1349394718,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 1342816657,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 1335990232,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 1328909238,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 1321590798,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 1314015987,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 1306113788,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 1297817582,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 1289120427,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 1279992585,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 1270381145,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 1260289093,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 1249692538,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 1238557132,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 1226929854,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 1214853346,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 1202342471,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 1189440669,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 1176217945,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 1162722708,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 1149002168,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 1135127190,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 1121174717,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 1107207133,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 1093276704,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 1079407882,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 1065632529,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 1051989135,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 1038472818,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 1025103452,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 1011878190,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 998784319,
+        "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 985806560,
+        "kind": "projection"
+      },
+      {
+        "year": 2072,
+        "value": 972905671,
+        "kind": "projection"
+      },
+      {
+        "year": 2073,
+        "value": 960055383,
+        "kind": "projection"
+      },
+      {
+        "year": 2074,
+        "value": 947249417,
+        "kind": "projection"
+      },
+      {
+        "year": 2075,
+        "value": 934466660,
+        "kind": "projection"
+      },
+      {
+        "year": 2076,
+        "value": 921677630,
+        "kind": "projection"
+      },
+      {
+        "year": 2077,
+        "value": 908874532,
+        "kind": "projection"
+      },
+      {
+        "year": 2078,
+        "value": 896043789,
+        "kind": "projection"
+      },
+      {
+        "year": 2079,
+        "value": 883166975,
+        "kind": "projection"
+      },
+      {
+        "year": 2080,
+        "value": 870252344,
+        "kind": "projection"
+      },
+      {
+        "year": 2081,
+        "value": 857328714,
+        "kind": "projection"
+      },
+      {
+        "year": 2082,
+        "value": 844439196,
+        "kind": "projection"
+      },
+      {
+        "year": 2083,
+        "value": 831604668,
+        "kind": "projection"
+      },
+      {
+        "year": 2084,
+        "value": 818815356,
+        "kind": "projection"
+      },
+      {
+        "year": 2085,
+        "value": 806115054,
+        "kind": "projection"
+      },
+      {
+        "year": 2086,
+        "value": 793559254,
+        "kind": "projection"
+      },
+      {
+        "year": 2087,
+        "value": 781153718,
+        "kind": "projection"
+      },
+      {
+        "year": 2088,
+        "value": 768899132,
+        "kind": "projection"
+      },
+      {
+        "year": 2089,
+        "value": 756809110,
+        "kind": "projection"
+      },
+      {
+        "year": 2090,
+        "value": 744902836,
+        "kind": "projection"
+      },
+      {
+        "year": 2091,
+        "value": 733179456,
+        "kind": "projection"
+      },
+      {
+        "year": 2092,
+        "value": 721612750,
+        "kind": "projection"
+      },
+      {
+        "year": 2093,
+        "value": 710185968,
+        "kind": "projection"
+      },
+      {
+        "year": 2094,
+        "value": 698893770,
+        "kind": "projection"
+      },
+      {
+        "year": 2095,
+        "value": 687724085,
+        "kind": "projection"
+      },
+      {
+        "year": 2096,
+        "value": 676660877,
+        "kind": "projection"
+      },
+      {
+        "year": 2097,
+        "value": 665695504,
+        "kind": "projection"
+      },
+      {
+        "year": 2098,
+        "value": 654825389,
+        "kind": "projection"
+      },
+      {
+        "year": 2099,
+        "value": 644049400,
+        "kind": "projection"
+      },
+      {
+        "year": 2100,
+        "value": 633368113,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "un-wpp-2024",
+        "accessedOn": "2026-12-26",
+        "locator": "WPP2024_Demographic_Indicators_Medium.csv.gz（Location: China、Variant: Medium、TPopulation1July）"
+      }
+    ],
+    "note": "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。"
+  }
+}

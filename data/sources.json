@@ -567,6 +567,52 @@
       "note": "事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。"
     },
     {
+      "id": "jp-cao-world-economic-report",
+      "publisher": "内閣府（旧・経済企画庁）",
+      "title": "年次世界経済報告（世界経済白書）",
+      "url": "https://www5.cao.go.jp/keizai3/sekaikeizaiwp/index.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「年次世界経済報告」（内閣府）（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/index.html）",
+        "modificationNotice": "「年次世界経済報告」（内閣府）をもとに作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      },
+      "note": "事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。"
+    },
+    {
+      "id": "jp-cao-world-economic-trends",
+      "publisher": "内閣府",
+      "title": "世界経済の潮流",
+      "url": "https://www5.cao.go.jp/j-j/sekai_chouryuu/index.html",
+      "license": {
+        "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+        "url": "https://www.cao.go.jp/notice/rule.html",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：「世界経済の潮流」（内閣府）（https://www5.cao.go.jp/j-j/sekai_chouryuu/index.html）",
+        "modificationNotice": "「世界経済の潮流」（内閣府）をもとに作成",
+        "redistribution": "allowed",
+        "note": "内閣府ホームページ利用規約（令和7年3月25日現在）：掲載情報の著作権は特記のない限り内閣府に帰属し、権利表記のない限り公共データ利用規約（第1.0版）（デジタル庁）が適用される。事実カードの解説は自分の言葉で書き、引用はしない。"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/build_event_cards.py",
+        "keyRequired": false
+      },
+      "note": "事実カード（出来事）の根拠に使う。各年の報告のページを取得し、根拠の言葉がページにあることを確かめてからカードを書き出す。"
+    },
+    {
       "id": "us-frb-monetary-policy-report",
       "publisher": "Board of Governors of the Federal Reserve System（連邦準備制度理事会）",
       "title": "Monetary Policy Report（金融政策報告）",
