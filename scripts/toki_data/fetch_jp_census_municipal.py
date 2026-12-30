@@ -6,6 +6,7 @@ e-Stat「国勢調査 時系列データ 男女，年齢，配偶関係」第6�
 2015年と2020年は「原数値」のシートを使う（それより前の年と同じく、不詳を補完していない値）。
 2025年の値はこのファイルにまだないので、統計ダッシュボードの年齢3区分の人口（国勢調査）から同じ計算で作る（P14）。
 1980〜2020年も統計ダッシュボードから計算し、第6表の割合と同じになることを確かめる。
+1950〜1975年は、国勢調査の報告書や市の表に載っている市だけ、年齢別の人数から同じ計算で作る（P18、census_age_books.py）。
 
 e-Stat の「ファイル」のダウンロード URL（statInfId）から取る。スクレイピングはしない。
 """
@@ -17,7 +18,9 @@ import io
 import openpyxl
 
 from . import fetch_jp_stat_dashboard as dashboard
+from .census_age_books import early_ages
 from .common import (
+    YEAR_FROM,
     FORMER_CODES,
     HOME_PLACES,
     PREFECTURES,
@@ -147,8 +150,13 @@ def _build_prefecture(pref: str) -> list[Series]:
     out: list[Series] = []
     for place, by_key in values.items():
         latest, latest_refs = _shares_2025(place, by_key)
-        for key, (_, _, title) in SHARE_COLUMNS.items():
-            points, missing = make_points({**by_key[key], DASHBOARD_YEAR: latest[key]})
+        early, early_refs = early_ages(place)
+        early_years = "・".join(str(year) for year in early)
+        for index, (key, (_, _, title)) in enumerate(SHARE_COLUMNS.items()):
+            before = {year: round_value(100 * counts[index] / sum(counts), 2) for year, counts in early.items()}
+            points, missing = make_points(
+                {**before, **by_key[key], DASHBOARD_YEAR: latest[key]}, year_from=min([YEAR_FROM, *early])
+            )
             out.append(
                 Series(
                     id=f"{place.lower()}.{key}",
@@ -168,10 +176,17 @@ def _build_prefecture(pref: str) -> list[Series]:
                             f"地域コード {'・'.join(municipalities[place])}",
                         ),
                         *latest_refs,
+                        *early_refs,
                     ],
                     note="国勢調査（各年10月1日現在、5年ごと）。割合は年齢「不詳」を除いて計算した値"
                     "（2015・2020年は不詳を補完していない原数値）。2025年は、統計ダッシュボードの"
-                    "年齢3区分の人口から同じ方法で計算した。1975年以前の市区町村の値は、まだない。"
+                    "年齢3区分の人口から同じ方法で計算した。"
+                    + (
+                        f"{early_years}年は、国勢調査の年齢別の人数（報告書や市の表）から同じ方法で計算した。"
+                        "それ以外の1975年以前の値は、まだない。"
+                        if early
+                        else "1975年以前の値は、まだない。"
+                    )
                     + ("合併して市になる前の値は、もとの市や町の合計から計算した。" if place in merged else ""),
                     missing_years=missing,
                 )

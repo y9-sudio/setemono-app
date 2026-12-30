@@ -56,8 +56,43 @@
       "kind": "fact"
     },
     {
+      "year": 1992,
+      "value": 88054.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 89247.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 90717.0,
+      "kind": "fact"
+    },
+    {
       "year": 1995,
       "value": 92398.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 93326.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 94265.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 94651.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 94911.0,
       "kind": "fact"
     },
     {
@@ -66,8 +101,48 @@
       "kind": "fact"
     },
     {
+      "year": 2001,
+      "value": 94532.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 94444.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 94321.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 94292.0,
+      "kind": "fact"
+    },
+    {
       "year": 2005,
       "value": 93996.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 93781.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 93530.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 93251.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 92753.0,
       "kind": "fact"
     },
     {
@@ -76,13 +151,73 @@
       "kind": "fact"
     },
     {
+      "year": 2011,
+      "value": 92142.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 91740.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 91009.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 90572.0,
+      "kind": "fact"
+    },
+    {
       "year": 2015,
       "value": 89479.0,
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 88889.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 88273.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 87648.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 87005.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 86174.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 85841.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 85352.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 85075.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 84596.0,
       "kind": "fact"
     },
     {
@@ -116,7 +251,17 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-kyoto-pref-statistical-yearbook",
+      "accessedOn": "2026-12-30",
+      "locator": "市区町村別推計人口（時系列、各年10月1日現在）の地域コード 26206"
+    },
+    {
+      "sourceId": "jp-kyoto-pref-statistical-yearbook",
+      "accessedOn": "2026-12-30",
+      "locator": "令和6年京都府統計書 2-5表「市区町村別推計人口」の亀岡市"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（1992〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
 }

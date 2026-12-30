@@ -11,8 +11,43 @@
   },
   "points": [
     {
+      "year": 1950,
+      "value": 34551.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1955,
+      "value": 53273.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1960,
+      "value": 66658.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1965,
+      "value": 77708.0,
+      "kind": "fact"
+    },
+    {
       "year": 1970,
       "value": 82781.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1972,
+      "value": 84873.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1973,
+      "value": 87255.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1974,
+      "value": 89999.0,
       "kind": "fact"
     },
     {
@@ -21,8 +56,48 @@
       "kind": "fact"
     },
     {
+      "year": 1976,
+      "value": 92904.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1977,
+      "value": 93973.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1978,
+      "value": 92922.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1979,
+      "value": 93473.0,
+      "kind": "fact"
+    },
+    {
       "year": 1980,
       "value": 94851.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1981,
+      "value": 95620.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1982,
+      "value": 96891.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1983,
+      "value": 98126.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1984,
+      "value": 98650.0,
       "kind": "fact"
     },
     {
@@ -31,8 +106,48 @@
       "kind": "fact"
     },
     {
+      "year": 1986,
+      "value": 102571.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 103586.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 104475.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 105335.0,
+      "kind": "fact"
+    },
+    {
       "year": 1990,
       "value": 105845.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 107251.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 109439.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 111231.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 113367.0,
       "kind": "fact"
     },
     {
@@ -41,8 +156,48 @@
       "kind": "fact"
     },
     {
+      "year": 1996,
+      "value": 115794.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 116478.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 117321.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 118458.0,
+      "kind": "fact"
+    },
+    {
       "year": 2000,
       "value": 119686.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 121311.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 122737.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 123911.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 125188.0,
       "kind": "fact"
     },
     {
@@ -51,8 +206,48 @@
       "kind": "fact"
     },
     {
+      "year": 2006,
+      "value": 127332.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 127965.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 128800.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 129602.0,
+      "kind": "fact"
+    },
+    {
       "year": 2010,
       "value": 130249.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 132066.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 134169.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 135520.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 136880.0,
       "kind": "fact"
     },
     {
@@ -61,8 +256,48 @@
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 140642.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 141097.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 141511.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 142007.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 142752.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 142752.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 142408.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 141933.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 141526.0,
       "kind": "fact"
     },
     {
@@ -86,7 +321,17 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-okinawa-population-estimates",
+      "accessedOn": "2026-12-30",
+      "locator": "沖縄県市町村別推計人口（長期時系列統計データ、各年10月1日現在）のコード 47211"
+    },
+    {
+      "sourceId": "jp-okinawa-city-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "沖縄市統計書 分野2 人口 1「人口および世帯数の推移」"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1965年より前の値は、アメリカの統治のもとにあったためこの報告書に載っておらず、まだない。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（1972〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1965年までは沖縄市統計書の値（合併前のコザ市と美里村の合計。1950〜1960年の琉球の国勢調査は12月1日現在）。"
 }

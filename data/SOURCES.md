@@ -165,6 +165,18 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 | `jp-sanda-website` | 兵庫県三田市 | 三田市「著作権について」（出所を明示すれば引用・転載・複製できる） | 確認済み | 不可 | `jp-28219-1958-sanda-city-founded`、`jp-28219-1987-fastest-growing-city` |
 | `jp-inagawa-website` | 兵庫県猪名川町 | 猪名川町「このサイトについて」（無断での複製・転用は不可） | 確認済み | 不可 | `jp-28301-1955-inagawa-town-founded`、`jp-28301-1975-nissei-new-town`、`jp-28301-1978-nose-railway-nissei-line` |
 | `jp-erca-air-pollution-lawsuits` | 独立行政法人 環境再生保全機構 | 環境再生保全機構ホームページの掲載情報（ページに「All rights Reserved」の表示。二次利用の条件は未確認） | 要確認 | 不明（置かない） | `jp-28202-2000-air-pollution-settlement` |
+| `jp-yokohama-statistics-portal` | 神奈川県横浜市 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-14100.aging_rate`、`jp-14100.child_population_share`、`jp-14100.households`、`jp-14100.population`、`jp-14100.working_age_share` |
+| `jp-nagoya-statistics` | 愛知県名古屋市 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-23100.aging_rate`、`jp-23100.child_population_share`、`jp-23100.households`、`jp-23100.ordinary_account_expenditure`、`jp-23100.ordinary_account_revenue`、`jp-23100.population`、`jp-23100.residential_land_price_before_1983`、`jp-23100.working_age_share` |
+| `jp-kanagawa-population-statistics` | 神奈川県 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-14130.households`、`jp-14130.population`、`jp-14150.households`、`jp-14150.population` |
+| `jp-kanagawa-land-price-survey` | 神奈川県 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-14100.residential_land_price_before_1983`、`jp-14130.residential_land_price_before_1983`、`jp-14150.residential_land_price_before_1983` |
+| `jp-kyoto-pref-statistical-yearbook` | 京都府 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-26204.population`、`jp-26206.population`、`jp-26207.population`、`jp-26208.population`、`jp-26209.population`、`jp-26210.population`、`jp-26211.population` |
+| `jp-nagaokakyo-statistics` | 京都府長岡京市 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-26209.households` |
+| `jp-okinawa-population-estimates` | 沖縄県 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-47201.population`、`jp-47211.population` |
+| `jp-okinawa-city-statistics` | 沖縄県沖縄市 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-47211.households`、`jp-47211.population` |
+| `jp-kumamoto-city-statistics` | 熊本県熊本市 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-43100.households`、`jp-43100.population` |
+| `jp-wakayama-city-census` | 和歌山県和歌山市 | 公共データ利用規約（第1.0版）（PDL1.0） | 確認済み | 可 | `jp-30201.aging_rate`、`jp-30201.child_population_share`、`jp-30201.households`、`jp-30201.working_age_share` |
+| `jp-shinjuku-census-ages` | 東京都新宿区 | クリエイティブ・コモンズ 表示 3.0（CC BY 3.0） | 確認済み | 可 | `jp-13104.aging_rate`、`jp-13104.child_population_share`、`jp-13104.working_age_share` |
+| `jp-shizuoka-city-statistics` | 静岡県静岡市 | クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0） | 確認済み | 可 | `jp-22100.households`、`jp-22100.population` |
 
 ## 情報源の詳細
 
@@ -373,9 +385,9 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 ### `jp-stat-census`
 
 - 機関名：総務省統計局
-- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、昭和30・40・50年国勢調査 市区町村別人口、平成7・12年国勢調査 市区町村別世帯数、平成22年〜令和7年国勢調査 市区町村別の主な結果、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数）
+- 資料名：国勢調査（平成17年国勢調査 最終報告書「日本の人口」第55表、国勢調査 時系列データ 世帯の家族類型3、国勢調査 時系列データ 第6表 年齢（3区分）市区町村、昭和30・40・50年国勢調査 市区町村別人口、平成7・12年国勢調査 市区町村別世帯数、平成22年〜令和7年国勢調査 市区町村別の主な結果、平成12年〜令和7年国勢調査 住宅の建て方別の世帯数、昭和35〜50年国勢調査 大きな市の年齢別人口・世帯数、1960年国勢調査報告（琉球政府））
 - URL：https://www.e-stat.go.jp/stat-search/files?toukei=00200521
-- 取得日：2026-12-29（データファイルに記録された取得日のうち最新）
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
 - ライセンス：政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）（https://www.e-stat.go.jp/terms-of-use）
 - 規約の確認：確認済み（2026-12-04）
 - クレジット表示：要（下の「ゲーム内クレジット」に載せる）
@@ -2406,6 +2418,186 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 使うデータ：`jp-28202-2000-air-pollution-settlement`
 - 利用条件メモ：事実カードでは、ページに書かれた事実（日付・出来事）だけを自分の言葉で書き、文章は引用しない。生データはリポジトリに置かない。
 
+### `jp-yokohama-statistics-portal`
+
+- 機関名：神奈川県横浜市
+- 資料名：横浜市統計ポータルサイト 長期時系列データ（人口・世帯）
+- URL：https://www.city.yokohama.lg.jp/city-info/yokohamashi/tokei-chosa/portal/jinko/choki.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：神奈川県横浜市「横浜市統計ポータルサイト 長期時系列データ（人口・世帯）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-14100.aging_rate`、`jp-14100.child_population_share`、`jp-14100.households`、`jp-14100.population`、`jp-14100.working_age_share`
+- 利用条件メモ：横浜市のオープンデータカタログに CC BY 4.0 で登録されている（政策経営局「長期時系列データ（人口・世帯）」）。
+
+### `jp-nagoya-statistics`
+
+- 機関名：愛知県名古屋市
+- 資料名：名古屋市の統計（人口の推移、国勢調査の年齢別人口、普通会計決算額の長期推移、地価公示の平均価格）
+- URL：https://www.city.nagoya.jp/shisei/toukei/index.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：愛知県名古屋市「名古屋市の統計（人口の推移、国勢調査の年齢別人口、普通会計決算額の長期推移、地価公示の平均価格）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-23100.aging_rate`、`jp-23100.child_population_share`、`jp-23100.households`、`jp-23100.ordinary_account_expenditure`、`jp-23100.ordinary_account_revenue`、`jp-23100.population`、`jp-23100.residential_land_price_before_1983`、`jp-23100.working_age_share`
+- 利用条件メモ：それぞれのページに、CC BY 4.0 で使えると書かれている。ページ：人口の推移 https://www.city.nagoya.jp/shisei/toukei/1003703/1003706/1003711.html 、国勢調査 https://www.city.nagoya.jp/somu/page/0000086727.html 、財政 https://www.city.nagoya.jp/somu/page/0000077223.html 、地価 https://www.city.nagoya.jp/shisei/toukei/1003703/1003773/1004005/1036419/1004009.html
+
+### `jp-kanagawa-population-statistics`
+
+- 機関名：神奈川県
+- 資料名：神奈川県人口統計調査 人口と世帯（市区町村別）
+- URL：https://catalog.opendata.pref.kanagawa.jp/dataset?q=神奈川県人口統計調査
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：神奈川県「神奈川県人口統計調査 人口と世帯（市区町村別）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-14130.households`、`jp-14130.population`、`jp-14150.households`、`jp-14150.population`
+- 利用条件メモ：神奈川県オープンデータカタログサイトに、年ごとのデータセットが CC BY 4.0 で登録されている。
+
+### `jp-kanagawa-land-price-survey`
+
+- 機関名：神奈川県
+- 資料名：神奈川県地価調査 市区町村別平均価格の推移表（住宅地）
+- URL：https://catalog.opendata.pref.kanagawa.jp/dataset/7ce545f8a21d06bf91c2b997c3429def
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：神奈川県「神奈川県地価調査 市区町村別平均価格の推移表（住宅地）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/fetch_jp_land_price_early.py`）、APIキー：不要
+- 使うデータ：`jp-14100.residential_land_price_before_1983`、`jp-14130.residential_land_price_before_1983`、`jp-14150.residential_land_price_before_1983`
+- 利用条件メモ：神奈川県オープンデータカタログサイトに CC BY 4.0 で登録されている。
+
+### `jp-kyoto-pref-statistical-yearbook`
+
+- 機関名：京都府
+- 資料名：京都府統計書 第2章 市区町村別推計人口
+- URL：https://data.bodik.jp/dataset/260002_tokeisyo0205
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：京都府「京都府統計書 第2章 市区町村別推計人口」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-26204.population`、`jp-26206.population`、`jp-26207.population`、`jp-26208.population`、`jp-26209.population`、`jp-26210.population`、`jp-26211.population`
+- 利用条件メモ：BODIK（自治体のオープンデータのカタログ）に CC BY 4.0 で登録されている。各年の Excel は京都府のサイトにあり、同じデータセットに含まれる。
+
+### `jp-nagaokakyo-statistics`
+
+- 機関名：京都府長岡京市
+- 資料名：長岡京市統計書 2-1 世帯数・人口の推移
+- URL：http://www.city.nagaokakyo.lg.jp/0000015707.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：京都府長岡京市「長岡京市統計書 2-1 世帯数・人口の推移」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-26209.households`
+- 利用条件メモ：BODIK に「長岡京市 統計書」として CC BY 4.0 で登録されている（https://data.bodik.jp/dataset/262099_toukei）。
+
+### `jp-okinawa-population-estimates`
+
+- 機関名：沖縄県
+- 資料名：沖縄県推計人口（長期時系列統計データ）
+- URL：https://data.bodik.jp/dataset/470007_estimatespopulation_longtermseries
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：沖縄県「沖縄県推計人口（長期時系列統計データ）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-47201.population`、`jp-47211.population`
+- 利用条件メモ：BODIK に CC BY 4.0 で登録されている。
+
+### `jp-okinawa-city-statistics`
+
+- 機関名：沖縄県沖縄市
+- 資料名：沖縄市統計書 人口および世帯数の推移
+- URL：https://data.bodik.jp/dataset/472115_jinkouoyobisetaisuunosuii_2022
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：沖縄県沖縄市「沖縄市統計書 人口および世帯数の推移」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-47211.households`、`jp-47211.population`
+- 利用条件メモ：BODIK に CC BY 4.0 で登録されている。
+
+### `jp-kumamoto-city-statistics`
+
+- 機関名：熊本県熊本市
+- 資料名：熊本市統計書 T02010 熊本市の人口の推移
+- URL：https://data.bodik.jp/dataset/431001_t02010
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：熊本県熊本市「熊本市統計書 T02010 熊本市の人口の推移」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-43100.households`、`jp-43100.population`
+- 利用条件メモ：BODIK に PDL1.0 で登録されている。データセットの説明に、出典は「熊本市統計書」と記載するように書かれている。
+
+### `jp-wakayama-city-census`
+
+- 機関名：和歌山県和歌山市
+- 資料名：国勢調査-男女別、人口・世帯数の推移
+- URL：https://data.bodik.jp/dataset/302015_population_npc_02
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：公共データ利用規約（第1.0版）（PDL1.0）（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：和歌山県和歌山市「国勢調査-男女別、人口・世帯数の推移」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/census_age_books.py`）、APIキー：不要
+- 使うデータ：`jp-30201.aging_rate`、`jp-30201.child_population_share`、`jp-30201.households`、`jp-30201.working_age_share`
+- 利用条件メモ：BODIK に PDL1.0 で登録されている。
+
+### `jp-shinjuku-census-ages`
+
+- 機関名：東京都新宿区
+- 資料名：新宿区の年齢3区分別人口の推移（2015年国勢調査）
+- URL：https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000015
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 3.0（CC BY 3.0）（http://creativecommons.org/licenses/by/3.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：東京都新宿区「新宿区の年齢3区分別人口の推移（2015年国勢調査）」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/census_age_books.py`）、APIキー：不要
+- 使うデータ：`jp-13104.aging_rate`、`jp-13104.child_population_share`、`jp-13104.working_age_share`
+- 利用条件メモ：東京都オープンデータカタログサイトでは CC BY 4.0、データのファイルでは CC BY 3.0 と書かれている。
+
+### `jp-shizuoka-city-statistics`
+
+- 機関名：静岡県静岡市
+- 資料名：静岡市統計書 2-5 人口の推移
+- URL：https://www.city.shizuoka.lg.jp/s2934/s013100.html
+- 取得日：2026-12-30（データファイルに記録された取得日のうち最新）
+- ライセンス：クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）（https://creativecommons.org/licenses/by/4.0/deed.ja）
+- 規約の確認：確認済み（2026-12-30）
+- クレジット表示：要（下の「ゲーム内クレジット」に載せる）
+- 加工したことの表示：静岡県静岡市「静岡市統計書 2-5 人口の推移」を加工して作成
+- 再配布（生データをリポジトリに置くこと）：可
+- 取得方法：ファイルのダウンロード（`scripts/toki_data/open_city_series.py`）、APIキー：不要
+- 使うデータ：`jp-22100.households`、`jp-22100.population`
+- 利用条件メモ：静岡市統計書のページに CC BY 4.0 の表示がある。
+
 ## ゲーム内クレジット
 
 表示義務のあるものを、画面に出す文面どおりに並べる。
@@ -2626,6 +2818,30 @@ CLAUDE.md のルール1（出典のない事実は入れない）とルール7�
 - 出典：三田市ホームページ（https://www.city.sanda.lg.jp/soshiki/2/gyomu/kids/135.html）
 - 出典：猪名川町ホームページ「位置・沿革・地域（面積）」（https://www.town.inagawa.lg.jp/soshiki/1004/gyomu/10/894.html）
 - 出典：環境再生保全機構「記録で見る大気汚染と裁判」（https://www.erca.go.jp/yobou/saiban/amagasaki/）
+- 出典：神奈川県横浜市「横浜市統計ポータルサイト 長期時系列データ（人口・世帯）」（https://www.city.yokohama.lg.jp/city-info/yokohamashi/tokei-chosa/portal/jinko/choki.html）、CC BY 4.0
+  - 神奈川県横浜市「横浜市統計ポータルサイト 長期時系列データ（人口・世帯）」を加工して作成
+- 出典：愛知県名古屋市「名古屋市の統計（人口の推移、国勢調査の年齢別人口、普通会計決算額の長期推移、地価公示の平均価格）」（https://www.city.nagoya.jp/shisei/toukei/index.html）、CC BY 4.0
+  - 愛知県名古屋市「名古屋市の統計（人口の推移、国勢調査の年齢別人口、普通会計決算額の長期推移、地価公示の平均価格）」を加工して作成
+- 出典：神奈川県「神奈川県人口統計調査 人口と世帯（市区町村別）」（https://catalog.opendata.pref.kanagawa.jp/dataset?q=神奈川県人口統計調査）、CC BY 4.0
+  - 神奈川県「神奈川県人口統計調査 人口と世帯（市区町村別）」を加工して作成
+- 出典：神奈川県「神奈川県地価調査 市区町村別平均価格の推移表（住宅地）」（https://catalog.opendata.pref.kanagawa.jp/dataset/7ce545f8a21d06bf91c2b997c3429def）、CC BY 4.0
+  - 神奈川県「神奈川県地価調査 市区町村別平均価格の推移表（住宅地）」を加工して作成
+- 出典：京都府「京都府統計書 第2章 市区町村別推計人口」（https://data.bodik.jp/dataset/260002_tokeisyo0205）、CC BY 4.0
+  - 京都府「京都府統計書 第2章 市区町村別推計人口」を加工して作成
+- 出典：京都府長岡京市「長岡京市統計書 2-1 世帯数・人口の推移」（http://www.city.nagaokakyo.lg.jp/0000015707.html）、CC BY 4.0
+  - 京都府長岡京市「長岡京市統計書 2-1 世帯数・人口の推移」を加工して作成
+- 出典：沖縄県「沖縄県推計人口（長期時系列統計データ）」（https://data.bodik.jp/dataset/470007_estimatespopulation_longtermseries）、CC BY 4.0
+  - 沖縄県「沖縄県推計人口（長期時系列統計データ）」を加工して作成
+- 出典：沖縄県沖縄市「沖縄市統計書 人口および世帯数の推移」（https://data.bodik.jp/dataset/472115_jinkouoyobisetaisuunosuii_2022）、CC BY 4.0
+  - 沖縄県沖縄市「沖縄市統計書 人口および世帯数の推移」を加工して作成
+- 出典：熊本県熊本市「熊本市統計書 T02010 熊本市の人口の推移」（https://data.bodik.jp/dataset/431001_t02010）、PDL1.0
+  - 熊本県熊本市「熊本市統計書 T02010 熊本市の人口の推移」を加工して作成
+- 出典：和歌山県和歌山市「国勢調査-男女別、人口・世帯数の推移」（https://data.bodik.jp/dataset/302015_population_npc_02）、PDL1.0
+  - 和歌山県和歌山市「国勢調査-男女別、人口・世帯数の推移」を加工して作成
+- 出典：東京都新宿区「新宿区の年齢3区分別人口の推移（2015年国勢調査）」（https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000015）、CC BY 3.0
+  - 東京都新宿区「新宿区の年齢3区分別人口の推移（2015年国勢調査）」を加工して作成
+- 出典：静岡県静岡市「静岡市統計書 2-5 人口の推移」（https://www.city.shizuoka.lg.jp/s2934/s013100.html）、CC BY 4.0
+  - 静岡県静岡市「静岡市統計書 2-5 人口の推移」を加工して作成
 
 ## 規約の確認待ち
 

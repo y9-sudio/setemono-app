@@ -20,15 +20,14 @@ from __future__ import annotations
 
 import io
 import re
-from typing import Any
 
 import openpyxl
-import xlrd
 
 from . import documents
 from . import fetch_jp_stat_dashboard as dashboard
 from .common import Downloaded, Series, download, make_points, places_in, source_ref
 from .fetch_jp_census_municipal import fetch_file
+from .tables import ESTAT, _sheet_rows, _text
 
 PLACES = {place: name for place, name in places_in("27").items() if place != "JP-27140"}  # 堺市は fetch_jp_census_cities.py
 OSAKA, TOYONAKA, SETTSU = "JP-27100", "JP-27203", "JP-27224"
@@ -48,7 +47,6 @@ TOYONAKA_URL = (
 )
 SETTSU_URL = "https://www.city.settsu.osaka.jp/material/files/group/53/7kokuseityousa.xls"
 CENSUS_1995_URL = "https://www.stat.go.jp/data/kokusei/1995/zuhyou/051327.xls"
-ESTAT = "https://www.e-stat.go.jp/stat-search/file-download?statInfId={}&fileKind={}"
 
 FIRST_YEAR = 1950
 Values = dict[str, dict[int, float]]
@@ -119,21 +117,6 @@ MAIN_TABLES: dict[int, tuple[str, int, int, int, int]] = {
     2025: ("000040507382", 4, 35, 38, 1),
 }
 HOUSEHOLDS_2000 = "000000030DDD"
-
-
-def _text(cell: object) -> str:
-    return "" if cell is None else documents.normalize(str(cell))
-
-
-def _sheet_rows(body: bytes, sheet: str | None = None) -> list[list[Any]]:
-    """Excel（xls・xlsx）のシート（指定がなければ最初）の行。"""
-    if body.startswith(b"PK"):
-        book = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True)
-        found = book[sheet] if sheet is not None else book.worksheets[0]
-        return [list(row) for row in found.iter_rows(values_only=True)]
-    old_book = xlrd.open_workbook(file_contents=body)
-    old = old_book.sheet_by_name(sheet) if sheet is not None else old_book.sheet_by_index(0)
-    return [old.row_values(r) for r in range(old.nrows)]
 
 
 def _census_books() -> tuple[Values, Refs]:

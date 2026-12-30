@@ -36,6 +36,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_job_openings,
     fetch_jp_kobe_kyoto,
     fetch_jp_ksj_land_price,
+    fetch_jp_land_price_early,
     fetch_jp_loan_rates,
     fetch_jp_mlit,
     fetch_jp_mof_jgb,
@@ -77,6 +78,7 @@ MODULES = {
     "jp_takarazuka": fetch_jp_takarazuka,
     "jp_census_municipal": fetch_jp_census_municipal,
     "jp_ksj_land_price": fetch_jp_ksj_land_price,
+    "jp_land_price_early": fetch_jp_land_price_early,  # P18：1983年より前の地価（4市だけ）
     "jp_cao_municipal": fetch_jp_cao_municipal,
     # P4：人生モデル（生活費の水準）
     "jp_household_survey": fetch_jp_household_survey,

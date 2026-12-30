@@ -66,8 +66,48 @@
       "kind": "fact"
     },
     {
+      "year": 2001,
+      "value": 1266611.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 1281706.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 1293618.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 1306021.0,
+      "kind": "fact"
+    },
+    {
       "year": 2005,
       "value": 1327011.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 1342262.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 1369443.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 1390270.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 1409558.0,
       "kind": "fact"
     },
     {
@@ -76,13 +116,73 @@
       "kind": "fact"
     },
     {
+      "year": 2011,
+      "value": 1430773.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 1439164.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 1448196.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 1461043.0,
+      "kind": "fact"
+    },
+    {
       "year": 2015,
       "value": 1475213.0,
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 1489477.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 1503690.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 1516483.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 1530457.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 1538262.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 1540340.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 1540890.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 1545604.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 1551788.0,
       "kind": "fact"
     },
     {
@@ -116,7 +216,127 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2001年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2002年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2003年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2004年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2005年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2006年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2007年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2008年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2009年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2010年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2011年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2012年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2013年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2014年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2015年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2016年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2017年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2018年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2019年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2020年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2021年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2022年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2023年10月1日現在 人口と世帯（市区町村別）の川崎市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2024年10月1日現在 人口と世帯（市区町村別）の川崎市"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（2001〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。1950年は1955年10月1日の区域に、1960年は1965年10月1日の区域に、1970年は1975年10月1日の区域に組み替えた値。ほかはその年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。"
 }

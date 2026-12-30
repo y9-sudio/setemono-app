@@ -36,8 +36,48 @@
       "kind": "fact"
     },
     {
+      "year": 2001,
+      "value": 242391.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 246612.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 251168.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 254359.0,
+      "kind": "fact"
+    },
+    {
       "year": 2005,
       "value": 257948.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 275371.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 290881.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 295168.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 298603.0,
       "kind": "fact"
     },
     {
@@ -46,13 +86,73 @@
       "kind": "fact"
     },
     {
+      "year": 2011,
+      "value": 306383.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 309055.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 312182.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 316320.0,
+      "kind": "fact"
+    },
+    {
       "year": 2015,
       "value": 311188.0,
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 315030.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 318888.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 322967.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 327027.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 332770.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 337201.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 341725.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 344797.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 348216.0,
       "kind": "fact"
     },
     {
@@ -91,7 +191,127 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2001年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2002年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2003年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2004年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2005年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2006年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2007年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2008年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2009年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2010年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2011年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2012年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2013年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2014年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2015年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2016年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2017年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2018年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2019年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2020年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2021年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2022年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2023年10月1日現在 人口と世帯（市区町村別）の相模原市"
+    },
+    {
+      "sourceId": "jp-kanagawa-population-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "2024年10月1日現在 人口と世帯（市区町村別）の相模原市"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（2001〜2024年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
 }

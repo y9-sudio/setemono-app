@@ -31,8 +31,48 @@
       "kind": "fact"
     },
     {
+      "year": 1996,
+      "value": 250790.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 254796.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 258834.0,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 261950.0,
+      "kind": "fact"
+    },
+    {
       "year": 2000,
       "value": 260672.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 265221.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 268483.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 271639.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 274041.0,
       "kind": "fact"
     },
     {
@@ -41,8 +81,48 @@
       "kind": "fact"
     },
     {
+      "year": 2006,
+      "value": 273447.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 275929.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 278498.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 283408.0,
+      "kind": "fact"
+    },
+    {
       "year": 2010,
       "value": 302413.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 305929.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 308985.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 312527.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 315318.0,
       "kind": "fact"
     },
     {
@@ -51,8 +131,38 @@
       "kind": "fact"
     },
     {
+      "year": 2016,
+      "value": 317466.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 320730.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 323607.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 327280.0,
+      "kind": "fact"
+    },
+    {
       "year": 2020,
       "value": 326920.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 330000.0,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 334137.0,
       "kind": "fact"
     },
     {
@@ -91,7 +201,17 @@
       "sourceId": "jp-stat-census",
       "accessedOn": "2026-12-29",
       "locator": "2025年国勢調査 都道府県・市区町村別の主な結果、000040507382"
+    },
+    {
+      "sourceId": "jp-kumamoto-city-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "T02011 熊本市推計人口（当時市域）"
+    },
+    {
+      "sourceId": "jp-kumamoto-city-statistics",
+      "accessedOn": "2026-12-30",
+      "locator": "T02012 熊本市世帯数（当時市域）"
     }
   ],
-  "note": "国勢調査の年（5年ごと）だけの値で、間の年は値がない。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
+  "note": "国勢調査の年（5年ごと）の値と、市や県が公開している間の年（1996〜2022年）の値（各年10月1日現在の推計。次の国勢調査の値と少しずれることがある）。統計ダッシュボードの値（2010年からは国勢調査の「主な結果」と同じ）。その年の市区町の区域の値なので、周りの市町村を編入したあとの年は、その分も増える。1975年より前の値はまだない。"
 }
