@@ -46,6 +46,7 @@ from toki_data import (  # noqa: E402
     fetch_jp_osaka_cities,
     fetch_jp_stat_dashboard,
     fetch_jp_takarazuka,
+    fetch_jp_town_industry,
     fetch_oecd,
     fetch_us_bls,
     fetch_us_census,
@@ -99,6 +100,8 @@ MODULES = {
     "jp_municipal_finance": fetch_jp_municipal_finance,
     # P14：舞台の市町の、2012年からの小売業の販売額（統計ダッシュボード）
     "jp_stat_dashboard": fetch_jp_stat_dashboard,
+    # P21：舞台の市区町村の失業率・第2次産業の割合・製造業で働く人（統計ダッシュボード）
+    "jp_town_industry": fetch_jp_town_industry,
     # P11：1960年より前（前史）の指標
     "jp_early_years": fetch_jp_early_years,
 }

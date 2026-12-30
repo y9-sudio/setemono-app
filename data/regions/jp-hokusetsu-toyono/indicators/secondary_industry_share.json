@@ -1,0 +1,77 @@
+{
+  "id": "jp-27321.secondary_industry_share",
+  "place": "JP-27321",
+  "title": "豊能町の第2次産業で働く人の割合（国勢調査）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 32.72,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 28.49,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 29.16,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 28.09,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 23.96,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 20.68,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 18.41,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 18.3,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 17.25,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010110000（第１次産業就業者数）地域コード 27321"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010210000（第２次産業就業者数）地域コード 27321"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301108000010310000（第３次産業就業者数）地域コード 27321"
+    }
+  ],
+  "note": "第2次産業（鉱業・建設業・製造業）の就業者数 ÷ 第1次・第2次・第3次産業の就業者数の合計（計算。産業を分類できない人を除く）。働く場所ではなく、住んでいる場所で数える。"
+}

@@ -61,6 +61,7 @@ python3 scripts/build_sources_md.py                    # data/sources.json か�
 .venv/bin/python scripts/build_indicators.py --only jp_hanshin_cities jp_osaka_cities jp_municipal_finance  # 兵庫県・大阪府の市町の人口・世帯数と、総務省の決算（P12・P13。data/regions/jp-hanshin-*/、jp-hokusetsu-*/、jp-osaka-osaka/）
 .venv/bin/python scripts/build_indicators.py --only jp_kobe_kyoto  # 神戸市・京都市の人口・世帯数（P15。data/regions/jp-hyogo-kobe/、jp-kyoto-kyoto/）
 .venv/bin/python scripts/build_indicators.py --only jp_stat_dashboard  # 62の市区町の2012年からの小売業の販売額（P14）
+.venv/bin/python scripts/build_indicators.py --only jp_town_industry  # 全国と62の市区町の失業率・第2次産業の割合・工場で働く人（P21）
 .venv/bin/python scripts/build_indicators.py --only jp_household_survey  # 家計調査の消費支出・世帯人員（P4。人生モデルの生活費）
 .venv/bin/python scripts/build_indicators.py --only jp_municipal_housing  # 62の市区町の住宅の建て方と、阪神間の6市の震災の住宅の被害（第2段階、P12。街並みビュー）
 .venv/bin/python scripts/build_indicators.py --only jp_early_years jp_estat jp_estat_society jp_takarazuka  # 1960年より前の指標（P11。前史）
@@ -113,3 +114,5 @@ pnpm test                                              # できたデータが�
 | `toki_data/fetch_jp_kobe_kyoto.py`        | 神戸市統計書、兵庫県の推計人口、京都市の推計人口                                    | 神戸市・京都市の人口・世帯数（1950〜2025年の毎年と、1920〜1947年の国勢調査の年。P15）                                                                                 |
 | `toki_data/fetch_jp_municipal_finance.py` | 総務省（市町村別決算状況調、地方財政状況調査）                                      | 宝塚市以外の61の市区町の普通会計の歳入と歳出（1988年度から。P12〜P14）                                                                                                |
 | `toki_data/fetch_jp_stat_dashboard.py`    | 統計ダッシュボード（API。キー不要）                                                 | 62の市区町の2012年からの小売業の販売額。世帯数（1980〜1990年）と2025年の年齢3区分も、ほかのスクリプトがここから読む（P14）                                            |
+| `toki_data/fetch_jp_town_industry.py`     | 統計ダッシュボード（API。キー不要）                                                 | 全国と62の市区町の、国勢調査の失業率・第2次産業の割合（1980〜2020年の5年ごと）と、製造業の従業者数（1980年から）（P21）                                               |
+| `toki_data/fetch_jp_input_output.py`      | e-Stat（2020年の産業連関表）                                                        | 産業ごとの付加価値と、そのうち輸出が生んだ分（P21。`build_tables.py` が使う）                                                                                         |

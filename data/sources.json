@@ -350,7 +350,7 @@
     {
       "id": "jp-stat-dashboard",
       "publisher": "総務省統計局",
-      "title": "統計ダッシュボード（API。国勢調査の世帯数・年齢3区分の人口、小売業年間商品販売額）",
+      "title": "統計ダッシュボード（API。国勢調査の世帯数・年齢3区分の人口・失業率・産業別の就業者、小売業年間商品販売額、製造業従業者数）",
       "url": "https://dashboard.e-stat.go.jp/",
       "license": {
         "name": "公共データ利用規約（第1.0版）（PDL1.0）（統計ダッシュボード利用規約）",
@@ -361,7 +361,7 @@
         "attribution": "出典：統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成。このサービスは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
         "modificationNotice": "統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成",
         "redistribution": "allowed",
-        "note": "API を使うサービスは、決められたクレジットの文を出す。短い時間に大量に呼ばないこと（規約）。ゲームからは呼ばず、開発のときに1市町につき1回だけ取る。"
+        "note": "API を使うサービスは、決められたクレジットの文を出す。短い時間に大量に呼ばないこと（規約）。ゲームからは呼ばず、開発のときに1市町につき決まった回数だけ取り、保存して使い回す。"
       },
       "retrieval": {
         "method": "api",
@@ -827,6 +827,27 @@
       "retrieval": {
         "method": "file_download",
         "script": "scripts/toki_data/fetch_jp_wage_structure.py",
+        "keyRequired": false
+      }
+    },
+    {
+      "id": "jp-mic-input-output-table",
+      "publisher": "総務省",
+      "title": "令和2年（2020年）産業連関表 最終需要項目別粗付加価値誘発額（ひな型分類表）",
+      "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200603&tstat=000001218140",
+      "license": {
+        "name": "政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）",
+        "url": "https://www.e-stat.go.jp/terms-of-use",
+        "checkedOn": "2026-12-30",
+        "status": "confirmed",
+        "attributionRequired": true,
+        "attribution": "出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）「産業連関表」（総務省など10府省庁）",
+        "modificationNotice": "「産業連関表」（総務省など10府省庁）を加工して作成",
+        "redistribution": "allowed"
+      },
+      "retrieval": {
+        "method": "file_download",
+        "script": "scripts/toki_data/fetch_jp_input_output.py",
         "keyRequired": false
       }
     },

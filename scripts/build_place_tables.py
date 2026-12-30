@@ -18,9 +18,18 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from toki_data import common, fetch_jp_building_cost, fetch_jp_ksj_land_price  # noqa: E402
+from toki_data import (  # noqa: E402
+    common,
+    fetch_jp_building_cost,
+    fetch_jp_ksj_land_price,
+    fetch_jp_town_industry,
+)
 
-BUILDERS = [fetch_jp_ksj_land_price.build_place_tables, fetch_jp_building_cost.build_place_tables]
+BUILDERS = [
+    fetch_jp_ksj_land_price.build_place_tables,
+    fetch_jp_building_cost.build_place_tables,
+    fetch_jp_town_industry.build_place_tables,
+]
 
 POINT = re.compile(
     r'\{\n\s*"year": (\d+),\n\s*"value": ([-0-9.e+]+),\n\s*"kind": "([a-z]+)"\n\s*\}'

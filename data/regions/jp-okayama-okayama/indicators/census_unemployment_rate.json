@@ -1,0 +1,82 @@
+{
+  "id": "jp-33100.census_unemployment_rate",
+  "place": "JP-33100",
+  "title": "岡山市の完全失業率（国勢調査）",
+  "unit": "%",
+  "period": "calendar_year",
+  "aggregation": "point_in_time",
+  "referenceDate": "10-01",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "points": [
+    {
+      "year": 1980,
+      "value": 2.6,
+      "kind": "fact"
+    },
+    {
+      "year": 1985,
+      "value": 3.42,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 3.27,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 3.92,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 4.32,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 5.47,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 8.42,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 4.26,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 4.0,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000020010010（完全失業者数（国勢調査））地域コード 33100"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000020010010（完全失業者数（国勢調査））地域コード 33201"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000000010010（労働力人口（国勢調査））地域コード 33100"
+    },
+    {
+      "sourceId": "jp-stat-dashboard",
+      "accessedOn": "2026-12-30",
+      "locator": "統計ダッシュボード API getData 指標コード 0301100000000010010（労働力人口（国勢調査））地域コード 33201"
+    }
+  ],
+  "note": "完全失業者数 ÷ 労働力人口（計算）。5年ごとの10月1日の調査で、住んでいる場所で数える。毎月の労働力調査の完全失業率（jp.unemployment_rate）とは調べ方が違い、少し高めに出るので、そのまま比べない。市のコードが変わる前（合併の前）の年は、前のコードの市町の値（合併の前は合計）を使う。"
+}
