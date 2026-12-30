@@ -6,6 +6,7 @@ import {
   IndicatorSeriesSchema,
   InfluenceLimitsSchema,
   InstitutionRuleTableSchema,
+  LeadLagListSchema,
   MortalityTableSchema,
   PlaceSeriesTableSchema,
   ProjectionSeriesSchema,
@@ -14,6 +15,7 @@ import {
   SpilloverRuleSchema,
   type IndicatorSeries,
   type InfluenceLimits,
+  type LeadLag,
   type PlaceSeriesTable,
   type ProjectionSeries,
   type SourceRecord,
@@ -75,6 +77,10 @@ const branchPointFile = import.meta.glob<unknown>("../../../../data/scenarios/br
   import: "default",
 });
 const spilloverFiles = import.meta.glob<unknown>("../../../../data/spillover/*.json", {
+  eager: true,
+  import: "default",
+});
+const leadLagFile = import.meta.glob<unknown>("../../../../data/comparisons/lead_lag.json", {
   eager: true,
   import: "default",
 });
@@ -199,4 +205,9 @@ function loadCommonData(): Omit<WorldData, "placeTables" | "influenceLimits"> {
 export function loadSources(): SourceRecord[] {
   const [file] = sortedValues(sourcesFile);
   return SourceRegistrySchema.parse(file).sources;
+}
+
+/** 日本と中国・韓国・ドイツの先行・遅れ（P19）。画面で比べるためだけのデータで、計算には使わない。 */
+export function loadLeadLags(): readonly LeadLag[] {
+  return sortedValues(leadLagFile).flatMap((raw) => LeadLagListSchema.parse(raw).items);
 }

@@ -1,10 +1,11 @@
-import type { IndicatorValues } from "@toki/engine";
+import { OTHER_COUNTRIES, type IndicatorValues, type OtherCountry } from "@toki/engine";
 import type { IndicatorSeries } from "@toki/schema";
+import { cardPlaceName } from "../../game/homePlaces";
 import { KindBadge } from "./badges";
 import { formatIndicator } from "./format";
 
 /**
- * 街・日本・アメリカ・世界の、その年の指標（ダッシュボード、P6）。値はエンジンの状態（史実モードはデータの値）で、
+ * 街・日本・アメリカ・世界と、中国・韓国・ドイツ（折りたたみ。P19）の、その年の指標（ダッシュボード、P6）。値はエンジンの状態（史実モードはデータの値）で、
  * 種類（史実・予測など）の札を付ける（ルール2）。
  */
 
@@ -70,6 +71,7 @@ export function IndicatorsPanel({
   regionBase,
   japan,
   us,
+  others,
   world,
   meta,
 }: {
@@ -79,6 +81,8 @@ export function IndicatorsPanel({
   readonly regionBase: IndicatorValues;
   readonly japan: IndicatorValues;
   readonly us: IndicatorValues;
+  /** 中国・韓国・ドイツ（P19） */
+  readonly others: Readonly<Record<OtherCountry, { readonly indicators: IndicatorValues }>>;
   readonly world: IndicatorValues;
   readonly meta: ReadonlyMap<string, IndicatorSeries>;
 }) {
@@ -89,6 +93,17 @@ export function IndicatorsPanel({
       <IndicatorTable title="日本" values={japan} meta={meta} />
       <IndicatorTable title="アメリカ" values={us} meta={meta} />
       <IndicatorTable title="世界" values={world} meta={meta} />
+      <details>
+        <summary>{OTHER_COUNTRIES.map(cardPlaceName).join("・")}の指標を見る</summary>
+        {OTHER_COUNTRIES.map((country) => (
+          <IndicatorTable
+            key={country}
+            title={cardPlaceName(country)}
+            values={others[country].indicators}
+            meta={meta}
+          />
+        ))}
+      </details>
     </section>
   );
 }

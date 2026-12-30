@@ -1,37 +1,59 @@
-import type { GameState, YearRecord } from "@toki/engine";
-import type { EventCard, IndicatorSeries, SpilloverRule } from "@toki/schema";
+import { OTHER_COUNTRIES, type GameState, type OtherCountry, type YearRecord } from "@toki/engine";
+import type { EventCard, IndicatorSeries, LeadLag, SpilloverRule } from "@toki/schema";
+import { useState } from "react";
+import { cardPlaceName } from "../../game/homePlaces";
 import { KindBadge } from "../dashboard/badges";
 import { formatIndicator } from "../dashboard/format";
 import { usCounterpart } from "./spillover";
 
 /**
- * 海外ニュース（P6、D11）。その年の世界・アメリカの出来事、アメリカの主な指標の動き、
- * アメリカ → 日本の波及ルール（遅れ年数・強さ・検証の有無）と、遅れをずらして並べた両国の値。
+ * 海外ニュース（P6、D11）。その年の世界と海外の国の出来事と、選んだ国の主な指標の動き。
+ * - アメリカ：日本への波及ルール（遅れ年数・強さ・検証の有無）と、遅れをずらして並べた両国の値
+ * - 中国・韓国・ドイツ（P19）：日本との先行・遅れ。比べて学ぶための値で、日本の計算には使わない
  */
 
-/** アメリカの主な指標（前の年からの変化も出す）。 */
+type OverseasCountry = "US" | OtherCountry;
+const OVERSEAS: readonly OverseasCountry[] = ["US", ...OTHER_COUNTRIES];
+
+/** 国ごとの主な指標（前の年からの変化も出す）。 */
 const US_HEADLINES = [
-  "us.real_gdp",
-  "us.unemployment_rate",
-  "us.cpi",
-  "us.federal_funds_rate",
-  "us.treasury_10y_yield",
-  "us.house_price_index",
+  "real_gdp",
+  "unemployment_rate",
+  "cpi",
+  "federal_funds_rate",
+  "treasury_10y_yield",
+  "house_price_index",
+] as const;
+const OTHER_HEADLINES = [
+  "population",
+  "real_gdp",
+  "unemployment_rate",
+  "cpi",
+  "aging_rate",
+  "total_fertility_rate",
 ] as const;
 
 /** 前の年からの変化を「伸び率（%）」で見る指標（それ以外は差で見る）。 */
-const GROWTH_INDICATORS = new Set(["us.real_gdp", "us.cpi", "us.house_price_index"]);
+const GROWTH_INDICATORS = new Set(["population", "real_gdp", "cpi", "house_price_index"]);
+/** 単位が % でない指標（変化を「ポイント」と書かない）。 */
+const PLAIN_DIFFERENCE = new Set(["total_fertility_rate"]);
 
-function change(id: string, now: number, before: number): string {
-  if (GROWTH_INDICATORS.has(id)) {
+function change(name: string, now: number, before: number): string {
+  if (GROWTH_INDICATORS.has(name)) {
     const rate = (now / before - 1) * 100;
     return `前年比 ${rate >= 0 ? "+" : ""}${rate.toFixed(1)}%`;
   }
   const diff = now - before;
-  return `前年から ${diff >= 0 ? "+" : ""}${diff.toFixed(2)}ポイント`;
+  const unit = PLAIN_DIFFERENCE.has(name) ? "" : "ポイント";
+  return `前年から ${diff >= 0 ? "+" : ""}${diff.toFixed(2)}${unit}`;
 }
 
-function valueAt(records: readonly YearRecord[], year: number, country: "JP" | "US", id: string) {
+function valueAt(
+  records: readonly YearRecord[],
+  year: number,
+  country: "JP" | OverseasCountry,
+  id: string,
+) {
   return records.find((r) => r.year === year)?.state.countries[country].indicators[id];
 }
 
@@ -42,7 +64,9 @@ export function OverseasNewsPanel({
   records,
   cards,
   rules,
+  leadLags,
   meta,
+  initialCountry = "US",
 }: {
   readonly year: number;
   readonly state: GameState;
@@ -50,41 +74,65 @@ export function OverseasNewsPanel({
   readonly records: readonly YearRecord[];
   readonly cards: readonly EventCard[];
   readonly rules: readonly SpilloverRule[];
+  readonly leadLags: readonly LeadLag[];
   readonly meta: ReadonlyMap<string, IndicatorSeries>;
+  readonly initialCountry?: OverseasCountry;
 }) {
+  const [country, setCountry] = useState<OverseasCountry>(initialCountry);
   const news = cards.filter(
     (card) =>
-      Number(card.date.slice(0, 4)) === year && (card.layer === "world" || card.place === "US"),
+      Number(card.date.slice(0, 4)) === year &&
+      (card.layer === "world" || OVERSEAS.some((place) => place === card.place)),
   );
-  const us = state.countries.US.indicators;
+  const values = state.countries[country].indicators;
+  const name = cardPlaceName(country);
   return (
     <section className="panel">
       <h2>海外ニュース（{year}年）</h2>
-      <h3>世界・アメリカの出来事</h3>
+      <h3>世界と海外の国の出来事</h3>
       {news.length === 0 ? (
         <p className="small muted">この年の出来事のカードはありません。</p>
       ) : (
         <ul className="events">
           {news.map((card) => (
             <li key={card.id}>
-              <strong>{card.title}</strong> <KindBadge kind={card.kind} />
+              <strong>
+                {cardPlaceName(card.place)}：{card.title}
+              </strong>{" "}
+              <KindBadge kind={card.kind} />
               <p className="small">{card.summary}</p>
             </li>
           ))}
         </ul>
       )}
 
-      <h3>アメリカの主な指標</h3>
-      {Object.keys(us).length === 0 ? (
+      <div className="controls" role="group" aria-label="国を選ぶ">
+        {OVERSEAS.map((place) => (
+          <button
+            key={place}
+            type="button"
+            className={place === country ? "selected" : undefined}
+            aria-pressed={place === country}
+            onClick={() => {
+              setCountry(place);
+            }}
+          >
+            {cardPlaceName(place)}
+          </button>
+        ))}
+      </div>
+      <h3>{name}の主な指標</h3>
+      {Object.keys(values).length === 0 ? (
         <p className="small muted">
           この年の値はありません（実績・公式推計・シナリオの計算のどれもない年です）。
         </p>
       ) : (
         <table className="compare">
           <tbody>
-            {US_HEADLINES.map((id) => {
-              const now = us[id];
-              const before = previous?.countries.US.indicators[id];
+            {(country === "US" ? US_HEADLINES : OTHER_HEADLINES).map((key) => {
+              const id = `${country.toLowerCase()}.${key}`;
+              const now = values[id];
+              const before = previous?.countries[country].indicators[id];
               const series = meta.get(id);
               if (now === undefined) return null;
               return (
@@ -93,7 +141,9 @@ export function OverseasNewsPanel({
                   <td>
                     {formatIndicator(now.value, series?.unit ?? "")} <KindBadge kind={now.kind} />
                     {before !== undefined && (
-                      <span className="small muted">（{change(id, now.value, before.value)}）</span>
+                      <span className="small muted">
+                        （{change(key, now.value, before.value)}）
+                      </span>
                     )}
                   </td>
                 </tr>
@@ -103,6 +153,37 @@ export function OverseasNewsPanel({
         </table>
       )}
 
+      {country === "US" ? (
+        <SpilloverTable year={year} state={state} records={records} rules={rules} meta={meta} />
+      ) : (
+        <LeadLagTable
+          country={country}
+          year={year}
+          records={records}
+          items={leadLags.filter((item) => item.country === country)}
+          meta={meta}
+        />
+      )}
+    </section>
+  );
+}
+
+/** アメリカ → 日本の波及ルール。 */
+function SpilloverTable({
+  year,
+  state,
+  records,
+  rules,
+  meta,
+}: {
+  readonly year: number;
+  readonly state: GameState;
+  readonly records: readonly YearRecord[];
+  readonly rules: readonly SpilloverRule[];
+  readonly meta: ReadonlyMap<string, IndicatorSeries>;
+}) {
+  return (
+    <>
       <h3>アメリカから日本への波及（遅れて届く変化）</h3>
       <p className="small muted">
         遅れ年数は過去のデータで推定した値。「日本が先行」は、日本で先に起きた変化です。検証済みでないルールは、遅れを過去のデータで確かめられていません。日本の実績より後の年は、検証済みのルール（または「架空波及」の設定）で、アメリカの変化を遅れ年数だけずらして日本に運びます（シナリオ）。
@@ -162,6 +243,82 @@ export function OverseasNewsPanel({
           })}
         </tbody>
       </table>
-    </section>
+    </>
+  );
+}
+
+function leadText(lag: number, name: string): string {
+  if (lag === 0) return "ほぼ同時";
+  return lag > 0 ? `${name}が約${String(lag)}年先行` : `日本が約${String(-lag)}年先行`;
+}
+
+/** 日本と中国・韓国・ドイツの先行・遅れ（P19）。確かめられたものだけ数字を出す。 */
+function LeadLagTable({
+  country,
+  year,
+  records,
+  items,
+  meta,
+}: {
+  readonly country: OtherCountry;
+  readonly year: number;
+  readonly records: readonly YearRecord[];
+  readonly items: readonly LeadLag[];
+  readonly meta: ReadonlyMap<string, IndicatorSeries>;
+}) {
+  const name = cardPlaceName(country);
+  const unclear = items.filter((item) => !item.verified).map((item) => item.trend);
+  const cell = (place: "JP" | OtherCountry, at: number, id: string) => {
+    const value = valueAt(records, at, place, id);
+    return value === undefined ? (
+      <span className="muted">{at}年：—</span>
+    ) : (
+      <>
+        {at}年：{formatIndicator(value.value, meta.get(id)?.unit ?? "")}{" "}
+        <KindBadge kind={value.kind} />
+      </>
+    );
+  };
+  return (
+    <>
+      <h3>日本と{name}の先行・遅れ</h3>
+      <p className="small muted">
+        過去のデータをずらして重ね、いちばんよく合う年数を調べたものです。右の2つの列は、その年数だけずらした年の値です。比べて学ぶためのもので、
+        {name}の動きは日本の計算には入れていません。{name}
+        の過去の値は、改変世界モードでも史実のままです。金利と為替は、くらべられる長い統計がないため扱っていません。
+      </p>
+      <table className="compare">
+        <thead>
+          <tr>
+            <th>変化</th>
+            <th>先行・遅れ</th>
+            <th>{name}</th>
+            <th>日本</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items
+            .filter((item) => item.verified)
+            .map((item) => (
+              <tr key={item.trend}>
+                <th>{item.trend}</th>
+                <td>
+                  {leadText(item.lagYears.estimate, name)}
+                  <span className="small muted">
+                    （調べた期間 {item.comparedYears.from}〜{item.comparedYears.to}年）
+                  </span>
+                </td>
+                <td>{cell(country, year, item.otherIndicator)}</td>
+                <td>{cell("JP", year + item.lagYears.estimate, item.japanIndicator)}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+      {unclear.length > 0 && (
+        <p className="small muted">
+          {unclear.join("・")}は、動き方が違うなどの理由で、先行・遅れを確かめられませんでした。
+        </p>
+      )}
+    </>
   );
 }
