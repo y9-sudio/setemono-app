@@ -1,0 +1,18 @@
+{
+  "id": "kr-1996-oecd",
+  "date": "1996-10",
+  "layer": "country",
+  "place": "KR",
+  "kind": "fact",
+  "title": "韓国のOECD加盟が認められる",
+  "summary": "1996年10月、韓国は、主に先進国が集まる経済協力開発機構（OECD）への加盟を認められた。アジアでは日本に次いで2番目になる。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成8年 年次世界経済報告 第1章（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we96/wp-we96-00204.html）"
+    }
+  ],
+  "status": "ok"
+}

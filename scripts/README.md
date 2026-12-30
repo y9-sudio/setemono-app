@@ -68,6 +68,7 @@ python3 scripts/build_sources_md.py                    # data/sources.json か�
 .venv/bin/python scripts/build_tables.py               # 年齢・学歴別の年収（賃金構造基本統計調査。P4）と、年代別の最終学歴（1990年の国勢調査。P11）の断面の表（data/countries/jp/tables/）
 .venv/bin/python scripts/build_institutions.py         # 年度別の制度（税・社会保険。P4。data/countries/jp/rules/ と data/regions/jp-hanshin/rules/）。出典の本文で値を確かめる
 .venv/bin/python scripts/build_spillover.py          # 波及ルールの遅れを検証して data/spillover/ に書き出す（P2）
+.venv/bin/python scripts/build_lead_lag.py           # 日本と中国・韓国・ドイツの先行・遅れを調べて data/comparisons/ に書き出す（P19。計算には使わない）
 .venv/bin/python scripts/build_projections.py        # 公式の将来推計（社人研の全国・地域別、国連 WPP 2024）を data/*/projections/ に書き出す（P7）
 .venv/bin/python scripts/build_mortality.py          # 年齢別の死亡率（日本版死亡データベースと社人研の将来生命表）を data/countries/jp/mortality.json に書き出す（P10）
 .venv/bin/python scripts/build_scenarios.py          # 未来シナリオ3本と改変世界の分岐点を data/scenarios/ に書き出す（P7。ゲームの仮定）

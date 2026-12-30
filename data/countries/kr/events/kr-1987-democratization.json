@@ -1,0 +1,18 @@
+{
+  "id": "kr-1987-democratization",
+  "date": "1987-06-29",
+  "layer": "country",
+  "place": "KR",
+  "kind": "fact",
+  "title": "韓国の民主化宣言",
+  "summary": "1987年6月29日、大統領候補だった盧泰愚が民主化を宣言した。そのあと働く人の争議が増え、賃金の上がり方が速くなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成3年 年次世界経済報告 第4章第1節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we91-1/wp-we91-00501.html）"
+    }
+  ],
+  "status": "ok"
+}

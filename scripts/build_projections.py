@@ -7,7 +7,7 @@
 出力（形は packages/schema の ProjectionSeriesSchema）:
 - data/countries/jp/projections/<指標名>.<推計>.json：社人研の全国推計（出生中位・高位・低位）
 - data/regions/<地域>/projections/<指標名>.<推計>.json：社人研の地域別推計（宝塚市と隣の5つの市）
-- data/countries/us/projections/<指標名>.<推計>.json：国連 WPP 2024 の中位推計
+- data/countries/{us,cn,kr,de}/projections/<指標名>.<推計>.json：国連 WPP 2024 の中位推計
 
 推計と未来シナリオの対応（楽観・標準・悲観）は data/scenarios/ に書く。
 """
@@ -44,7 +44,7 @@ def main() -> None:
     projections = [
         *fetch_projections.build_japan(),
         *fetch_projections.build_regions(),
-        *fetch_projections.build_us(),
+        *fetch_projections.build_un(),
     ]
     for projection in projections:
         path = write(projection)

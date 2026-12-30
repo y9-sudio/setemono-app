@@ -1,0 +1,18 @@
+{
+  "id": "cn-1978-reform-and-opening",
+  "date": "1978-12",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国が改革・開放を始める",
+  "summary": "1978年12月の共産党の会議（第11期3中全会）で、工業・農業・国防・科学技術の現代化と、経済の改革、外国への開放が打ち出された。国がすべてを決める計画経済に、市場のしくみが少しずつ取り入れられていった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成3年 年次世界経済報告 第4章第2節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we91-1/wp-we91-00502.html）"
+    }
+  ],
+  "status": "ok"
+}

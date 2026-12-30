@@ -1,0 +1,225 @@
+{
+  "id": "cn.cpi",
+  "place": "CN",
+  "title": "消費者物価指数（総合）",
+  "unit": "指数",
+  "period": "calendar_year",
+  "aggregation": "annual_average",
+  "priceBasis": {
+    "kind": "not_applicable"
+  },
+  "indexBase": {
+    "period": "2010",
+    "value": 100
+  },
+  "points": [
+    {
+      "year": 1986,
+      "value": 26.0483197849658,
+      "kind": "fact"
+    },
+    {
+      "year": 1987,
+      "value": 27.9326123967096,
+      "kind": "fact"
+    },
+    {
+      "year": 1988,
+      "value": 33.1872445880263,
+      "kind": "fact"
+    },
+    {
+      "year": 1989,
+      "value": 39.2424692179246,
+      "kind": "fact"
+    },
+    {
+      "year": 1990,
+      "value": 40.4402632290026,
+      "kind": "fact"
+    },
+    {
+      "year": 1991,
+      "value": 41.8785962689823,
+      "kind": "fact"
+    },
+    {
+      "year": 1992,
+      "value": 44.5395544614715,
+      "kind": "fact"
+    },
+    {
+      "year": 1993,
+      "value": 51.0468183922652,
+      "kind": "fact"
+    },
+    {
+      "year": 1994,
+      "value": 63.4292398842775,
+      "kind": "fact"
+    },
+    {
+      "year": 1995,
+      "value": 74.0797863737527,
+      "kind": "fact"
+    },
+    {
+      "year": 1996,
+      "value": 80.2381577567064,
+      "kind": "fact"
+    },
+    {
+      "year": 1997,
+      "value": 82.4739659836286,
+      "kind": "fact"
+    },
+    {
+      "year": 1998,
+      "value": 81.8362888154733,
+      "kind": "fact"
+    },
+    {
+      "year": 1999,
+      "value": 80.689375583136,
+      "kind": "fact"
+    },
+    {
+      "year": 2000,
+      "value": 80.9700222903011,
+      "kind": "fact"
+    },
+    {
+      "year": 2001,
+      "value": 81.5522984563009,
+      "kind": "fact"
+    },
+    {
+      "year": 2002,
+      "value": 80.955359361403,
+      "kind": "fact"
+    },
+    {
+      "year": 2003,
+      "value": 81.8682148167155,
+      "kind": "fact"
+    },
+    {
+      "year": 2004,
+      "value": 84.9993772047539,
+      "kind": "fact"
+    },
+    {
+      "year": 2005,
+      "value": 86.5093181065058,
+      "kind": "fact"
+    },
+    {
+      "year": 2006,
+      "value": 87.9362296125358,
+      "kind": "fact"
+    },
+    {
+      "year": 2007,
+      "value": 92.1719134940607,
+      "kind": "fact"
+    },
+    {
+      "year": 2008,
+      "value": 97.6333310615015,
+      "kind": "fact"
+    },
+    {
+      "year": 2009,
+      "value": 96.9223990713834,
+      "kind": "fact"
+    },
+    {
+      "year": 2010,
+      "value": 99.9999999999999,
+      "kind": "fact"
+    },
+    {
+      "year": 2011,
+      "value": 105.553898922574,
+      "kind": "fact"
+    },
+    {
+      "year": 2012,
+      "value": 108.318908982373,
+      "kind": "fact"
+    },
+    {
+      "year": 2013,
+      "value": 111.158001765191,
+      "kind": "fact"
+    },
+    {
+      "year": 2014,
+      "value": 113.294060199837,
+      "kind": "fact"
+    },
+    {
+      "year": 2015,
+      "value": 114.922122819495,
+      "kind": "fact"
+    },
+    {
+      "year": 2016,
+      "value": 117.220567369673,
+      "kind": "fact"
+    },
+    {
+      "year": 2017,
+      "value": 119.088050428681,
+      "kind": "fact"
+    },
+    {
+      "year": 2018,
+      "value": 121.558877866113,
+      "kind": "fact"
+    },
+    {
+      "year": 2019,
+      "value": 125.083154382074,
+      "kind": "fact"
+    },
+    {
+      "year": 2020,
+      "value": 128.109443605623,
+      "kind": "fact"
+    },
+    {
+      "year": 2021,
+      "value": 129.366216637456,
+      "kind": "fact"
+    },
+    {
+      "year": 2022,
+      "value": 131.919356668534,
+      "kind": "fact"
+    },
+    {
+      "year": 2023,
+      "value": 132.229151902431,
+      "kind": "fact"
+    },
+    {
+      "year": 2024,
+      "value": 132.517581947783,
+      "kind": "fact"
+    },
+    {
+      "year": 2025,
+      "value": 132.59651563686,
+      "kind": "fact"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "worldbank-wdi",
+      "accessedOn": "2026-12-30",
+      "locator": "FP.CPI.TOTL（Consumer price index (2010 = 100)）"
+    }
+  ],
+  "note": "元データは IMF の国際金融統計（世界銀行の指標の説明による）。"
+}

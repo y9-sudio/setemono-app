@@ -1,0 +1,410 @@
+{
+  "baseIndicator": "cn.total_fertility_rate",
+  "variant": "medium",
+  "series": {
+    "id": "cn.total_fertility_rate.proj_medium",
+    "place": "CN",
+    "title": "中国の合計特殊出生率（将来推計・中位）",
+    "unit": "人（女性1人あたり）",
+    "period": "calendar_year",
+    "aggregation": "annual_flow",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2024,
+        "value": 1.013,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 1.0209,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 1.0308,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 1.0378,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 1.0459,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 1.0519,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 1.0612,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 1.0682,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 1.0766,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 1.0821,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 1.089,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 1.0969,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 1.1032,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 1.112,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 1.12,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 1.1254,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 1.1309,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 1.1346,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 1.1396,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 1.1467,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 1.1522,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 1.1584,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 1.1632,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 1.1678,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 1.1717,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 1.1779,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 1.1842,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 1.1881,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 1.1928,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 1.1986,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 1.2009,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 1.2075,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 1.2115,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 1.2163,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 1.2198,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 1.2249,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 1.2287,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 1.232,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 1.2365,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 1.2424,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 1.2467,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 1.2506,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 1.2544,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 1.259,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 1.2635,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 1.2651,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 1.2673,
+        "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 1.2709,
+        "kind": "projection"
+      },
+      {
+        "year": 2072,
+        "value": 1.2736,
+        "kind": "projection"
+      },
+      {
+        "year": 2073,
+        "value": 1.2778,
+        "kind": "projection"
+      },
+      {
+        "year": 2074,
+        "value": 1.2791,
+        "kind": "projection"
+      },
+      {
+        "year": 2075,
+        "value": 1.2825,
+        "kind": "projection"
+      },
+      {
+        "year": 2076,
+        "value": 1.2852,
+        "kind": "projection"
+      },
+      {
+        "year": 2077,
+        "value": 1.2874,
+        "kind": "projection"
+      },
+      {
+        "year": 2078,
+        "value": 1.291,
+        "kind": "projection"
+      },
+      {
+        "year": 2079,
+        "value": 1.2919,
+        "kind": "projection"
+      },
+      {
+        "year": 2080,
+        "value": 1.2947,
+        "kind": "projection"
+      },
+      {
+        "year": 2081,
+        "value": 1.2966,
+        "kind": "projection"
+      },
+      {
+        "year": 2082,
+        "value": 1.3007,
+        "kind": "projection"
+      },
+      {
+        "year": 2083,
+        "value": 1.3043,
+        "kind": "projection"
+      },
+      {
+        "year": 2084,
+        "value": 1.3053,
+        "kind": "projection"
+      },
+      {
+        "year": 2085,
+        "value": 1.3093,
+        "kind": "projection"
+      },
+      {
+        "year": 2086,
+        "value": 1.3108,
+        "kind": "projection"
+      },
+      {
+        "year": 2087,
+        "value": 1.314,
+        "kind": "projection"
+      },
+      {
+        "year": 2088,
+        "value": 1.3153,
+        "kind": "projection"
+      },
+      {
+        "year": 2089,
+        "value": 1.3185,
+        "kind": "projection"
+      },
+      {
+        "year": 2090,
+        "value": 1.3232,
+        "kind": "projection"
+      },
+      {
+        "year": 2091,
+        "value": 1.3257,
+        "kind": "projection"
+      },
+      {
+        "year": 2092,
+        "value": 1.3265,
+        "kind": "projection"
+      },
+      {
+        "year": 2093,
+        "value": 1.3287,
+        "kind": "projection"
+      },
+      {
+        "year": 2094,
+        "value": 1.3297,
+        "kind": "projection"
+      },
+      {
+        "year": 2095,
+        "value": 1.3312,
+        "kind": "projection"
+      },
+      {
+        "year": 2096,
+        "value": 1.3342,
+        "kind": "projection"
+      },
+      {
+        "year": 2097,
+        "value": 1.3388,
+        "kind": "projection"
+      },
+      {
+        "year": 2098,
+        "value": 1.3412,
+        "kind": "projection"
+      },
+      {
+        "year": 2099,
+        "value": 1.3451,
+        "kind": "projection"
+      },
+      {
+        "year": 2100,
+        "value": 1.3455,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "un-wpp-2024",
+        "accessedOn": "2026-12-26",
+        "locator": "WPP2024_Demographic_Indicators_Medium.csv.gz（China、Medium、TFR）"
+      }
+    ],
+    "note": "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。"
+  }
+}

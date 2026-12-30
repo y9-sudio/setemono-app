@@ -1,0 +1,18 @@
+{
+  "id": "world-2022-energy-price-surge",
+  "date": "2022-02",
+  "layer": "world",
+  "place": "WORLD",
+  "kind": "fact",
+  "title": "ウクライナ侵攻とエネルギーの値上がり",
+  "summary": "2022年2月にロシアがウクライナに侵攻し、原油・天然ガス・小麦の値段が世界で大きく上がった。ロシアからのガスが減った欧州では、8月下旬に天然ガスの値段が2020年初めの26倍近くになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2022年II 第1章第1節（https://www5.cao.go.jp/j-j/sekai_chouryuu/sa22-02/s2_22_1_1.html）"
+    }
+  ],
+  "status": "ok"
+}

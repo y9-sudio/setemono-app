@@ -71,7 +71,7 @@ describe("未来シナリオ", () => {
         policyRate: { adjustment: 0.2, floor: 0 },
         usdJpy: { target: 150, reachYear: 2030 },
         oilPrice: { annualChange: 2 },
-        inflationAnchor: { JP: 2, US: 2 },
+        inflationAnchor: { JP: 2, US: 2, CN: 2, KR: 2, DE: 2 },
       },
       assumptions: ["テスト用の仮定"],
     };

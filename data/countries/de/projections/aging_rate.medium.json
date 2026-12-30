@@ -1,0 +1,411 @@
+{
+  "baseIndicator": "de.aging_rate",
+  "variant": "medium",
+  "series": {
+    "id": "de.aging_rate.proj_medium",
+    "place": "DE",
+    "title": "ドイツの高齢化率（将来推計・中位）",
+    "unit": "%",
+    "period": "calendar_year",
+    "aggregation": "point_in_time",
+    "referenceDate": "07-01",
+    "priceBasis": {
+      "kind": "not_applicable"
+    },
+    "points": [
+      {
+        "year": 2024,
+        "value": 23.196,
+        "kind": "projection"
+      },
+      {
+        "year": 2025,
+        "value": 23.703,
+        "kind": "projection"
+      },
+      {
+        "year": 2026,
+        "value": 24.242,
+        "kind": "projection"
+      },
+      {
+        "year": 2027,
+        "value": 24.756,
+        "kind": "projection"
+      },
+      {
+        "year": 2028,
+        "value": 25.308,
+        "kind": "projection"
+      },
+      {
+        "year": 2029,
+        "value": 25.893,
+        "kind": "projection"
+      },
+      {
+        "year": 2030,
+        "value": 26.472,
+        "kind": "projection"
+      },
+      {
+        "year": 2031,
+        "value": 27.037,
+        "kind": "projection"
+      },
+      {
+        "year": 2032,
+        "value": 27.582,
+        "kind": "projection"
+      },
+      {
+        "year": 2033,
+        "value": 28.089,
+        "kind": "projection"
+      },
+      {
+        "year": 2034,
+        "value": 28.542,
+        "kind": "projection"
+      },
+      {
+        "year": 2035,
+        "value": 28.913,
+        "kind": "projection"
+      },
+      {
+        "year": 2036,
+        "value": 29.214,
+        "kind": "projection"
+      },
+      {
+        "year": 2037,
+        "value": 29.432,
+        "kind": "projection"
+      },
+      {
+        "year": 2038,
+        "value": 29.543,
+        "kind": "projection"
+      },
+      {
+        "year": 2039,
+        "value": 29.599,
+        "kind": "projection"
+      },
+      {
+        "year": 2040,
+        "value": 29.637,
+        "kind": "projection"
+      },
+      {
+        "year": 2041,
+        "value": 29.672,
+        "kind": "projection"
+      },
+      {
+        "year": 2042,
+        "value": 29.721,
+        "kind": "projection"
+      },
+      {
+        "year": 2043,
+        "value": 29.777,
+        "kind": "projection"
+      },
+      {
+        "year": 2044,
+        "value": 29.838,
+        "kind": "projection"
+      },
+      {
+        "year": 2045,
+        "value": 29.924,
+        "kind": "projection"
+      },
+      {
+        "year": 2046,
+        "value": 30.026,
+        "kind": "projection"
+      },
+      {
+        "year": 2047,
+        "value": 30.115,
+        "kind": "projection"
+      },
+      {
+        "year": 2048,
+        "value": 30.189,
+        "kind": "projection"
+      },
+      {
+        "year": 2049,
+        "value": 30.24,
+        "kind": "projection"
+      },
+      {
+        "year": 2050,
+        "value": 30.284,
+        "kind": "projection"
+      },
+      {
+        "year": 2051,
+        "value": 30.341,
+        "kind": "projection"
+      },
+      {
+        "year": 2052,
+        "value": 30.423,
+        "kind": "projection"
+      },
+      {
+        "year": 2053,
+        "value": 30.529,
+        "kind": "projection"
+      },
+      {
+        "year": 2054,
+        "value": 30.639,
+        "kind": "projection"
+      },
+      {
+        "year": 2055,
+        "value": 30.744,
+        "kind": "projection"
+      },
+      {
+        "year": 2056,
+        "value": 30.802,
+        "kind": "projection"
+      },
+      {
+        "year": 2057,
+        "value": 30.784,
+        "kind": "projection"
+      },
+      {
+        "year": 2058,
+        "value": 30.74,
+        "kind": "projection"
+      },
+      {
+        "year": 2059,
+        "value": 30.671,
+        "kind": "projection"
+      },
+      {
+        "year": 2060,
+        "value": 30.581,
+        "kind": "projection"
+      },
+      {
+        "year": 2061,
+        "value": 30.501,
+        "kind": "projection"
+      },
+      {
+        "year": 2062,
+        "value": 30.445,
+        "kind": "projection"
+      },
+      {
+        "year": 2063,
+        "value": 30.381,
+        "kind": "projection"
+      },
+      {
+        "year": 2064,
+        "value": 30.295,
+        "kind": "projection"
+      },
+      {
+        "year": 2065,
+        "value": 30.207,
+        "kind": "projection"
+      },
+      {
+        "year": 2066,
+        "value": 30.109,
+        "kind": "projection"
+      },
+      {
+        "year": 2067,
+        "value": 29.994,
+        "kind": "projection"
+      },
+      {
+        "year": 2068,
+        "value": 29.886,
+        "kind": "projection"
+      },
+      {
+        "year": 2069,
+        "value": 29.804,
+        "kind": "projection"
+      },
+      {
+        "year": 2070,
+        "value": 29.745,
+        "kind": "projection"
+      },
+      {
+        "year": 2071,
+        "value": 29.699,
+        "kind": "projection"
+      },
+      {
+        "year": 2072,
+        "value": 29.677,
+        "kind": "projection"
+      },
+      {
+        "year": 2073,
+        "value": 29.681,
+        "kind": "projection"
+      },
+      {
+        "year": 2074,
+        "value": 29.685,
+        "kind": "projection"
+      },
+      {
+        "year": 2075,
+        "value": 29.684,
+        "kind": "projection"
+      },
+      {
+        "year": 2076,
+        "value": 29.681,
+        "kind": "projection"
+      },
+      {
+        "year": 2077,
+        "value": 29.683,
+        "kind": "projection"
+      },
+      {
+        "year": 2078,
+        "value": 29.697,
+        "kind": "projection"
+      },
+      {
+        "year": 2079,
+        "value": 29.732,
+        "kind": "projection"
+      },
+      {
+        "year": 2080,
+        "value": 29.797,
+        "kind": "projection"
+      },
+      {
+        "year": 2081,
+        "value": 29.89,
+        "kind": "projection"
+      },
+      {
+        "year": 2082,
+        "value": 30.002,
+        "kind": "projection"
+      },
+      {
+        "year": 2083,
+        "value": 30.116,
+        "kind": "projection"
+      },
+      {
+        "year": 2084,
+        "value": 30.227,
+        "kind": "projection"
+      },
+      {
+        "year": 2085,
+        "value": 30.331,
+        "kind": "projection"
+      },
+      {
+        "year": 2086,
+        "value": 30.455,
+        "kind": "projection"
+      },
+      {
+        "year": 2087,
+        "value": 30.562,
+        "kind": "projection"
+      },
+      {
+        "year": 2088,
+        "value": 30.62,
+        "kind": "projection"
+      },
+      {
+        "year": 2089,
+        "value": 30.674,
+        "kind": "projection"
+      },
+      {
+        "year": 2090,
+        "value": 30.734,
+        "kind": "projection"
+      },
+      {
+        "year": 2091,
+        "value": 30.797,
+        "kind": "projection"
+      },
+      {
+        "year": 2092,
+        "value": 30.856,
+        "kind": "projection"
+      },
+      {
+        "year": 2093,
+        "value": 30.909,
+        "kind": "projection"
+      },
+      {
+        "year": 2094,
+        "value": 30.959,
+        "kind": "projection"
+      },
+      {
+        "year": 2095,
+        "value": 31.004,
+        "kind": "projection"
+      },
+      {
+        "year": 2096,
+        "value": 31.048,
+        "kind": "projection"
+      },
+      {
+        "year": 2097,
+        "value": 31.092,
+        "kind": "projection"
+      },
+      {
+        "year": 2098,
+        "value": 31.129,
+        "kind": "projection"
+      },
+      {
+        "year": 2099,
+        "value": 31.16,
+        "kind": "projection"
+      },
+      {
+        "year": 2100,
+        "value": 31.191,
+        "kind": "projection"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "un-wpp-2024",
+        "accessedOn": "2026-12-26",
+        "locator": "WPP2024_PopulationByAge5GroupSex_Medium.csv.gz（Germany、Medium、PopTotal を年齢で合計）"
+      }
+    ],
+    "note": "国連「World Population Prospects 2024」の中位推計（Medium variant）。各年7月1日現在。割合は年齢5歳階級別の人口から計算した。"
+  }
+}

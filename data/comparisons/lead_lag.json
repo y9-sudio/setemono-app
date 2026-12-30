@@ -1,0 +1,439 @@
+{
+  "items": [
+    {
+      "country": "CN",
+      "trend": "高齢化率",
+      "japanIndicator": "jp.aging_rate",
+      "otherIndicator": "cn.aging_rate",
+      "lagYears": {
+        "estimate": -30,
+        "min": -30,
+        "max": -29
+      },
+      "fit": 0.98,
+      "comparedYears": {
+        "from": 1960,
+        "to": 1995
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "CN",
+      "trend": "生産年齢人口の割合",
+      "japanIndicator": "jp.working_age_share",
+      "otherIndicator": "cn.working_age_share",
+      "lagYears": {
+        "estimate": -36,
+        "min": -40,
+        "max": -19
+      },
+      "fit": 0.0,
+      "comparedYears": {
+        "from": 1960,
+        "to": 1989
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "CN",
+      "trend": "合計特殊出生率の低下",
+      "japanIndicator": "jp.total_fertility_rate",
+      "otherIndicator": "cn.total_fertility_rate",
+      "lagYears": {
+        "estimate": -29,
+        "min": -38,
+        "max": -16
+      },
+      "fit": 0.0,
+      "comparedYears": {
+        "from": 1960,
+        "to": 1995
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        }
+      ]
+    },
+    {
+      "country": "CN",
+      "trend": "インターネット利用率",
+      "japanIndicator": "jp.internet_users",
+      "otherIndicator": "cn.internet_users",
+      "lagYears": {
+        "estimate": -11,
+        "min": -12,
+        "max": -9
+      },
+      "fit": 0.93,
+      "comparedYears": {
+        "from": 1990,
+        "to": 2014
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        }
+      ]
+    },
+    {
+      "country": "CN",
+      "trend": "携帯電話の契約数",
+      "japanIndicator": "jp.mobile_subscriptions",
+      "otherIndicator": "cn.mobile_subscriptions",
+      "lagYears": {
+        "estimate": -7,
+        "min": -7,
+        "max": -6
+      },
+      "fit": 0.99,
+      "comparedYears": {
+        "from": 1970,
+        "to": 2018
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        }
+      ]
+    },
+    {
+      "country": "KR",
+      "trend": "高齢化率",
+      "japanIndicator": "jp.aging_rate",
+      "otherIndicator": "kr.aging_rate",
+      "lagYears": {
+        "estimate": -24,
+        "min": -26,
+        "max": -22
+      },
+      "fit": 0.9,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2001
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "KR",
+      "trend": "生産年齢人口の割合",
+      "japanIndicator": "jp.working_age_share",
+      "otherIndicator": "kr.working_age_share",
+      "lagYears": {
+        "estimate": -23,
+        "min": -30,
+        "max": -18
+      },
+      "fit": 0.0,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2002
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "KR",
+      "trend": "合計特殊出生率の低下",
+      "japanIndicator": "jp.total_fertility_rate",
+      "otherIndicator": "kr.total_fertility_rate",
+      "lagYears": {
+        "estimate": -18,
+        "min": -26,
+        "max": -14
+      },
+      "fit": 0.0,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2006
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        }
+      ]
+    },
+    {
+      "country": "KR",
+      "trend": "インターネット利用率",
+      "japanIndicator": "jp.internet_users",
+      "otherIndicator": "kr.internet_users",
+      "lagYears": {
+        "estimate": 1,
+        "min": 0,
+        "max": 2
+      },
+      "fit": 0.96,
+      "comparedYears": {
+        "from": 1991,
+        "to": 2024
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        }
+      ]
+    },
+    {
+      "country": "KR",
+      "trend": "携帯電話の契約数",
+      "japanIndicator": "jp.mobile_subscriptions",
+      "otherIndicator": "kr.mobile_subscriptions",
+      "lagYears": {
+        "estimate": -1,
+        "min": -1,
+        "max": 0
+      },
+      "fit": 0.98,
+      "comparedYears": {
+        "from": 1975,
+        "to": 2023
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "trend": "高齢化率",
+      "japanIndicator": "jp.aging_rate",
+      "otherIndicator": "de.aging_rate",
+      "lagYears": {
+        "estimate": -2,
+        "min": -14,
+        "max": 15
+      },
+      "fit": 0.59,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2023
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.65UP.TO.ZS（Population ages 65 and above (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "trend": "生産年齢人口の割合",
+      "japanIndicator": "jp.working_age_share",
+      "otherIndicator": "de.working_age_share",
+      "lagYears": {
+        "estimate": -15,
+        "min": -20,
+        "max": -9
+      },
+      "fit": 0.0,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2010
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.POP.1564.TO.ZS（Population ages 15-64 (% of total population)）"
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "trend": "合計特殊出生率の低下",
+      "japanIndicator": "jp.total_fertility_rate",
+      "otherIndicator": "de.total_fertility_rate",
+      "lagYears": {
+        "estimate": 7,
+        "min": 2,
+        "max": 12
+      },
+      "fit": 0.39,
+      "comparedYears": {
+        "from": 1967,
+        "to": 2024
+      },
+      "verified": false,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "SP.DYN.TFRT.IN（Fertility rate, total (births per woman)）"
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "trend": "インターネット利用率",
+      "japanIndicator": "jp.internet_users",
+      "otherIndicator": "de.internet_users",
+      "lagYears": {
+        "estimate": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fit": 0.99,
+      "comparedYears": {
+        "from": 1990,
+        "to": 2024
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.NET.USER.ZS（Individuals using the Internet (% of population)）"
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "trend": "携帯電話の契約数",
+      "japanIndicator": "jp.mobile_subscriptions",
+      "otherIndicator": "de.mobile_subscriptions",
+      "lagYears": {
+        "estimate": 0,
+        "min": -2,
+        "max": 3
+      },
+      "fit": 0.91,
+      "comparedYears": {
+        "from": 1960,
+        "to": 2023
+      },
+      "verified": true,
+      "sources": [
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-04",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        },
+        {
+          "sourceId": "worldbank-wdi",
+          "accessedOn": "2026-12-30",
+          "locator": "IT.CEL.SETS.P2（Mobile cellular subscriptions (per 100 people)）"
+        }
+      ]
+    }
+  ]
+}

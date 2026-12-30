@@ -1,0 +1,18 @@
+{
+  "id": "cn-2001-wto",
+  "date": "2001",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国がWTOに加盟する",
+  "summary": "2001年の終わり、中国は世界貿易機関（WTO）に加盟した。1986年に前身のGATTに申請してから、15年かかった。外国の会社の投資と貿易が、さらに広がるきっかけになった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2002年秋 第I部第1章（https://www5.cao.go.jp/j-j/sekai_chouryuu/sa02-02/pdf/sa02-01-01-01.pdf）"
+    }
+  ],
+  "status": "ok"
+}

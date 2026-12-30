@@ -1,0 +1,18 @@
+{
+  "id": "kr-1980-recession",
+  "date": "1980",
+  "layer": "country",
+  "place": "KR",
+  "kind": "fact",
+  "title": "韓国の1980年の不況",
+  "summary": "1980年、韓国の実質の国民総生産は5.7%減った。冷夏などによる農業の大凶作に、石油の値上がりと通貨の切り下げによる物価高、厳しい引き締め、光州事件などの政治と社会の不安が重なった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "昭和56年 年次世界経済報告 参考資料 第8章（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we81/wp-we81-s0001.html）"
+    }
+  ],
+  "status": "ok"
+}

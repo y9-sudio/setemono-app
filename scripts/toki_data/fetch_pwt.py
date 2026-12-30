@@ -1,4 +1,4 @@
-"""Penn World Table 11.0 から、日米の購買力平価でそろえた実質 GDP を作る（P2：日本の「追いつき」の計算）。
+"""Penn World Table 11.0 から、購買力平価でそろえた実質 GDP を作る（P2：日本の「追いつき」の計算、P19：中国・韓国・ドイツ）。
 
 - 入手先：DataverseNL（doi:10.34894/FABVLR）。データセットの情報（API）からファイル pwt110.xlsx の
   ID と SHA-1 を読み、ダウンロードしたファイルの SHA-1 が一致することを確かめてから使う。
@@ -23,7 +23,7 @@ DATASET_API = f"https://dataverse.nl/api/datasets/:persistentId/?persistentId={D
 FILE_API = "https://dataverse.nl/api/access/datafile/{file_id}"
 FILENAME = "pwt110.xlsx"
 
-COUNTRIES = {"JP": "JPN", "US": "USA"}
+COUNTRIES = {"JP": "JPN", "US": "USA", "CN": "CHN", "KR": "KOR", "DE": "DEU"}
 VARIABLE = "rgdpo"
 EXPECTED_DEFINITION = "Output-side real GDP at chained PPPs (in mil. 2021US$)"
 
@@ -96,7 +96,11 @@ def build() -> list[Series]:
                 ],
                 note=(
                     "Output-side real GDP at chained PPPs（2021年の米ドル、購買力平価）。"
-                    "日米の生産性の水準を比べるために使う（成長率そのものは jp.real_gdp・us.real_gdp を使う）。"
+                    + (
+                        "日米の生産性の水準を比べるために使う（成長率そのものは jp.real_gdp・us.real_gdp を使う）。"
+                        if place in ("JP", "US")
+                        else "アメリカとの生産性の水準の差を比べるために使う（成長率そのものは real_gdp を使う）。"
+                    )
                 ),
                 missing_years=missing,
             )

@@ -1,0 +1,18 @@
+{
+  "id": "kr-1997-currency-crisis",
+  "date": "1997-11",
+  "layer": "country",
+  "place": "KR",
+  "kind": "fact",
+  "title": "韓国の通貨危機",
+  "summary": "1997年、タイで始まった通貨危機が韓国に広がった。大きな企業グループの破綻が続いて金融への不安が高まり、韓国は11月に国際通貨基金（IMF）に支援を求めた。98年は消費と投資が大きく落ち込み、失業者が急に増えた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成10年 年次世界経済報告 第1章第4節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we98/wp-we98-00204.html）"
+    }
+  ],
+  "status": "ok"
+}

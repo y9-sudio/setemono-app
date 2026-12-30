@@ -1,0 +1,18 @@
+{
+  "id": "de-1989-berlin-wall",
+  "date": "1989-11-09",
+  "layer": "country",
+  "place": "DE",
+  "kind": "fact",
+  "title": "ベルリンの壁がくずれる",
+  "summary": "1989年11月9日、東西ドイツを分けていたベルリンの壁が崩壊した。東ドイツの人たちが民主化を求め、大勢が国を出たことが背景にあった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成2年 年次世界経済報告 本編 第2章第1節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we90-1/wp-we90-00301.html）"
+    }
+  ],
+  "status": "ok"
+}

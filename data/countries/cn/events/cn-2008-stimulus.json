@@ -1,0 +1,18 @@
+{
+  "id": "cn-2008-stimulus",
+  "date": "2008-11",
+  "layer": "country",
+  "place": "CN",
+  "kind": "fact",
+  "title": "中国の4兆元の景気対策",
+  "summary": "世界金融危機を受けて、中国政府は2008年11月に4兆元（国内総生産の約13%）の大きな景気対策を発表した。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2013年II 第2章第2節（https://www5.cao.go.jp/j-j/sekai_chouryuu/sa13-02/html/s2_13_2_2.html）"
+    }
+  ],
+  "status": "ok"
+}

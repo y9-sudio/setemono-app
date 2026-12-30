@@ -1,0 +1,18 @@
+{
+  "id": "de-1999-euro",
+  "date": "1999-01-01",
+  "layer": "country",
+  "place": "DE",
+  "kind": "fact",
+  "title": "ユーロが始まる",
+  "summary": "1999年1月1日、ドイツやフランスなど欧州連合（EU）の11か国で、共通のお金「ユーロ」が生まれた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "平成11年度 年次世界経済報告 第1章第3節（https://www5.cao.go.jp/j-j/wp-we/wp-we99/sekaihakusho-99-13.html）"
+    }
+  ],
+  "status": "ok"
+}

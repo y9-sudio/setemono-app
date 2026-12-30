@@ -1,0 +1,18 @@
+{
+  "id": "kr-1965-export-industrialization",
+  "date": "1965",
+  "layer": "country",
+  "place": "KR",
+  "kind": "fact",
+  "title": "韓国が輸出を柱に工業化を進める",
+  "summary": "韓国は1960年代の半ばから、国内で使う物を自分でつくる工業化から、輸出を柱にした工業化へ切りかえた。1965年から79年まで、実質の国内総生産は年10.1%の速さで大きくなった。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-report",
+      "accessedOn": "2026-12-30",
+      "locator": "昭和57年 年次世界経済報告 第4章第4節（https://www5.cao.go.jp/keizai3/sekaikeizaiwp/wp-we82/wp-we82-00404.html）"
+    }
+  ],
+  "status": "ok"
+}

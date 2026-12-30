@@ -1,0 +1,18 @@
+{
+  "id": "de-2011-nuclear-phase-out",
+  "date": "2011",
+  "layer": "country",
+  "place": "DE",
+  "kind": "fact",
+  "title": "ドイツが原発の全廃を決める",
+  "summary": "2011年、福島第一原子力発電所の事故を受けて、ドイツは2022年までにすべての原子力発電所を止めると決めた。当時は国の電気の5分の1を原子力でつくっていた。",
+  "effects": [],
+  "sources": [
+    {
+      "sourceId": "jp-cao-world-economic-trends",
+      "accessedOn": "2026-12-30",
+      "locator": "世界経済の潮流 2013年I 第2章第2節（https://www5.cao.go.jp/j-j/sekai_chouryuu/sh13-01/s1_13_2_2.html）"
+    }
+  ],
+  "status": "ok"
+}
