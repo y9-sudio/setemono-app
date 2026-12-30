@@ -353,6 +353,9 @@ const P5_LOAN_INDICATORS = [
 /** P5 の就職のズームインで使う指標（scripts/toki_data/fetch_jp_job_openings.py）。 */
 const P5_JOB_INDICATORS = ["jp.job_openings_ratio"] as const;
 
+/** P20：日本からの輸出額の、名目GDPに対する割合（scripts/toki_data/fetch_jp_customs_trade.py）。 */
+const P20_EXPORT_INDICATORS = ["us", "cn", "kr", "de"].map((c) => `jp.export_share_${c}`);
+
 /** P5 の場所ごとの時系列の表（scripts/build_place_tables.py）。 */
 const P5_PLACE_TABLES = [
   "jp.residential_land_price_by_municipality",
@@ -409,6 +412,7 @@ const APPROVED_INDICATORS = [
   ...P16_REGION_INDICATORS,
   ...P18_REGION_INDICATORS,
   ...P19_COUNTRY_INDICATORS,
+  ...P20_EXPORT_INDICATORS,
 ];
 
 function readJson(file: string): unknown {
