@@ -49,6 +49,7 @@ import { IndicatorsPanel } from "./views/dashboard/IndicatorsPanel";
 import { CreditsPanel, RulesPanel } from "./views/dashboard/InfoPanels";
 import { MoneyPanel } from "./views/dashboard/MoneyPanel";
 import { StatusPanel } from "./views/dashboard/StatusPanel";
+import { TownWorkPanel } from "./views/dashboard/TownWorkPanel";
 import { InfluencePanel } from "./views/influence/InfluencePanel";
 import { LifeSummaryPanel } from "./views/summary/LifeSummaryPanel";
 import { MapView } from "./views/map/MapView";
@@ -624,17 +625,20 @@ export function Game({ firstWorld }: { readonly firstWorld: WorldData }) {
       />
     ),
     indicators: (
-      <IndicatorsPanel
-        year={record.year}
-        placeName={placeName}
-        region={record.state.region.indicators}
-        regionBase={record.state.region.base}
-        japan={record.state.countries.JP.indicators}
-        us={record.state.countries.US.indicators}
-        others={record.state.countries}
-        world={record.state.world.indicators}
-        meta={indicatorMeta}
-      />
+      <>
+        <TownWorkPanel ctx={ctx} state={record.state} year={record.year} />
+        <IndicatorsPanel
+          year={record.year}
+          placeName={placeName}
+          region={record.state.region.indicators}
+          regionBase={record.state.region.base}
+          japan={record.state.countries.JP.indicators}
+          us={record.state.countries.US.indicators}
+          others={record.state.countries}
+          world={record.state.world.indicators}
+          meta={indicatorMeta}
+        />
+      </>
     ),
     world: (
       <WorldSettingsPanel
