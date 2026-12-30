@@ -15,6 +15,52 @@ const LAYER_LABELS: Readonly<Record<EventCard["layer"], string>> = {
   local: "市町村・街区",
 };
 
+/** 1枚のカード。出典を必ず付ける（ルール1）。mark は、グラフの番号など、題の前に付ける印。 */
+export function FactCard({
+  card,
+  year,
+  sources,
+  mark,
+}: {
+  readonly card: EventCard;
+  readonly year: number;
+  readonly sources: ReadonlyMap<string, SourceRecord>;
+  readonly mark?: string;
+}) {
+  const current = Number(card.date.slice(0, 4)) === year;
+  return (
+    <article className={`fact-card${current ? " current" : ""}`}>
+      <h3>
+        {mark !== undefined && `${mark} `}
+        {card.title} <KindBadge kind={card.kind} />
+      </h3>
+      <p className="small muted">
+        {card.date}・{LAYER_LABELS[card.layer]}（{cardPlaceName(card.place)}）
+        {current && "・この年の出来事"}
+      </p>
+      <p className="small">{card.summary}</p>
+      <ul className="small sources">
+        {card.sources.map((ref) => {
+          const record = sources.get(ref.sourceId);
+          return (
+            <li key={`${ref.sourceId}-${ref.locator ?? ""}`}>
+              出典：
+              {record === undefined ? (
+                ref.sourceId
+              ) : (
+                <a href={record.url} target="_blank" rel="noreferrer">
+                  {record.publisher}「{record.title}」
+                </a>
+              )}
+              {ref.locator !== undefined && `（${ref.locator}）`}・{ref.accessedOn}取得
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  );
+}
+
 export function FactCardsPanel({
   cards,
   year,
@@ -51,37 +97,7 @@ export function FactCardsPanel({
         <p className="small muted">この年までの出来事のカードはありません。</p>
       )}
       {shown.map((card) => {
-        const current = Number(card.date.slice(0, 4)) === year;
-        return (
-          <article key={card.id} className={`fact-card${current ? " current" : ""}`}>
-            <h3>
-              {card.title} <KindBadge kind={card.kind} />
-            </h3>
-            <p className="small muted">
-              {card.date}・{LAYER_LABELS[card.layer]}（{cardPlaceName(card.place)}）
-              {current && "・この年の出来事"}
-            </p>
-            <p className="small">{card.summary}</p>
-            <ul className="small sources">
-              {card.sources.map((ref) => {
-                const record = sources.get(ref.sourceId);
-                return (
-                  <li key={`${ref.sourceId}-${ref.locator ?? ""}`}>
-                    出典：
-                    {record === undefined ? (
-                      ref.sourceId
-                    ) : (
-                      <a href={record.url} target="_blank" rel="noreferrer">
-                        {record.publisher}「{record.title}」
-                      </a>
-                    )}
-                    {ref.locator !== undefined && `（${ref.locator}）`}・{ref.accessedOn}取得
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
-        );
+        return <FactCard key={card.id} card={card} year={year} sources={sources} />;
       })}
     </section>
   );
